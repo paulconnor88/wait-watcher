@@ -39,7 +39,17 @@ OUT = processed_dir(SOURCE)
 
 
 def main():
-    text = re.sub(r"\s+", " ", BeautifulSoup(get_page(TERMS), "html.parser").get_text(" "))
+    # Links only, nothing ingested: if the site refuses us (it sent 403 Forbidden on 9 Nov 2026), keep last run's
+    # link patterns and carry on, so a research-links source can't stop the monthly run before the gate.
+    try:
+        terms_html = get_page(TERMS)
+    except Exception as error:  # noqa: BLE001 - any fetch failure is a warning here, never a stop
+        kept = (OUT / "link_patterns.json").exists()
+        print(f"\nWARNING: {SOURCE} not reachable ({error}).\n  "
+              + ("Kept last run's link_patterns.json." if kept else "No link_patterns.json yet; nothing written."))
+        print(f"\nCOVERAGE: {SOURCE}\n  links only - not refreshed this run (site not reachable)")
+        return
+    text = re.sub(r"\s+", " ", BeautifulSoup(terms_html, "html.parser").get_text(" "))
     print(f"\nTERMS: {SOURCE}\n  {TERMS}")
     for sentence in re.split(r"(?<=[.!?])\s+", text):
         if re.search(r"\blink|copy or use|owned by", sentence, re.I):

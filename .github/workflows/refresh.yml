@@ -94,7 +94,7 @@ jobs:
           git config user.name "wait-watcher-bot"
           git config user.email "wait-watcher-bot@users.noreply.github.com"
           # .gitignore keeps the big rebuildable files out; only what the sites and reports read is added.
-          git add data/processed site/data lab/data kitchen/registry.json
+          git add data/processed data/releases site/data lab/data kitchen/registry.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"; echo "No data changed."
           else

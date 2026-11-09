@@ -19,6 +19,7 @@ from pathlib import Path
 
 from tool_pages import build_tool, post_live_link, EVENT_FORM   # the explorer (web/tool_pages.py)
 from lottery_pages import build_home, build_lottery  # the holding page, the postcode lottery and its area pages
+from release_pages import build_releases  # the monthly release pages and /latest/ (web/release_pages.py)
 
 WEB = Path(__file__).resolve().parent
 P = WEB.parent
@@ -304,9 +305,13 @@ def main():
     build_tool(themes, page=page, masthead=masthead, long_date=long_date, links=L, dist=DIST)
     build_lottery(DIST, CSS, FONTS, L, SITE["base_url"], forms=EVENT_FORM)
     build_home(DIST, CSS, FONTS, L, SITE["base_url"])
+    newest, release_redirects = build_releases(DIST, CSS, FONTS, L, SITE["base_url"])
+    if release_redirects:
+        with open(DIST / "_redirects", "a") as f:
+            f.write(release_redirects)
     # Search engines: the two launched things (the holding page and the postcode lottery with its area pages) are in the
     # sitemap and indexable; everything else from earlier work is deployed but unlinked, and stays out (noindex)
-    launched = ["/", "/postcode-lottery/"] + sorted(f"/postcode-lottery/{p.stem}" for p in (DIST / "postcode-lottery").glob("*.html") if p.stem != "index")
+    launched = ["/", "/postcode-lottery/"] + sorted(f"/releases/{p.name}/" for p in (DIST / "releases").glob("*")) + sorted(f"/postcode-lottery/{p.stem}" for p in (DIST / "postcode-lottery").glob("*.html") if p.stem != "index")
     base = SITE["base_url"].rstrip("/")
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{base}{u}</loc></url>\n" for u in launched) + "</urlset>\n")

@@ -80,7 +80,7 @@
   let cmp = D.start.slice();
   const BLOCKS = [
     { title: "Tests and scans", sub: "share waiting over six weeks", k: "t", unit: "%", plain: false },
-    { title: "Hospital treatment", sub: "typical wait, people still waiting", k: "h", unit: " wks", plain: false },
+    { title: "Hospital treatment", sub: "typical wait, waits still on the list", k: "h", unit: " wks", plain: false },
     { title: "GP appointments", sub: "seen the same day they were booked", k: "g", unit: "%", plain: true },
   ];
 

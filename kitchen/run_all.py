@@ -43,6 +43,7 @@ Order:
   33. site_data.py                 the website's patient and staff figures
   34. make_findings.py             the month's findings, report facts and questions.md
   35. lab_data.py                  Wait Watcher Lab's data files (lab/data/)
+  36. release.py                   the month's release file (data/releases/<yyyy-mm>.json) for /releases/<yyyy-mm>/
 
 Each step runs as its own Python process, exactly as if you ran it by hand. Every
 source's coverage summary is also saved to data/processed/coverage.txt.
@@ -94,6 +95,7 @@ STEPS = [
     "site_data.py",
     "make_findings.py",
     "lab_data.py",
+    "release.py",
 ]
 
 

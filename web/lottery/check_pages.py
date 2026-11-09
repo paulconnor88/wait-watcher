@@ -62,7 +62,7 @@ for path in dict.fromkeys(pages):
             fails.append(f"{path.name}: says {bad.strip()!r}")
     if path.name != "index.html":
         a = next(x for x in fig["areas"] if x["slug"] == path.stem)
-        if "people still waiting" not in text or "People treated in" not in text and a["still"] is not None:
+        if "waits still on" not in text or "Waits that ended in treatment in" not in text and a["still"] is not None:
             fails.append(f"{path.name}: the hospital groups aren't both labelled")
         if text.count("August 2026") < 4:
             fails.append(f"{path.name}: the month isn't beside every stage")
@@ -90,7 +90,7 @@ Made by `web/lottery/check_pages.py` over the built pages in `web/dist/postcode-
 | 1 Sources | pass | `out/the-whole-wait/facts.json` and `data/areas.csv` (their own data check: `out/the-whole-wait/data-check.md`). |
 | 2 Code | {status.lower()} | {counts['pages']} pages; {counts['numbers']:,} numbers on them, every one tracing to `facts.json` (the area's, England's, the named lowest and highest, the compare figures) or a fixed word (the 1% standard, the 2% rule, "of every 100", dates). The build stops if any figure differs between `facts.json` and `areas.csv`. |
 | 6 Kitchen's flags | {status.lower()} | The five areas with no hospital figure show "No data" and the reason, never an estimate. {counts['ranks']} ranks and lowest/highest names recounted. |
-| 7 Claims and voice | {status.lower()} | No "average", no causes, no "worst" or "best"; people still waiting and people treated labelled apart; the month beside every stage. |
+| 7 Claims and voice | {status.lower()} | No "average", no causes, no "worst" or "best"; waits still on the list and waits that ended in treatment labelled apart (waits, not people); the month beside every stage. |
 | 9 Human eyes | to do | Paul, Macarena. The analysis's own check is still FIX FIRST for publication (`out/the-whole-wait/data-check.md`). |
 
 Verdict: {"pages PASS" if not fails else "FIX FIRST"}.

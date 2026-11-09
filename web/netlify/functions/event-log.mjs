@@ -53,12 +53,22 @@ const EXPLORE = {
     "substack-click": {},
   },
 };
-const FAMILY = { "postcode-lottery": LOTTERY, home: LOTTERY, explore: EXPLORE };
+// The monthly release pages, /releases/<yyyy-mm>/: page views, explorer changes and "Copy link" clicks, nothing else.
+const RELEASE = {
+  common: { page: ONE_OF("release"), area: (v) => v === "none", release: (v) => typeof v === "string" && /^\d{4}-\d{2}$/.test(v),
+            via: VIA, arrival: ONE_OF("direct", "post", "shared-link"), ts: TS },
+  types: {
+    "page-view": { "first?": (v) => v === true },
+    "explore-change": { control: ONE_OF("measure", "area"), value: (v) => typeof v === "string" && /^[A-Za-z0-9_]{1,40}$/.test(v) },
+    "link-copied": {},
+  },
+};
+const FAMILY = { "postcode-lottery": LOTTERY, home: LOTTERY, explore: EXPLORE, release: RELEASE };
 
 // The form's fields: everything any event can carry. web/tool_pages.py's static copy of the form must list exactly
 // these (the build checks), so Netlify stores every one.
 export const FIELDS = ["type", "page", "view", "area", "via", "arrival", "ts", "first", "result", "how", "to", "channel", "control", "value",
-  "on", "picker", "question", "action", "expected", "comment", "purpose", "post", "chart", "from"];
+  "on", "picker", "question", "action", "expected", "comment", "purpose", "post", "chart", "from", "release"];
 
 export function validate(ev) {
   if (!ev || typeof ev !== "object" || Array.isArray(ev)) return "not an object";

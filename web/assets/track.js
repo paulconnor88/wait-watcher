@@ -1,4 +1,4 @@
-// Tracking for the holding page and the postcode lottery: one JSON event per thing a visitor does, through the
+// Tracking for the holding page, the postcode lottery and the release pages: one JSON event per thing a visitor does, through the
 // event-log function to the event-log form. No identifiers, no cookies, never the postcode.
 //
 // arrival, worked out once per visit: "shared-link" when the visitor came in on a copied link (?via=share), "post" when
@@ -24,6 +24,7 @@
 
   function emit(type, extra = {}) {
     const ev = { type, page, area, via: visit.via, arrival: visit.arrival, ts: new Date().toISOString(), ...extra };
+    if (body.dataset.release) ev.release = body.dataset.release;   // the release pages say which month
     fetch("/.netlify/functions/event-log", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(ev), keepalive: true }).catch(() => {});
   }
   window.TWT = { emit, remember: (how) => store.set("twl.how", how) };

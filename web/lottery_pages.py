@@ -209,15 +209,15 @@ def stage_hospital(d, a=None):
                 f'estimate one. England\'s typical wait was {f1(e)} weeks.</p></section>')
     if a is None:
         nums, extra = f'<div class="big">{f1(e)}<small> weeks</small></div>', ""
-        second = f'People treated in {m} had waited <b>{f1(et)} weeks</b>.'
+        second = f'Waits that ended in treatment in {m} had lasted <b>{f1(et)} weeks</b>.'
     else:
         c = direction(a["still"], e, 1)
         word = {"hi": "Longer than England", "lo": "Shorter than England", "level": "Level with England"}[c]
         nums = f'<div class="big {c}">{f1(a["still"])}<small> weeks</small></div><div class="eng">England <b>{f1(e)} weeks</b></div>'
         extra = f'<span class="cmp {c}">{word}</span>'
-        second = f'People treated in {m} had waited <b>{f1(a["treated"])} weeks</b> (England {f1(et)} weeks).'
+        second = f'Waits that ended in treatment in {m} had lasted <b>{f1(a["treated"])} weeks</b> (England {f1(et)} weeks).'
     return (head + f'<div class="nums">{nums}</div>{extra}'
-            '<p class="what">Typical wait for <b>people still waiting</b> on the planned hospital waiting list.</p>'
+            '<p class="what">Typical wait so far for <b>waits still on</b> the planned hospital waiting list.</p>'
             f'<div class="second">{second}</div>'
             + (spread(d, a, "still", " wks", "Shortest", "Longest", True) if a else "") + "</section>")
 
@@ -269,7 +269,7 @@ def follow(links):
 def footer(d):
     m = d["monthLabel"]
     return f"""<footer class="foot">
-    <p><b>What the figures mean.</b> Tests: the share of people still waiting for a test who had waited over six weeks. Hospital: the typical (median) wait on the planned hospital waiting list, for people still waiting and for people treated that month. It doesn't cover urgent or cancer care. GP: of all GP appointments, the share that took place on the same day they were booked. All figures {m}.</p>
+    <p><b>What the figures mean.</b> Tests: the share of people still waiting for a test who had waited over six weeks. Hospital: the typical (median) wait on the planned hospital waiting list, for waits still on the list and for waits that ended in treatment that month. It doesn't cover urgent or cancer care. GP: of all GP appointments, the share that took place on the same day they were booked. All figures {m}.</p>
     <p><b>Sources.</b> NHS England referral to treatment (RTT), diagnostics (DM01) and GP appointments data; ONS boundaries. Open Government Licence v3.0.</p>
     <p>These are typical waits for groups of patients. They are not a prediction of any one person's wait.</p>
   </footer>"""

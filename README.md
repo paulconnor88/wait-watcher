@@ -61,6 +61,7 @@ python kitchen/run_all.py
 | 33 | `site_data.py` | The website's `site/data/experience.json` (patient and staff figures) |
 | 34 | `make_findings.py` | `findings-<month>.json` and `.md`, `report-facts-<month>.json`, `questions.md` and `questions.json` (sections 10, "what's new", and 11, research, come from `whats_new.py`) |
 | 35 | `lab_data.py` | Wait Watcher Lab's data files (`lab/data/`) |
+| 36 | `release.py` | The month's release file, `data/releases/<yyyy-mm>.json`, which `web/build.py` turns into `/releases/<yyyy-mm>/` (see `docs/RELEASE-METHOD.md`) |
 
 **Research registries and privacy.** Contact names, emails and phone numbers
 are never stored: the scripts drop contacts, investigators and free-text
