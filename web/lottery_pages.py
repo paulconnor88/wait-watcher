@@ -151,7 +151,7 @@ def finding(a, d):
     tg = abs(a["tests"] - e["tests"]) / e["tests"]
     hg = abs(a["still"] - e["still"]) / e["still"] if a["still"] is not None else -1
     if tg >= hg:
-        return (f"In {a['name']}, {share(a['tests'])} people waiting for a test had waited over six weeks in {m} "
+        return (f"In {a['name']}, {share(a['tests'])} waits for a test had passed six weeks in {m} "
                 f"({f1(a['tests'])}%). Across England it was {share(e['tests'])} ({f1(e['tests'])}%)."), "tests"
     return (f"In {a['name']}, the typical wait on the hospital waiting list was {f1(a['still'])} weeks in {m}, "
             f"against {f1(e['still'])} weeks across England."), "still"
@@ -196,7 +196,7 @@ def stage_tests(d, a=None):
         extra = f'<span class="cmp {c}">{word}</span>'
     return (f'<section class="stage" aria-labelledby="st1"><h3 id="st1">Tests and scans <span>{m}</span></h3>'
             f'<div class="nums">{nums}</div>{extra}'
-            '<p class="what">Share of people still waiting for a test who had waited over six weeks. The national standard is under 1%.</p>'
+            '<p class="what">Share of waits for a test that had passed six weeks. The national standard is under 1%.</p>'
             + (spread(d, a, "tests", "%", "Lowest", "Highest", True) if a else "") + "</section>")
 
 
@@ -238,7 +238,8 @@ def stage_gp(d, a=None):
 def latest_line(d):
     when = f"{d['next'].day} {d['next'].strftime('%B')}"
     return (f'<p class="latest" id="latest">{d["monthLabel"]} is the latest month NHS England has '
-            f'published for hospital waits and tests. {d["nextMonth"]}\'s figures are due on {when}.</p>')
+            f'published for hospital waits and tests. {d["nextMonth"]}\'s figures are due on {when}. '
+            f'<a href="/latest/">What changed in {d["monthLabel"]}</a></p>')
 
 
 def look_box(d):
@@ -269,7 +270,7 @@ def follow(links):
 def footer(d):
     m = d["monthLabel"]
     return f"""<footer class="foot">
-    <p><b>What the figures mean.</b> Tests: the share of people still waiting for a test who had waited over six weeks. Hospital: the typical (median) wait on the planned hospital waiting list, for waits still on the list and for waits that ended in treatment that month. It doesn't cover urgent or cancer care. GP: of all GP appointments, the share that took place on the same day they were booked. All figures {m}.</p>
+    <p><b>What the figures mean.</b> Tests: the share of waits for a test that had passed six weeks. Hospital: the typical (median) wait on the planned hospital waiting list, for waits still on the list and for waits that ended in treatment that month. It doesn't cover urgent or cancer care. GP: of all GP appointments, the share that took place on the same day they were booked. All figures {m}.</p>
     <p><b>Sources.</b> NHS England referral to treatment (RTT), diagnostics (DM01) and GP appointments data; ONS boundaries. Open Government Licence v3.0.</p>
     <p>These are typical waits for groups of patients. They are not a prediction of any one person's wait.</p>
   </footer>"""

@@ -33,9 +33,9 @@ Last updated 22 October 2026.
 
 `kitchen/make_findings.py` takes England totals from the commissioner basis and checks them against `data/processed/rtt/england_basis.csv`, which holds all three columns (all, NONC, commissioner basis) for every month; the run stops if they differ. `report-facts` and the Lab read the same findings.
 
-## DM01: people waiting for a diagnostic test
+## DM01: waits for a diagnostic test
 
-**What's counted.** People waiting at the end of the month for one of 13 key tests, from the DM01 Full CSV extract (provider × commissioner × test).
+**What's counted.** Waits at the end of the month for one of 15 key tests, from the DM01 Full CSV extract (provider × commissioner × test). These are waits, not people: the TOTAL rows are the sum of the 15 tests (1,833,070 in August 2026 both ways), so someone waiting for two tests counts twice. Say "waits for a test" (checked 9 November 2026).
 
 **Same NONC exclusion as RTT.** NHS England's England series ("Monthly Diagnostics Time series", sheets "Total Waiting List" and "6+ Week Waits") leaves out NONC patients, although the file says "Basis: Provider".
 

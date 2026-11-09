@@ -53,14 +53,17 @@ const EXPLORE = {
     "substack-click": {},
   },
 };
-// The monthly release pages, /releases/<yyyy-mm>/: page views, explorer changes and "Copy link" clicks, nothing else.
+// The monthly release pages, /releases/<yyyy-mm>/: page views, measure switches, postcode box uses (the result only,
+// never the postcode) and Copy clicks, nothing else.
 const RELEASE = {
   common: { page: ONE_OF("release"), area: (v) => v === "none", release: (v) => typeof v === "string" && /^\d{4}-\d{2}$/.test(v),
             via: VIA, arrival: ONE_OF("direct", "post", "shared-link"), ts: TS },
   types: {
     "page-view": { "first?": (v) => v === true },
-    "explore-change": { control: ONE_OF("measure", "area"), value: (v) => typeof v === "string" && /^[A-Za-z0-9_]{1,40}$/.test(v) },
-    "link-copied": {},
+    "switch": { control: ONE_OF("moved"), value: (v) => typeof v === "string" && /^[a-z0-9_]{1,40}$/.test(v) },
+    "lookup": { result: ONE_OF("found", "not-recognised", "outside-england", "service-down") },
+    "copy": { action: ONE_OF("sentences", "link") },
+    "follow-click": { channel: ONE_OF("linkedin", "substack") },
   },
 };
 const FAMILY = { "postcode-lottery": LOTTERY, home: LOTTERY, explore: EXPLORE, release: RELEASE };
