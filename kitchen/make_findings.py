@@ -78,7 +78,7 @@ import pandas as pd
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_DIR / "kitchen" / "sources"))
-from rtt import band_upper_weeks, today_icb  # noqa: E402  (same weekly bands, same ICB mapping)
+from rtt import AREA_GAP_LIMIT, band_upper_weeks, today_icb  # noqa: E402  (same weekly bands, same ICB mapping)
 sys.path.insert(0, str(PROJECT_DIR / "kitchen"))
 import whats_new  # noqa: E402  (section 10 and questions.md)
 
@@ -462,13 +462,24 @@ def main():
     now_by_icb, then_by_icb = by_today_icb(now_areas), by_today_icb(then_areas)
     known_icbs = set(mapping["by_commissioner_code"].values())
     unmatched = int(then_by_icb[~then_by_icb.index.isin(known_icbs)].values.sum())
+    # Areas where trusts holding more than AREA_GAP_LIMIT% of the waits sent no figures (NHS England
+    # estimated them) in either month have no fair figure: listed as "no data", not ranked.
+    gaps = pd.read_csv(PROCESSED_DIR / "rtt" / "area_history.csv",
+                       usecols=["month", "icb", "treatment_function_code", "missing_trusts", "pct_waits_missing"])
+    gaps = gaps[(gaps["treatment_function_code"] == TOTAL) & gaps["month"].isin([latest, year_ago])
+                & (gaps["pct_waits_missing"] > AREA_GAP_LIMIT)]
+    no_data = {}
+    for g in gaps.itertuples():
+        no_data.setdefault(g.icb, []).append({"month": g.month, "missing_trusts": g.missing_trusts,
+                                              "pct_waits_missing": g.pct_waits_missing})
     areas = []
     for icb, counts in now_by_icb.iterrows():
-        if icb not in known_icbs or icb not in then_by_icb.index:
-            continue   # leaves out NHS England's own specialised commissioning
+        if icb not in known_icbs or icb not in then_by_icb.index or icb in no_data:
+            continue   # leaves out NHS England's own specialised commissioning, and areas with missing trusts
         areas.append({"name": short_icb(icb), **then_now(measures(then_by_icb.loc[icb].values), measures(counts.values))})
     areas.sort(key=lambda a: a["change_points"], reverse=True)
     findings["3_areas"] = areas
+    findings["3_areas_no_data"] = [{"name": short_icb(icb), "gaps": g} for icb, g in sorted(no_data.items())]
     findings["3_areas_note"] = {
         "icbs_then": int(then_areas.index.get_level_values(1).nunique()),
         "icbs_now": int(now_areas.index.get_level_values(1).nunique()),
@@ -619,6 +630,12 @@ def table(headers, rows):
     return "\n".join(lines)
 
 
+def no_data_text(area):
+    """"South Yorkshire (2026-08: RHQ, 42.0% of waits)"."""
+    gaps = ", ".join(f"{g['month']}: {g['missing_trusts']}, {g['pct_waits_missing']}% of waits" for g in area["gaps"])
+    return f"{area['name']} ({gaps})"
+
+
 def to_markdown(f):
     now, then = month_name(f["month"]), month_name(f["year_ago"])
     e = f["england"]
@@ -670,6 +687,9 @@ def to_markdown(f):
                   [[a["name"], n(a["waiting_now"]), p(a["pct_18_then"]), p(a["pct_18_now"]), p(a["change_points"], True),
                     p(a["median_then"]), p(a["median_now"]), p(a["pct_over_52_then"]), p(a["pct_over_52_now"])]
                    for a in f["3_areas"]]), ""]
+    if f.get("3_areas_no_data"):
+        out += [f"**No data** (trusts holding more than {AREA_GAP_LIMIT:g}% of the area's waits sent no figures, "
+                "so NHS England estimated them): " + "; ".join(no_data_text(a) for a in f["3_areas_no_data"]) + ".", ""]
 
     out += ["## 4. Year-long waits: where they are", "",
             f"England: {n(f['4_england_over_52_now'])} people waiting over 52 weeks in {now}.", "",

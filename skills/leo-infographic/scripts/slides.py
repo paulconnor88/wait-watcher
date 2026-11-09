@@ -53,12 +53,18 @@ def body(ax, y, s, size=28, color=INK2):
     return y + size * 1.7 * (s.count("\n") + 1) + 30
 
 
-def footer(ax, src, page=None):
+def wordmark(ax, name="wait watcher", y=1290, size=26):
+    """The wordmark, bottom left: the name in bold ink with a clay full stop right after it."""
+    t = ax.text(MARGIN, y, name, fontproperties=B, fontsize=size, color=INK, va="top")
+    x1 = t.get_window_extent(ax.figure.canvas.get_renderer()).x1
+    ax.text(x1 + 2, y, ".", fontproperties=B, fontsize=size, color=CLAY, va="top")
+
+
+def footer(ax, src, page=None, size=15, name="wait watcher"):
     """Source line and wordmark. src: two short lines max."""
     ax.plot([MARGIN, W - MARGIN], [1210, 1210], color=LINE, lw=1)
-    text(ax, MARGIN, 1230, src, 15, color=INK3)
-    text(ax, MARGIN, 1290, "wait watcher", 26, bold=True)
-    ax.text(302, 1290, ".", fontproperties=B, fontsize=26, color=CLAY, va="top")
+    text(ax, MARGIN, 1230, src, size, color=INK3)
+    wordmark(ax, name)
     if page:
         text(ax, W - MARGIN, 1296, page, 18, color=INK3, ha="right")
 
@@ -160,6 +166,34 @@ def ladder(ax, y, rungs, vmax=100, width=920):
     return y + len(rungs) * 150
 
 
+# ---------- the closing slide (last slide of every carousel) ----------
+
+def heartbeat_mark(ax, cx, cy, w=300, color=GREEN):
+    """The logo mark: one heartbeat trace in green ending in the wordmark's clay full stop, centred on (cx, cy)."""
+    h = w * 0.46
+    trace = [(0, 0), (0.30, 0), (0.37, 0.28), (0.47, -1.0), (0.57, 0.55), (0.64, 0), (0.86, 0)]  # y up, -1 = peak
+    x0 = cx - w / 2
+    ax.plot([x0 + x * w for x, _ in trace], [cy + y * h / 1.55 + h * 0.18 for _, y in trace], color=color,
+            lw=w / 28, solid_capstyle="round", solid_joinstyle="round")
+    ax.add_patch(plt.Circle((x0 + w * 0.97, cy + h * 0.18), w / 28, color=CLAY))
+
+
+def follow_cta(linkedin="Wait Watcher", substack="substack.com/@waitwatcher", name="wait watcher"):
+    """7. The closing slide: where to follow. Use it as the last slide of every carousel. Returns fig, ax.
+    name is the wordmark in the footer."""
+    fig, ax = canvas()
+    cx = W / 2
+    heartbeat_mark(ax, cx, 330)
+    text(ax, cx, 460, "Follow for more.", 64, bold=True, ha="center")
+    text(ax, cx, 572, "NHS data, made clear for everyone.", 28, color=INK2, ha="center")
+    for i, (label, handle) in enumerate((("LinkedIn", linkedin), ("Substack", substack))):
+        y = 720 + i * 150
+        text(ax, cx, y, label, 20, color=INK3, ha="center")
+        text(ax, cx, y + 36, handle, 34, bold=True, color=GREEN, ha="center")
+    footer(ax, "Independent. Not affiliated with or endorsed by the NHS.", size=16, name=name)   # 16 pt = 22 px
+    return fig, ax
+
+
 # ---------- demo ----------
 
 def _demo():
@@ -190,7 +224,8 @@ def _demo():
     fig, ax = canvas(); y = headline(ax, "18 weeks. 92 in 100.\nWhat the NHS promises.")
     ladder(ax, y + 20, [("Early 2016", "last time the aim was met", 92, INK2, False), ("August 2026", "now", 65, GREEN, False), ("March 2029", "the government's target", 92, CLAY, True)])
     footer(ax, "92% standard, measured on people still waiting. Source: NHS England RTT statistics."); save(fig, f"{out}/demo-6-ladder.png")
-    print("wrote 6 demo slides to", out)
+    fig, ax = follow_cta(); save(fig, f"{out}/demo-7-follow.png")
+    print("wrote 7 demo slides to", out)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,37 @@
+Area,"Rank (journey, treated view)","Illustrative journey, treated view (weeks)","Illustrative journey, queue view (weeks)",Rank (queue view),GP same day %,GP within 7 days %,GP over 14 days %,Slot issues per 100 bookings (Sep 2026),Slot issues per 100 referred (Sep 2026),Treated typical (weeks),Treated with operation typical (weeks),Treated in clinic typical (weeks),Still waiting typical (weeks),Still waiting under 18 weeks %,Still waiting over 52 weeks %,Tests waiting 6+ weeks %,Tests typical wait (weeks),Hospital stage status
+North East and North Cumbria,1.0,7.2,10.8,3.0,55.8,78.1,12.0,23.8,14.8,7.1,12.7,6.0,10.6,71.7,0.9,16.7,2.8,ok
+West Yorkshire,2.0,7.2,10.6,1.0,60.5,78.6,12.4,38.2,23.9,7.1,10.5,6.4,10.5,70.5,0.7,11.6,2.4,ok
+Hampshire and Isle of Wight,3.0,7.8,12.9,21.0,55.6,77.3,14.2,21.8,9.5,7.7,10.4,6.9,12.8,63.1,2.3,30.3,3.6,ok
+"Bristol, North Somerset and South Gloucestershire",4.0,8.5,10.7,2.0,48.6,74.4,13.5,38.9,19.9,8.3,9.8,7.8,10.5,71.2,0.5,8.7,2.5,ok
+Dorset,5.0,8.5,12.8,20.0,47.0,68.3,21.8,33.0,15.5,8.3,9.0,8.0,12.5,65.3,1.1,18.5,2.7,ok
+Birmingham and Solihull,6.0,8.6,11.8,9.0,63.1,86.2,6.0,949.0,35.0,8.5,8.7,8.4,11.7,67.3,0.3,38.0,4.2,ok
+Somerset,7.0,8.7,11.9,10.0,53.4,75.3,17.3,26.5,15.0,8.6,13.7,7.6,11.8,65.4,2.5,18.2,2.9,ok
+Humber and North Yorkshire,8.0,8.9,13.8,30.0,53.3,76.5,13.2,39.1,9.9,8.7,15.4,7.3,13.7,60.5,2.7,31.8,3.7,ok
+Staffordshire and Stoke-on-Trent,9.0,8.9,12.5,15.0,61.4,83.5,7.3,74.7,41.3,8.8,15.0,8.0,12.4,63.6,1.9,25.8,3.4,ok
+Thames Valley,10.0,9.1,12.5,14.0,57.3,79.0,11.6,,,9.0,10.5,8.5,12.3,65.9,1.0,19.0,2.9,ok
+South West London,11.0,9.1,11.8,8.0,55.5,80.0,9.2,17.4,14.8,9.0,12.2,8.6,11.7,67.9,1.0,17.9,2.9,ok
+"Bath and North East Somerset, Swindon and Wiltshire",12.0,9.3,12.5,16.0,52.4,73.7,15.5,14.0,11.3,9.1,11.3,8.3,12.4,65.7,1.2,14.2,2.5,ok
+Central East,13.0,9.4,12.9,26.0,58.6,79.2,11.8,40.5,25.7,9.3,10.2,9.0,12.8,63.4,1.3,34.5,4.1,ok
+South East London,14.0,9.4,12.2,13.0,54.4,79.8,8.7,14.3,11.9,9.3,14.4,8.6,12.1,66.7,1.5,23.8,2.9,ok
+Cheshire and Merseyside,15.0,9.5,12.1,12.0,60.0,82.1,8.9,73.2,28.4,9.3,12.1,8.8,12.0,65.9,1.3,13.8,2.6,ok
+Herefordshire and Worcestershire,16.0,9.6,13.1,27.0,61.9,79.9,12.0,21.0,10.7,9.5,14.0,8.2,13.0,63.0,0.9,30.4,3.5,ok
+Greater Manchester,17.0,9.8,12.9,23.0,57.2,79.9,10.2,71.3,35.3,9.7,12.6,9.0,12.8,63.0,1.5,14.4,2.8,ok
+Gloucestershire,18.0,10.1,10.9,4.0,50.8,68.9,22.0,14.0,9.3,10.0,16.0,7.3,10.7,70.3,0.2,16.2,2.5,ok
+North East London,19.0,10.2,11.6,5.0,56.2,83.4,6.8,69.6,39.5,10.1,14.4,9.2,11.4,68.0,1.1,24.5,3.0,ok
+Black Country,20.0,10.3,12.6,17.0,60.0,83.0,8.4,121.3,31.3,10.2,14.1,9.4,12.5,64.8,0.7,21.1,3.0,ok
+West and North London,21.0,10.4,11.7,6.0,60.0,83.0,7.7,32.3,22.0,10.3,15.3,9.5,11.6,67.9,0.7,22.3,2.8,ok
+Lancashire and South Cumbria,22.0,10.6,11.8,7.0,56.4,78.9,11.4,37.8,26.2,10.5,15.7,9.2,11.7,65.8,1.2,17.2,3.0,ok
+Surrey and Sussex,23.0,11.0,12.9,24.0,57.9,77.8,13.8,13.3,4.1,10.8,12.0,10.5,12.8,63.1,2.4,18.7,2.9,ok
+Kent and Medway,24.0,11.1,12.9,22.0,54.4,77.1,12.8,38.7,24.0,11.0,14.0,10.2,12.8,63.4,1.9,32.1,3.7,ok
+Lincolnshire,25.0,11.6,13.3,28.0,61.6,80.1,11.7,170.8,38.4,11.5,16.6,10.0,13.2,62.4,1.6,53.2,6.7,ok
+Coventry and Warwickshire,26.0,11.9,12.9,25.0,66.0,87.0,5.4,61.4,23.5,11.8,13.3,11.3,12.8,63.1,2.1,13.1,2.6,ok
+Nottingham and Nottinghamshire,27.0,12.0,12.6,18.0,57.2,77.1,14.7,39.4,18.3,11.9,15.5,11.0,12.5,63.9,2.3,31.6,3.6,ok
+Essex,28.0,12.2,15.4,31.0,57.8,79.2,11.2,96.7,29.1,12.1,14.2,11.2,15.3,55.9,5.0,31.7,4.0,ok
+"Shropshire, Telford and Wrekin",29.0,12.3,12.0,11.0,58.9,78.8,12.0,6.9,4.9,12.2,16.6,11.3,11.9,69.4,0.4,25.3,3.4,ok
+Norfolk and Suffolk,30.0,12.8,12.7,19.0,54.4,74.1,16.4,51.8,22.0,12.7,13.9,12.2,12.5,64.3,1.8,30.0,3.5,ok
+"Leicester, Leicestershire and Rutland",31.0,13.1,13.8,29.0,52.6,74.7,15.1,56.9,4.2,12.9,17.6,11.8,13.6,61.1,2.2,16.6,2.5,ok
+Cornwall and the Isles of Scilly,,,,,53.2,72.9,16.5,,,,,,,,,17.4,3.0,no data: 18.4% of waits at hospitals that sent no figures
+Derby and Derbyshire,,,,,52.3,74.8,14.5,75.4,37.5,,,,,,,33.0,4.0,no data: 4.8% of waits at hospitals that sent no figures
+Devon,,,,,53.9,74.5,14.6,,,,,,,,,30.5,3.6,no data: 46.1% of waits at hospitals that sent no figures
+Northamptonshire,,,,,53.8,78.2,10.5,43.4,15.5,,,,,,,40.0,4.5,no data: 40.9% of waits at hospitals that sent no figures
+South Yorkshire,,,,,58.1,77.8,13.4,39.6,19.1,,,,,,,35.7,3.9,no data: 42.0% of waits at hospitals that sent no figures

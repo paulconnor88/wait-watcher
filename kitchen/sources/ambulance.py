@@ -42,7 +42,10 @@ OUT = processed_dir(SOURCE)
 
 # AmbSYS indicator codes -> our names (definitions: NHS England's AmbSYS indicator list).
 INDICATORS = {"A8": "cat1_incidents", "A25": "cat1_mean_seconds", "A26": "cat1_p90_seconds",
-              "A10": "cat2_incidents", "A31": "cat2_mean_seconds", "A32": "cat2_p90_seconds"}
+              "A10": "cat2_incidents", "A31": "cat2_mean_seconds", "A32": "cat2_p90_seconds",
+              # Total response time, so means can be combined across trusts and months exactly
+              # (mean = total seconds / incidents, as NHS England works it out).
+              "A24": "cat1_total_seconds", "A30": "cat2_total_seconds"}
 
 
 def latest_file():

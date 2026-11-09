@@ -1,0 +1,4118 @@
+{
+ "month": "2026-08",
+ "year_ago": "2025-08",
+ "admitted_months": [
+  "2026-06",
+  "2026-07",
+  "2026-08"
+ ],
+ "min_waits": 1000,
+ "min_treated": 150,
+ "gap_limit_pct": 2.0,
+ "departments": {
+  "C_100": {
+   "plain": "General surgery",
+   "nhs": "General Surgery"
+  },
+  "C_101": {
+   "plain": "Urology",
+   "nhs": "Urology"
+  },
+  "C_110": {
+   "plain": "Bones and joints",
+   "nhs": "Trauma and Orthopaedic"
+  },
+  "C_120": {
+   "plain": "Ear, nose and throat",
+   "nhs": "Ear Nose and Throat"
+  },
+  "C_130": {
+   "plain": "Eyes",
+   "nhs": "Ophthalmology"
+  },
+  "C_140": {
+   "plain": "Mouth and jaw",
+   "nhs": "Oral Surgery"
+  },
+  "C_150": {
+   "plain": "Brain and spine surgery",
+   "nhs": "Neurosurgical"
+  },
+  "C_160": {
+   "plain": "Plastic surgery",
+   "nhs": "Plastic Surgery"
+  },
+  "C_170": {
+   "plain": "Heart and lung surgery",
+   "nhs": "Cardiothoracic Surgery"
+  },
+  "C_300": {
+   "plain": "General medicine",
+   "nhs": "General Internal Medicine"
+  },
+  "C_301": {
+   "plain": "Stomach and bowel",
+   "nhs": "Gastroenterology"
+  },
+  "C_320": {
+   "plain": "Heart",
+   "nhs": "Cardiology"
+  },
+  "C_330": {
+   "plain": "Skin",
+   "nhs": "Dermatology"
+  },
+  "C_340": {
+   "plain": "Lungs",
+   "nhs": "Respiratory Medicine"
+  },
+  "C_400": {
+   "plain": "Brain and nerves",
+   "nhs": "Neurology"
+  },
+  "C_410": {
+   "plain": "Joints and muscles",
+   "nhs": "Rheumatology"
+  },
+  "C_430": {
+   "plain": "Care of older people",
+   "nhs": "Elderly Medicine (geriatric medicine)"
+  },
+  "C_502": {
+   "plain": "Gynaecology",
+   "nhs": "Gynaecology"
+  }
+ },
+ "neighbour_pairs": 82,
+ "gaps": {
+  "a_share_under_18": {
+   "C_100": {
+    "areas": 33,
+    "best": "Lincolnshire",
+    "best_value": 75.4,
+    "worst": "Derby and Derbyshire",
+    "worst_value": 55.4,
+    "gap": 20.0
+   },
+   "C_101": {
+    "areas": 31,
+    "best": "Leicester, Leicestershire and Rutland",
+    "best_value": 80.7,
+    "worst": "Coventry and Warwickshire",
+    "worst_value": 56.7,
+    "gap": 24.0
+   },
+   "C_110": {
+    "areas": 31,
+    "best": "Coventry and Warwickshire",
+    "best_value": 73.2,
+    "worst": "Essex",
+    "worst_value": 43.6,
+    "gap": 29.6
+   },
+   "C_120": {
+    "areas": 32,
+    "best": "Bristol, North Somerset and South Gloucestershire",
+    "best_value": 70.7,
+    "worst": "Coventry and Warwickshire",
+    "worst_value": 44.9,
+    "gap": 25.8
+   },
+   "C_130": {
+    "areas": 31,
+    "best": "Gloucestershire",
+    "best_value": 83.2,
+    "worst": "Coventry and Warwickshire",
+    "worst_value": 59.2,
+    "gap": 24.0
+   },
+   "C_140": {
+    "areas": 31,
+    "best": "Cornwall and the Isles of Scilly",
+    "best_value": 74.7,
+    "worst": "Essex",
+    "worst_value": 39.9,
+    "gap": 34.8
+   },
+   "C_160": {
+    "areas": 23,
+    "best": "Bath and North East Somerset, Swindon and Wiltshire",
+    "best_value": 75.7,
+    "worst": "Essex",
+    "worst_value": 44.4,
+    "gap": 31.3
+   },
+   "C_301": {
+    "areas": 31,
+    "best": "Gloucestershire",
+    "best_value": 84.0,
+    "worst": "Humber and North Yorkshire",
+    "worst_value": 55.7,
+    "gap": 28.3
+   },
+   "C_320": {
+    "areas": 30,
+    "best": "West Yorkshire",
+    "best_value": 84.8,
+    "worst": "Kent and Medway",
+    "worst_value": 55.8,
+    "gap": 29.0
+   },
+   "C_330": {
+    "areas": 31,
+    "best": "Leicester, Leicestershire and Rutland",
+    "best_value": 85.6,
+    "worst": "Lincolnshire",
+    "worst_value": 58.1,
+    "gap": 27.5
+   },
+   "C_340": {
+    "areas": 31,
+    "best": "Somerset",
+    "best_value": 87.0,
+    "worst": "Kent and Medway",
+    "worst_value": 54.7,
+    "gap": 32.3
+   },
+   "C_400": {
+    "areas": 28,
+    "best": "Herefordshire and Worcestershire",
+    "best_value": 80.2,
+    "worst": "Birmingham and Solihull",
+    "worst_value": 49.0,
+    "gap": 31.2
+   },
+   "C_410": {
+    "areas": 30,
+    "best": "Coventry and Warwickshire",
+    "best_value": 95.7,
+    "worst": "Kent and Medway",
+    "worst_value": 42.6,
+    "gap": 53.1
+   },
+   "C_502": {
+    "areas": 31,
+    "best": "West and North London",
+    "best_value": 69.8,
+    "worst": "Lincolnshire",
+    "worst_value": 51.7,
+    "gap": 18.1
+   },
+   "C_150": {
+    "areas": 10,
+    "best": "North East and North Cumbria",
+    "best_value": 71.4,
+    "worst": "North East London",
+    "worst_value": 56.6,
+    "gap": 14.8
+   }
+  },
+  "b_admitted_median_weeks": {
+   "C_100": {
+    "areas": 34,
+    "best": "Somerset",
+    "best_value": 9,
+    "worst": "South East London",
+    "worst_value": 37,
+    "gap": 28,
+    "gap_months": 6.5
+   },
+   "C_101": {
+    "areas": 31,
+    "best": "Bristol, North Somerset and South Gloucestershire",
+    "best_value": 6,
+    "worst": "Gloucestershire",
+    "worst_value": 26,
+    "gap": 20,
+    "gap_months": 4.6
+   },
+   "C_110": {
+    "areas": 31,
+    "best": "Coventry and Warwickshire",
+    "best_value": 18,
+    "worst": "Gloucestershire",
+    "worst_value": 33,
+    "gap": 15,
+    "gap_months": 3.5
+   },
+   "C_120": {
+    "areas": 32,
+    "best": "Bristol, North Somerset and South Gloucestershire",
+    "best_value": 13,
+    "worst": "Norfolk and Suffolk",
+    "worst_value": 41,
+    "gap": 28,
+    "gap_months": 6.5
+   },
+   "C_130": {
+    "areas": 31,
+    "best": "Birmingham and Solihull",
+    "best_value": 8,
+    "worst": "Leicester, Leicestershire and Rutland",
+    "worst_value": 18,
+    "gap": 10,
+    "gap_months": 2.3
+   },
+   "C_140": {
+    "areas": 31,
+    "best": "West Yorkshire",
+    "best_value": 11,
+    "worst": "Leicester, Leicestershire and Rutland",
+    "worst_value": 57,
+    "gap": 46,
+    "gap_months": 10.6
+   },
+   "C_160": {
+    "areas": 27,
+    "best": "Staffordshire and Stoke-on-Trent",
+    "best_value": 4,
+    "worst": "West and North London",
+    "worst_value": 34,
+    "gap": 30,
+    "gap_months": 6.9
+   },
+   "C_301": {
+    "areas": 31,
+    "best": "Shropshire, Telford and Wrekin",
+    "best_value": 1,
+    "worst": "Nottingham and Nottinghamshire",
+    "worst_value": 16,
+    "gap": 15,
+    "gap_months": 3.5
+   },
+   "C_320": {
+    "areas": 30,
+    "best": "Birmingham and Solihull",
+    "best_value": 5,
+    "worst": "Norfolk and Suffolk",
+    "worst_value": 19,
+    "gap": 14,
+    "gap_months": 3.2
+   },
+   "C_330": {
+    "areas": 26,
+    "best": "Birmingham and Solihull",
+    "best_value": 5,
+    "worst": "Nottingham and Nottinghamshire",
+    "worst_value": 12,
+    "gap": 7,
+    "gap_months": 1.6
+   },
+   "C_502": {
+    "areas": 31,
+    "best": "Birmingham and Solihull",
+    "best_value": 8,
+    "worst": "Leicester, Leicestershire and Rutland",
+    "worst_value": 42,
+    "gap": 34,
+    "gap_months": 7.8
+   },
+   "C_150": {
+    "areas": 10,
+    "best": "Surrey and Sussex",
+    "best_value": 8,
+    "worst": "North East London",
+    "worst_value": 24,
+    "gap": 16,
+    "gap_months": 3.7
+   },
+   "C_340": {
+    "areas": 14,
+    "best": "Cheshire and Merseyside",
+    "best_value": 2,
+    "worst": "Norfolk and Suffolk",
+    "worst_value": 15,
+    "gap": 13,
+    "gap_months": 3.0
+   }
+  },
+  "c_share_over_52": {
+   "C_100": {
+    "areas": 33,
+    "best": "Shropshire, Telford and Wrekin",
+    "best_value": 0.1,
+    "worst": "Essex",
+    "worst_value": 5.4,
+    "gap": 5.2
+   },
+   "C_101": {
+    "areas": 31,
+    "best": "Bristol, North Somerset and South Gloucestershire",
+    "best_value": 0.1,
+    "worst": "Somerset",
+    "worst_value": 5.3,
+    "gap": 5.3
+   },
+   "C_110": {
+    "areas": 31,
+    "best": "Black Country",
+    "best_value": 0.5,
+    "worst": "Essex",
+    "worst_value": 9.1,
+    "gap": 8.6
+   },
+   "C_120": {
+    "areas": 32,
+    "best": "Shropshire, Telford and Wrekin",
+    "best_value": 0.2,
+    "worst": "Essex",
+    "worst_value": 9.0,
+    "gap": 8.8
+   },
+   "C_130": {
+    "areas": 31,
+    "best": "North East London",
+    "best_value": 0.1,
+    "worst": "South East London",
+    "worst_value": 2.7,
+    "gap": 2.6
+   },
+   "C_140": {
+    "areas": 31,
+    "best": "Bristol, North Somerset and South Gloucestershire",
+    "best_value": 0.0,
+    "worst": "Essex",
+    "worst_value": 10.5,
+    "gap": 10.5
+   },
+   "C_160": {
+    "areas": 23,
+    "best": "Black Country",
+    "best_value": 0.3,
+    "worst": "Humber and North Yorkshire",
+    "worst_value": 12.2,
+    "gap": 11.9
+   },
+   "C_301": {
+    "areas": 31,
+    "best": "Dorset",
+    "best_value": 0.0,
+    "worst": "Humber and North Yorkshire",
+    "worst_value": 5.4,
+    "gap": 5.4
+   },
+   "C_320": {
+    "areas": 30,
+    "best": "Coventry and Warwickshire",
+    "best_value": 0.0,
+    "worst": "Kent and Medway",
+    "worst_value": 4.9,
+    "gap": 4.9
+   },
+   "C_330": {
+    "areas": 31,
+    "best": "Gloucestershire",
+    "best_value": 0.0,
+    "worst": "Essex",
+    "worst_value": 6.5,
+    "gap": 6.5
+   },
+   "C_340": {
+    "areas": 31,
+    "best": "Black Country",
+    "best_value": 0.0,
+    "worst": "Coventry and Warwickshire",
+    "worst_value": 2.0,
+    "gap": 2.0
+   },
+   "C_400": {
+    "areas": 28,
+    "best": "Gloucestershire",
+    "best_value": 0.0,
+    "worst": "Kent and Medway",
+    "worst_value": 5.2,
+    "gap": 5.2
+   },
+   "C_410": {
+    "areas": 30,
+    "best": "Birmingham and Solihull",
+    "best_value": 0.0,
+    "worst": "Kent and Medway",
+    "worst_value": 5.7,
+    "gap": 5.7
+   },
+   "C_502": {
+    "areas": 31,
+    "best": "Gloucestershire",
+    "best_value": 0.1,
+    "worst": "Nottingham and Nottinghamshire",
+    "worst_value": 5.9,
+    "gap": 5.7
+   },
+   "C_150": {
+    "areas": 10,
+    "best": "South West London",
+    "best_value": 0.3,
+    "worst": "Coventry and Warwickshire",
+    "worst_value": 3.2,
+    "gap": 2.9
+   }
+  }
+ },
+ "top5": {
+  "a_share_under_18": [
+   {
+    "dept": "C_410",
+    "plain": "Joints and muscles",
+    "nhs": "Rheumatology",
+    "areas": 30,
+    "best": "Coventry and Warwickshire",
+    "best_value": 95.7,
+    "worst": "Kent and Medway",
+    "worst_value": 42.6,
+    "gap": 53.1,
+    "neighbours": {
+     "better": "Coventry and Warwickshire",
+     "better_value": 95.7,
+     "worse": "Leicester, Leicestershire and Rutland",
+     "worse_value": 53.8,
+     "gap": 41.9
+    }
+   },
+   {
+    "dept": "C_140",
+    "plain": "Mouth and jaw",
+    "nhs": "Oral Surgery",
+    "areas": 31,
+    "best": "Cornwall and the Isles of Scilly",
+    "best_value": 74.7,
+    "worst": "Essex",
+    "worst_value": 39.9,
+    "gap": 34.8,
+    "neighbours": {
+     "better": "North East London",
+     "better_value": 70.3,
+     "worse": "Essex",
+     "worse_value": 39.9,
+     "gap": 30.4
+    }
+   },
+   {
+    "dept": "C_340",
+    "plain": "Lungs",
+    "nhs": "Respiratory Medicine",
+    "areas": 31,
+    "best": "Somerset",
+    "best_value": 87.0,
+    "worst": "Kent and Medway",
+    "worst_value": 54.7,
+    "gap": 32.3,
+    "neighbours": {
+     "better": "Nottingham and Nottinghamshire",
+     "better_value": 83.9,
+     "worse": "Humber and North Yorkshire",
+     "worse_value": 61.5,
+     "gap": 22.4
+    }
+   },
+   {
+    "dept": "C_160",
+    "plain": "Plastic surgery",
+    "nhs": "Plastic Surgery",
+    "areas": 23,
+    "best": "Bath and North East Somerset, Swindon and Wiltshire",
+    "best_value": 75.7,
+    "worst": "Essex",
+    "worst_value": 44.4,
+    "gap": 31.3,
+    "neighbours": {
+     "better": "North East and North Cumbria",
+     "better_value": 73.4,
+     "worse": "Humber and North Yorkshire",
+     "worse_value": 49.3,
+     "gap": 24.1
+    }
+   },
+   {
+    "dept": "C_400",
+    "plain": "Brain and nerves",
+    "nhs": "Neurology",
+    "areas": 28,
+    "best": "Herefordshire and Worcestershire",
+    "best_value": 80.2,
+    "worst": "Birmingham and Solihull",
+    "worst_value": 49.0,
+    "gap": 31.2,
+    "neighbours": {
+     "better": "Herefordshire and Worcestershire",
+     "better_value": 80.2,
+     "worse": "Birmingham and Solihull",
+     "worse_value": 49.0,
+     "gap": 31.2
+    }
+   }
+  ],
+  "b_admitted_median_weeks": [
+   {
+    "dept": "C_140",
+    "plain": "Mouth and jaw",
+    "nhs": "Oral Surgery",
+    "areas": 31,
+    "best": "West Yorkshire",
+    "best_value": 11,
+    "worst": "Leicester, Leicestershire and Rutland",
+    "worst_value": 57,
+    "gap": 46,
+    "gap_months": 10.6,
+    "neighbours": {
+     "better": "Lincolnshire",
+     "better_value": 14,
+     "worse": "Leicester, Leicestershire and Rutland",
+     "worse_value": 57,
+     "gap": 43
+    },
+    "treated_best": 2242,
+    "treated_worst": 391
+   },
+   {
+    "dept": "C_502",
+    "plain": "Gynaecology",
+    "nhs": "Gynaecology",
+    "areas": 31,
+    "best": "Birmingham and Solihull",
+    "best_value": 8,
+    "worst": "Leicester, Leicestershire and Rutland",
+    "worst_value": 42,
+    "gap": 34,
+    "gap_months": 7.8,
+    "neighbours": {
+     "better": "Coventry and Warwickshire",
+     "better_value": 14,
+     "worse": "Leicester, Leicestershire and Rutland",
+     "worse_value": 42,
+     "gap": 28
+    },
+    "treated_best": 519,
+    "treated_worst": 383
+   },
+   {
+    "dept": "C_160",
+    "plain": "Plastic surgery",
+    "nhs": "Plastic Surgery",
+    "areas": 27,
+    "best": "Staffordshire and Stoke-on-Trent",
+    "best_value": 4,
+    "worst": "West and North London",
+    "worst_value": 34,
+    "gap": 30,
+    "gap_months": 6.9,
+    "neighbours": {
+     "better": "Central East",
+     "better_value": 8,
+     "worse": "West and North London",
+     "worse_value": 34,
+     "gap": 26
+    },
+    "treated_best": 1427,
+    "treated_worst": 968
+   },
+   {
+    "dept": "C_100",
+    "plain": "General surgery",
+    "nhs": "General Surgery",
+    "areas": 34,
+    "best": "Somerset",
+    "best_value": 9,
+    "worst": "South East London",
+    "worst_value": 37,
+    "gap": 28,
+    "gap_months": 6.5,
+    "neighbours": {
+     "better": "Essex",
+     "better_value": 13,
+     "worse": "West and North London",
+     "worse_value": 35,
+     "gap": 22
+    },
+    "treated_best": 973,
+    "treated_worst": 2443
+   },
+   {
+    "dept": "C_120",
+    "plain": "Ear, nose and throat",
+    "nhs": "Ear Nose and Throat",
+    "areas": 32,
+    "best": "Bristol, North Somerset and South Gloucestershire",
+    "best_value": 13,
+    "worst": "Norfolk and Suffolk",
+    "worst_value": 41,
+    "gap": 28,
+    "gap_months": 6.5,
+    "neighbours": {
+     "better": "Lincolnshire",
+     "better_value": 14,
+     "worse": "Norfolk and Suffolk",
+     "worse_value": 41,
+     "gap": 27
+    },
+    "treated_best": 276,
+    "treated_worst": 1222
+   }
+  ],
+  "c_share_over_52": [
+   {
+    "dept": "C_160",
+    "plain": "Plastic surgery",
+    "nhs": "Plastic Surgery",
+    "areas": 23,
+    "best": "Black Country",
+    "best_value": 0.3,
+    "worst": "Humber and North Yorkshire",
+    "worst_value": 12.2,
+    "gap": 11.9,
+    "neighbours": {
+     "better": "Lancashire and South Cumbria",
+     "better_value": 0.9,
+     "worse": "Humber and North Yorkshire",
+     "worse_value": 12.2,
+     "gap": 11.3
+    }
+   },
+   {
+    "dept": "C_140",
+    "plain": "Mouth and jaw",
+    "nhs": "Oral Surgery",
+    "areas": 31,
+    "best": "Bristol, North Somerset and South Gloucestershire",
+    "best_value": 0.0,
+    "worst": "Essex",
+    "worst_value": 10.5,
+    "gap": 10.5,
+    "neighbours": {
+     "better": "West and North London",
+     "better_value": 0.5,
+     "worse": "Essex",
+     "worse_value": 10.5,
+     "gap": 10.1
+    }
+   },
+   {
+    "dept": "C_120",
+    "plain": "Ear, nose and throat",
+    "nhs": "Ear Nose and Throat",
+    "areas": 32,
+    "best": "Shropshire, Telford and Wrekin",
+    "best_value": 0.2,
+    "worst": "Essex",
+    "worst_value": 9.0,
+    "gap": 8.8,
+    "neighbours": {
+     "better": "West and North London",
+     "better_value": 1.6,
+     "worse": "Essex",
+     "worse_value": 9.0,
+     "gap": 7.4
+    }
+   },
+   {
+    "dept": "C_110",
+    "plain": "Bones and joints",
+    "nhs": "Trauma and Orthopaedic",
+    "areas": 31,
+    "best": "Black Country",
+    "best_value": 0.5,
+    "worst": "Essex",
+    "worst_value": 9.1,
+    "gap": 8.6,
+    "neighbours": {
+     "better": "North East London",
+     "better_value": 0.8,
+     "worse": "Essex",
+     "worse_value": 9.1,
+     "gap": 8.3
+    }
+   },
+   {
+    "dept": "C_330",
+    "plain": "Skin",
+    "nhs": "Dermatology",
+    "areas": 31,
+    "best": "Gloucestershire",
+    "best_value": 0.0,
+    "worst": "Essex",
+    "worst_value": 6.5,
+    "gap": 6.5,
+    "neighbours": {
+     "better": "West and North London",
+     "better_value": 0.1,
+     "worse": "Essex",
+     "worse_value": 6.5,
+     "gap": 6.4
+    }
+   }
+  ]
+ },
+ "same_places": {
+  "a_share_under_18": {
+   "worst_three": [
+    [
+     "Essex",
+     9
+    ],
+    [
+     "Coventry and Warwickshire",
+     5
+    ],
+    [
+     "Humber and North Yorkshire",
+     5
+    ],
+    [
+     "Lincolnshire",
+     4
+    ],
+    [
+     "Leicester, Leicestershire and Rutland",
+     3
+    ],
+    [
+     "Kent and Medway",
+     3
+    ],
+    [
+     "Somerset",
+     2
+    ],
+    [
+     "Herefordshire and Worcestershire",
+     2
+    ]
+   ],
+   "best_three": [
+    [
+     "North East and North Cumbria",
+     6
+    ],
+    [
+     "Bristol, North Somerset and South Gloucestershire",
+     4
+    ],
+    [
+     "Gloucestershire",
+     4
+    ],
+    [
+     "Coventry and Warwickshire",
+     4
+    ],
+    [
+     "Birmingham and Solihull",
+     3
+    ],
+    [
+     "Dorset",
+     3
+    ],
+    [
+     "Leicester, Leicestershire and Rutland",
+     2
+    ],
+    [
+     "Lancashire and South Cumbria",
+     2
+    ]
+   ],
+   "departments": 15
+  },
+  "b_admitted_median_weeks": {
+   "worst_three": [
+    [
+     "South East London",
+     6
+    ],
+    [
+     "Norfolk and Suffolk",
+     5
+    ],
+    [
+     "Leicester, Leicestershire and Rutland",
+     5
+    ],
+    [
+     "Gloucestershire",
+     4
+    ],
+    [
+     "West and North London",
+     2
+    ],
+    [
+     "Black Country",
+     2
+    ],
+    [
+     "Herefordshire and Worcestershire",
+     2
+    ],
+    [
+     "Nottingham and Nottinghamshire",
+     2
+    ]
+   ],
+   "best_three": [
+    [
+     "Birmingham and Solihull",
+     7
+    ],
+    [
+     "Bristol, North Somerset and South Gloucestershire",
+     4
+    ],
+    [
+     "Bath and North East Somerset, Swindon and Wiltshire",
+     4
+    ],
+    [
+     "North East and North Cumbria",
+     4
+    ],
+    [
+     "West Yorkshire",
+     2
+    ],
+    [
+     "Lincolnshire",
+     2
+    ],
+    [
+     "Cheshire and Merseyside",
+     2
+    ],
+    [
+     "Thames Valley",
+     2
+    ]
+   ],
+   "departments": 13
+  },
+  "c_share_over_52": {
+   "worst_three": [
+    [
+     "Essex",
+     9
+    ],
+    [
+     "Somerset",
+     4
+    ],
+    [
+     "Coventry and Warwickshire",
+     4
+    ],
+    [
+     "Humber and North Yorkshire",
+     4
+    ],
+    [
+     "Kent and Medway",
+     3
+    ],
+    [
+     "South East London",
+     2
+    ],
+    [
+     "Hampshire and Isle of Wight",
+     2
+    ],
+    [
+     "Norfolk and Suffolk",
+     2
+    ]
+   ],
+   "best_three": [
+    [
+     "Bristol, North Somerset and South Gloucestershire",
+     7
+    ],
+    [
+     "Gloucestershire",
+     7
+    ],
+    [
+     "Birmingham and Solihull",
+     5
+    ],
+    [
+     "West Yorkshire",
+     4
+    ],
+    [
+     "Black Country",
+     4
+    ],
+    [
+     "Herefordshire and Worcestershire",
+     3
+    ],
+    [
+     "Shropshire, Telford and Wrekin",
+     2
+    ],
+    [
+     "North East and North Cumbria",
+     2
+    ]
+   ],
+   "departments": 15
+  }
+ },
+ "persistence": {
+  "a_share_under_18": {
+   "C_410": {
+    "plain": "Joints and muscles",
+    "by_month": {
+     "2024-09": 42.5,
+     "2024-10": 40.4,
+     "2024-11": 44.3,
+     "2024-12": 44.9,
+     "2025-01": 43.1,
+     "2025-02": 41.5,
+     "2025-03": 43.5,
+     "2025-04": 47.7,
+     "2025-05": 44.5,
+     "2025-06": 44.0,
+     "2025-07": 45.3,
+     "2025-08": 45.1,
+     "2025-09": 42.5,
+     "2025-10": 44.5,
+     "2025-11": 47.9,
+     "2025-12": 50.9,
+     "2026-01": 52.8,
+     "2026-02": 55.8,
+     "2026-03": 56.2,
+     "2026-04": 54.0,
+     "2026-05": 54.1,
+     "2026-06": 54.2,
+     "2026-07": 53.9,
+     "2026-08": 53.1
+    },
+    "min": 40.4,
+    "median": 45.2,
+    "max": 56.2,
+    "months_in_top5": 24,
+    "months": 24,
+    "blip": false
+   },
+   "C_140": {
+    "plain": "Mouth and jaw",
+    "by_month": {
+     "2024-09": 31.4,
+     "2024-10": 31.2,
+     "2024-11": 33.9,
+     "2024-12": 35.0,
+     "2025-01": 38.4,
+     "2025-02": 38.9,
+     "2025-03": 34.5,
+     "2025-04": 35.8,
+     "2025-05": 38.0,
+     "2025-06": 31.8,
+     "2025-07": 39.2,
+     "2025-08": 42.4,
+     "2025-09": 47.6,
+     "2025-10": 49.1,
+     "2025-11": 43.8,
+     "2025-12": 48.3,
+     "2026-01": 50.5,
+     "2026-02": 33.8,
+     "2026-03": 31.8,
+     "2026-04": 30.8,
+     "2026-05": 30.8,
+     "2026-06": 31.6,
+     "2026-07": 31.7,
+     "2026-08": 34.8
+    },
+    "min": 30.8,
+    "median": 34.9,
+    "max": 50.5,
+    "months_in_top5": 13,
+    "months": 24,
+    "blip": false
+   },
+   "C_340": {
+    "plain": "Lungs",
+    "by_month": {
+     "2024-09": 39.4,
+     "2024-10": 36.9,
+     "2024-11": 40.0,
+     "2024-12": 42.2,
+     "2025-01": 43.4,
+     "2025-02": 43.1,
+     "2025-03": 43.1,
+     "2025-04": 40.5,
+     "2025-05": 34.2,
+     "2025-06": 32.3,
+     "2025-07": 32.0,
+     "2025-08": 32.0,
+     "2025-09": 34.9,
+     "2025-10": 38.3,
+     "2025-11": 35.8,
+     "2025-12": 35.6,
+     "2026-01": 33.1,
+     "2026-02": 32.0,
+     "2026-03": 31.9,
+     "2026-04": 32.3,
+     "2026-05": 32.8,
+     "2026-06": 29.8,
+     "2026-07": 32.3,
+     "2026-08": 32.3
+    },
+    "min": 29.8,
+    "median": 34.6,
+    "max": 43.4,
+    "months_in_top5": 16,
+    "months": 24,
+    "blip": false
+   },
+   "C_160": {
+    "plain": "Plastic surgery",
+    "by_month": {
+     "2024-09": 33.4,
+     "2024-10": 27.2,
+     "2024-11": 26.0,
+     "2024-12": 24.5,
+     "2025-01": 24.6,
+     "2025-02": 26.5,
+     "2025-03": 28.1,
+     "2025-04": 28.1,
+     "2025-05": 31.6,
+     "2025-06": 32.1,
+     "2025-07": 33.0,
+     "2025-08": 33.1,
+     "2025-09": 30.4,
+     "2025-10": 27.4,
+     "2025-11": 27.0,
+     "2025-12": 27.4,
+     "2026-01": 26.4,
+     "2026-02": 28.2,
+     "2026-03": 31.1,
+     "2026-04": 34.8,
+     "2026-05": 33.8,
+     "2026-06": 33.5,
+     "2026-07": 34.6,
+     "2026-08": 31.3
+    },
+    "min": 24.5,
+    "median": 29.3,
+    "max": 34.8,
+    "months_in_top5": 5,
+    "months": 24,
+    "blip": true
+   },
+   "C_400": {
+    "plain": "Brain and nerves",
+    "by_month": {
+     "2024-09": 42.1,
+     "2024-10": 40.4,
+     "2024-11": 41.4,
+     "2024-12": 38.8,
+     "2025-01": 33.6,
+     "2025-02": 32.2,
+     "2025-03": 33.6,
+     "2025-04": 33.9,
+     "2025-05": 31.6,
+     "2025-06": 32.0,
+     "2025-07": 27.9,
+     "2025-08": 29.3,
+     "2025-09": 33.2,
+     "2025-10": 37.9,
+     "2025-11": 35.9,
+     "2025-12": 37.2,
+     "2026-01": 37.6,
+     "2026-02": 39.6,
+     "2026-03": 42.2,
+     "2026-04": 40.9,
+     "2026-05": 38.0,
+     "2026-06": 40.2,
+     "2026-07": 37.9,
+     "2026-08": 31.2
+    },
+    "min": 27.9,
+    "median": 37.4,
+    "max": 42.2,
+    "months_in_top5": 15,
+    "months": 24,
+    "blip": false
+   }
+  },
+  "b_admitted_median_weeks": {
+   "C_140": {
+    "plain": "Mouth and jaw",
+    "by_month": {
+     "2024-09": 57,
+     "2024-10": 53,
+     "2024-11": 46,
+     "2024-12": 37,
+     "2025-01": 39,
+     "2025-02": 39,
+     "2025-03": 37,
+     "2025-04": 40,
+     "2025-05": 43,
+     "2025-06": 42,
+     "2025-07": 41,
+     "2025-08": 39,
+     "2025-09": 44,
+     "2025-10": 44,
+     "2025-11": 46,
+     "2025-12": 45,
+     "2026-01": 45,
+     "2026-02": 44,
+     "2026-03": 43,
+     "2026-04": 42,
+     "2026-05": 43,
+     "2026-06": 44,
+     "2026-07": 44,
+     "2026-08": 46
+    },
+    "min": 37,
+    "median": 43.5,
+    "max": 57,
+    "months_in_top5": 24,
+    "months": 24,
+    "blip": false
+   },
+   "C_502": {
+    "plain": "Gynaecology",
+    "by_month": {
+     "2024-09": 31,
+     "2024-10": 41,
+     "2024-11": 38,
+     "2024-12": 34,
+     "2025-01": 30,
+     "2025-02": 31,
+     "2025-03": 27,
+     "2025-04": 28,
+     "2025-05": 27,
+     "2025-06": 31,
+     "2025-07": 31,
+     "2025-08": 33,
+     "2025-09": 37,
+     "2025-10": 36,
+     "2025-11": 33,
+     "2025-12": 32,
+     "2026-01": 36,
+     "2026-02": 37,
+     "2026-03": 38,
+     "2026-04": 39,
+     "2026-05": 40,
+     "2026-06": 39,
+     "2026-07": 37,
+     "2026-08": 34
+    },
+    "min": 27,
+    "median": 34.0,
+    "max": 41,
+    "months_in_top5": 23,
+    "months": 24,
+    "blip": false
+   },
+   "C_160": {
+    "plain": "Plastic surgery",
+    "by_month": {
+     "2024-09": 35,
+     "2024-10": 33,
+     "2024-11": 33,
+     "2024-12": 31,
+     "2025-01": 33,
+     "2025-02": 34,
+     "2025-03": 35,
+     "2025-04": 33,
+     "2025-05": 32,
+     "2025-06": 29,
+     "2025-07": 30,
+     "2025-08": 26,
+     "2025-09": 23,
+     "2025-10": 20,
+     "2025-11": 20,
+     "2025-12": 20,
+     "2026-01": 20,
+     "2026-02": 25,
+     "2026-03": 27,
+     "2026-04": 28,
+     "2026-05": 26,
+     "2026-06": 27,
+     "2026-07": 28,
+     "2026-08": 30
+    },
+    "min": 20,
+    "median": 28.5,
+    "max": 35,
+    "months_in_top5": 19,
+    "months": 24,
+    "blip": false
+   },
+   "C_100": {
+    "plain": "General surgery",
+    "by_month": {
+     "2024-09": 32,
+     "2024-10": 32,
+     "2024-11": 30,
+     "2024-12": 30,
+     "2025-01": 30,
+     "2025-02": 29,
+     "2025-03": 28,
+     "2025-04": 23,
+     "2025-05": 22,
+     "2025-06": 23,
+     "2025-07": 24,
+     "2025-08": 25,
+     "2025-09": 27,
+     "2025-10": 28,
+     "2025-11": 31,
+     "2025-12": 30,
+     "2026-01": 33,
+     "2026-02": 31,
+     "2026-03": 32,
+     "2026-04": 30,
+     "2026-05": 28,
+     "2026-06": 27,
+     "2026-07": 28,
+     "2026-08": 28
+    },
+    "min": 22,
+    "median": 28.5,
+    "max": 33,
+    "months_in_top5": 22,
+    "months": 24,
+    "blip": false
+   },
+   "C_120": {
+    "plain": "Ear, nose and throat",
+    "by_month": {
+     "2024-09": 52,
+     "2024-10": 41,
+     "2024-11": 42,
+     "2024-12": 41,
+     "2025-01": 42,
+     "2025-02": 36,
+     "2025-03": 32,
+     "2025-04": 29,
+     "2025-05": 27,
+     "2025-06": 31,
+     "2025-07": 28,
+     "2025-08": 30,
+     "2025-09": 28,
+     "2025-10": 28,
+     "2025-11": 27,
+     "2025-12": 27,
+     "2026-01": 30,
+     "2026-02": 30,
+     "2026-03": 33,
+     "2026-04": 32,
+     "2026-05": 33,
+     "2026-06": 33,
+     "2026-07": 32,
+     "2026-08": 28
+    },
+    "min": 27,
+    "median": 31.5,
+    "max": 52,
+    "months_in_top5": 24,
+    "months": 24,
+    "blip": false
+   }
+  }
+ },
+ "robustness": {
+  "excluded_providers": [
+   "A4Y8X",
+   "ACG39",
+   "AVQ03",
+   "C5Y9L",
+   "D0Y2J",
+   "D1V5N",
+   "D3R0C",
+   "DJH01",
+   "DXN",
+   "E6F9I",
+   "F2C9F",
+   "F7B2B",
+   "F7F6D",
+   "I7G8X",
+   "K3V9U",
+   "K7J9E",
+   "N8Z8E",
+   "NEY",
+   "NHW",
+   "NLG",
+   "NLX",
+   "NP9",
+   "NQT5K",
+   "NT204",
+   "NT209",
+   "NT211",
+   "NT214",
+   "NT216",
+   "NT218",
+   "NT239",
+   "NT244",
+   "NT304",
+   "NT318",
+   "NT322",
+   "NT327",
+   "NT345",
+   "NT347",
+   "NT418",
+   "NT419",
+   "NT435",
+   "NT446",
+   "NT490",
+   "NTPAE",
+   "NX505",
+   "NX507",
+   "O1B1P",
+   "P1G3N",
+   "Q4W9A",
+   "R0F4N",
+   "R1A",
+   "R5J3Z",
+   "R6B6E",
+   "RA9",
+   "RHQ",
+   "RK9",
+   "RNS",
+   "RPG",
+   "RT1",
+   "S0L9O",
+   "S8O6A",
+   "T1I9W",
+   "T1T4S",
+   "U6A5N",
+   "V3J9W",
+   "W7J4C",
+   "X0R3Y",
+   "X1M4L",
+   "X7M7U",
+   "X7Y2H",
+   "Y7W8F"
+  ],
+  "a_share_under_18": {
+   "C_330": {
+    "providers": 104,
+    "best": "ABOUT HEALTH HQ (NPR01)",
+    "best_value": 100.0,
+    "worst": "SALISBURY NHS FOUNDATION TRUST (RNZ)",
+    "worst_value": 13.0,
+    "gap": 87.0
+   },
+   "C_110": {
+    "providers": 174,
+    "best": "KENT COMMUNITY HEALTH NHS FOUNDATION TRUST (RYY)",
+    "best_value": 99.7,
+    "worst": "MID AND SOUTH ESSEX NHS FOUNDATION TRUST (RAJ)",
+    "worst_value": 28.7,
+    "gap": 71.1
+   },
+   "C_120": {
+    "providers": 110,
+    "best": "BEACON MEDICAL SERVICES GROUP LIMITED (NRP)",
+    "best_value": 98.3,
+    "worst": "PRACTICE PLUS GROUP HOSPITAL - SOUTHAMPTON (NTP11)",
+    "worst_value": 29.0,
+    "gap": 69.4
+   },
+   "C_410": {
+    "providers": 48,
+    "best": "UNIVERSITY HOSPITALS DORSET NHS FOUNDATION TRUST (R0D)",
+    "best_value": 91.7,
+    "worst": "MEDWAY NHS FOUNDATION TRUST (RPA)",
+    "worst_value": 32.1,
+    "gap": 59.6
+   },
+   "C_301": {
+    "providers": 105,
+    "best": "NORTHUMBRIA HEALTHCARE NHS FOUNDATION TRUST (RTF)",
+    "best_value": 97.4,
+    "worst": "NORTHERN LINCOLNSHIRE AND GOOLE NHS FOUNDATION TRUST (RJL)",
+    "worst_value": 39.5,
+    "gap": 57.9
+   },
+   "C_400": {
+    "providers": 68,
+    "best": "ROYAL CORNWALL HOSPITALS NHS TRUST (REF)",
+    "best_value": 89.0,
+    "worst": "MEDWAY NHS FOUNDATION TRUST (RPA)",
+    "worst_value": 31.2,
+    "gap": 57.7
+   },
+   "C_100": {
+    "providers": 97,
+    "best": "NORTHUMBRIA HEALTHCARE NHS FOUNDATION TRUST (RTF)",
+    "best_value": 91.4,
+    "worst": "UNIVERSITY HOSPITALS SUSSEX NHS FOUNDATION TRUST (RYR)",
+    "worst_value": 37.2,
+    "gap": 54.2
+   },
+   "C_340": {
+    "providers": 68,
+    "best": "BARKING, HAVERING AND REDBRIDGE UNIVERSITY HOSPITALS NHS TRUST (RF4)",
+    "best_value": 95.6,
+    "worst": "SOUTH WARWICKSHIRE UNIVERSITY NHS FOUNDATION TRUST (RJC)",
+    "worst_value": 42.6,
+    "gap": 53.0
+   },
+   "C_101": {
+    "providers": 108,
+    "best": "COHESE HEALTHCARE (NWV01)",
+    "best_value": 98.4,
+    "worst": "LEWISHAM AND GREENWICH NHS TRUST (RJ2)",
+    "worst_value": 46.7,
+    "gap": 51.7
+   },
+   "C_320": {
+    "providers": 102,
+    "best": "NORTHUMBRIA HEALTHCARE NHS FOUNDATION TRUST (RTF)",
+    "best_value": 97.3,
+    "worst": "THE HILLINGDON HOSPITALS NHS FOUNDATION TRUST (RAS)",
+    "worst_value": 45.9,
+    "gap": 51.4
+   },
+   "C_140": {
+    "providers": 93,
+    "best": "GUY'S AND ST THOMAS' NHS FOUNDATION TRUST (RJ1)",
+    "best_value": 82.6,
+    "worst": "MID AND SOUTH ESSEX NHS FOUNDATION TRUST (RAJ)",
+    "worst_value": 32.7,
+    "gap": 49.9
+   },
+   "C_502": {
+    "providers": 115,
+    "best": "THE HILLINGDON HOSPITALS NHS FOUNDATION TRUST (RAS)",
+    "best_value": 91.8,
+    "worst": "BLACKPOOL TEACHING HOSPITALS NHS FOUNDATION TRUST (RXL)",
+    "worst_value": 44.2,
+    "gap": 47.6
+   },
+   "C_130": {
+    "providers": 117,
+    "best": "NEWMEDICA - BIRMINGHAM (S1Z4X)",
+    "best_value": 93.0,
+    "worst": "UNIVERSITY HOSPITALS COVENTRY AND WARWICKSHIRE NHS TRUST (RKB)",
+    "worst_value": 50.1,
+    "gap": 42.9
+   },
+   "C_160": {
+    "providers": 35,
+    "best": "NORTHUMBRIA HEALTHCARE NHS FOUNDATION TRUST (RTF)",
+    "best_value": 79.0,
+    "worst": "HULL UNIVERSITY TEACHING HOSPITALS NHS TRUST (RWA)",
+    "worst_value": 43.9,
+    "gap": 35.2
+   },
+   "C_150": {
+    "providers": 20,
+    "best": "THE ONE HEALTH GROUP PLC (NTX)",
+    "best_value": 81.9,
+    "worst": "BARTS HEALTH NHS TRUST (R1H)",
+    "worst_value": 49.7,
+    "gap": 32.3
+   }
+  },
+  "b_admitted_median_weeks": {
+   "C_140": {
+    "providers": 80,
+    "best": "FRIMLEY HEALTH NHS FOUNDATION TRUST (RDU)",
+    "best_value": 7,
+    "worst": "MID AND SOUTH ESSEX NHS FOUNDATION TRUST (RAJ)",
+    "worst_value": 72,
+    "gap": 65
+   },
+   "C_110": {
+    "providers": 209,
+    "best": "ROYAL BERKSHIRE NHS FOUNDATION TRUST (RHW)",
+    "best_value": 4,
+    "worst": "NOTTINGHAM UNIVERSITY HOSPITALS NHS TRUST (RX1)",
+    "worst_value": 67,
+    "gap": 63
+   },
+   "C_502": {
+    "providers": 112,
+    "best": "THE NEWCASTLE UPON TYNE HOSPITALS NHS FOUNDATION TRUST (RTD)",
+    "best_value": 5,
+    "worst": "NORTH CUMBRIA INTEGRATED CARE NHS FOUNDATION TRUST (RNN)",
+    "worst_value": 62,
+    "gap": 57
+   },
+   "C_120": {
+    "providers": 98,
+    "best": "ROYAL BERKSHIRE NHS FOUNDATION TRUST (RHW)",
+    "best_value": 4,
+    "worst": "CHELSEA AND WESTMINSTER HOSPITAL NHS FOUNDATION TRUST (RQM)",
+    "worst_value": 56,
+    "gap": 52
+   },
+   "C_100": {
+    "providers": 122,
+    "best": "TAMESIDE AND GLOSSOP INTEGRATED CARE NHS FOUNDATION TRUST (RMP)",
+    "best_value": 4,
+    "worst": "KING'S COLLEGE HOSPITAL NHS FOUNDATION TRUST (RJZ)",
+    "worst_value": 50,
+    "gap": 46
+   },
+   "C_130": {
+    "providers": 239,
+    "best": "PRACTICE PLUS GROUP HOSPITAL - PLYMOUTH (NTPH5)",
+    "best_value": 3,
+    "worst": "WEST HERTFORDSHIRE TEACHING HOSPITALS NHS TRUST (RWG)",
+    "worst_value": 43,
+    "gap": 40
+   },
+   "C_160": {
+    "providers": 52,
+    "best": "MID YORKSHIRE TEACHING NHS TRUST (RXF)",
+    "best_value": 1,
+    "worst": "IMPERIAL COLLEGE HEALTHCARE NHS TRUST (RYJ)",
+    "worst_value": 39,
+    "gap": 38
+   },
+   "C_320": {
+    "providers": 54,
+    "best": "SOUTH WARWICKSHIRE UNIVERSITY NHS FOUNDATION TRUST (RJC)",
+    "best_value": 2,
+    "worst": "NOTTINGHAM UNIVERSITY HOSPITALS NHS TRUST (RX1)",
+    "worst_value": 38,
+    "gap": 36
+   },
+   "C_101": {
+    "providers": 107,
+    "best": "ISLE OF WIGHT NHS TRUST (R1F)",
+    "best_value": 3,
+    "worst": "EAST SUFFOLK AND NORTH ESSEX NHS FOUNDATION TRUST (RDE)",
+    "worst_value": 37,
+    "gap": 34
+   },
+   "C_150": {
+    "providers": 20,
+    "best": "THE NEWCASTLE UPON TYNE HOSPITALS NHS FOUNDATION TRUST (RTD)",
+    "best_value": 7,
+    "worst": "NORTHERN CARE ALLIANCE NHS FOUNDATION TRUST (RM3)",
+    "worst_value": 30,
+    "gap": 23
+   },
+   "C_330": {
+    "providers": 49,
+    "best": "WALSALL HEALTHCARE NHS TRUST (RBK)",
+    "best_value": 4,
+    "worst": "CAMBRIDGE UNIVERSITY HOSPITALS NHS FOUNDATION TRUST (RGT)",
+    "worst_value": 26,
+    "gap": 22
+   },
+   "C_301": {
+    "providers": 85,
+    "best": "UNIVERSITY HOSPITALS COVENTRY AND WARWICKSHIRE NHS TRUST (RKB)",
+    "best_value": 1,
+    "worst": "NOTTINGHAM UNIVERSITY HOSPITALS NHS TRUST (RX1)",
+    "worst_value": 22,
+    "gap": 21
+   },
+   "C_170": {
+    "providers": 10,
+    "best": "LEEDS TEACHING HOSPITALS NHS TRUST (RR8)",
+    "best_value": 6,
+    "worst": "LIVERPOOL HEART AND CHEST HOSPITAL NHS FOUNDATION TRUST (RBQ)",
+    "worst_value": 14,
+    "gap": 8
+   }
+  }
+ },
+ "year_ago_gaps_a": {
+  "C_100": {
+   "areas": 32,
+   "best": "North East and North Cumbria",
+   "best_value": 75.4,
+   "worst": "Leicester, Leicestershire and Rutland",
+   "worst_value": 44.2,
+   "gap": 31.2
+  },
+  "C_101": {
+   "areas": 32,
+   "best": "Gloucestershire",
+   "best_value": 74.9,
+   "worst": "Birmingham and Solihull",
+   "worst_value": 50.3,
+   "gap": 24.6
+  },
+  "C_110": {
+   "areas": 32,
+   "best": "North East and North Cumbria",
+   "best_value": 70.1,
+   "worst": "Leicester, Leicestershire and Rutland",
+   "worst_value": 44.5,
+   "gap": 25.6
+  },
+  "C_120": {
+   "areas": 33,
+   "best": "Cornwall and the Isles of Scilly",
+   "best_value": 72.6,
+   "worst": "Birmingham and Solihull",
+   "worst_value": 35.1,
+   "gap": 37.5
+  },
+  "C_130": {
+   "areas": 32,
+   "best": "Bristol, North Somerset and South Gloucestershire",
+   "best_value": 83.8,
+   "worst": "Coventry and Warwickshire",
+   "worst_value": 62.5,
+   "gap": 21.3
+  },
+  "C_140": {
+   "areas": 31,
+   "best": "Cornwall and the Isles of Scilly",
+   "best_value": 71.3,
+   "worst": "Leicester, Leicestershire and Rutland",
+   "worst_value": 28.9,
+   "gap": 42.4
+  },
+  "C_160": {
+   "areas": 21,
+   "best": "Staffordshire and Stoke-on-Trent",
+   "best_value": 77.5,
+   "worst": "Frimley",
+   "worst_value": 44.4,
+   "gap": 33.1
+  },
+  "C_301": {
+   "areas": 32,
+   "best": "Cornwall and the Isles of Scilly",
+   "best_value": 90.9,
+   "worst": "Lancashire and South Cumbria",
+   "worst_value": 49.8,
+   "gap": 41.1
+  },
+  "C_320": {
+   "areas": 31,
+   "best": "West Yorkshire",
+   "best_value": 84.2,
+   "worst": "Kent and Medway",
+   "worst_value": 48.7,
+   "gap": 35.5
+  },
+  "C_330": {
+   "areas": 32,
+   "best": "Bristol, North Somerset and South Gloucestershire",
+   "best_value": 78.0,
+   "worst": "Frimley",
+   "worst_value": 52.2,
+   "gap": 25.8
+  },
+  "C_340": {
+   "areas": 30,
+   "best": "Black Country",
+   "best_value": 86.8,
+   "worst": "Shropshire, Telford and Wrekin",
+   "worst_value": 54.8,
+   "gap": 32.0
+  },
+  "C_400": {
+   "areas": 29,
+   "best": "Herefordshire and Worcestershire",
+   "best_value": 74.9,
+   "worst": "Lancashire and South Cumbria",
+   "worst_value": 45.6,
+   "gap": 29.3
+  },
+  "C_410": {
+   "areas": 30,
+   "best": "Birmingham and Solihull",
+   "best_value": 88.0,
+   "worst": "Lincolnshire",
+   "worst_value": 42.9,
+   "gap": 45.1
+  },
+  "C_502": {
+   "areas": 32,
+   "best": "Bristol, North Somerset and South Gloucestershire",
+   "best_value": 67.6,
+   "worst": "Leicester, Leicestershire and Rutland",
+   "worst_value": 49.5,
+   "gap": 18.1
+  },
+  "C_150": {
+   "areas": 10,
+   "best": "North East and North Cumbria",
+   "best_value": 77.1,
+   "worst": "South West London",
+   "worst_value": 45.9,
+   "gap": 31.2
+  },
+  "C_300": {
+   "areas": 11,
+   "best": "North East and North Cumbria",
+   "best_value": 83.1,
+   "worst": "South West London",
+   "worst_value": 52.2,
+   "gap": 30.9
+  }
+ },
+ "dropped": {
+  "pct_within_18_weeks 2026-08: under 1,000 waits": {
+   "count": 270,
+   "examples": [
+    [
+     "Bath and North East Somerset, Swindon and Wiltshire",
+     "C_150"
+    ],
+    [
+     "Bath and North East Somerset, Swindon and Wiltshire",
+     "C_170"
+    ],
+    [
+     "Bath and North East Somerset, Swindon and Wiltshire",
+     "C_300"
+    ],
+    [
+     "Bath and North East Somerset, Swindon and Wiltshire",
+     "C_430"
+    ],
+    [
+     "Birmingham and Solihull",
+     "C_150"
+    ],
+    [
+     "Birmingham and Solihull",
+     "C_160"
+    ],
+    [
+     "Birmingham and Solihull",
+     "C_170"
+    ],
+    [
+     "Birmingham and Solihull",
+     "C_300"
+    ],
+    [
+     "Birmingham and Solihull",
+     "C_430"
+    ],
+    [
+     "Black Country",
+     "C_150"
+    ],
+    [
+     "Black Country",
+     "C_170"
+    ],
+    [
+     "Black Country",
+     "C_300"
+    ]
+   ]
+  },
+  "pct_within_18_weeks 2026-08: no data / not comparable": {
+   "count": 126,
+   "examples": [
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_101"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_110"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_120"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_130"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_301"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_320"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_330"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_400"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_502"
+    ],
+    [
+     "Derby and Derbyshire",
+     "C_101"
+    ],
+    [
+     "Derby and Derbyshire",
+     "C_110"
+    ],
+    [
+     "Derby and Derbyshire",
+     "C_130"
+    ]
+   ]
+  },
+  "pct_within_18_weeks 2025-08: under 1,000 waits": {
+   "count": 274,
+   "examples": [
+    [
+     "Bath and North East Somerset, Swindon and Wiltshire",
+     "C_150"
+    ],
+    [
+     "Bath and North East Somerset, Swindon and Wiltshire",
+     "C_170"
+    ],
+    [
+     "Bath and North East Somerset, Swindon and Wiltshire",
+     "C_300"
+    ],
+    [
+     "Bath and North East Somerset, Swindon and Wiltshire",
+     "C_430"
+    ],
+    [
+     "Birmingham and Solihull",
+     "C_150"
+    ],
+    [
+     "Birmingham and Solihull",
+     "C_160"
+    ],
+    [
+     "Birmingham and Solihull",
+     "C_170"
+    ],
+    [
+     "Birmingham and Solihull",
+     "C_300"
+    ],
+    [
+     "Birmingham and Solihull",
+     "C_430"
+    ],
+    [
+     "Black Country",
+     "C_150"
+    ],
+    [
+     "Black Country",
+     "C_170"
+    ],
+    [
+     "Black Country",
+     "C_300"
+    ]
+   ]
+  },
+  "pct_within_18_weeks 2025-08: no data / not comparable": {
+   "count": 148,
+   "examples": [
+    [
+     "Derby and Derbyshire",
+     "C_101"
+    ],
+    [
+     "Derby and Derbyshire",
+     "C_110"
+    ],
+    [
+     "Derby and Derbyshire",
+     "C_130"
+    ],
+    [
+     "Derby and Derbyshire",
+     "C_140"
+    ],
+    [
+     "Derby and Derbyshire",
+     "C_301"
+    ],
+    [
+     "Derby and Derbyshire",
+     "C_320"
+    ],
+    [
+     "Derby and Derbyshire",
+     "C_330"
+    ],
+    [
+     "Derby and Derbyshire",
+     "C_340"
+    ],
+    [
+     "Derby and Derbyshire",
+     "C_400"
+    ],
+    [
+     "Derby and Derbyshire",
+     "C_410"
+    ],
+    [
+     "Derby and Derbyshire",
+     "C_502"
+    ],
+    [
+     "Hampshire and Isle of Wight",
+     "C_100"
+    ]
+   ]
+  },
+  "share_over_52 2026-08: under 1,000 waits": {
+   "count": 135,
+   "examples": [
+    [
+     "Bath and North East Somerset, Swindon and Wiltshire",
+     "C_150"
+    ],
+    [
+     "Bath and North East Somerset, Swindon and Wiltshire",
+     "C_170"
+    ],
+    [
+     "Bath and North East Somerset, Swindon and Wiltshire",
+     "C_300"
+    ],
+    [
+     "Bath and North East Somerset, Swindon and Wiltshire",
+     "C_430"
+    ],
+    [
+     "Birmingham and Solihull",
+     "C_150"
+    ],
+    [
+     "Birmingham and Solihull",
+     "C_160"
+    ],
+    [
+     "Birmingham and Solihull",
+     "C_170"
+    ],
+    [
+     "Birmingham and Solihull",
+     "C_300"
+    ],
+    [
+     "Birmingham and Solihull",
+     "C_430"
+    ],
+    [
+     "Black Country",
+     "C_150"
+    ],
+    [
+     "Black Country",
+     "C_170"
+    ],
+    [
+     "Black Country",
+     "C_300"
+    ]
+   ]
+  },
+  "share_over_52 2026-08: no data / not comparable": {
+   "count": 63,
+   "examples": [
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_101"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_110"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_120"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_130"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_301"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_320"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_330"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_400"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_502"
+    ],
+    [
+     "Derby and Derbyshire",
+     "C_101"
+    ],
+    [
+     "Derby and Derbyshire",
+     "C_110"
+    ],
+    [
+     "Derby and Derbyshire",
+     "C_130"
+    ]
+   ]
+  },
+  "admitted 2026-06..2026-08: under 150 treated": {
+   "count": 406,
+   "examples": [
+    [
+     "Bath and North East Somerset, Swindon and Wiltshire",
+     "C_150"
+    ],
+    [
+     "Bath and North East Somerset, Swindon and Wiltshire",
+     "C_300"
+    ],
+    [
+     "Bath and North East Somerset, Swindon and Wiltshire",
+     "C_340"
+    ],
+    [
+     "Bath and North East Somerset, Swindon and Wiltshire",
+     "C_400"
+    ],
+    [
+     "Bath and North East Somerset, Swindon and Wiltshire",
+     "C_410"
+    ],
+    [
+     "Birmingham and Solihull",
+     "C_150"
+    ],
+    [
+     "Birmingham and Solihull",
+     "C_170"
+    ],
+    [
+     "Birmingham and Solihull",
+     "C_300"
+    ],
+    [
+     "Birmingham and Solihull",
+     "C_340"
+    ],
+    [
+     "Birmingham and Solihull",
+     "C_400"
+    ],
+    [
+     "Birmingham and Solihull",
+     "C_410"
+    ],
+    [
+     "Birmingham and Solihull",
+     "C_430"
+    ]
+   ]
+  },
+  "admitted 2026-06..2026-08: no data / not comparable": {
+   "count": 114,
+   "examples": [
+    [
+     "Black Country",
+     "C_410"
+    ],
+    [
+     "Cheshire and Merseyside",
+     "C_150"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_101"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_110"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_120"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_130"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_160"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_301"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_320"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_330"
+    ],
+    [
+     "Cornwall and the Isles of Scilly",
+     "C_502"
+    ],
+    [
+     "Derby and Derbyshire",
+     "C_101"
+    ]
+   ]
+  }
+ },
+ "values": {
+  "a_now": {
+   "C_100": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 62.8,
+    "Birmingham and Solihull": 62.2,
+    "Black Country": 57.7,
+    "Bristol, North Somerset and South Gloucestershire": 74.2,
+    "Central East": 58.9,
+    "Cheshire and Merseyside": 62.5,
+    "Cornwall and the Isles of Scilly": 62.6,
+    "Coventry and Warwickshire": 63.4,
+    "Derby and Derbyshire": 55.4,
+    "Devon": 66.8,
+    "Dorset": 63.1,
+    "Essex": 56.0,
+    "Greater Manchester": 60.3,
+    "Hampshire and Isle of Wight": 61.6,
+    "Herefordshire and Worcestershire": 60.0,
+    "Humber and North Yorkshire": 61.3,
+    "Kent and Medway": 62.9,
+    "Lancashire and South Cumbria": 62.6,
+    "Leicester, Leicestershire and Rutland": 65.9,
+    "Lincolnshire": 75.4,
+    "Norfolk and Suffolk": 60.6,
+    "North East and North Cumbria": 75.1,
+    "North East London": 63.0,
+    "Nottingham and Nottinghamshire": 59.4,
+    "Shropshire, Telford and Wrekin": 73.5,
+    "Somerset": 62.5,
+    "South East London": 57.2,
+    "South West London": 57.4,
+    "Staffordshire and Stoke-on-Trent": 60.7,
+    "Surrey and Sussex": 65.8,
+    "Thames Valley": 70.6,
+    "West and North London": 60.0,
+    "West Yorkshire": 74.0
+   },
+   "C_101": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 67.8,
+    "Birmingham and Solihull": 64.4,
+    "Black Country": 62.3,
+    "Bristol, North Somerset and South Gloucestershire": 77.9,
+    "Central East": 64.4,
+    "Cheshire and Merseyside": 66.8,
+    "Coventry and Warwickshire": 56.7,
+    "Dorset": 70.1,
+    "Essex": 57.1,
+    "Gloucestershire": 77.6,
+    "Greater Manchester": 60.3,
+    "Hampshire and Isle of Wight": 67.0,
+    "Herefordshire and Worcestershire": 60.5,
+    "Humber and North Yorkshire": 61.6,
+    "Kent and Medway": 74.2,
+    "Lancashire and South Cumbria": 65.8,
+    "Leicester, Leicestershire and Rutland": 80.7,
+    "Lincolnshire": 73.2,
+    "Norfolk and Suffolk": 60.0,
+    "North East and North Cumbria": 68.6,
+    "North East London": 66.7,
+    "Nottingham and Nottinghamshire": 69.5,
+    "Shropshire, Telford and Wrekin": 65.9,
+    "Somerset": 57.2,
+    "South East London": 59.9,
+    "South West London": 71.7,
+    "Staffordshire and Stoke-on-Trent": 59.3,
+    "Surrey and Sussex": 59.3,
+    "Thames Valley": 64.0,
+    "West and North London": 63.9,
+    "West Yorkshire": 70.7
+   },
+   "C_110": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 59.8,
+    "Birmingham and Solihull": 70.2,
+    "Black Country": 65.1,
+    "Bristol, North Somerset and South Gloucestershire": 68.2,
+    "Central East": 54.2,
+    "Cheshire and Merseyside": 60.5,
+    "Coventry and Warwickshire": 73.2,
+    "Dorset": 53.9,
+    "Essex": 43.6,
+    "Gloucestershire": 55.0,
+    "Greater Manchester": 60.0,
+    "Hampshire and Isle of Wight": 60.1,
+    "Herefordshire and Worcestershire": 52.7,
+    "Humber and North Yorkshire": 64.9,
+    "Kent and Medway": 63.2,
+    "Lancashire and South Cumbria": 69.2,
+    "Leicester, Leicestershire and Rutland": 49.0,
+    "Lincolnshire": 61.3,
+    "Norfolk and Suffolk": 55.1,
+    "North East and North Cumbria": 68.9,
+    "North East London": 63.9,
+    "Nottingham and Nottinghamshire": 59.5,
+    "Shropshire, Telford and Wrekin": 65.7,
+    "Somerset": 63.3,
+    "South East London": 63.1,
+    "South West London": 66.4,
+    "Staffordshire and Stoke-on-Trent": 56.4,
+    "Surrey and Sussex": 64.0,
+    "Thames Valley": 61.4,
+    "West and North London": 63.3,
+    "West Yorkshire": 63.0
+   },
+   "C_120": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 58.7,
+    "Birmingham and Solihull": 58.1,
+    "Black Country": 52.3,
+    "Bristol, North Somerset and South Gloucestershire": 70.7,
+    "Central East": 50.4,
+    "Cheshire and Merseyside": 58.0,
+    "Coventry and Warwickshire": 44.9,
+    "Derby and Derbyshire": 58.2,
+    "Dorset": 56.5,
+    "Essex": 45.7,
+    "Gloucestershire": 55.7,
+    "Greater Manchester": 59.5,
+    "Hampshire and Isle of Wight": 57.7,
+    "Herefordshire and Worcestershire": 50.9,
+    "Humber and North Yorkshire": 54.2,
+    "Kent and Medway": 51.6,
+    "Lancashire and South Cumbria": 70.7,
+    "Leicester, Leicestershire and Rutland": 49.3,
+    "Lincolnshire": 47.0,
+    "Norfolk and Suffolk": 58.3,
+    "North East and North Cumbria": 69.3,
+    "North East London": 58.7,
+    "Nottingham and Nottinghamshire": 56.6,
+    "Shropshire, Telford and Wrekin": 59.1,
+    "Somerset": 54.7,
+    "South East London": 60.4,
+    "South West London": 60.0,
+    "Staffordshire and Stoke-on-Trent": 55.9,
+    "Surrey and Sussex": 55.8,
+    "Thames Valley": 58.4,
+    "West and North London": 58.9,
+    "West Yorkshire": 60.1
+   },
+   "C_130": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 75.5,
+    "Birmingham and Solihull": 74.3,
+    "Black Country": 70.2,
+    "Bristol, North Somerset and South Gloucestershire": 79.4,
+    "Central East": 69.4,
+    "Cheshire and Merseyside": 74.4,
+    "Coventry and Warwickshire": 59.2,
+    "Dorset": 75.9,
+    "Essex": 64.4,
+    "Gloucestershire": 83.2,
+    "Greater Manchester": 68.2,
+    "Hampshire and Isle of Wight": 66.5,
+    "Herefordshire and Worcestershire": 71.6,
+    "Humber and North Yorkshire": 71.8,
+    "Kent and Medway": 71.4,
+    "Lancashire and South Cumbria": 74.8,
+    "Leicester, Leicestershire and Rutland": 76.6,
+    "Lincolnshire": 72.9,
+    "Norfolk and Suffolk": 73.6,
+    "North East and North Cumbria": 79.0,
+    "North East London": 80.4,
+    "Nottingham and Nottinghamshire": 68.9,
+    "Shropshire, Telford and Wrekin": 75.2,
+    "Somerset": 79.4,
+    "South East London": 69.8,
+    "South West London": 82.1,
+    "Staffordshire and Stoke-on-Trent": 62.9,
+    "Surrey and Sussex": 67.8,
+    "Thames Valley": 66.0,
+    "West and North London": 77.7,
+    "West Yorkshire": 79.3
+   },
+   "C_140": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 54.3,
+    "Birmingham and Solihull": 68.9,
+    "Black Country": 46.9,
+    "Bristol, North Somerset and South Gloucestershire": 65.4,
+    "Central East": 47.8,
+    "Cheshire and Merseyside": 52.7,
+    "Cornwall and the Isles of Scilly": 74.7,
+    "Coventry and Warwickshire": 51.8,
+    "Dorset": 55.3,
+    "Essex": 39.9,
+    "Gloucestershire": 57.8,
+    "Greater Manchester": 53.1,
+    "Hampshire and Isle of Wight": 48.3,
+    "Herefordshire and Worcestershire": 40.8,
+    "Humber and North Yorkshire": 51.9,
+    "Kent and Medway": 45.9,
+    "Lancashire and South Cumbria": 54.5,
+    "Leicester, Leicestershire and Rutland": 45.3,
+    "Lincolnshire": 48.9,
+    "Norfolk and Suffolk": 51.5,
+    "North East and North Cumbria": 68.0,
+    "North East London": 70.3,
+    "Shropshire, Telford and Wrekin": 45.0,
+    "Somerset": 41.6,
+    "South East London": 63.2,
+    "South West London": 59.2,
+    "Staffordshire and Stoke-on-Trent": 50.8,
+    "Surrey and Sussex": 49.0,
+    "Thames Valley": 49.2,
+    "West and North London": 57.0,
+    "West Yorkshire": 64.6
+   },
+   "C_160": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 75.7,
+    "Black Country": 65.8,
+    "Bristol, North Somerset and South Gloucestershire": 70.2,
+    "Central East": 65.2,
+    "Cheshire and Merseyside": 55.2,
+    "Coventry and Warwickshire": 58.7,
+    "Essex": 44.4,
+    "Greater Manchester": 48.7,
+    "Hampshire and Isle of Wight": 62.0,
+    "Humber and North Yorkshire": 49.3,
+    "Kent and Medway": 56.3,
+    "Lancashire and South Cumbria": 56.6,
+    "Leicester, Leicestershire and Rutland": 56.0,
+    "Norfolk and Suffolk": 53.4,
+    "North East and North Cumbria": 73.4,
+    "North East London": 55.9,
+    "South East London": 50.0,
+    "South West London": 65.7,
+    "Staffordshire and Stoke-on-Trent": 74.9,
+    "Surrey and Sussex": 64.3,
+    "Thames Valley": 55.1,
+    "West and North London": 56.9,
+    "West Yorkshire": 67.2
+   },
+   "C_301": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 70.3,
+    "Birmingham and Solihull": 65.0,
+    "Black Country": 66.0,
+    "Bristol, North Somerset and South Gloucestershire": 81.3,
+    "Central East": 76.7,
+    "Cheshire and Merseyside": 70.6,
+    "Coventry and Warwickshire": 73.5,
+    "Dorset": 82.3,
+    "Essex": 56.1,
+    "Gloucestershire": 84.0,
+    "Greater Manchester": 65.3,
+    "Hampshire and Isle of Wight": 70.4,
+    "Herefordshire and Worcestershire": 72.2,
+    "Humber and North Yorkshire": 55.7,
+    "Kent and Medway": 65.2,
+    "Lancashire and South Cumbria": 66.2,
+    "Leicester, Leicestershire and Rutland": 61.6,
+    "Lincolnshire": 63.0,
+    "Norfolk and Suffolk": 72.7,
+    "North East and North Cumbria": 78.5,
+    "North East London": 73.6,
+    "Nottingham and Nottinghamshire": 61.4,
+    "Shropshire, Telford and Wrekin": 83.2,
+    "Somerset": 72.9,
+    "South East London": 69.2,
+    "South West London": 69.6,
+    "Staffordshire and Stoke-on-Trent": 64.2,
+    "Surrey and Sussex": 65.1,
+    "Thames Valley": 71.8,
+    "West and North London": 75.2,
+    "West Yorkshire": 75.8
+   },
+   "C_320": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 67.8,
+    "Birmingham and Solihull": 73.4,
+    "Black Country": 69.0,
+    "Bristol, North Somerset and South Gloucestershire": 60.2,
+    "Central East": 66.9,
+    "Cheshire and Merseyside": 73.8,
+    "Coventry and Warwickshire": 78.0,
+    "Dorset": 68.5,
+    "Essex": 67.9,
+    "Gloucestershire": 72.6,
+    "Greater Manchester": 65.1,
+    "Hampshire and Isle of Wight": 63.0,
+    "Herefordshire and Worcestershire": 73.6,
+    "Humber and North Yorkshire": 60.8,
+    "Kent and Medway": 55.8,
+    "Lancashire and South Cumbria": 66.3,
+    "Leicester, Leicestershire and Rutland": 69.2,
+    "Lincolnshire": 68.8,
+    "Norfolk and Suffolk": 66.0,
+    "North East and North Cumbria": 76.2,
+    "North East London": 75.2,
+    "Shropshire, Telford and Wrekin": 73.6,
+    "Somerset": 74.6,
+    "South East London": 64.4,
+    "South West London": 65.8,
+    "Staffordshire and Stoke-on-Trent": 61.4,
+    "Surrey and Sussex": 65.3,
+    "Thames Valley": 70.6,
+    "West and North London": 65.4,
+    "West Yorkshire": 84.8
+   },
+   "C_330": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 64.5,
+    "Birmingham and Solihull": 67.0,
+    "Black Country": 69.9,
+    "Bristol, North Somerset and South Gloucestershire": 81.5,
+    "Central East": 65.7,
+    "Cheshire and Merseyside": 65.9,
+    "Coventry and Warwickshire": 83.6,
+    "Dorset": 66.3,
+    "Essex": 61.1,
+    "Gloucestershire": 69.2,
+    "Greater Manchester": 58.4,
+    "Hampshire and Isle of Wight": 66.6,
+    "Herefordshire and Worcestershire": 70.1,
+    "Humber and North Yorkshire": 60.1,
+    "Kent and Medway": 80.2,
+    "Lancashire and South Cumbria": 67.4,
+    "Leicester, Leicestershire and Rutland": 85.6,
+    "Lincolnshire": 58.1,
+    "Norfolk and Suffolk": 70.9,
+    "North East and North Cumbria": 63.6,
+    "North East London": 64.2,
+    "Nottingham and Nottinghamshire": 69.4,
+    "Shropshire, Telford and Wrekin": 68.0,
+    "Somerset": 76.7,
+    "South East London": 78.9,
+    "South West London": 64.6,
+    "Staffordshire and Stoke-on-Trent": 70.0,
+    "Surrey and Sussex": 70.6,
+    "Thames Valley": 68.1,
+    "West and North London": 74.1,
+    "West Yorkshire": 80.8
+   },
+   "C_340": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 70.4,
+    "Birmingham and Solihull": 72.3,
+    "Black Country": 86.7,
+    "Bristol, North Somerset and South Gloucestershire": 81.2,
+    "Central East": 81.8,
+    "Cheshire and Merseyside": 74.0,
+    "Coventry and Warwickshire": 64.9,
+    "Dorset": 67.2,
+    "Essex": 66.9,
+    "Gloucestershire": 80.9,
+    "Greater Manchester": 85.0,
+    "Hampshire and Isle of Wight": 79.9,
+    "Herefordshire and Worcestershire": 75.2,
+    "Humber and North Yorkshire": 61.5,
+    "Kent and Medway": 54.7,
+    "Lancashire and South Cumbria": 73.8,
+    "Leicester, Leicestershire and Rutland": 82.6,
+    "Lincolnshire": 80.8,
+    "Norfolk and Suffolk": 73.7,
+    "North East and North Cumbria": 79.1,
+    "North East London": 78.8,
+    "Nottingham and Nottinghamshire": 83.9,
+    "Shropshire, Telford and Wrekin": 70.4,
+    "Somerset": 87.0,
+    "South East London": 65.5,
+    "South West London": 70.9,
+    "Staffordshire and Stoke-on-Trent": 73.3,
+    "Surrey and Sussex": 72.8,
+    "Thames Valley": 84.9,
+    "West and North London": 73.1,
+    "West Yorkshire": 79.7
+   },
+   "C_400": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 62.5,
+    "Birmingham and Solihull": 49.0,
+    "Black Country": 62.4,
+    "Bristol, North Somerset and South Gloucestershire": 67.4,
+    "Central East": 67.4,
+    "Cheshire and Merseyside": 68.4,
+    "Coventry and Warwickshire": 65.5,
+    "Dorset": 77.4,
+    "Essex": 54.1,
+    "Gloucestershire": 77.9,
+    "Hampshire and Isle of Wight": 57.0,
+    "Herefordshire and Worcestershire": 80.2,
+    "Humber and North Yorkshire": 56.9,
+    "Kent and Medway": 56.7,
+    "Lancashire and South Cumbria": 53.9,
+    "Leicester, Leicestershire and Rutland": 51.1,
+    "Norfolk and Suffolk": 62.2,
+    "North East and North Cumbria": 70.2,
+    "North East London": 61.7,
+    "Shropshire, Telford and Wrekin": 77.0,
+    "Somerset": 74.4,
+    "South East London": 73.6,
+    "South West London": 67.4,
+    "Staffordshire and Stoke-on-Trent": 53.0,
+    "Surrey and Sussex": 55.5,
+    "Thames Valley": 55.9,
+    "West and North London": 69.3,
+    "West Yorkshire": 63.2
+   },
+   "C_410": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 73.7,
+    "Birmingham and Solihull": 86.8,
+    "Black Country": 80.9,
+    "Bristol, North Somerset and South Gloucestershire": 63.4,
+    "Central East": 69.0,
+    "Cheshire and Merseyside": 62.0,
+    "Coventry and Warwickshire": 95.7,
+    "Dorset": 90.3,
+    "Essex": 55.3,
+    "Gloucestershire": 68.3,
+    "Greater Manchester": 73.9,
+    "Hampshire and Isle of Wight": 72.6,
+    "Herefordshire and Worcestershire": 86.1,
+    "Humber and North Yorkshire": 66.7,
+    "Kent and Medway": 42.6,
+    "Lancashire and South Cumbria": 69.4,
+    "Leicester, Leicestershire and Rutland": 53.8,
+    "Lincolnshire": 51.3,
+    "Norfolk and Suffolk": 70.7,
+    "North East and North Cumbria": 65.6,
+    "North East London": 72.6,
+    "Nottingham and Nottinghamshire": 83.7,
+    "Somerset": 59.8,
+    "South East London": 81.3,
+    "South West London": 75.4,
+    "Staffordshire and Stoke-on-Trent": 81.8,
+    "Surrey and Sussex": 77.0,
+    "Thames Valley": 85.1,
+    "West and North London": 73.0,
+    "West Yorkshire": 73.9
+   },
+   "C_502": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 65.6,
+    "Birmingham and Solihull": 52.4,
+    "Black Country": 60.7,
+    "Bristol, North Somerset and South Gloucestershire": 62.9,
+    "Central East": 60.0,
+    "Cheshire and Merseyside": 61.5,
+    "Coventry and Warwickshire": 54.0,
+    "Dorset": 53.5,
+    "Essex": 52.0,
+    "Gloucestershire": 62.3,
+    "Greater Manchester": 55.9,
+    "Hampshire and Isle of Wight": 60.1,
+    "Herefordshire and Worcestershire": 56.8,
+    "Humber and North Yorkshire": 52.5,
+    "Kent and Medway": 59.2,
+    "Lancashire and South Cumbria": 58.3,
+    "Leicester, Leicestershire and Rutland": 59.1,
+    "Lincolnshire": 51.7,
+    "Norfolk and Suffolk": 59.2,
+    "North East and North Cumbria": 66.0,
+    "North East London": 60.9,
+    "Nottingham and Nottinghamshire": 53.0,
+    "Shropshire, Telford and Wrekin": 62.2,
+    "Somerset": 57.4,
+    "South East London": 59.7,
+    "South West London": 64.9,
+    "Staffordshire and Stoke-on-Trent": 55.0,
+    "Surrey and Sussex": 57.4,
+    "Thames Valley": 63.4,
+    "West and North London": 69.8,
+    "West Yorkshire": 62.8
+   },
+   "C_150": {
+    "Central East": 64.7,
+    "Coventry and Warwickshire": 57.5,
+    "Essex": 63.8,
+    "Kent and Medway": 62.6,
+    "North East and North Cumbria": 71.4,
+    "North East London": 56.6,
+    "Northamptonshire": 67.9,
+    "South East London": 66.6,
+    "South West London": 59.0,
+    "West and North London": 58.0
+   },
+   "C_300": {
+    "Central East": 69.8,
+    "Essex": 59.7,
+    "Norfolk and Suffolk": 61.3,
+    "North East and North Cumbria": 81.1,
+    "North East London": 57.1,
+    "Shropshire, Telford and Wrekin": 91.9,
+    "South East London": 69.8,
+    "South West London": 61.8,
+    "West and North London": 61.7
+   },
+   "C_430": {
+    "Cheshire and Merseyside": 73.8,
+    "Dorset": 88.5,
+    "Greater Manchester": 78.7,
+    "North East and North Cumbria": 90.7,
+    "North East London": 94.4,
+    "Nottingham and Nottinghamshire": 52.2,
+    "South East London": 94.8
+   }
+  },
+  "a_then": {
+   "C_100": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 64.4,
+    "Birmingham and Solihull": 56.8,
+    "Black Country": 59.9,
+    "Bristol, North Somerset and South Gloucestershire": 66.8,
+    "Central East": 59.3,
+    "Cheshire and Merseyside": 58.2,
+    "Cornwall and the Isles of Scilly": 66.2,
+    "Coventry and Warwickshire": 62.2,
+    "Derby and Derbyshire": 59.5,
+    "Devon": 57.8,
+    "Dorset": 63.6,
+    "Essex": 52.9,
+    "Frimley": 69.0,
+    "Greater Manchester": 57.7,
+    "Herefordshire and Worcestershire": 65.8,
+    "Humber and North Yorkshire": 62.9,
+    "Kent and Medway": 60.1,
+    "Lancashire and South Cumbria": 61.1,
+    "Leicester, Leicestershire and Rutland": 44.2,
+    "Lincolnshire": 64.5,
+    "Norfolk and Suffolk": 55.0,
+    "North East and North Cumbria": 75.4,
+    "North East London": 61.9,
+    "Northamptonshire": 65.3,
+    "Nottingham and Nottinghamshire": 65.4,
+    "Shropshire, Telford and Wrekin": 60.3,
+    "Somerset": 69.6,
+    "South East London": 56.9,
+    "South West London": 50.8,
+    "Staffordshire and Stoke-on-Trent": 65.2,
+    "West and North London": 56.2,
+    "West Yorkshire": 70.2
+   },
+   "C_101": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 65.1,
+    "Birmingham and Solihull": 50.3,
+    "Black Country": 51.2,
+    "Bristol, North Somerset and South Gloucestershire": 60.8,
+    "Central East": 57.9,
+    "Cheshire and Merseyside": 60.7,
+    "Cornwall and the Isles of Scilly": 63.8,
+    "Coventry and Warwickshire": 57.6,
+    "Devon": 65.7,
+    "Dorset": 61.7,
+    "Essex": 53.1,
+    "Frimley": 59.0,
+    "Gloucestershire": 74.9,
+    "Greater Manchester": 53.6,
+    "Herefordshire and Worcestershire": 62.2,
+    "Humber and North Yorkshire": 60.7,
+    "Kent and Medway": 72.2,
+    "Lancashire and South Cumbria": 64.1,
+    "Leicester, Leicestershire and Rutland": 63.4,
+    "Lincolnshire": 60.1,
+    "Norfolk and Suffolk": 55.8,
+    "North East and North Cumbria": 68.0,
+    "North East London": 60.1,
+    "Northamptonshire": 63.5,
+    "Nottingham and Nottinghamshire": 60.2,
+    "Shropshire, Telford and Wrekin": 63.6,
+    "Somerset": 54.7,
+    "South East London": 56.3,
+    "South West London": 69.6,
+    "Staffordshire and Stoke-on-Trent": 55.1,
+    "West and North London": 55.6,
+    "West Yorkshire": 71.7
+   },
+   "C_110": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 61.0,
+    "Birmingham and Solihull": 68.6,
+    "Black Country": 61.4,
+    "Bristol, North Somerset and South Gloucestershire": 68.8,
+    "Central East": 51.2,
+    "Cheshire and Merseyside": 57.0,
+    "Cornwall and the Isles of Scilly": 58.4,
+    "Coventry and Warwickshire": 63.8,
+    "Devon": 52.8,
+    "Dorset": 50.7,
+    "Essex": 44.7,
+    "Frimley": 51.9,
+    "Gloucestershire": 58.8,
+    "Greater Manchester": 55.9,
+    "Herefordshire and Worcestershire": 52.5,
+    "Humber and North Yorkshire": 61.9,
+    "Kent and Medway": 65.1,
+    "Lancashire and South Cumbria": 68.2,
+    "Leicester, Leicestershire and Rutland": 44.5,
+    "Lincolnshire": 57.5,
+    "Norfolk and Suffolk": 48.5,
+    "North East and North Cumbria": 70.1,
+    "North East London": 62.0,
+    "Northamptonshire": 60.2,
+    "Nottingham and Nottinghamshire": 57.5,
+    "Shropshire, Telford and Wrekin": 60.6,
+    "Somerset": 60.3,
+    "South East London": 57.1,
+    "South West London": 65.6,
+    "Staffordshire and Stoke-on-Trent": 57.9,
+    "West and North London": 57.8,
+    "West Yorkshire": 60.4
+   },
+   "C_120": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 52.0,
+    "Birmingham and Solihull": 35.1,
+    "Black Country": 47.2,
+    "Bristol, North Somerset and South Gloucestershire": 61.8,
+    "Central East": 51.7,
+    "Cheshire and Merseyside": 46.7,
+    "Cornwall and the Isles of Scilly": 72.6,
+    "Coventry and Warwickshire": 43.8,
+    "Derby and Derbyshire": 45.7,
+    "Devon": 57.3,
+    "Dorset": 53.9,
+    "Essex": 41.8,
+    "Frimley": 50.3,
+    "Gloucestershire": 53.0,
+    "Greater Manchester": 48.8,
+    "Herefordshire and Worcestershire": 43.3,
+    "Humber and North Yorkshire": 48.5,
+    "Kent and Medway": 47.0,
+    "Lancashire and South Cumbria": 58.7,
+    "Leicester, Leicestershire and Rutland": 39.0,
+    "Lincolnshire": 42.7,
+    "Norfolk and Suffolk": 45.0,
+    "North East and North Cumbria": 59.5,
+    "North East London": 57.6,
+    "Northamptonshire": 51.7,
+    "Nottingham and Nottinghamshire": 54.0,
+    "Shropshire, Telford and Wrekin": 46.6,
+    "Somerset": 50.7,
+    "South East London": 49.7,
+    "South West London": 52.4,
+    "Staffordshire and Stoke-on-Trent": 57.3,
+    "West and North London": 48.6,
+    "West Yorkshire": 52.7
+   },
+   "C_130": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 72.4,
+    "Birmingham and Solihull": 63.6,
+    "Black Country": 67.7,
+    "Bristol, North Somerset and South Gloucestershire": 83.8,
+    "Central East": 63.8,
+    "Cheshire and Merseyside": 69.9,
+    "Cornwall and the Isles of Scilly": 75.4,
+    "Coventry and Warwickshire": 62.5,
+    "Devon": 66.7,
+    "Dorset": 71.1,
+    "Essex": 63.9,
+    "Frimley": 77.3,
+    "Gloucestershire": 75.9,
+    "Greater Manchester": 62.5,
+    "Herefordshire and Worcestershire": 73.2,
+    "Humber and North Yorkshire": 69.7,
+    "Kent and Medway": 69.2,
+    "Lancashire and South Cumbria": 68.3,
+    "Leicester, Leicestershire and Rutland": 67.2,
+    "Lincolnshire": 64.8,
+    "Norfolk and Suffolk": 71.0,
+    "North East and North Cumbria": 79.4,
+    "North East London": 78.7,
+    "Northamptonshire": 80.8,
+    "Nottingham and Nottinghamshire": 66.0,
+    "Shropshire, Telford and Wrekin": 66.3,
+    "Somerset": 73.4,
+    "South East London": 65.3,
+    "South West London": 81.3,
+    "Staffordshire and Stoke-on-Trent": 63.2,
+    "West and North London": 73.0,
+    "West Yorkshire": 76.2
+   },
+   "C_140": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 55.6,
+    "Birmingham and Solihull": 56.0,
+    "Black Country": 46.4,
+    "Bristol, North Somerset and South Gloucestershire": 59.2,
+    "Central East": 46.3,
+    "Cheshire and Merseyside": 42.3,
+    "Cornwall and the Isles of Scilly": 71.3,
+    "Coventry and Warwickshire": 59.6,
+    "Devon": 54.3,
+    "Dorset": 50.5,
+    "Essex": 38.1,
+    "Frimley": 39.0,
+    "Gloucestershire": 61.0,
+    "Greater Manchester": 43.9,
+    "Herefordshire and Worcestershire": 40.8,
+    "Humber and North Yorkshire": 45.4,
+    "Kent and Medway": 48.3,
+    "Lancashire and South Cumbria": 46.1,
+    "Leicester, Leicestershire and Rutland": 28.9,
+    "Lincolnshire": 48.5,
+    "Norfolk and Suffolk": 49.9,
+    "North East and North Cumbria": 65.1,
+    "North East London": 59.1,
+    "Northamptonshire": 37.7,
+    "Shropshire, Telford and Wrekin": 54.1,
+    "Somerset": 55.3,
+    "South East London": 55.4,
+    "South West London": 60.9,
+    "Staffordshire and Stoke-on-Trent": 52.1,
+    "West and North London": 61.1,
+    "West Yorkshire": 61.7
+   },
+   "C_160": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 72.7,
+    "Black Country": 62.3,
+    "Bristol, North Somerset and South Gloucestershire": 72.7,
+    "Central East": 63.9,
+    "Cheshire and Merseyside": 51.1,
+    "Devon": 74.3,
+    "Essex": 52.1,
+    "Frimley": 44.4,
+    "Greater Manchester": 47.7,
+    "Humber and North Yorkshire": 52.5,
+    "Kent and Medway": 61.1,
+    "Lancashire and South Cumbria": 57.7,
+    "Leicester, Leicestershire and Rutland": 51.6,
+    "Norfolk and Suffolk": 49.4,
+    "North East and North Cumbria": 65.7,
+    "North East London": 46.6,
+    "South East London": 53.8,
+    "South West London": 64.1,
+    "Staffordshire and Stoke-on-Trent": 77.5,
+    "West and North London": 52.3,
+    "West Yorkshire": 55.3
+   },
+   "C_301": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 63.2,
+    "Birmingham and Solihull": 54.4,
+    "Black Country": 64.5,
+    "Bristol, North Somerset and South Gloucestershire": 57.8,
+    "Central East": 66.8,
+    "Cheshire and Merseyside": 64.4,
+    "Cornwall and the Isles of Scilly": 90.9,
+    "Coventry and Warwickshire": 73.4,
+    "Devon": 73.5,
+    "Dorset": 72.7,
+    "Essex": 52.3,
+    "Frimley": 64.5,
+    "Gloucestershire": 84.9,
+    "Greater Manchester": 60.9,
+    "Herefordshire and Worcestershire": 65.8,
+    "Humber and North Yorkshire": 55.4,
+    "Kent and Medway": 53.3,
+    "Lancashire and South Cumbria": 49.8,
+    "Leicester, Leicestershire and Rutland": 61.7,
+    "Lincolnshire": 56.2,
+    "Norfolk and Suffolk": 61.7,
+    "North East and North Cumbria": 75.9,
+    "North East London": 69.4,
+    "Northamptonshire": 71.5,
+    "Nottingham and Nottinghamshire": 60.2,
+    "Shropshire, Telford and Wrekin": 62.7,
+    "Somerset": 71.6,
+    "South East London": 65.4,
+    "South West London": 63.0,
+    "Staffordshire and Stoke-on-Trent": 66.2,
+    "West and North London": 73.2,
+    "West Yorkshire": 76.8
+   },
+   "C_320": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 56.3,
+    "Birmingham and Solihull": 54.5,
+    "Black Country": 59.5,
+    "Bristol, North Somerset and South Gloucestershire": 65.2,
+    "Central East": 58.1,
+    "Cheshire and Merseyside": 60.9,
+    "Cornwall and the Isles of Scilly": 59.7,
+    "Coventry and Warwickshire": 74.2,
+    "Devon": 57.1,
+    "Dorset": 74.7,
+    "Essex": 65.9,
+    "Frimley": 62.8,
+    "Gloucestershire": 64.1,
+    "Greater Manchester": 51.9,
+    "Herefordshire and Worcestershire": 63.3,
+    "Humber and North Yorkshire": 60.1,
+    "Kent and Medway": 48.7,
+    "Lancashire and South Cumbria": 56.0,
+    "Leicester, Leicestershire and Rutland": 51.4,
+    "Lincolnshire": 56.6,
+    "Norfolk and Suffolk": 58.9,
+    "North East and North Cumbria": 74.2,
+    "North East London": 68.4,
+    "Northamptonshire": 62.8,
+    "Shropshire, Telford and Wrekin": 54.8,
+    "Somerset": 66.1,
+    "South East London": 58.0,
+    "South West London": 67.2,
+    "Staffordshire and Stoke-on-Trent": 60.4,
+    "West and North London": 59.0,
+    "West Yorkshire": 84.2
+   },
+   "C_330": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 66.5,
+    "Birmingham and Solihull": 71.9,
+    "Black Country": 74.4,
+    "Bristol, North Somerset and South Gloucestershire": 78.0,
+    "Central East": 67.5,
+    "Cheshire and Merseyside": 53.8,
+    "Cornwall and the Isles of Scilly": 73.9,
+    "Coventry and Warwickshire": 61.3,
+    "Devon": 74.6,
+    "Dorset": 73.1,
+    "Essex": 54.6,
+    "Frimley": 52.2,
+    "Gloucestershire": 55.8,
+    "Greater Manchester": 52.6,
+    "Herefordshire and Worcestershire": 69.3,
+    "Humber and North Yorkshire": 59.5,
+    "Kent and Medway": 77.5,
+    "Lancashire and South Cumbria": 72.2,
+    "Leicester, Leicestershire and Rutland": 72.9,
+    "Lincolnshire": 61.1,
+    "Norfolk and Suffolk": 59.6,
+    "North East and North Cumbria": 66.3,
+    "North East London": 62.6,
+    "Northamptonshire": 59.0,
+    "Nottingham and Nottinghamshire": 56.8,
+    "Shropshire, Telford and Wrekin": 56.9,
+    "Somerset": 73.0,
+    "South East London": 72.1,
+    "South West London": 61.2,
+    "Staffordshire and Stoke-on-Trent": 62.4,
+    "West and North London": 61.3,
+    "West Yorkshire": 76.6
+   },
+   "C_340": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 68.2,
+    "Birmingham and Solihull": 60.3,
+    "Black Country": 86.8,
+    "Bristol, North Somerset and South Gloucestershire": 77.0,
+    "Central East": 65.1,
+    "Cheshire and Merseyside": 65.0,
+    "Coventry and Warwickshire": 68.8,
+    "Devon": 63.1,
+    "Dorset": 61.0,
+    "Essex": 58.9,
+    "Frimley": 71.2,
+    "Greater Manchester": 72.8,
+    "Herefordshire and Worcestershire": 62.1,
+    "Humber and North Yorkshire": 56.1,
+    "Kent and Medway": 55.0,
+    "Lancashire and South Cumbria": 74.5,
+    "Leicester, Leicestershire and Rutland": 72.8,
+    "Lincolnshire": 58.6,
+    "Norfolk and Suffolk": 59.5,
+    "North East and North Cumbria": 81.5,
+    "North East London": 56.3,
+    "Northamptonshire": 78.8,
+    "Nottingham and Nottinghamshire": 71.0,
+    "Shropshire, Telford and Wrekin": 54.8,
+    "Somerset": 72.6,
+    "South East London": 62.9,
+    "South West London": 63.5,
+    "Staffordshire and Stoke-on-Trent": 69.7,
+    "West and North London": 64.3,
+    "West Yorkshire": 65.1
+   },
+   "C_400": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 59.2,
+    "Birmingham and Solihull": 46.7,
+    "Black Country": 58.6,
+    "Bristol, North Somerset and South Gloucestershire": 55.5,
+    "Central East": 52.8,
+    "Cheshire and Merseyside": 61.7,
+    "Cornwall and the Isles of Scilly": 62.6,
+    "Coventry and Warwickshire": 61.7,
+    "Devon": 52.0,
+    "Dorset": 57.3,
+    "Essex": 48.8,
+    "Frimley": 46.2,
+    "Gloucestershire": 60.4,
+    "Herefordshire and Worcestershire": 74.9,
+    "Humber and North Yorkshire": 63.7,
+    "Kent and Medway": 59.8,
+    "Lancashire and South Cumbria": 45.6,
+    "Leicester, Leicestershire and Rutland": 64.3,
+    "Norfolk and Suffolk": 51.2,
+    "North East and North Cumbria": 64.1,
+    "North East London": 54.2,
+    "Northamptonshire": 67.4,
+    "Shropshire, Telford and Wrekin": 56.7,
+    "Somerset": 60.1,
+    "South East London": 55.6,
+    "South West London": 66.1,
+    "Staffordshire and Stoke-on-Trent": 61.7,
+    "West and North London": 51.5,
+    "West Yorkshire": 65.8
+   },
+   "C_410": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 59.6,
+    "Birmingham and Solihull": 88.0,
+    "Black Country": 76.5,
+    "Bristol, North Somerset and South Gloucestershire": 69.4,
+    "Central East": 64.3,
+    "Cheshire and Merseyside": 54.0,
+    "Coventry and Warwickshire": 83.8,
+    "Devon": 79.2,
+    "Dorset": 81.4,
+    "Essex": 61.0,
+    "Gloucestershire": 68.4,
+    "Greater Manchester": 67.5,
+    "Herefordshire and Worcestershire": 80.3,
+    "Humber and North Yorkshire": 72.5,
+    "Kent and Medway": 45.5,
+    "Lancashire and South Cumbria": 69.1,
+    "Leicester, Leicestershire and Rutland": 46.5,
+    "Lincolnshire": 42.9,
+    "Norfolk and Suffolk": 77.9,
+    "North East and North Cumbria": 66.6,
+    "North East London": 77.6,
+    "Northamptonshire": 70.9,
+    "Nottingham and Nottinghamshire": 77.2,
+    "Shropshire, Telford and Wrekin": 58.0,
+    "Somerset": 65.3,
+    "South East London": 81.5,
+    "South West London": 74.3,
+    "Staffordshire and Stoke-on-Trent": 86.5,
+    "West and North London": 61.6,
+    "West Yorkshire": 68.2
+   },
+   "C_502": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 58.8,
+    "Birmingham and Solihull": 53.4,
+    "Black Country": 53.3,
+    "Bristol, North Somerset and South Gloucestershire": 67.6,
+    "Central East": 54.0,
+    "Cheshire and Merseyside": 51.3,
+    "Cornwall and the Isles of Scilly": 62.7,
+    "Coventry and Warwickshire": 52.8,
+    "Devon": 54.5,
+    "Dorset": 55.6,
+    "Essex": 50.0,
+    "Frimley": 61.5,
+    "Gloucestershire": 61.4,
+    "Greater Manchester": 50.0,
+    "Herefordshire and Worcestershire": 52.7,
+    "Humber and North Yorkshire": 61.0,
+    "Kent and Medway": 64.7,
+    "Lancashire and South Cumbria": 54.1,
+    "Leicester, Leicestershire and Rutland": 49.5,
+    "Lincolnshire": 51.2,
+    "Norfolk and Suffolk": 50.4,
+    "North East and North Cumbria": 62.6,
+    "North East London": 58.6,
+    "Northamptonshire": 57.6,
+    "Nottingham and Nottinghamshire": 63.9,
+    "Shropshire, Telford and Wrekin": 59.4,
+    "Somerset": 54.6,
+    "South East London": 55.7,
+    "South West London": 58.2,
+    "Staffordshire and Stoke-on-Trent": 52.6,
+    "West and North London": 62.8,
+    "West Yorkshire": 59.5
+   },
+   "C_150": {
+    "Central East": 61.8,
+    "Coventry and Warwickshire": 57.2,
+    "Devon": 53.2,
+    "Essex": 57.4,
+    "Kent and Medway": 52.4,
+    "North East and North Cumbria": 77.1,
+    "North East London": 57.6,
+    "South East London": 53.9,
+    "South West London": 45.9,
+    "West and North London": 48.7
+   },
+   "C_300": {
+    "Central East": 73.7,
+    "Coventry and Warwickshire": 64.3,
+    "Essex": 63.2,
+    "Lancashire and South Cumbria": 61.0,
+    "Norfolk and Suffolk": 60.8,
+    "North East and North Cumbria": 83.1,
+    "North East London": 60.2,
+    "Shropshire, Telford and Wrekin": 58.6,
+    "South East London": 64.1,
+    "South West London": 52.2,
+    "West and North London": 62.8
+   },
+   "C_430": {
+    "Cheshire and Merseyside": 76.5,
+    "Greater Manchester": 77.1,
+    "North East and North Cumbria": 84.1,
+    "South East London": 91.1,
+    "West and North London": 86.6
+   }
+  },
+  "b_now": {
+   "C_100": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 14,
+    "Birmingham and Solihull": 16,
+    "Black Country": 25,
+    "Bristol, North Somerset and South Gloucestershire": 21,
+    "Central East": 18,
+    "Cheshire and Merseyside": 21,
+    "Cornwall and the Isles of Scilly": 13,
+    "Coventry and Warwickshire": 17,
+    "Derby and Derbyshire": 11,
+    "Devon": 19,
+    "Dorset": 15,
+    "Essex": 13,
+    "Gloucestershire": 20,
+    "Greater Manchester": 12,
+    "Hampshire and Isle of Wight": 14,
+    "Herefordshire and Worcestershire": 23,
+    "Humber and North Yorkshire": 17,
+    "Kent and Medway": 16,
+    "Lancashire and South Cumbria": 20,
+    "Leicester, Leicestershire and Rutland": 32,
+    "Lincolnshire": 20,
+    "Norfolk and Suffolk": 32,
+    "North East and North Cumbria": 12,
+    "North East London": 23,
+    "Nottingham and Nottinghamshire": 25,
+    "Shropshire, Telford and Wrekin": 17,
+    "Somerset": 9,
+    "South East London": 37,
+    "South West London": 31,
+    "Staffordshire and Stoke-on-Trent": 18,
+    "Surrey and Sussex": 18,
+    "Thames Valley": 14,
+    "West and North London": 35,
+    "West Yorkshire": 11
+   },
+   "C_101": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 8,
+    "Birmingham and Solihull": 8,
+    "Black Country": 18,
+    "Bristol, North Somerset and South Gloucestershire": 6,
+    "Central East": 11,
+    "Cheshire and Merseyside": 13,
+    "Coventry and Warwickshire": 12,
+    "Dorset": 11,
+    "Essex": 13,
+    "Gloucestershire": 26,
+    "Greater Manchester": 15,
+    "Hampshire and Isle of Wight": 9,
+    "Herefordshire and Worcestershire": 16,
+    "Humber and North Yorkshire": 13,
+    "Kent and Medway": 13,
+    "Lancashire and South Cumbria": 12,
+    "Leicester, Leicestershire and Rutland": 19,
+    "Lincolnshire": 11,
+    "Norfolk and Suffolk": 14,
+    "North East and North Cumbria": 11,
+    "North East London": 13,
+    "Nottingham and Nottinghamshire": 16,
+    "Shropshire, Telford and Wrekin": 11,
+    "Somerset": 10,
+    "South East London": 15,
+    "South West London": 10,
+    "Staffordshire and Stoke-on-Trent": 12,
+    "Surrey and Sussex": 8,
+    "Thames Valley": 9,
+    "West and North London": 12,
+    "West Yorkshire": 9
+   },
+   "C_110": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 19,
+    "Birmingham and Solihull": 19,
+    "Black Country": 23,
+    "Bristol, North Somerset and South Gloucestershire": 19,
+    "Central East": 27,
+    "Cheshire and Merseyside": 24,
+    "Coventry and Warwickshire": 18,
+    "Dorset": 29,
+    "Essex": 24,
+    "Gloucestershire": 33,
+    "Greater Manchester": 25,
+    "Hampshire and Isle of Wight": 26,
+    "Herefordshire and Worcestershire": 30,
+    "Humber and North Yorkshire": 24,
+    "Kent and Medway": 25,
+    "Lancashire and South Cumbria": 22,
+    "Leicester, Leicestershire and Rutland": 28,
+    "Lincolnshire": 30,
+    "Norfolk and Suffolk": 31,
+    "North East and North Cumbria": 21,
+    "North East London": 22,
+    "Nottingham and Nottinghamshire": 24,
+    "Shropshire, Telford and Wrekin": 27,
+    "Somerset": 23,
+    "South East London": 31,
+    "South West London": 24,
+    "Staffordshire and Stoke-on-Trent": 22,
+    "Surrey and Sussex": 26,
+    "Thames Valley": 21,
+    "West and North London": 25,
+    "West Yorkshire": 22
+   },
+   "C_120": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 26,
+    "Birmingham and Solihull": 24,
+    "Black Country": 38,
+    "Bristol, North Somerset and South Gloucestershire": 13,
+    "Central East": 26,
+    "Cheshire and Merseyside": 22,
+    "Coventry and Warwickshire": 28,
+    "Derby and Derbyshire": 28,
+    "Dorset": 17,
+    "Essex": 38,
+    "Gloucestershire": 31,
+    "Greater Manchester": 24,
+    "Hampshire and Isle of Wight": 18,
+    "Herefordshire and Worcestershire": 40,
+    "Humber and North Yorkshire": 22,
+    "Kent and Medway": 28,
+    "Lancashire and South Cumbria": 26,
+    "Leicester, Leicestershire and Rutland": 32,
+    "Lincolnshire": 14,
+    "Norfolk and Suffolk": 41,
+    "North East and North Cumbria": 16,
+    "North East London": 36,
+    "Nottingham and Nottinghamshire": 26,
+    "Shropshire, Telford and Wrekin": 27,
+    "Somerset": 33,
+    "South East London": 38,
+    "South West London": 34,
+    "Staffordshire and Stoke-on-Trent": 25,
+    "Surrey and Sussex": 22,
+    "Thames Valley": 20,
+    "West and North London": 31,
+    "West Yorkshire": 25
+   },
+   "C_130": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 13,
+    "Birmingham and Solihull": 8,
+    "Black Country": 14,
+    "Bristol, North Somerset and South Gloucestershire": 8,
+    "Central East": 11,
+    "Cheshire and Merseyside": 11,
+    "Coventry and Warwickshire": 15,
+    "Dorset": 14,
+    "Essex": 14,
+    "Gloucestershire": 11,
+    "Greater Manchester": 13,
+    "Hampshire and Isle of Wight": 11,
+    "Herefordshire and Worcestershire": 15,
+    "Humber and North Yorkshire": 17,
+    "Kent and Medway": 9,
+    "Lancashire and South Cumbria": 13,
+    "Leicester, Leicestershire and Rutland": 18,
+    "Lincolnshire": 17,
+    "Norfolk and Suffolk": 13,
+    "North East and North Cumbria": 16,
+    "North East London": 13,
+    "Nottingham and Nottinghamshire": 10,
+    "Shropshire, Telford and Wrekin": 17,
+    "Somerset": 14,
+    "South East London": 17,
+    "South West London": 11,
+    "Staffordshire and Stoke-on-Trent": 16,
+    "Surrey and Sussex": 10,
+    "Thames Valley": 12,
+    "West and North London": 11,
+    "West Yorkshire": 16
+   },
+   "C_140": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 20,
+    "Birmingham and Solihull": 28,
+    "Black Country": 28,
+    "Bristol, North Somerset and South Gloucestershire": 26,
+    "Central East": 22,
+    "Cheshire and Merseyside": 23,
+    "Cornwall and the Isles of Scilly": 21,
+    "Coventry and Warwickshire": 30,
+    "Dorset": 23,
+    "Essex": 42,
+    "Gloucestershire": 31,
+    "Greater Manchester": 26,
+    "Hampshire and Isle of Wight": 34,
+    "Herefordshire and Worcestershire": 42,
+    "Humber and North Yorkshire": 20,
+    "Kent and Medway": 42,
+    "Lancashire and South Cumbria": 30,
+    "Leicester, Leicestershire and Rutland": 57,
+    "Lincolnshire": 14,
+    "Norfolk and Suffolk": 21,
+    "North East and North Cumbria": 19,
+    "North East London": 22,
+    "Shropshire, Telford and Wrekin": 25,
+    "Somerset": 24,
+    "South East London": 22,
+    "South West London": 26,
+    "Staffordshire and Stoke-on-Trent": 29,
+    "Surrey and Sussex": 25,
+    "Thames Valley": 23,
+    "West and North London": 23,
+    "West Yorkshire": 11
+   },
+   "C_160": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 6,
+    "Birmingham and Solihull": 21,
+    "Black Country": 8,
+    "Bristol, North Somerset and South Gloucestershire": 8,
+    "Central East": 8,
+    "Cheshire and Merseyside": 5,
+    "Coventry and Warwickshire": 8,
+    "Dorset": 7,
+    "Essex": 15,
+    "Greater Manchester": 8,
+    "Hampshire and Isle of Wight": 9,
+    "Herefordshire and Worcestershire": 8,
+    "Humber and North Yorkshire": 11,
+    "Kent and Medway": 22,
+    "Lancashire and South Cumbria": 9,
+    "Leicester, Leicestershire and Rutland": 23,
+    "Norfolk and Suffolk": 19,
+    "North East and North Cumbria": 10,
+    "North East London": 13,
+    "Somerset": 10,
+    "South East London": 20,
+    "South West London": 9,
+    "Staffordshire and Stoke-on-Trent": 4,
+    "Surrey and Sussex": 12,
+    "Thames Valley": 8,
+    "West and North London": 34,
+    "West Yorkshire": 10
+   },
+   "C_301": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 6,
+    "Birmingham and Solihull": 2,
+    "Black Country": 6,
+    "Bristol, North Somerset and South Gloucestershire": 6,
+    "Central East": 5,
+    "Cheshire and Merseyside": 8,
+    "Coventry and Warwickshire": 4,
+    "Dorset": 5,
+    "Essex": 5,
+    "Gloucestershire": 8,
+    "Greater Manchester": 6,
+    "Hampshire and Isle of Wight": 4,
+    "Herefordshire and Worcestershire": 4,
+    "Humber and North Yorkshire": 4,
+    "Kent and Medway": 5,
+    "Lancashire and South Cumbria": 11,
+    "Leicester, Leicestershire and Rutland": 4,
+    "Lincolnshire": 6,
+    "Norfolk and Suffolk": 9,
+    "North East and North Cumbria": 4,
+    "North East London": 6,
+    "Nottingham and Nottinghamshire": 16,
+    "Shropshire, Telford and Wrekin": 1,
+    "Somerset": 5,
+    "South East London": 9,
+    "South West London": 6,
+    "Staffordshire and Stoke-on-Trent": 7,
+    "Surrey and Sussex": 7,
+    "Thames Valley": 4,
+    "West and North London": 9,
+    "West Yorkshire": 5
+   },
+   "C_320": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 7,
+    "Birmingham and Solihull": 5,
+    "Black Country": 9,
+    "Bristol, North Somerset and South Gloucestershire": 18,
+    "Central East": 10,
+    "Cheshire and Merseyside": 13,
+    "Coventry and Warwickshire": 10,
+    "Dorset": 14,
+    "Essex": 11,
+    "Gloucestershire": 18,
+    "Greater Manchester": 9,
+    "Hampshire and Isle of Wight": 10,
+    "Herefordshire and Worcestershire": 12,
+    "Humber and North Yorkshire": 13,
+    "Kent and Medway": 17,
+    "Lancashire and South Cumbria": 17,
+    "Leicester, Leicestershire and Rutland": 17,
+    "Lincolnshire": 14,
+    "Norfolk and Suffolk": 19,
+    "North East and North Cumbria": 9,
+    "North East London": 16,
+    "Shropshire, Telford and Wrekin": 16,
+    "Somerset": 12,
+    "South East London": 16,
+    "South West London": 15,
+    "Staffordshire and Stoke-on-Trent": 11,
+    "Surrey and Sussex": 10,
+    "Thames Valley": 7,
+    "West and North London": 14,
+    "West Yorkshire": 7
+   },
+   "C_330": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 8,
+    "Birmingham and Solihull": 5,
+    "Black Country": 5,
+    "Bristol, North Somerset and South Gloucestershire": 8,
+    "Central East": 7,
+    "Cheshire and Merseyside": 7,
+    "Coventry and Warwickshire": 5,
+    "Dorset": 7,
+    "Essex": 8,
+    "Hampshire and Isle of Wight": 7,
+    "Herefordshire and Worcestershire": 8,
+    "Kent and Medway": 7,
+    "Lancashire and South Cumbria": 6,
+    "Norfolk and Suffolk": 7,
+    "North East and North Cumbria": 9,
+    "North East London": 7,
+    "Nottingham and Nottinghamshire": 12,
+    "Shropshire, Telford and Wrekin": 7,
+    "Somerset": 7,
+    "South East London": 5,
+    "South West London": 6,
+    "Staffordshire and Stoke-on-Trent": 7,
+    "Surrey and Sussex": 8,
+    "Thames Valley": 6,
+    "West and North London": 8,
+    "West Yorkshire": 8
+   },
+   "C_502": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 21,
+    "Birmingham and Solihull": 8,
+    "Black Country": 21,
+    "Bristol, North Somerset and South Gloucestershire": 17,
+    "Central East": 16,
+    "Cheshire and Merseyside": 16,
+    "Coventry and Warwickshire": 14,
+    "Dorset": 17,
+    "Essex": 27,
+    "Gloucestershire": 33,
+    "Greater Manchester": 13,
+    "Hampshire and Isle of Wight": 16,
+    "Herefordshire and Worcestershire": 24,
+    "Humber and North Yorkshire": 19,
+    "Kent and Medway": 15,
+    "Lancashire and South Cumbria": 22,
+    "Leicester, Leicestershire and Rutland": 42,
+    "Lincolnshire": 21,
+    "Norfolk and Suffolk": 24,
+    "North East and North Cumbria": 14,
+    "North East London": 26,
+    "Nottingham and Nottinghamshire": 29,
+    "Shropshire, Telford and Wrekin": 20,
+    "Somerset": 22,
+    "South East London": 21,
+    "South West London": 13,
+    "Staffordshire and Stoke-on-Trent": 29,
+    "Surrey and Sussex": 16,
+    "Thames Valley": 11,
+    "West and North London": 12,
+    "West Yorkshire": 17
+   },
+   "C_150": {
+    "Bristol, North Somerset and South Gloucestershire": 11,
+    "Central East": 14,
+    "Coventry and Warwickshire": 23,
+    "Kent and Medway": 20,
+    "North East and North Cumbria": 10,
+    "North East London": 24,
+    "South East London": 21,
+    "South West London": 13,
+    "Surrey and Sussex": 8,
+    "West and North London": 17
+   },
+   "C_300": {
+    "Central East": 3,
+    "Leicester, Leicestershire and Rutland": 2,
+    "North East and North Cumbria": 9,
+    "Shropshire, Telford and Wrekin": 7
+   },
+   "C_340": {
+    "Central East": 11,
+    "Cheshire and Merseyside": 2,
+    "Essex": 9,
+    "Greater Manchester": 3,
+    "Kent and Medway": 7,
+    "Norfolk and Suffolk": 15,
+    "North East and North Cumbria": 3,
+    "North East London": 4,
+    "South East London": 10,
+    "South West London": 6,
+    "Surrey and Sussex": 5,
+    "Thames Valley": 3,
+    "West and North London": 6,
+    "West Yorkshire": 3
+   },
+   "C_410": {
+    "Central East": 11,
+    "Essex": 11,
+    "Hampshire and Isle of Wight": 4,
+    "North East and North Cumbria": 1,
+    "South East London": 6,
+    "Staffordshire and Stoke-on-Trent": 23,
+    "Surrey and Sussex": 4
+   },
+   "C_170": {
+    "Cheshire and Merseyside": 13,
+    "Lancashire and South Cumbria": 13,
+    "North East and North Cumbria": 6,
+    "South West London": 9
+   },
+   "C_430": {
+    "Dorset": 7,
+    "Humber and North Yorkshire": 5,
+    "West Yorkshire": 6
+   },
+   "C_400": {
+    "North East and North Cumbria": 4,
+    "South East London": 8,
+    "Surrey and Sussex": 6,
+    "West and North London": 10
+   }
+  },
+  "c_now": {
+   "C_100": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 1.96,
+    "Birmingham and Solihull": 0.21,
+    "Black Country": 0.23,
+    "Bristol, North Somerset and South Gloucestershire": 0.27,
+    "Central East": 1.15,
+    "Cheshire and Merseyside": 1.96,
+    "Cornwall and the Isles of Scilly": 1.22,
+    "Coventry and Warwickshire": 3.57,
+    "Derby and Derbyshire": 4.19,
+    "Devon": 1.75,
+    "Dorset": 0.63,
+    "Essex": 5.36,
+    "Greater Manchester": 2.81,
+    "Hampshire and Isle of Wight": 3.5,
+    "Herefordshire and Worcestershire": 0.14,
+    "Humber and North Yorkshire": 1.93,
+    "Kent and Medway": 3.67,
+    "Lancashire and South Cumbria": 1.07,
+    "Leicester, Leicestershire and Rutland": 1.81,
+    "Lincolnshire": 0.75,
+    "Norfolk and Suffolk": 1.39,
+    "North East and North Cumbria": 1.37,
+    "North East London": 1.59,
+    "Nottingham and Nottinghamshire": 1.25,
+    "Shropshire, Telford and Wrekin": 0.12,
+    "Somerset": 2.05,
+    "South East London": 3.9,
+    "South West London": 2.17,
+    "Staffordshire and Stoke-on-Trent": 3.73,
+    "Surrey and Sussex": 3.56,
+    "Thames Valley": 0.62,
+    "West and North London": 1.54,
+    "West Yorkshire": 0.24
+   },
+   "C_101": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 1.84,
+    "Birmingham and Solihull": 0.18,
+    "Black Country": 1.95,
+    "Bristol, North Somerset and South Gloucestershire": 0.08,
+    "Central East": 0.59,
+    "Cheshire and Merseyside": 0.99,
+    "Coventry and Warwickshire": 2.69,
+    "Dorset": 0.74,
+    "Essex": 5.31,
+    "Gloucestershire": 0.15,
+    "Greater Manchester": 1.88,
+    "Hampshire and Isle of Wight": 2.81,
+    "Herefordshire and Worcestershire": 0.34,
+    "Humber and North Yorkshire": 1.93,
+    "Kent and Medway": 0.4,
+    "Lancashire and South Cumbria": 1.74,
+    "Leicester, Leicestershire and Rutland": 0.25,
+    "Lincolnshire": 0.31,
+    "Norfolk and Suffolk": 2.06,
+    "North East and North Cumbria": 0.56,
+    "North East London": 0.71,
+    "Nottingham and Nottinghamshire": 0.9,
+    "Shropshire, Telford and Wrekin": 0.2,
+    "Somerset": 5.35,
+    "South East London": 1.95,
+    "South West London": 0.39,
+    "Staffordshire and Stoke-on-Trent": 1.3,
+    "Surrey and Sussex": 2.23,
+    "Thames Valley": 1.31,
+    "West and North London": 0.54,
+    "West Yorkshire": 0.1
+   },
+   "C_110": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 1.51,
+    "Birmingham and Solihull": 0.54,
+    "Black Country": 0.49,
+    "Bristol, North Somerset and South Gloucestershire": 0.83,
+    "Central East": 3.13,
+    "Cheshire and Merseyside": 1.7,
+    "Coventry and Warwickshire": 1.4,
+    "Dorset": 2.87,
+    "Essex": 9.1,
+    "Gloucestershire": 0.51,
+    "Greater Manchester": 2.22,
+    "Hampshire and Isle of Wight": 2.38,
+    "Herefordshire and Worcestershire": 2.47,
+    "Humber and North Yorkshire": 1.63,
+    "Kent and Medway": 1.94,
+    "Lancashire and South Cumbria": 1.12,
+    "Leicester, Leicestershire and Rutland": 5.94,
+    "Lincolnshire": 1.37,
+    "Norfolk and Suffolk": 4.31,
+    "North East and North Cumbria": 0.91,
+    "North East London": 0.8,
+    "Nottingham and Nottinghamshire": 3.75,
+    "Shropshire, Telford and Wrekin": 1.0,
+    "Somerset": 3.0,
+    "South East London": 1.91,
+    "South West London": 0.55,
+    "Staffordshire and Stoke-on-Trent": 2.82,
+    "Surrey and Sussex": 2.21,
+    "Thames Valley": 1.19,
+    "West and North London": 1.36,
+    "West Yorkshire": 2.49
+   },
+   "C_120": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 1.82,
+    "Birmingham and Solihull": 1.24,
+    "Black Country": 1.53,
+    "Bristol, North Somerset and South Gloucestershire": 0.23,
+    "Central East": 1.97,
+    "Cheshire and Merseyside": 1.11,
+    "Coventry and Warwickshire": 3.29,
+    "Derby and Derbyshire": 1.59,
+    "Dorset": 0.59,
+    "Essex": 9.05,
+    "Gloucestershire": 0.27,
+    "Greater Manchester": 1.65,
+    "Hampshire and Isle of Wight": 2.41,
+    "Herefordshire and Worcestershire": 2.07,
+    "Humber and North Yorkshire": 2.52,
+    "Kent and Medway": 2.16,
+    "Lancashire and South Cumbria": 0.55,
+    "Leicester, Leicestershire and Rutland": 3.02,
+    "Lincolnshire": 1.46,
+    "Norfolk and Suffolk": 2.76,
+    "North East and North Cumbria": 0.23,
+    "North East London": 3.07,
+    "Nottingham and Nottinghamshire": 2.47,
+    "Shropshire, Telford and Wrekin": 0.21,
+    "Somerset": 3.39,
+    "South East London": 1.0,
+    "South West London": 1.28,
+    "Staffordshire and Stoke-on-Trent": 3.13,
+    "Surrey and Sussex": 1.98,
+    "Thames Valley": 1.42,
+    "West and North London": 1.62,
+    "West Yorkshire": 1.17
+   },
+   "C_130": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 0.33,
+    "Birmingham and Solihull": 0.35,
+    "Black Country": 0.48,
+    "Bristol, North Somerset and South Gloucestershire": 0.24,
+    "Central East": 0.72,
+    "Cheshire and Merseyside": 0.25,
+    "Coventry and Warwickshire": 2.57,
+    "Dorset": 0.08,
+    "Essex": 1.87,
+    "Gloucestershire": 0.24,
+    "Greater Manchester": 1.01,
+    "Hampshire and Isle of Wight": 1.13,
+    "Herefordshire and Worcestershire": 0.14,
+    "Humber and North Yorkshire": 1.23,
+    "Kent and Medway": 1.41,
+    "Lancashire and South Cumbria": 0.43,
+    "Leicester, Leicestershire and Rutland": 0.23,
+    "Lincolnshire": 0.23,
+    "Norfolk and Suffolk": 0.66,
+    "North East and North Cumbria": 0.38,
+    "North East London": 0.07,
+    "Nottingham and Nottinghamshire": 1.12,
+    "Shropshire, Telford and Wrekin": 0.19,
+    "Somerset": 0.64,
+    "South East London": 2.65,
+    "South West London": 0.17,
+    "Staffordshire and Stoke-on-Trent": 2.02,
+    "Surrey and Sussex": 1.25,
+    "Thames Valley": 0.98,
+    "West and North London": 0.11,
+    "West Yorkshire": 0.11
+   },
+   "C_140": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 1.19,
+    "Birmingham and Solihull": 0.31,
+    "Black Country": 2.17,
+    "Bristol, North Somerset and South Gloucestershire": 0.04,
+    "Central East": 2.86,
+    "Cheshire and Merseyside": 1.56,
+    "Cornwall and the Isles of Scilly": 0.12,
+    "Coventry and Warwickshire": 1.7,
+    "Dorset": 0.62,
+    "Essex": 10.54,
+    "Gloucestershire": 0.21,
+    "Greater Manchester": 2.15,
+    "Hampshire and Isle of Wight": 4.06,
+    "Herefordshire and Worcestershire": 3.29,
+    "Humber and North Yorkshire": 2.82,
+    "Kent and Medway": 3.08,
+    "Lancashire and South Cumbria": 0.98,
+    "Leicester, Leicestershire and Rutland": 4.4,
+    "Lincolnshire": 4.0,
+    "Norfolk and Suffolk": 1.37,
+    "North East and North Cumbria": 0.04,
+    "North East London": 1.06,
+    "Shropshire, Telford and Wrekin": 0.59,
+    "Somerset": 7.18,
+    "South East London": 1.02,
+    "South West London": 2.89,
+    "Staffordshire and Stoke-on-Trent": 4.29,
+    "Surrey and Sussex": 4.94,
+    "Thames Valley": 3.2,
+    "West and North London": 0.48,
+    "West Yorkshire": 0.31
+   },
+   "C_160": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 0.92,
+    "Black Country": 0.28,
+    "Bristol, North Somerset and South Gloucestershire": 0.47,
+    "Central East": 1.18,
+    "Cheshire and Merseyside": 3.14,
+    "Coventry and Warwickshire": 3.06,
+    "Essex": 11.81,
+    "Greater Manchester": 4.56,
+    "Hampshire and Isle of Wight": 1.76,
+    "Humber and North Yorkshire": 12.18,
+    "Kent and Medway": 3.02,
+    "Lancashire and South Cumbria": 0.92,
+    "Leicester, Leicestershire and Rutland": 2.68,
+    "Norfolk and Suffolk": 2.64,
+    "North East and North Cumbria": 0.99,
+    "North East London": 4.47,
+    "South East London": 3.79,
+    "South West London": 1.51,
+    "Staffordshire and Stoke-on-Trent": 0.78,
+    "Surrey and Sussex": 2.21,
+    "Thames Valley": 0.43,
+    "West and North London": 2.23,
+    "West Yorkshire": 1.81
+   },
+   "C_301": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 0.98,
+    "Birmingham and Solihull": 0.1,
+    "Black Country": 0.09,
+    "Bristol, North Somerset and South Gloucestershire": 0.06,
+    "Central East": 0.35,
+    "Cheshire and Merseyside": 0.99,
+    "Coventry and Warwickshire": 0.19,
+    "Dorset": 0.05,
+    "Essex": 2.75,
+    "Gloucestershire": 0.07,
+    "Greater Manchester": 1.5,
+    "Hampshire and Isle of Wight": 2.18,
+    "Herefordshire and Worcestershire": 0.67,
+    "Humber and North Yorkshire": 5.43,
+    "Kent and Medway": 0.4,
+    "Lancashire and South Cumbria": 1.26,
+    "Leicester, Leicestershire and Rutland": 2.87,
+    "Lincolnshire": 2.92,
+    "Norfolk and Suffolk": 0.72,
+    "North East and North Cumbria": 0.33,
+    "North East London": 0.6,
+    "Nottingham and Nottinghamshire": 1.35,
+    "Shropshire, Telford and Wrekin": 0.19,
+    "Somerset": 0.43,
+    "South East London": 0.4,
+    "South West London": 0.46,
+    "Staffordshire and Stoke-on-Trent": 0.88,
+    "Surrey and Sussex": 1.14,
+    "Thames Valley": 0.52,
+    "West and North London": 0.32,
+    "West Yorkshire": 0.08
+   },
+   "C_320": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 0.26,
+    "Birmingham and Solihull": 0.27,
+    "Black Country": 0.49,
+    "Bristol, North Somerset and South Gloucestershire": 0.02,
+    "Central East": 0.42,
+    "Cheshire and Merseyside": 0.13,
+    "Coventry and Warwickshire": 0.0,
+    "Dorset": 0.46,
+    "Essex": 0.49,
+    "Gloucestershire": 0.02,
+    "Greater Manchester": 0.42,
+    "Hampshire and Isle of Wight": 1.01,
+    "Herefordshire and Worcestershire": 0.45,
+    "Humber and North Yorkshire": 1.42,
+    "Kent and Medway": 4.88,
+    "Lancashire and South Cumbria": 2.28,
+    "Leicester, Leicestershire and Rutland": 0.18,
+    "Lincolnshire": 0.57,
+    "Norfolk and Suffolk": 1.29,
+    "North East and North Cumbria": 1.04,
+    "North East London": 0.09,
+    "Shropshire, Telford and Wrekin": 0.08,
+    "Somerset": 0.2,
+    "South East London": 0.93,
+    "South West London": 1.25,
+    "Staffordshire and Stoke-on-Trent": 1.27,
+    "Surrey and Sussex": 0.39,
+    "Thames Valley": 0.16,
+    "West and North London": 0.16,
+    "West Yorkshire": 0.12
+   },
+   "C_330": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 0.5,
+    "Birmingham and Solihull": 0.01,
+    "Black Country": 0.1,
+    "Bristol, North Somerset and South Gloucestershire": 0.09,
+    "Central East": 0.61,
+    "Cheshire and Merseyside": 2.23,
+    "Coventry and Warwickshire": 0.07,
+    "Dorset": 1.34,
+    "Essex": 6.51,
+    "Gloucestershire": 0.0,
+    "Greater Manchester": 0.25,
+    "Hampshire and Isle of Wight": 1.4,
+    "Herefordshire and Worcestershire": 0.3,
+    "Humber and North Yorkshire": 2.57,
+    "Kent and Medway": 0.61,
+    "Lancashire and South Cumbria": 0.46,
+    "Leicester, Leicestershire and Rutland": 0.2,
+    "Lincolnshire": 0.68,
+    "Norfolk and Suffolk": 0.17,
+    "North East and North Cumbria": 2.73,
+    "North East London": 0.14,
+    "Nottingham and Nottinghamshire": 2.2,
+    "Shropshire, Telford and Wrekin": 0.2,
+    "Somerset": 1.64,
+    "South East London": 0.07,
+    "South West London": 1.39,
+    "Staffordshire and Stoke-on-Trent": 0.13,
+    "Surrey and Sussex": 4.18,
+    "Thames Valley": 0.15,
+    "West and North London": 0.14,
+    "West Yorkshire": 0.01
+   },
+   "C_340": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 0.86,
+    "Birmingham and Solihull": 0.08,
+    "Black Country": 0.0,
+    "Bristol, North Somerset and South Gloucestershire": 0.0,
+    "Central East": 0.04,
+    "Cheshire and Merseyside": 0.19,
+    "Coventry and Warwickshire": 2.02,
+    "Dorset": 0.19,
+    "Essex": 0.34,
+    "Gloucestershire": 0.09,
+    "Greater Manchester": 0.07,
+    "Hampshire and Isle of Wight": 0.52,
+    "Herefordshire and Worcestershire": 0.54,
+    "Humber and North Yorkshire": 1.31,
+    "Kent and Medway": 1.12,
+    "Lancashire and South Cumbria": 0.21,
+    "Leicester, Leicestershire and Rutland": 0.0,
+    "Lincolnshire": 1.7,
+    "Norfolk and Suffolk": 0.07,
+    "North East and North Cumbria": 0.04,
+    "North East London": 0.1,
+    "Nottingham and Nottinghamshire": 0.09,
+    "Shropshire, Telford and Wrekin": 0.0,
+    "Somerset": 0.0,
+    "South East London": 0.07,
+    "South West London": 0.34,
+    "Staffordshire and Stoke-on-Trent": 0.02,
+    "Surrey and Sussex": 0.28,
+    "Thames Valley": 0.04,
+    "West and North London": 0.09,
+    "West Yorkshire": 0.02
+   },
+   "C_400": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 1.42,
+    "Birmingham and Solihull": 0.03,
+    "Black Country": 0.05,
+    "Bristol, North Somerset and South Gloucestershire": 0.03,
+    "Central East": 0.08,
+    "Cheshire and Merseyside": 0.41,
+    "Coventry and Warwickshire": 0.77,
+    "Dorset": 0.09,
+    "Essex": 1.43,
+    "Gloucestershire": 0.0,
+    "Hampshire and Isle of Wight": 3.28,
+    "Herefordshire and Worcestershire": 0.0,
+    "Humber and North Yorkshire": 2.12,
+    "Kent and Medway": 5.21,
+    "Lancashire and South Cumbria": 0.04,
+    "Leicester, Leicestershire and Rutland": 0.37,
+    "Norfolk and Suffolk": 0.61,
+    "North East and North Cumbria": 1.25,
+    "North East London": 0.26,
+    "Shropshire, Telford and Wrekin": 0.17,
+    "Somerset": 0.24,
+    "South East London": 0.16,
+    "South West London": 0.36,
+    "Staffordshire and Stoke-on-Trent": 0.81,
+    "Surrey and Sussex": 1.1,
+    "Thames Valley": 2.77,
+    "West and North London": 0.24,
+    "West Yorkshire": 0.02
+   },
+   "C_410": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 0.05,
+    "Birmingham and Solihull": 0.0,
+    "Black Country": 0.0,
+    "Bristol, North Somerset and South Gloucestershire": 0.0,
+    "Central East": 0.88,
+    "Cheshire and Merseyside": 1.37,
+    "Coventry and Warwickshire": 0.07,
+    "Dorset": 0.0,
+    "Essex": 5.11,
+    "Gloucestershire": 0.0,
+    "Greater Manchester": 0.04,
+    "Hampshire and Isle of Wight": 0.46,
+    "Herefordshire and Worcestershire": 0.0,
+    "Humber and North Yorkshire": 0.0,
+    "Kent and Medway": 5.74,
+    "Lancashire and South Cumbria": 0.46,
+    "Leicester, Leicestershire and Rutland": 0.82,
+    "Lincolnshire": 0.46,
+    "Norfolk and Suffolk": 0.07,
+    "North East and North Cumbria": 1.25,
+    "North East London": 0.14,
+    "Nottingham and Nottinghamshire": 0.18,
+    "Somerset": 1.49,
+    "South East London": 0.26,
+    "South West London": 0.74,
+    "Staffordshire and Stoke-on-Trent": 0.0,
+    "Surrey and Sussex": 0.4,
+    "Thames Valley": 0.32,
+    "West and North London": 0.11,
+    "West Yorkshire": 0.0
+   },
+   "C_502": {
+    "Bath and North East Somerset, Swindon and Wiltshire": 0.93,
+    "Birmingham and Solihull": 0.21,
+    "Black Country": 0.95,
+    "Bristol, North Somerset and South Gloucestershire": 0.42,
+    "Central East": 1.65,
+    "Cheshire and Merseyside": 1.85,
+    "Coventry and Warwickshire": 2.77,
+    "Dorset": 2.96,
+    "Essex": 4.6,
+    "Gloucestershire": 0.12,
+    "Greater Manchester": 2.96,
+    "Hampshire and Isle of Wight": 3.32,
+    "Herefordshire and Worcestershire": 0.29,
+    "Humber and North Yorkshire": 3.86,
+    "Kent and Medway": 0.96,
+    "Lancashire and South Cumbria": 3.5,
+    "Leicester, Leicestershire and Rutland": 1.78,
+    "Lincolnshire": 3.4,
+    "Norfolk and Suffolk": 3.9,
+    "North East and North Cumbria": 1.53,
+    "North East London": 2.47,
+    "Nottingham and Nottinghamshire": 5.86,
+    "Shropshire, Telford and Wrekin": 0.35,
+    "Somerset": 2.07,
+    "South East London": 1.55,
+    "South West London": 1.67,
+    "Staffordshire and Stoke-on-Trent": 3.73,
+    "Surrey and Sussex": 2.58,
+    "Thames Valley": 2.29,
+    "West and North London": 1.33,
+    "West Yorkshire": 0.66
+   },
+   "C_150": {
+    "Central East": 1.01,
+    "Coventry and Warwickshire": 3.23,
+    "Essex": 1.19,
+    "Kent and Medway": 0.93,
+    "North East and North Cumbria": 1.37,
+    "North East London": 1.75,
+    "Northamptonshire": 1.75,
+    "South East London": 0.63,
+    "South West London": 0.34,
+    "West and North London": 0.95
+   },
+   "C_300": {
+    "Central East": 2.32,
+    "Essex": 2.52,
+    "Norfolk and Suffolk": 2.05,
+    "North East and North Cumbria": 0.08,
+    "North East London": 0.0,
+    "Shropshire, Telford and Wrekin": 0.22,
+    "South East London": 0.15,
+    "South West London": 0.16,
+    "West and North London": 0.04
+   },
+   "C_430": {
+    "Cheshire and Merseyside": 0.0,
+    "Dorset": 0.0,
+    "Greater Manchester": 0.12,
+    "North East and North Cumbria": 0.0,
+    "North East London": 0.0,
+    "Nottingham and Nottinghamshire": 5.22,
+    "South East London": 0.15
+   }
+  }
+ },
+ "lead": {
+  "dept": "C_140",
+  "plain": "Mouth and jaw",
+  "nhs": "Oral Surgery",
+  "measure": "b_admitted_median_weeks",
+  "best": "West Yorkshire",
+  "best_weeks": 11,
+  "worst": "Leicester, Leicestershire and Rutland",
+  "worst_weeks": 57,
+  "next_worst_weeks": 42,
+  "neighbour_pair_b": [
+   "Lincolnshire",
+   14,
+   "Leicester, Leicestershire and Rutland",
+   57
+  ],
+  "neighbour_pair_a": [
+   "North East London",
+   70.3,
+   "Essex",
+   39.9
+  ]
+ },
+ "sanity": {
+  "reconcile": "2,864 checks, all exact (28 October 2026)",
+  "areas_36_waits": 7027992,
+  "no_area_waits": 161221,
+  "all_rows": 7189213,
+  "nonc": 31049,
+  "commissioner_basis": 7158164,
+  "area_department_rows_matched": 827,
+  "spot_checks": {
+   "essex_mouth_and_jaw_aug26": {
+    "waits": 10146,
+    "pct_under_18": 39.9,
+    "pipeline": 39.9
+   },
+   "west_yorkshire_mouth_and_jaw_jun_aug26": {
+    "treated": 2242,
+    "median_week_band": 11,
+    "pipeline": 11
+   }
+  }
+ },
+ "leicestershire_mouth_and_jaw": {
+  "2025-08": {
+   "waits": 7898,
+   "pct_under_18": 28.9,
+   "over_52": 688,
+   "pct_over_52": 8.7,
+   "pct_waits_missing": 0.0
+  },
+  "2026-08": {
+   "waits": 7907,
+   "pct_under_18": 45.3,
+   "over_52": 348,
+   "pct_over_52": 4.4,
+   "pct_waits_missing": 0.3
+  }
+ }
+}

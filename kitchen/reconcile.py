@@ -83,6 +83,15 @@ def newest_link(pages, pattern):
 # RTT: people waiting and year-long waits, against the RTT Overview Timeseries (reported only)
 # ---------------------------------------------------------------------------
 
+def timeseries_month(cell):
+    """A month cell of the RTT Overview Timeseries: an Excel date, or text where NHS England has
+    footnoted the month ("* Feb-24": community service pathways left RTT from February 2024)."""
+    if isinstance(cell, (int, float)):
+        return (pd.Timestamp("1899-12-30") + pd.Timedelta(days=int(cell))).strftime("%Y-%m")
+    match = re.search(r"([A-Z][a-z]{2})-(\d{2})", str(cell or ""))
+    return pd.to_datetime(match.group(0), format="%b-%y").strftime("%Y-%m") if match else None
+
+
 def rtt():
     year = pd.Timestamp.today().year if pd.Timestamp.today().month >= 4 else pd.Timestamp.today().year - 1
     pages = [RTT_PAGE.format(start=y, end=(y + 1) % 100) for y in (year, year - 1)]
@@ -94,9 +103,9 @@ def rtt():
     within, over18, over52 = col("No. within 18 weeks"), col("No. > 18 weeks"), col("No. > 52 weeks")
     published = {}
     for r in rows[12:]:
-        if len(r) > over52 and isinstance(r[2], (int, float)) and isinstance(r[within], (int, float)):
-            month = (pd.Timestamp("1899-12-30") + pd.Timedelta(days=int(r[2]))).strftime("%Y-%m")
-            published[month] = (r[within] + r[over18], r[over52])
+        month = timeseries_month(r[2]) if len(r) > over52 else None
+        if month and isinstance(r[within], (int, float)):
+            published[month] = (r[within] + r[over18], r[over52], r[within])
     ours = pd.read_csv(PROCESSED_DIR / "rtt" / "england_basis.csv").set_index("month")
     reason = "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)"
     out = []
@@ -107,6 +116,7 @@ def rtt():
             continue
         out.append(row("rtt", "people waiting", month, int(r.waiting_all), published[month][0], int(r.waiting_nonc), reason, path.name))
         out.append(row("rtt", "waiting over 52 weeks", month, int(r.over_52_all), published[month][1], int(r.over_52_nonc), reason, path.name))
+        out.append(row("rtt", "waiting within 18 weeks", month, int(r.within_18_all), published[month][2], int(r.within_18_nonc), reason, path.name))
     return out
 
 
@@ -195,13 +205,19 @@ def ambulance():
     raw = pd.read_csv(path, dtype=str)
     raw["month"] = raw["Year"] + "-" + raw["Month"].str.zfill(2)
     ours = pd.read_csv(PROCESSED_DIR / "ambulance" / "response_month.csv")
-    trusts = ours[ours["level"] == "Trust"].groupby("month")[["cat1_incidents", "cat2_incidents"]].sum()
+    trusts = ours[ours["level"] == "Trust"].groupby("month")[
+        ["cat1_incidents", "cat2_incidents", "cat2_total_seconds"]].sum()
     out = []
     for month in trusts.index:
         england = raw[(raw["month"] == month) & (raw["Org Code"] == "Eng")]
-        for measure, code, col in (("category 1 incidents", "A8", "cat1_incidents"), ("category 2 incidents", "A10", "cat2_incidents")):
+        for measure, code, col in (("category 1 incidents", "A8", "cat1_incidents"), ("category 2 incidents", "A10", "cat2_incidents"),
+                                   ("category 2 total response seconds", "A30", "cat2_total_seconds")):
             out.append(row("ambulance", measure, month, trusts.loc[month, col], pd.to_numeric(england[code]).sum(),
                            against=f"{path.name} (Eng row)"))
+        # England's category 2 mean, from the 11 trusts: total seconds over incidents, to the second.
+        mean = round(trusts.loc[month, "cat2_total_seconds"] / trusts.loc[month, "cat2_incidents"])
+        out.append(row("ambulance", "category 2 mean (seconds)", month, mean, pd.to_numeric(england["A31"]).sum(),
+                       against=f"{path.name} (Eng row)"))
     return out
 
 

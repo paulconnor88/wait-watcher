@@ -1,0 +1,882 @@
+{
+ "england_total": 7158164,
+ "england_total_published": 7158164,
+ "england_total_matches": true,
+ "month": "2026-08",
+ "nhs_trusts": 129,
+ "trust_types": "acute and specialist (lab/data/meta.json), independent excluded",
+ "trusts": {
+  "R0A": {
+   "area": "NHS GREATER MANCHESTER INTEGRATED CARE BOARD",
+   "share_of_its_waits": 90.2,
+   "fallback": false
+  },
+  "R0B": {
+   "area": "NHS NORTH EAST AND NORTH CUMBRIA INTEGRATED CARE BOARD",
+   "share_of_its_waits": 99.8,
+   "fallback": false
+  },
+  "R0D": {
+   "area": "NHS DORSET INTEGRATED CARE BOARD",
+   "share_of_its_waits": 92.5,
+   "fallback": false
+  },
+  "R1F": {
+   "area": "NHS HAMPSHIRE AND ISLE OF WIGHT INTEGRATED CARE BOARD",
+   "share_of_its_waits": 100.0,
+   "fallback": false
+  },
+  "R1H": {
+   "area": "NHS NORTH EAST LONDON INTEGRATED CARE BOARD",
+   "share_of_its_waits": 88.5,
+   "fallback": false
+  },
+  "R1K": {
+   "area": "NHS WEST AND NORTH LONDON INTEGRATED CARE BOARD",
+   "share_of_its_waits": 92.2,
+   "fallback": false
+  },
+  "RA2": {
+   "area": "NHS SURREY AND SUSSEX INTEGRATED CARE BOARD",
+   "share_of_its_waits": 82.8,
+   "fallback": false
+  },
+  "RA7": {
+   "area": "NHS BRISTOL, NORTH SOMERSET AND SOUTH GLOUCESTERSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 88.2,
+   "fallback": false
+  },
+  "RAE": {
+   "area": "NHS WEST YORKSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 99.1,
+   "fallback": false
+  },
+  "RAJ": {
+   "area": "NHS ESSEX INTEGRATED CARE BOARD",
+   "share_of_its_waits": 98.2,
+   "fallback": false
+  },
+  "RAL": {
+   "area": "NHS WEST AND NORTH LONDON INTEGRATED CARE BOARD",
+   "share_of_its_waits": 84.6,
+   "fallback": false
+  },
+  "RAN": {
+   "area": "NHS WEST AND NORTH LONDON INTEGRATED CARE BOARD",
+   "share_of_its_waits": 35.3,
+   "fallback": false
+  },
+  "RAS": {
+   "area": "NHS WEST AND NORTH LONDON INTEGRATED CARE BOARD",
+   "share_of_its_waits": 96.7,
+   "fallback": false
+  },
+  "RAX": {
+   "area": "NHS SOUTH WEST LONDON INTEGRATED CARE BOARD",
+   "share_of_its_waits": 84.3,
+   "fallback": false
+  },
+  "RBD": {
+   "area": "NHS DORSET INTEGRATED CARE BOARD",
+   "share_of_its_waits": 96.6,
+   "fallback": false
+  },
+  "RBK": {
+   "area": "NHS BLACK COUNTRY INTEGRATED CARE BOARD",
+   "share_of_its_waits": 92.1,
+   "fallback": false
+  },
+  "RBL": {
+   "area": "NHS CHESHIRE AND MERSEYSIDE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 99.9,
+   "fallback": false
+  },
+  "RBN": {
+   "area": "NHS CHESHIRE AND MERSEYSIDE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 83.6,
+   "fallback": false
+  },
+  "RBQ": {
+   "area": "NHS CHESHIRE AND MERSEYSIDE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 88.4,
+   "fallback": false
+  },
+  "RBS": {
+   "area": "NHS CHESHIRE AND MERSEYSIDE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 96.7,
+   "fallback": false
+  },
+  "RBT": {
+   "area": "NHS CHESHIRE AND MERSEYSIDE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 98.5,
+   "fallback": false
+  },
+  "RBV": {
+   "area": "NHS GREATER MANCHESTER INTEGRATED CARE BOARD",
+   "share_of_its_waits": 60.0,
+   "fallback": false
+  },
+  "RC9": {
+   "area": "NHS CENTRAL EAST INTEGRATED CARE BOARD",
+   "share_of_its_waits": 98.0,
+   "fallback": false
+  },
+  "RCB": {
+   "area": "NHS HUMBER AND NORTH YORKSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 98.9,
+   "fallback": false
+  },
+  "RCD": {
+   "area": "NHS HUMBER AND NORTH YORKSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 82.5,
+   "fallback": false
+  },
+  "RCF": {
+   "area": "NHS WEST YORKSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 87.7,
+   "fallback": false
+  },
+  "RCU": {
+   "area": "NHS SOUTH YORKSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 75.7,
+   "fallback": false
+  },
+  "RCX": {
+   "area": "NHS NORFOLK AND SUFFOLK INTEGRATED CARE BOARD",
+   "share_of_its_waits": 77.5,
+   "fallback": false
+  },
+  "RD1": {
+   "area": "NHS BATH AND NORTH EAST SOMERSET, SWINDON AND WILTSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 79.5,
+   "fallback": false
+  },
+  "RD8": {
+   "area": "NHS CENTRAL EAST INTEGRATED CARE BOARD",
+   "share_of_its_waits": 88.8,
+   "fallback": false
+  },
+  "RDE": {
+   "area": "NHS ESSEX INTEGRATED CARE BOARD",
+   "share_of_its_waits": 52.8,
+   "fallback": false
+  },
+  "RDU": {
+   "area": "NHS THAMES VALLEY INTEGRATED CARE BOARD",
+   "share_of_its_waits": 55.8,
+   "fallback": false
+  },
+  "REF": {
+   "area": "NHS CORNWALL AND THE ISLES OF SCILLY INTEGRATED CARE BOARD",
+   "share_of_its_waits": 99.5,
+   "fallback": false
+  },
+  "REM": {
+   "area": "NHS CHESHIRE AND MERSEYSIDE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 96.1,
+   "fallback": false
+  },
+  "REN": {
+   "area": "NHS CHESHIRE AND MERSEYSIDE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 90.3,
+   "fallback": false
+  },
+  "REP": {
+   "area": "NHS CHESHIRE AND MERSEYSIDE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 94.9,
+   "fallback": false
+  },
+  "RET": {
+   "area": "NHS CHESHIRE AND MERSEYSIDE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 89.4,
+   "fallback": false
+  },
+  "RF4": {
+   "area": "NHS NORTH EAST LONDON INTEGRATED CARE BOARD",
+   "share_of_its_waits": 93.0,
+   "fallback": false
+  },
+  "RFF": {
+   "area": "NHS SOUTH YORKSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 93.4,
+   "fallback": false
+  },
+  "RFR": {
+   "area": "NHS SOUTH YORKSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 98.5,
+   "fallback": false
+  },
+  "RFS": {
+   "area": "NHS DERBY AND DERBYSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 97.0,
+   "fallback": false
+  },
+  "RGM": {
+   "area": "NHS CENTRAL EAST INTEGRATED CARE BOARD",
+   "share_of_its_waits": 57.1,
+   "fallback": false
+  },
+  "RGN": {
+   "area": "NHS CENTRAL EAST INTEGRATED CARE BOARD",
+   "share_of_its_waits": 75.6,
+   "fallback": false
+  },
+  "RGP": {
+   "area": "NHS NORFOLK AND SUFFOLK INTEGRATED CARE BOARD",
+   "share_of_its_waits": 99.7,
+   "fallback": false
+  },
+  "RGR": {
+   "area": "NHS NORFOLK AND SUFFOLK INTEGRATED CARE BOARD",
+   "share_of_its_waits": 98.6,
+   "fallback": false
+  },
+  "RGT": {
+   "area": "NHS CENTRAL EAST INTEGRATED CARE BOARD",
+   "share_of_its_waits": 73.8,
+   "fallback": false
+  },
+  "RH5": {
+   "area": "NHS SOMERSET INTEGRATED CARE BOARD",
+   "share_of_its_waits": 92.7,
+   "fallback": false
+  },
+  "RH8": {
+   "area": "NHS DEVON INTEGRATED CARE BOARD",
+   "share_of_its_waits": 91.5,
+   "fallback": false
+  },
+  "RHM": {
+   "area": "NHS HAMPSHIRE AND ISLE OF WIGHT INTEGRATED CARE BOARD",
+   "share_of_its_waits": 93.1,
+   "fallback": false
+  },
+  "RHU": {
+   "area": "NHS HAMPSHIRE AND ISLE OF WIGHT INTEGRATED CARE BOARD",
+   "share_of_its_waits": 94.3,
+   "fallback": false
+  },
+  "RHW": {
+   "area": "NHS THAMES VALLEY INTEGRATED CARE BOARD",
+   "share_of_its_waits": 98.7,
+   "fallback": false
+  },
+  "RJ1": {
+   "area": "NHS SOUTH EAST LONDON INTEGRATED CARE BOARD",
+   "share_of_its_waits": 57.5,
+   "fallback": false
+  },
+  "RJ2": {
+   "area": "NHS SOUTH EAST LONDON INTEGRATED CARE BOARD",
+   "share_of_its_waits": 96.0,
+   "fallback": false
+  },
+  "RJ6": {
+   "area": "NHS SOUTH WEST LONDON INTEGRATED CARE BOARD",
+   "share_of_its_waits": 92.7,
+   "fallback": false
+  },
+  "RJ7": {
+   "area": "NHS SOUTH WEST LONDON INTEGRATED CARE BOARD",
+   "share_of_its_waits": 99.4,
+   "fallback": false
+  },
+  "RJC": {
+   "area": "NHS COVENTRY AND WARWICKSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 94.1,
+   "fallback": false
+  },
+  "RJE": {
+   "area": "NHS STAFFORDSHIRE AND STOKE-ON-TRENT INTEGRATED CARE BOARD",
+   "share_of_its_waits": 89.9,
+   "fallback": false
+  },
+  "RJL": {
+   "area": "NHS HUMBER AND NORTH YORKSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 85.7,
+   "fallback": false
+  },
+  "RJN": {
+   "area": "NHS CHESHIRE AND MERSEYSIDE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 90.3,
+   "fallback": false
+  },
+  "RJR": {
+   "area": "NHS CHESHIRE AND MERSEYSIDE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 99.1,
+   "fallback": false
+  },
+  "RJZ": {
+   "area": "NHS SOUTH EAST LONDON INTEGRATED CARE BOARD",
+   "share_of_its_waits": 82.5,
+   "fallback": false
+  },
+  "RK5": {
+   "area": "NHS NOTTINGHAM AND NOTTINGHAMSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 85.1,
+   "fallback": false
+  },
+  "RKB": {
+   "area": "NHS COVENTRY AND WARWICKSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 91.7,
+   "fallback": false
+  },
+  "RKE": {
+   "area": "NHS WEST AND NORTH LONDON INTEGRATED CARE BOARD",
+   "share_of_its_waits": 93.7,
+   "fallback": false
+  },
+  "RL1": {
+   "area": "NHS SHROPSHIRE, TELFORD AND WREKIN INTEGRATED CARE BOARD",
+   "share_of_its_waits": 73.7,
+   "fallback": false
+  },
+  "RL4": {
+   "area": "NHS BLACK COUNTRY INTEGRATED CARE BOARD",
+   "share_of_its_waits": 68.4,
+   "fallback": false
+  },
+  "RLQ": {
+   "area": "NHS HEREFORDSHIRE AND WORCESTERSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 94.3,
+   "fallback": false
+  },
+  "RLT": {
+   "area": "NHS COVENTRY AND WARWICKSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 86.1,
+   "fallback": false
+  },
+  "RM1": {
+   "area": "NHS NORFOLK AND SUFFOLK INTEGRATED CARE BOARD",
+   "share_of_its_waits": 99.0,
+   "fallback": false
+  },
+  "RM3": {
+   "area": "NHS GREATER MANCHESTER INTEGRATED CARE BOARD",
+   "share_of_its_waits": 95.8,
+   "fallback": false
+  },
+  "RMC": {
+   "area": "NHS GREATER MANCHESTER INTEGRATED CARE BOARD",
+   "share_of_its_waits": 98.9,
+   "fallback": false
+  },
+  "RMP": {
+   "area": "NHS GREATER MANCHESTER INTEGRATED CARE BOARD",
+   "share_of_its_waits": 87.7,
+   "fallback": false
+  },
+  "RN3": {
+   "area": "NHS BATH AND NORTH EAST SOMERSET, SWINDON AND WILTSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 91.8,
+   "fallback": false
+  },
+  "RN5": {
+   "area": "NHS HAMPSHIRE AND ISLE OF WIGHT INTEGRATED CARE BOARD",
+   "share_of_its_waits": 93.5,
+   "fallback": false
+  },
+  "RN7": {
+   "area": "NHS KENT AND MEDWAY INTEGRATED CARE BOARD",
+   "share_of_its_waits": 62.7,
+   "fallback": false
+  },
+  "RNA": {
+   "area": "NHS BLACK COUNTRY INTEGRATED CARE BOARD",
+   "share_of_its_waits": 92.9,
+   "fallback": false
+  },
+  "RNN": {
+   "area": "NHS NORTH EAST AND NORTH CUMBRIA INTEGRATED CARE BOARD",
+   "share_of_its_waits": 99.7,
+   "fallback": false
+  },
+  "RNQ": {
+   "area": "NHS NORTHAMPTONSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 94.0,
+   "fallback": false
+  },
+  "RNZ": {
+   "area": "NHS BATH AND NORTH EAST SOMERSET, SWINDON AND WILTSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 74.1,
+   "fallback": false
+  },
+  "RP4": {
+   "area": "NHS WEST AND NORTH LONDON INTEGRATED CARE BOARD",
+   "share_of_its_waits": 25.5,
+   "fallback": false
+  },
+  "RP5": {
+   "area": "NHS SOUTH YORKSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 72.2,
+   "fallback": false
+  },
+  "RP6": {
+   "area": "NHS WEST AND NORTH LONDON INTEGRATED CARE BOARD",
+   "share_of_its_waits": 33.2,
+   "fallback": false
+  },
+  "RPA": {
+   "area": "NHS KENT AND MEDWAY INTEGRATED CARE BOARD",
+   "share_of_its_waits": 98.3,
+   "fallback": false
+  },
+  "RPC": {
+   "area": "NHS SURREY AND SUSSEX INTEGRATED CARE BOARD",
+   "share_of_its_waits": 50.3,
+   "fallback": false
+  },
+  "RPY": {
+   "area": "NHS SOUTH WEST LONDON INTEGRATED CARE BOARD",
+   "share_of_its_waits": 39.6,
+   "fallback": false
+  },
+  "RQ3": {
+   "area": "NHS BIRMINGHAM AND SOLIHULL INTEGRATED CARE BOARD",
+   "share_of_its_waits": 50.5,
+   "fallback": false
+  },
+  "RQM": {
+   "area": "NHS WEST AND NORTH LONDON INTEGRATED CARE BOARD",
+   "share_of_its_waits": 78.9,
+   "fallback": false
+  },
+  "RQW": {
+   "area": "NHS ESSEX INTEGRATED CARE BOARD",
+   "share_of_its_waits": 67.6,
+   "fallback": false
+  },
+  "RQX": {
+   "area": "NHS NORTH EAST LONDON INTEGRATED CARE BOARD",
+   "share_of_its_waits": 92.2,
+   "fallback": false
+  },
+  "RR7": {
+   "area": "NHS NORTH EAST AND NORTH CUMBRIA INTEGRATED CARE BOARD",
+   "share_of_its_waits": 99.9,
+   "fallback": false
+  },
+  "RR8": {
+   "area": "NHS WEST YORKSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 93.0,
+   "fallback": false
+  },
+  "RRF": {
+   "area": "NHS GREATER MANCHESTER INTEGRATED CARE BOARD",
+   "share_of_its_waits": 85.0,
+   "fallback": false
+  },
+  "RRJ": {
+   "area": "NHS BIRMINGHAM AND SOLIHULL INTEGRATED CARE BOARD",
+   "share_of_its_waits": 55.1,
+   "fallback": false
+  },
+  "RRK": {
+   "area": "NHS BIRMINGHAM AND SOLIHULL INTEGRATED CARE BOARD",
+   "share_of_its_waits": 84.0,
+   "fallback": false
+  },
+  "RRV": {
+   "area": "NHS WEST AND NORTH LONDON INTEGRATED CARE BOARD",
+   "share_of_its_waits": 68.1,
+   "fallback": false
+  },
+  "RTD": {
+   "area": "NHS NORTH EAST AND NORTH CUMBRIA INTEGRATED CARE BOARD",
+   "share_of_its_waits": 99.0,
+   "fallback": false
+  },
+  "RTE": {
+   "area": "NHS GLOUCESTERSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 95.3,
+   "fallback": false
+  },
+  "RTF": {
+   "area": "NHS NORTH EAST AND NORTH CUMBRIA INTEGRATED CARE BOARD",
+   "share_of_its_waits": 99.7,
+   "fallback": false
+  },
+  "RTG": {
+   "area": "NHS DERBY AND DERBYSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 59.8,
+   "fallback": false
+  },
+  "RTH": {
+   "area": "NHS THAMES VALLEY INTEGRATED CARE BOARD",
+   "share_of_its_waits": 86.5,
+   "fallback": false
+  },
+  "RTK": {
+   "area": "NHS SURREY AND SUSSEX INTEGRATED CARE BOARD",
+   "share_of_its_waits": 88.9,
+   "fallback": false
+  },
+  "RTP": {
+   "area": "NHS SURREY AND SUSSEX INTEGRATED CARE BOARD",
+   "share_of_its_waits": 98.2,
+   "fallback": false
+  },
+  "RTR": {
+   "area": "NHS NORTH EAST AND NORTH CUMBRIA INTEGRATED CARE BOARD",
+   "share_of_its_waits": 77.3,
+   "fallback": false
+  },
+  "RTX": {
+   "area": "NHS LANCASHIRE AND SOUTH CUMBRIA INTEGRATED CARE BOARD",
+   "share_of_its_waits": 97.2,
+   "fallback": false
+  },
+  "RVR": {
+   "area": "NHS SOUTH WEST LONDON INTEGRATED CARE BOARD",
+   "share_of_its_waits": 58.8,
+   "fallback": false
+  },
+  "RVV": {
+   "area": "NHS KENT AND MEDWAY INTEGRATED CARE BOARD",
+   "share_of_its_waits": 99.5,
+   "fallback": false
+  },
+  "RVW": {
+   "area": "NHS NORTH EAST AND NORTH CUMBRIA INTEGRATED CARE BOARD",
+   "share_of_its_waits": 99.5,
+   "fallback": false
+  },
+  "RWA": {
+   "area": "NHS HUMBER AND NORTH YORKSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 97.8,
+   "fallback": false
+  },
+  "RWD": {
+   "area": "NHS LINCOLNSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 98.2,
+   "fallback": false
+  },
+  "RWE": {
+   "area": "NHS LEICESTER, LEICESTERSHIRE AND RUTLAND INTEGRATED CARE BOARD",
+   "share_of_its_waits": 94.6,
+   "fallback": false
+  },
+  "RWF": {
+   "area": "NHS KENT AND MEDWAY INTEGRATED CARE BOARD",
+   "share_of_its_waits": 91.7,
+   "fallback": false
+  },
+  "RWG": {
+   "area": "NHS CENTRAL EAST INTEGRATED CARE BOARD",
+   "share_of_its_waits": 96.8,
+   "fallback": false
+  },
+  "RWH": {
+   "area": "NHS CENTRAL EAST INTEGRATED CARE BOARD",
+   "share_of_its_waits": 98.4,
+   "fallback": false
+  },
+  "RWJ": {
+   "area": "NHS GREATER MANCHESTER INTEGRATED CARE BOARD",
+   "share_of_its_waits": 82.5,
+   "fallback": false
+  },
+  "RWP": {
+   "area": "NHS HEREFORDSHIRE AND WORCESTERSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 95.1,
+   "fallback": false
+  },
+  "RWW": {
+   "area": "NHS CHESHIRE AND MERSEYSIDE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 97.6,
+   "fallback": false
+  },
+  "RWY": {
+   "area": "NHS WEST YORKSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 99.5,
+   "fallback": false
+  },
+  "RX1": {
+   "area": "NHS NOTTINGHAM AND NOTTINGHAMSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 83.7,
+   "fallback": false
+  },
+  "RXC": {
+   "area": "NHS SURREY AND SUSSEX INTEGRATED CARE BOARD",
+   "share_of_its_waits": 99.2,
+   "fallback": false
+  },
+  "RXF": {
+   "area": "NHS WEST YORKSHIRE INTEGRATED CARE BOARD",
+   "share_of_its_waits": 97.4,
+   "fallback": false
+  },
+  "RXK": {
+   "area": "NHS BLACK COUNTRY INTEGRATED CARE BOARD",
+   "share_of_its_waits": 48.6,
+   "fallback": false
+  },
+  "RXL": {
+   "area": "NHS LANCASHIRE AND SOUTH CUMBRIA INTEGRATED CARE BOARD",
+   "share_of_its_waits": 99.7,
+   "fallback": false
+  },
+  "RXN": {
+   "area": "NHS LANCASHIRE AND SOUTH CUMBRIA INTEGRATED CARE BOARD",
+   "share_of_its_waits": 98.0,
+   "fallback": false
+  },
+  "RXP": {
+   "area": "NHS NORTH EAST AND NORTH CUMBRIA INTEGRATED CARE BOARD",
+   "share_of_its_waits": 98.3,
+   "fallback": false
+  },
+  "RXQ": {
+   "area": "NHS THAMES VALLEY INTEGRATED CARE BOARD",
+   "share_of_its_waits": 92.4,
+   "fallback": false
+  },
+  "RXR": {
+   "area": "NHS LANCASHIRE AND SOUTH CUMBRIA INTEGRATED CARE BOARD",
+   "share_of_its_waits": 99.1,
+   "fallback": false
+  },
+  "RXW": {
+   "area": "NHS SHROPSHIRE, TELFORD AND WREKIN INTEGRATED CARE BOARD",
+   "share_of_its_waits": 98.1,
+   "fallback": false
+  },
+  "RYJ": {
+   "area": "NHS WEST AND NORTH LONDON INTEGRATED CARE BOARD",
+   "share_of_its_waits": 86.2,
+   "fallback": false
+  },
+  "RYR": {
+   "area": "NHS SURREY AND SUSSEX INTEGRATED CARE BOARD",
+   "share_of_its_waits": 99.0,
+   "fallback": false
+  }
+ },
+ "areas": 36,
+ "shading": {
+  "NHS BATH AND NORTH EAST SOMERSET, SWINDON AND WILTSHIRE INTEGRATED CARE BOARD": {
+   "share_over_52": 1.24,
+   "over_52": 1430,
+   "waits": 115531,
+   "pct_waits_missing": 0.0
+  },
+  "NHS BIRMINGHAM AND SOLIHULL INTEGRATED CARE BOARD": {
+   "share_over_52": 0.33,
+   "over_52": 534,
+   "waits": 161173,
+   "pct_waits_missing": 0.1
+  },
+  "NHS BLACK COUNTRY INTEGRATED CARE BOARD": {
+   "share_over_52": 0.67,
+   "over_52": 1151,
+   "waits": 172245,
+   "pct_waits_missing": 0.0
+  },
+  "NHS BRISTOL, NORTH SOMERSET AND SOUTH GLOUCESTERSHIRE INTEGRATED CARE BOARD": {
+   "share_over_52": 0.52,
+   "over_52": 490,
+   "waits": 94894,
+   "pct_waits_missing": 0.0
+  },
+  "NHS CENTRAL EAST INTEGRATED CARE BOARD": {
+   "share_over_52": 1.26,
+   "over_52": 5178,
+   "waits": 410252,
+   "pct_waits_missing": 0.1
+  },
+  "NHS CHESHIRE AND MERSEYSIDE INTEGRATED CARE BOARD": {
+   "share_over_52": 1.25,
+   "over_52": 4266,
+   "waits": 340941,
+   "pct_waits_missing": 0.0
+  },
+  "NHS CORNWALL AND THE ISLES OF SCILLY INTEGRATED CARE BOARD": {
+   "share_over_52": null,
+   "over_52": 568,
+   "waits": 54352,
+   "pct_waits_missing": 18.4
+  },
+  "NHS COVENTRY AND WARWICKSHIRE INTEGRATED CARE BOARD": {
+   "share_over_52": 2.1,
+   "over_52": 2528,
+   "waits": 120555,
+   "pct_waits_missing": 0.1
+  },
+  "NHS DERBY AND DERBYSHIRE INTEGRATED CARE BOARD": {
+   "share_over_52": null,
+   "over_52": 1955,
+   "waits": 116650,
+   "pct_waits_missing": 4.8
+  },
+  "NHS DEVON INTEGRATED CARE BOARD": {
+   "share_over_52": null,
+   "over_52": 1745,
+   "waits": 78994,
+   "pct_waits_missing": 46.1
+  },
+  "NHS DORSET INTEGRATED CARE BOARD": {
+   "share_over_52": 1.13,
+   "over_52": 1113,
+   "waits": 98174,
+   "pct_waits_missing": 0.0
+  },
+  "NHS ESSEX INTEGRATED CARE BOARD": {
+   "share_over_52": 5.05,
+   "over_52": 14297,
+   "waits": 283275,
+   "pct_waits_missing": 0.0
+  },
+  "NHS GLOUCESTERSHIRE INTEGRATED CARE BOARD": {
+   "share_over_52": 0.19,
+   "over_52": 142,
+   "waits": 73901,
+   "pct_waits_missing": 0.0
+  },
+  "NHS GREATER MANCHESTER INTEGRATED CARE BOARD": {
+   "share_over_52": 1.55,
+   "over_52": 6361,
+   "waits": 411464,
+   "pct_waits_missing": 0.0
+  },
+  "NHS HAMPSHIRE AND ISLE OF WIGHT INTEGRATED CARE BOARD": {
+   "share_over_52": 2.28,
+   "over_52": 4850,
+   "waits": 212432,
+   "pct_waits_missing": 0.0
+  },
+  "NHS HEREFORDSHIRE AND WORCESTERSHIRE INTEGRATED CARE BOARD": {
+   "share_over_52": 0.9,
+   "over_52": 878,
+   "waits": 97654,
+   "pct_waits_missing": 0.0
+  },
+  "NHS HUMBER AND NORTH YORKSHIRE INTEGRATED CARE BOARD": {
+   "share_over_52": 2.69,
+   "over_52": 6114,
+   "waits": 227338,
+   "pct_waits_missing": 0.4
+  },
+  "NHS KENT AND MEDWAY INTEGRATED CARE BOARD": {
+   "share_over_52": 1.9,
+   "over_52": 4707,
+   "waits": 247693,
+   "pct_waits_missing": 0.0
+  },
+  "NHS LANCASHIRE AND SOUTH CUMBRIA INTEGRATED CARE BOARD": {
+   "share_over_52": 1.16,
+   "over_52": 2694,
+   "waits": 231851,
+   "pct_waits_missing": 0.0
+  },
+  "NHS LEICESTER, LEICESTERSHIRE AND RUTLAND INTEGRATED CARE BOARD": {
+   "share_over_52": 2.22,
+   "over_52": 2933,
+   "waits": 131898,
+   "pct_waits_missing": 0.2
+  },
+  "NHS LINCOLNSHIRE INTEGRATED CARE BOARD": {
+   "share_over_52": 1.58,
+   "over_52": 1738,
+   "waits": 109727,
+   "pct_waits_missing": 0.6
+  },
+  "NHS NORFOLK AND SUFFOLK INTEGRATED CARE BOARD": {
+   "share_over_52": 1.76,
+   "over_52": 3747,
+   "waits": 212871,
+   "pct_waits_missing": 0.0
+  },
+  "NHS NORTH EAST AND NORTH CUMBRIA INTEGRATED CARE BOARD": {
+   "share_over_52": 0.89,
+   "over_52": 3342,
+   "waits": 375486,
+   "pct_waits_missing": 0.0
+  },
+  "NHS NORTH EAST LONDON INTEGRATED CARE BOARD": {
+   "share_over_52": 1.11,
+   "over_52": 2773,
+   "waits": 249427,
+   "pct_waits_missing": 0.0
+  },
+  "NHS NORTHAMPTONSHIRE INTEGRATED CARE BOARD": {
+   "share_over_52": null,
+   "over_52": 390,
+   "waits": 56358,
+   "pct_waits_missing": 40.9
+  },
+  "NHS NOTTINGHAM AND NOTTINGHAMSHIRE INTEGRATED CARE BOARD": {
+   "share_over_52": 2.33,
+   "over_52": 2967,
+   "waits": 127125,
+   "pct_waits_missing": 1.5
+  },
+  "NHS SHROPSHIRE, TELFORD AND WREKIN INTEGRATED CARE BOARD": {
+   "share_over_52": 0.43,
+   "over_52": 291,
+   "waits": 68115,
+   "pct_waits_missing": 0.0
+  },
+  "NHS SOMERSET INTEGRATED CARE BOARD": {
+   "share_over_52": 2.48,
+   "over_52": 1688,
+   "waits": 68105,
+   "pct_waits_missing": 0.1
+  },
+  "NHS SOUTH EAST LONDON INTEGRATED CARE BOARD": {
+   "share_over_52": 1.51,
+   "over_52": 3389,
+   "waits": 223705,
+   "pct_waits_missing": 0.0
+  },
+  "NHS SOUTH WEST LONDON INTEGRATED CARE BOARD": {
+   "share_over_52": 0.98,
+   "over_52": 2115,
+   "waits": 215557,
+   "pct_waits_missing": 0.0
+  },
+  "NHS SOUTH YORKSHIRE INTEGRATED CARE BOARD": {
+   "share_over_52": null,
+   "over_52": 1726,
+   "waits": 110297,
+   "pct_waits_missing": 42.0
+  },
+  "NHS STAFFORDSHIRE AND STOKE-ON-TRENT INTEGRATED CARE BOARD": {
+   "share_over_52": 1.85,
+   "over_52": 2761,
+   "waits": 149128,
+   "pct_waits_missing": 0.1
+  },
+  "NHS SURREY AND SUSSEX INTEGRATED CARE BOARD": {
+   "share_over_52": 2.35,
+   "over_52": 9732,
+   "waits": 414102,
+   "pct_waits_missing": 0.0
+  },
+  "NHS THAMES VALLEY INTEGRATED CARE BOARD": {
+   "share_over_52": 1.05,
+   "over_52": 2363,
+   "waits": 226010,
+   "pct_waits_missing": 0.0
+  },
+  "NHS WEST AND NORTH LONDON INTEGRATED CARE BOARD": {
+   "share_over_52": 0.7,
+   "over_52": 3429,
+   "waits": 490660,
+   "pct_waits_missing": 0.0
+  },
+  "NHS WEST YORKSHIRE INTEGRATED CARE BOARD": {
+   "share_over_52": 0.74,
+   "over_52": 1855,
+   "waits": 250052,
+   "pct_waits_missing": 0.4
+  }
+ },
+ "shading_measure": "share of waits over 52 weeks, all departments, by where patients live; null = hospitals that sent no figures held over 2% of the area's waits",
+ "no_figure": [
+  "NHS CORNWALL AND THE ISLES OF SCILLY INTEGRATED CARE BOARD",
+  "NHS DERBY AND DERBYSHIRE INTEGRATED CARE BOARD",
+  "NHS DEVON INTEGRATED CARE BOARD",
+  "NHS NORTHAMPTONSHIRE INTEGRATED CARE BOARD",
+  "NHS SOUTH YORKSHIRE INTEGRATED CARE BOARD"
+ ]
+}

@@ -1,0 +1,2480 @@
+{
+ "_about": "Council area (local authority district, May 2026) -> ambulance service. Built from ONS region lookups with named exceptions (see kitchen/sources/ambulance_areas.py). Approximate: council boundaries don't follow ambulance service boundaries exactly at a few borders. Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data \u00a9 Crown copyright and database right 2026",
+ "services": {
+  "RX6": "North East",
+  "RX7": "North West",
+  "RX8": "Yorkshire",
+  "RX9": "East Midlands",
+  "RYA": "West Midlands",
+  "RYC": "East of England",
+  "RRU": "London",
+  "RYD": "South East Coast",
+  "RYE": "South Central",
+  "RYF": "South West",
+  "R1F": "Isle of Wight"
+ },
+ "districts": {
+  "E06000001": {
+   "name": "Hartlepool",
+   "service_code": "RX6",
+   "service": "North East",
+   "nation": "England",
+   "region": "North East"
+  },
+  "E06000002": {
+   "name": "Middlesbrough",
+   "service_code": "RX6",
+   "service": "North East",
+   "nation": "England",
+   "region": "North East"
+  },
+  "E06000003": {
+   "name": "Redcar and Cleveland",
+   "service_code": "RX6",
+   "service": "North East",
+   "nation": "England",
+   "region": "North East"
+  },
+  "E06000004": {
+   "name": "Stockton-on-Tees",
+   "service_code": "RX6",
+   "service": "North East",
+   "nation": "England",
+   "region": "North East"
+  },
+  "E06000005": {
+   "name": "Darlington",
+   "service_code": "RX6",
+   "service": "North East",
+   "nation": "England",
+   "region": "North East"
+  },
+  "E06000006": {
+   "name": "Halton",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E06000007": {
+   "name": "Warrington",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E06000008": {
+   "name": "Blackburn with Darwen",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E06000009": {
+   "name": "Blackpool",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E06000010": {
+   "name": "Kingston upon Hull, City of",
+   "service_code": "RX8",
+   "service": "Yorkshire",
+   "nation": "England",
+   "region": "Yorkshire and The Humber"
+  },
+  "E06000011": {
+   "name": "East Riding of Yorkshire",
+   "service_code": "RX8",
+   "service": "Yorkshire",
+   "nation": "England",
+   "region": "Yorkshire and The Humber"
+  },
+  "E06000012": {
+   "name": "North East Lincolnshire",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "Yorkshire and The Humber"
+  },
+  "E06000013": {
+   "name": "North Lincolnshire",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "Yorkshire and The Humber"
+  },
+  "E06000014": {
+   "name": "York",
+   "service_code": "RX8",
+   "service": "Yorkshire",
+   "nation": "England",
+   "region": "Yorkshire and The Humber"
+  },
+  "E06000015": {
+   "name": "Derby",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E06000016": {
+   "name": "Leicester",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E06000017": {
+   "name": "Rutland",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E06000018": {
+   "name": "Nottingham",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E06000019": {
+   "name": "Herefordshire, County of",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E06000020": {
+   "name": "Telford and Wrekin",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E06000021": {
+   "name": "Stoke-on-Trent",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E06000022": {
+   "name": "Bath and North East Somerset",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E06000023": {
+   "name": "Bristol, City of",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E06000024": {
+   "name": "North Somerset",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E06000025": {
+   "name": "South Gloucestershire",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E06000026": {
+   "name": "Plymouth",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E06000027": {
+   "name": "Torbay",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E06000030": {
+   "name": "Swindon",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E06000031": {
+   "name": "Peterborough",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E06000032": {
+   "name": "Luton",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E06000033": {
+   "name": "Southend-on-Sea",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E06000034": {
+   "name": "Thurrock",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E06000035": {
+   "name": "Medway",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E06000036": {
+   "name": "Bracknell Forest",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E06000037": {
+   "name": "West Berkshire",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E06000038": {
+   "name": "Reading",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E06000039": {
+   "name": "Slough",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E06000040": {
+   "name": "Windsor and Maidenhead",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E06000041": {
+   "name": "Wokingham",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E06000042": {
+   "name": "Milton Keynes",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E06000043": {
+   "name": "Brighton and Hove",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E06000044": {
+   "name": "Portsmouth",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E06000045": {
+   "name": "Southampton",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E06000046": {
+   "name": "Isle of Wight",
+   "service_code": "R1F",
+   "service": "Isle of Wight",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E06000047": {
+   "name": "County Durham",
+   "service_code": "RX6",
+   "service": "North East",
+   "nation": "England",
+   "region": "North East"
+  },
+  "E06000049": {
+   "name": "Cheshire East",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E06000050": {
+   "name": "Cheshire West and Chester",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E06000051": {
+   "name": "Shropshire",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E06000052": {
+   "name": "Cornwall",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E06000053": {
+   "name": "Isles of Scilly",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E06000054": {
+   "name": "Wiltshire",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E06000055": {
+   "name": "Bedford",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E06000056": {
+   "name": "Central Bedfordshire",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E06000057": {
+   "name": "Northumberland",
+   "service_code": "RX6",
+   "service": "North East",
+   "nation": "England",
+   "region": "North East"
+  },
+  "E06000058": {
+   "name": "Bournemouth, Christchurch and Poole",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E06000059": {
+   "name": "Dorset",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E06000060": {
+   "name": "Buckinghamshire",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E06000061": {
+   "name": "North Northamptonshire",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E06000062": {
+   "name": "West Northamptonshire",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E06000063": {
+   "name": "Cumberland",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E06000064": {
+   "name": "Westmorland and Furness",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E06000065": {
+   "name": "North Yorkshire",
+   "service_code": "RX8",
+   "service": "Yorkshire",
+   "nation": "England",
+   "region": "Yorkshire and The Humber"
+  },
+  "E06000066": {
+   "name": "Somerset",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E07000008": {
+   "name": "Cambridge",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000009": {
+   "name": "East Cambridgeshire",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000010": {
+   "name": "Fenland",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000011": {
+   "name": "Huntingdonshire",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000012": {
+   "name": "South Cambridgeshire",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000032": {
+   "name": "Amber Valley",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000033": {
+   "name": "Bolsover",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000034": {
+   "name": "Chesterfield",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000035": {
+   "name": "Derbyshire Dales",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000036": {
+   "name": "Erewash",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000037": {
+   "name": "High Peak",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000038": {
+   "name": "North East Derbyshire",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000039": {
+   "name": "South Derbyshire",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000040": {
+   "name": "East Devon",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E07000041": {
+   "name": "Exeter",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E07000042": {
+   "name": "Mid Devon",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E07000043": {
+   "name": "North Devon",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E07000044": {
+   "name": "South Hams",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E07000045": {
+   "name": "Teignbridge",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E07000046": {
+   "name": "Torridge",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E07000047": {
+   "name": "West Devon",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E07000061": {
+   "name": "Eastbourne",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000062": {
+   "name": "Hastings",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000063": {
+   "name": "Lewes",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000064": {
+   "name": "Rother",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000065": {
+   "name": "Wealden",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000066": {
+   "name": "Basildon",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000067": {
+   "name": "Braintree",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000068": {
+   "name": "Brentwood",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000069": {
+   "name": "Castle Point",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000070": {
+   "name": "Chelmsford",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000071": {
+   "name": "Colchester",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000072": {
+   "name": "Epping Forest",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000073": {
+   "name": "Harlow",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000074": {
+   "name": "Maldon",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000075": {
+   "name": "Rochford",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000076": {
+   "name": "Tendring",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000077": {
+   "name": "Uttlesford",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000078": {
+   "name": "Cheltenham",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E07000079": {
+   "name": "Cotswold",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E07000080": {
+   "name": "Forest of Dean",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E07000081": {
+   "name": "Gloucester",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E07000082": {
+   "name": "Stroud",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E07000083": {
+   "name": "Tewkesbury",
+   "service_code": "RYF",
+   "service": "South West",
+   "nation": "England",
+   "region": "South West"
+  },
+  "E07000084": {
+   "name": "Basingstoke and Deane",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000085": {
+   "name": "East Hampshire",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000086": {
+   "name": "Eastleigh",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000087": {
+   "name": "Fareham",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000088": {
+   "name": "Gosport",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000089": {
+   "name": "Hart",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000090": {
+   "name": "Havant",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000091": {
+   "name": "New Forest",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000092": {
+   "name": "Rushmoor",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000093": {
+   "name": "Test Valley",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000094": {
+   "name": "Winchester",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000095": {
+   "name": "Broxbourne",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000096": {
+   "name": "Dacorum",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000098": {
+   "name": "Hertsmere",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000099": {
+   "name": "North Hertfordshire",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000102": {
+   "name": "Three Rivers",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000103": {
+   "name": "Watford",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000105": {
+   "name": "Ashford",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000106": {
+   "name": "Canterbury",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000107": {
+   "name": "Dartford",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000108": {
+   "name": "Dover",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000109": {
+   "name": "Gravesham",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000110": {
+   "name": "Maidstone",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000111": {
+   "name": "Sevenoaks",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000112": {
+   "name": "Folkestone and Hythe",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000113": {
+   "name": "Swale",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000114": {
+   "name": "Thanet",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000115": {
+   "name": "Tonbridge and Malling",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000116": {
+   "name": "Tunbridge Wells",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000117": {
+   "name": "Burnley",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E07000118": {
+   "name": "Chorley",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E07000119": {
+   "name": "Fylde",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E07000120": {
+   "name": "Hyndburn",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E07000121": {
+   "name": "Lancaster",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E07000122": {
+   "name": "Pendle",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E07000123": {
+   "name": "Preston",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E07000124": {
+   "name": "Ribble Valley",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E07000125": {
+   "name": "Rossendale",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E07000126": {
+   "name": "South Ribble",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E07000127": {
+   "name": "West Lancashire",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E07000128": {
+   "name": "Wyre",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E07000129": {
+   "name": "Blaby",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000130": {
+   "name": "Charnwood",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000131": {
+   "name": "Harborough",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000132": {
+   "name": "Hinckley and Bosworth",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000133": {
+   "name": "Melton",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000134": {
+   "name": "North West Leicestershire",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000135": {
+   "name": "Oadby and Wigston",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000136": {
+   "name": "Boston",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000137": {
+   "name": "East Lindsey",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000138": {
+   "name": "Lincoln",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000139": {
+   "name": "North Kesteven",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000140": {
+   "name": "South Holland",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000141": {
+   "name": "South Kesteven",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000142": {
+   "name": "West Lindsey",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000143": {
+   "name": "Breckland",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000144": {
+   "name": "Broadland",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000145": {
+   "name": "Great Yarmouth",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000146": {
+   "name": "King's Lynn and West Norfolk",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000147": {
+   "name": "North Norfolk",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000148": {
+   "name": "Norwich",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000149": {
+   "name": "South Norfolk",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000170": {
+   "name": "Ashfield",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000171": {
+   "name": "Bassetlaw",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000172": {
+   "name": "Broxtowe",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000173": {
+   "name": "Gedling",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000174": {
+   "name": "Mansfield",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000175": {
+   "name": "Newark and Sherwood",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000176": {
+   "name": "Rushcliffe",
+   "service_code": "RX9",
+   "service": "East Midlands",
+   "nation": "England",
+   "region": "East Midlands"
+  },
+  "E07000177": {
+   "name": "Cherwell",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000178": {
+   "name": "Oxford",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000179": {
+   "name": "South Oxfordshire",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000180": {
+   "name": "Vale of White Horse",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000181": {
+   "name": "West Oxfordshire",
+   "service_code": "RYE",
+   "service": "South Central",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000192": {
+   "name": "Cannock Chase",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E07000193": {
+   "name": "East Staffordshire",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E07000194": {
+   "name": "Lichfield",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E07000195": {
+   "name": "Newcastle-under-Lyme",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E07000196": {
+   "name": "South Staffordshire",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E07000197": {
+   "name": "Stafford",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E07000198": {
+   "name": "Staffordshire Moorlands",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E07000199": {
+   "name": "Tamworth",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E07000200": {
+   "name": "Babergh",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000202": {
+   "name": "Ipswich",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000203": {
+   "name": "Mid Suffolk",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000207": {
+   "name": "Elmbridge",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000208": {
+   "name": "Epsom and Ewell",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000209": {
+   "name": "Guildford",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000210": {
+   "name": "Mole Valley",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000211": {
+   "name": "Reigate and Banstead",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000212": {
+   "name": "Runnymede",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000213": {
+   "name": "Spelthorne",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000214": {
+   "name": "Surrey Heath",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000215": {
+   "name": "Tandridge",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000216": {
+   "name": "Waverley",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000217": {
+   "name": "Woking",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000218": {
+   "name": "North Warwickshire",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E07000219": {
+   "name": "Nuneaton and Bedworth",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E07000220": {
+   "name": "Rugby",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E07000221": {
+   "name": "Stratford-on-Avon",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E07000222": {
+   "name": "Warwick",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E07000223": {
+   "name": "Adur",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000224": {
+   "name": "Arun",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000225": {
+   "name": "Chichester",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000226": {
+   "name": "Crawley",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000227": {
+   "name": "Horsham",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000228": {
+   "name": "Mid Sussex",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000229": {
+   "name": "Worthing",
+   "service_code": "RYD",
+   "service": "South East Coast",
+   "nation": "England",
+   "region": "South East"
+  },
+  "E07000234": {
+   "name": "Bromsgrove",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E07000235": {
+   "name": "Malvern Hills",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E07000236": {
+   "name": "Redditch",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E07000237": {
+   "name": "Worcester",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E07000238": {
+   "name": "Wychavon",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E07000239": {
+   "name": "Wyre Forest",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E07000240": {
+   "name": "St Albans",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000241": {
+   "name": "Welwyn Hatfield",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000242": {
+   "name": "East Hertfordshire",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000243": {
+   "name": "Stevenage",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000244": {
+   "name": "East Suffolk",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E07000245": {
+   "name": "West Suffolk",
+   "service_code": "RYC",
+   "service": "East of England",
+   "nation": "England",
+   "region": "East of England"
+  },
+  "E08000001": {
+   "name": "Bolton",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E08000002": {
+   "name": "Bury",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E08000003": {
+   "name": "Manchester",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E08000004": {
+   "name": "Oldham",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E08000005": {
+   "name": "Rochdale",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E08000006": {
+   "name": "Salford",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E08000007": {
+   "name": "Stockport",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E08000008": {
+   "name": "Tameside",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E08000009": {
+   "name": "Trafford",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E08000010": {
+   "name": "Wigan",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E08000011": {
+   "name": "Knowsley",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E08000012": {
+   "name": "Liverpool",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E08000013": {
+   "name": "St. Helens",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E08000014": {
+   "name": "Sefton",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E08000015": {
+   "name": "Wirral",
+   "service_code": "RX7",
+   "service": "North West",
+   "nation": "England",
+   "region": "North West"
+  },
+  "E08000017": {
+   "name": "Doncaster",
+   "service_code": "RX8",
+   "service": "Yorkshire",
+   "nation": "England",
+   "region": "Yorkshire and The Humber"
+  },
+  "E08000018": {
+   "name": "Rotherham",
+   "service_code": "RX8",
+   "service": "Yorkshire",
+   "nation": "England",
+   "region": "Yorkshire and The Humber"
+  },
+  "E08000021": {
+   "name": "Newcastle upon Tyne",
+   "service_code": "RX6",
+   "service": "North East",
+   "nation": "England",
+   "region": "North East"
+  },
+  "E08000022": {
+   "name": "North Tyneside",
+   "service_code": "RX6",
+   "service": "North East",
+   "nation": "England",
+   "region": "North East"
+  },
+  "E08000023": {
+   "name": "South Tyneside",
+   "service_code": "RX6",
+   "service": "North East",
+   "nation": "England",
+   "region": "North East"
+  },
+  "E08000024": {
+   "name": "Sunderland",
+   "service_code": "RX6",
+   "service": "North East",
+   "nation": "England",
+   "region": "North East"
+  },
+  "E08000025": {
+   "name": "Birmingham",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E08000026": {
+   "name": "Coventry",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E08000027": {
+   "name": "Dudley",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E08000028": {
+   "name": "Sandwell",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E08000029": {
+   "name": "Solihull",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E08000030": {
+   "name": "Walsall",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E08000031": {
+   "name": "Wolverhampton",
+   "service_code": "RYA",
+   "service": "West Midlands",
+   "nation": "England",
+   "region": "West Midlands"
+  },
+  "E08000032": {
+   "name": "Bradford",
+   "service_code": "RX8",
+   "service": "Yorkshire",
+   "nation": "England",
+   "region": "Yorkshire and The Humber"
+  },
+  "E08000033": {
+   "name": "Calderdale",
+   "service_code": "RX8",
+   "service": "Yorkshire",
+   "nation": "England",
+   "region": "Yorkshire and The Humber"
+  },
+  "E08000034": {
+   "name": "Kirklees",
+   "service_code": "RX8",
+   "service": "Yorkshire",
+   "nation": "England",
+   "region": "Yorkshire and The Humber"
+  },
+  "E08000035": {
+   "name": "Leeds",
+   "service_code": "RX8",
+   "service": "Yorkshire",
+   "nation": "England",
+   "region": "Yorkshire and The Humber"
+  },
+  "E08000036": {
+   "name": "Wakefield",
+   "service_code": "RX8",
+   "service": "Yorkshire",
+   "nation": "England",
+   "region": "Yorkshire and The Humber"
+  },
+  "E08000037": {
+   "name": "Gateshead",
+   "service_code": "RX6",
+   "service": "North East",
+   "nation": "England",
+   "region": "North East"
+  },
+  "E08000038": {
+   "name": "Barnsley",
+   "service_code": "RX8",
+   "service": "Yorkshire",
+   "nation": "England",
+   "region": "Yorkshire and The Humber"
+  },
+  "E08000039": {
+   "name": "Sheffield",
+   "service_code": "RX8",
+   "service": "Yorkshire",
+   "nation": "England",
+   "region": "Yorkshire and The Humber"
+  },
+  "E09000001": {
+   "name": "City of London",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000002": {
+   "name": "Barking and Dagenham",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000003": {
+   "name": "Barnet",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000004": {
+   "name": "Bexley",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000005": {
+   "name": "Brent",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000006": {
+   "name": "Bromley",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000007": {
+   "name": "Camden",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000008": {
+   "name": "Croydon",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000009": {
+   "name": "Ealing",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000010": {
+   "name": "Enfield",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000011": {
+   "name": "Greenwich",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000012": {
+   "name": "Hackney",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000013": {
+   "name": "Hammersmith and Fulham",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000014": {
+   "name": "Haringey",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000015": {
+   "name": "Harrow",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000016": {
+   "name": "Havering",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000017": {
+   "name": "Hillingdon",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000018": {
+   "name": "Hounslow",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000019": {
+   "name": "Islington",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000020": {
+   "name": "Kensington and Chelsea",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000021": {
+   "name": "Kingston upon Thames",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000022": {
+   "name": "Lambeth",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000023": {
+   "name": "Lewisham",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000024": {
+   "name": "Merton",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000025": {
+   "name": "Newham",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000026": {
+   "name": "Redbridge",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000027": {
+   "name": "Richmond upon Thames",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000028": {
+   "name": "Southwark",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000029": {
+   "name": "Sutton",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000030": {
+   "name": "Tower Hamlets",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000031": {
+   "name": "Waltham Forest",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000032": {
+   "name": "Wandsworth",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "E09000033": {
+   "name": "Westminster",
+   "service_code": "RRU",
+   "service": "London",
+   "nation": "England",
+   "region": "London"
+  },
+  "N09000001": {
+   "name": "Antrim and Newtownabbey",
+   "service_code": null,
+   "service": null,
+   "nation": "Northern Ireland"
+  },
+  "N09000002": {
+   "name": "Armagh City, Banbridge and Craigavon",
+   "service_code": null,
+   "service": null,
+   "nation": "Northern Ireland"
+  },
+  "N09000003": {
+   "name": "Belfast",
+   "service_code": null,
+   "service": null,
+   "nation": "Northern Ireland"
+  },
+  "N09000004": {
+   "name": "Causeway Coast and Glens",
+   "service_code": null,
+   "service": null,
+   "nation": "Northern Ireland"
+  },
+  "N09000005": {
+   "name": "Derry City and Strabane",
+   "service_code": null,
+   "service": null,
+   "nation": "Northern Ireland"
+  },
+  "N09000006": {
+   "name": "Fermanagh and Omagh",
+   "service_code": null,
+   "service": null,
+   "nation": "Northern Ireland"
+  },
+  "N09000007": {
+   "name": "Lisburn and Castlereagh",
+   "service_code": null,
+   "service": null,
+   "nation": "Northern Ireland"
+  },
+  "N09000008": {
+   "name": "Mid and East Antrim",
+   "service_code": null,
+   "service": null,
+   "nation": "Northern Ireland"
+  },
+  "N09000009": {
+   "name": "Mid Ulster",
+   "service_code": null,
+   "service": null,
+   "nation": "Northern Ireland"
+  },
+  "N09000010": {
+   "name": "Newry, Mourne and Down",
+   "service_code": null,
+   "service": null,
+   "nation": "Northern Ireland"
+  },
+  "N09000011": {
+   "name": "Ards and North Down",
+   "service_code": null,
+   "service": null,
+   "nation": "Northern Ireland"
+  },
+  "S12000005": {
+   "name": "Clackmannanshire",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000006": {
+   "name": "Dumfries and Galloway",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000008": {
+   "name": "East Ayrshire",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000010": {
+   "name": "East Lothian",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000011": {
+   "name": "East Renfrewshire",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000013": {
+   "name": "Na h-Eileanan Siar",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000014": {
+   "name": "Falkirk",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000017": {
+   "name": "Highland",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000018": {
+   "name": "Inverclyde",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000019": {
+   "name": "Midlothian",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000020": {
+   "name": "Moray",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000021": {
+   "name": "North Ayrshire",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000023": {
+   "name": "Orkney Islands",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000026": {
+   "name": "Scottish Borders",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000027": {
+   "name": "Shetland Islands",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000028": {
+   "name": "South Ayrshire",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000029": {
+   "name": "South Lanarkshire",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000030": {
+   "name": "Stirling",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000033": {
+   "name": "Aberdeen City",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000034": {
+   "name": "Aberdeenshire",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000035": {
+   "name": "Argyll and Bute",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000036": {
+   "name": "City of Edinburgh",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000038": {
+   "name": "Renfrewshire",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000039": {
+   "name": "West Dunbartonshire",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000040": {
+   "name": "West Lothian",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000041": {
+   "name": "Angus",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000042": {
+   "name": "Dundee City",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000045": {
+   "name": "East Dunbartonshire",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000047": {
+   "name": "Fife",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000048": {
+   "name": "Perth and Kinross",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000049": {
+   "name": "Glasgow City",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "S12000050": {
+   "name": "North Lanarkshire",
+   "service_code": null,
+   "service": null,
+   "nation": "Scotland"
+  },
+  "W06000001": {
+   "name": "Isle of Anglesey",
+   "service_code": null,
+   "service": null,
+   "nation": "Wales"
+  },
+  "W06000002": {
+   "name": "Gwynedd",
+   "service_code": null,
+   "service": null,
+   "nation": "Wales"
+  },
+  "W06000003": {
+   "name": "Conwy",
+   "service_code": null,
+   "service": null,
+   "nation": "Wales"
+  },
+  "W06000004": {
+   "name": "Denbighshire",
+   "service_code": null,
+   "service": null,
+   "nation": "Wales"
+  },
+  "W06000005": {
+   "name": "Flintshire",
+   "service_code": null,
+   "service": null,
+   "nation": "Wales"
+  },
+  "W06000006": {
+   "name": "Wrexham",
+   "service_code": null,
+   "service": null,
+   "nation": "Wales"
+  },
+  "W06000008": {
+   "name": "Ceredigion",
+   "service_code": null,
+   "service": null,
+   "nation": "Wales"
+  },
+  "W06000009": {
+   "name": "Pembrokeshire",
+   "service_code": null,
+   "service": null,
+   "nation": "Wales"
+  },
+  "W06000010": {
+   "name": "Carmarthenshire",
+   "service_code": null,
+   "service": null,
+   "nation": "Wales"
+  },
+  "W06000011": {
+   "name": "Swansea",
+   "service_code": null,
+   "service": null,
+   "nation": "Wales"
+  },
+  "W06000012": {
+   "name": "Neath Port Talbot",
+   "service_code": null,
+   "service": null,
+   "nation": "Wales"
+  },
+  "W06000013": {
+   "name": "Bridgend",
+   "service_code": null,
+   "service": null,
+   "nation": "Wales"
+  },
+  "W06000014": {
+   "name": "Vale of Glamorgan",
+   "service_code": null,
+   "service": null,
+   "nation": "Wales"
+  },
+  "W06000015": {
+   "name": "Cardiff",
+   "service_code": null,
+   "service": null,
+   "nation": "Wales"
+  },
+  "W06000016": {
+   "name": "Rhondda Cynon Taf",
+   "service_code": null,
+   "service": null,
+   "nation": "Wales"
+  },
+  "W06000018": {
+   "name": "Caerphilly",
+   "service_code": null,
+   "service": null,
+   "nation": "Wales"
+  },
+  "W06000019": {
+   "name": "Blaenau Gwent",
+   "service_code": null,
+   "service": null,
+   "nation": "Wales"
+  },
+  "W06000020": {
+   "name": "Torfaen",
+   "service_code": null,
+   "service": null,
+   "nation": "Wales"
+  },
+  "W06000021": {
+   "name": "Monmouthshire",
+   "service_code": null,
+   "service": null,
+   "nation": "Wales"
+  },
+  "W06000022": {
+   "name": "Newport",
+   "service_code": null,
+   "service": null,
+   "nation": "Wales"
+  },
+  "W06000023": {
+   "name": "Powys",
+   "service_code": null,
+   "service": null,
+   "nation": "Wales"
+  },
+  "W06000024": {
+   "name": "Merthyr Tydfil",
+   "service_code": null,
+   "service": null,
+   "nation": "Wales"
+  }
+ }
+}

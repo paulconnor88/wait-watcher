@@ -1,0 +1,18 @@
+{
+  "_about": "The theme bank (The Waiting Times content engine, 28 October 2026). status: done, this-week, next, later. vote: shown on the home page's Coming up list (four). page: the theme page, once there is one.",
+  "topics": [
+    {"id": "where-england-stands", "title": "Where England stands", "why": "The starting point: how many are waiting, and how far we are from the 18-week target.", "status": "done", "page": "/where-england-stands/", "date": "2026-10-27"},
+    {"id": "postcode-lottery", "title": "The postcode lottery", "why": "How long you wait for the same kind of treatment depends on where you live.", "status": "this-week", "page": "/postcode-lottery/", "date": "2026-11-05"},
+    {"id": "march-jump", "title": "The March jump", "why": "Most of last year's fall in the waiting list happened in a single month. What was behind it?", "status": "next", "vote": true},
+    {"id": "year-long-waits", "title": "Year-long waits: who holds them", "why": "Which areas and departments have the most waits that have passed a year.", "status": "later", "vote": true},
+    {"id": "hidden-queue", "title": "The hidden queue", "why": "Referrals that can't be booked because no appointment is free, and where it happens most.", "status": "later", "vote": true},
+    {"id": "scans", "title": "Scans: waits for tests", "why": "How long people wait for tests such as MRI, CT and endoscopy.", "status": "later", "vote": true},
+    {"id": "ambulances", "title": "Ambulance response times", "why": "How long it takes an ambulance to reach serious calls, such as strokes, service by service.", "status": "later"},
+    {"id": "your-area", "title": "Your area", "why": "A page for each local NHS area, showing how it's changing over time.", "status": "later"},
+    {"id": "private-clinics", "title": "Private clinics doing NHS work", "why": "How much NHS treatment independent providers now do, and where.", "status": "later"},
+    {"id": "gp-access", "title": "GP access by area", "why": "How soon people get a GP appointment, area by area.", "status": "later"},
+    {"id": "research-myth", "title": "Myth check: research and waiting times", "why": "Do hospitals that do more research have shorter waits? We test the claim.", "status": "later"},
+    {"id": "mental-health", "title": "Mental health and talking therapies", "why": "Waits for mental health care and NHS Talking Therapies.", "status": "later"},
+    {"id": "cancer", "title": "Cancer waits", "why": "How quickly people are diagnosed and start treatment, written with care and led by our clinician.", "status": "later"}
+  ]
+}

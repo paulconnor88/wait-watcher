@@ -1,0 +1,1509 @@
+{
+ "rank_table": {
+  "General surgery": {
+   "a_share_under_18": 13,
+   "b_admitted_median_weeks": 4,
+   "c_share_over_52": 10
+  },
+  "Urology": {
+   "a_share_under_18": 11,
+   "b_admitted_median_weeks": 6,
+   "c_share_over_52": 9
+  },
+  "Bones and joints": {
+   "a_share_under_18": 6,
+   "b_admitted_median_weeks": 8,
+   "c_share_over_52": 4
+  },
+  "Ear, nose and throat": {
+   "a_share_under_18": 10,
+   "b_admitted_median_weeks": 5,
+   "c_share_over_52": 3
+  },
+  "Eyes": {
+   "a_share_under_18": 12,
+   "b_admitted_median_weeks": 12,
+   "c_share_over_52": 14
+  },
+  "Mouth and jaw": {
+   "a_share_under_18": 2,
+   "b_admitted_median_weeks": 1,
+   "c_share_over_52": 2
+  },
+  "Brain and spine surgery": {
+   "a_share_under_18": 15,
+   "b_admitted_median_weeks": 7,
+   "c_share_over_52": 13
+  },
+  "Plastic surgery": {
+   "a_share_under_18": 4,
+   "b_admitted_median_weeks": 3,
+   "c_share_over_52": 1
+  },
+  "Heart and lung surgery": {
+   "a_share_under_18": null,
+   "b_admitted_median_weeks": null,
+   "c_share_over_52": null
+  },
+  "General medicine": {
+   "a_share_under_18": null,
+   "b_admitted_median_weeks": null,
+   "c_share_over_52": null
+  },
+  "Stomach and bowel": {
+   "a_share_under_18": 8,
+   "b_admitted_median_weeks": 9,
+   "c_share_over_52": 8
+  },
+  "Heart": {
+   "a_share_under_18": 7,
+   "b_admitted_median_weeks": 10,
+   "c_share_over_52": 12
+  },
+  "Skin": {
+   "a_share_under_18": 9,
+   "b_admitted_median_weeks": 13,
+   "c_share_over_52": 5
+  },
+  "Lungs": {
+   "a_share_under_18": 3,
+   "b_admitted_median_weeks": 11,
+   "c_share_over_52": 15
+  },
+  "Brain and nerves": {
+   "a_share_under_18": 5,
+   "b_admitted_median_weeks": null,
+   "c_share_over_52": 11
+  },
+  "Joints and muscles": {
+   "a_share_under_18": 1,
+   "b_admitted_median_weeks": null,
+   "c_share_over_52": 6
+  },
+  "Care of older people": {
+   "a_share_under_18": null,
+   "b_admitted_median_weeks": null,
+   "c_share_over_52": null
+  },
+  "Gynaecology": {
+   "a_share_under_18": 14,
+   "b_admitted_median_weeks": 2,
+   "c_share_over_52": 7
+  }
+ },
+ "pairs": {
+  "a_share_under_18": [
+   {
+    "dept": "Joints and muscles",
+    "better": "Coventry and Warwickshire",
+    "better_value": 95.7,
+    "worse": "Leicester, Leicestershire and Rutland",
+    "worse_value": 53.8,
+    "gap": 41.9
+   },
+   {
+    "dept": "Joints and muscles",
+    "better": "South East London",
+    "better_value": 81.3,
+    "worse": "Kent and Medway",
+    "worse_value": 42.6,
+    "gap": 38.7
+   },
+   {
+    "dept": "Joints and muscles",
+    "better": "Surrey and Sussex",
+    "better_value": 77.0,
+    "worse": "Kent and Medway",
+    "worse_value": 42.6,
+    "gap": 34.4
+   },
+   {
+    "dept": "Joints and muscles",
+    "better": "Nottingham and Nottinghamshire",
+    "better_value": 83.7,
+    "worse": "Lincolnshire",
+    "worse_value": 51.3,
+    "gap": 32.4
+   },
+   {
+    "dept": "Brain and nerves",
+    "better": "Herefordshire and Worcestershire",
+    "better_value": 80.2,
+    "worse": "Birmingham and Solihull",
+    "worse_value": 49.0,
+    "gap": 31.2
+   },
+   {
+    "dept": "Joints and muscles",
+    "better": "Dorset",
+    "better_value": 90.3,
+    "worse": "Somerset",
+    "worse_value": 59.8,
+    "gap": 30.5
+   },
+   {
+    "dept": "Mouth and jaw",
+    "better": "North East London",
+    "better_value": 70.3,
+    "worse": "Essex",
+    "worse_value": 39.9,
+    "gap": 30.4
+   },
+   {
+    "dept": "Joints and muscles",
+    "better": "Nottingham and Nottinghamshire",
+    "better_value": 83.7,
+    "worse": "Leicester, Leicestershire and Rutland",
+    "worse_value": 53.8,
+    "gap": 29.9
+   },
+   {
+    "dept": "Mouth and jaw",
+    "better": "Birmingham and Solihull",
+    "better_value": 68.9,
+    "worse": "Herefordshire and Worcestershire",
+    "worse_value": 40.8,
+    "gap": 28.1
+   },
+   {
+    "dept": "Joints and muscles",
+    "better": "Staffordshire and Stoke-on-Trent",
+    "better_value": 81.8,
+    "worse": "Leicester, Leicestershire and Rutland",
+    "worse_value": 53.8,
+    "gap": 28.0
+   }
+  ],
+  "b_admitted_median_weeks": [
+   {
+    "dept": "Mouth and jaw",
+    "better": "Lincolnshire",
+    "better_value": 14,
+    "worse": "Leicester, Leicestershire and Rutland",
+    "worse_value": 57,
+    "gap": 43,
+    "treated_better": 270,
+    "treated_worse": 391
+   },
+   {
+    "dept": "Mouth and jaw",
+    "better": "Staffordshire and Stoke-on-Trent",
+    "better_value": 29,
+    "worse": "Leicester, Leicestershire and Rutland",
+    "worse_value": 57,
+    "gap": 28,
+    "treated_better": 695,
+    "treated_worse": 391
+   },
+   {
+    "dept": "Gynaecology",
+    "better": "Coventry and Warwickshire",
+    "better_value": 14,
+    "worse": "Leicester, Leicestershire and Rutland",
+    "worse_value": 42,
+    "gap": 28,
+    "treated_better": 791,
+    "treated_worse": 383
+   },
+   {
+    "dept": "Ear, nose and throat",
+    "better": "Lincolnshire",
+    "better_value": 14,
+    "worse": "Norfolk and Suffolk",
+    "worse_value": 41,
+    "gap": 27,
+    "treated_better": 499,
+    "treated_worse": 1222
+   },
+   {
+    "dept": "Mouth and jaw",
+    "better": "Coventry and Warwickshire",
+    "better_value": 30,
+    "worse": "Leicester, Leicestershire and Rutland",
+    "worse_value": 57,
+    "gap": 27,
+    "treated_better": 522,
+    "treated_worse": 391
+   },
+   {
+    "dept": "Plastic surgery",
+    "better": "Thames Valley",
+    "better_value": 8,
+    "worse": "West and North London",
+    "worse_value": 34,
+    "gap": 26,
+    "treated_better": 2179,
+    "treated_worse": 968
+   },
+   {
+    "dept": "Plastic surgery",
+    "better": "Central East",
+    "better_value": 8,
+    "worse": "West and North London",
+    "worse_value": 34,
+    "gap": 26,
+    "treated_better": 3061,
+    "treated_worse": 968
+   },
+   {
+    "dept": "Plastic surgery",
+    "better": "South West London",
+    "better_value": 9,
+    "worse": "West and North London",
+    "worse_value": 34,
+    "gap": 25,
+    "treated_better": 1057,
+    "treated_worse": 968
+   },
+   {
+    "dept": "General surgery",
+    "better": "Essex",
+    "better_value": 13,
+    "worse": "West and North London",
+    "worse_value": 35,
+    "gap": 22,
+    "treated_better": 3705,
+    "treated_worse": 3219
+   },
+   {
+    "dept": "Plastic surgery",
+    "better": "Surrey and Sussex",
+    "better_value": 12,
+    "worse": "West and North London",
+    "worse_value": 34,
+    "gap": 22,
+    "treated_better": 1637,
+    "treated_worse": 968
+   }
+  ],
+  "c_share_over_52": [
+   {
+    "dept": "Plastic surgery",
+    "better": "Lancashire and South Cumbria",
+    "better_value": 0.9,
+    "worse": "Humber and North Yorkshire",
+    "worse_value": 12.2,
+    "gap": 11.3
+   },
+   {
+    "dept": "Plastic surgery",
+    "better": "North East and North Cumbria",
+    "better_value": 1.0,
+    "worse": "Humber and North Yorkshire",
+    "worse_value": 12.2,
+    "gap": 11.2
+   },
+   {
+    "dept": "Plastic surgery",
+    "better": "Central East",
+    "better_value": 1.2,
+    "worse": "Essex",
+    "worse_value": 11.8,
+    "gap": 10.6
+   },
+   {
+    "dept": "Plastic surgery",
+    "better": "West Yorkshire",
+    "better_value": 1.8,
+    "worse": "Humber and North Yorkshire",
+    "worse_value": 12.2,
+    "gap": 10.4
+   },
+   {
+    "dept": "Mouth and jaw",
+    "better": "West and North London",
+    "better_value": 0.5,
+    "worse": "Essex",
+    "worse_value": 10.5,
+    "gap": 10.1
+   },
+   {
+    "dept": "Plastic surgery",
+    "better": "West and North London",
+    "better_value": 2.2,
+    "worse": "Essex",
+    "worse_value": 11.8,
+    "gap": 9.6
+   },
+   {
+    "dept": "Mouth and jaw",
+    "better": "North East London",
+    "better_value": 1.1,
+    "worse": "Essex",
+    "worse_value": 10.5,
+    "gap": 9.5
+   },
+   {
+    "dept": "Mouth and jaw",
+    "better": "Norfolk and Suffolk",
+    "better_value": 1.4,
+    "worse": "Essex",
+    "worse_value": 10.5,
+    "gap": 9.2
+   },
+   {
+    "dept": "Plastic surgery",
+    "better": "Norfolk and Suffolk",
+    "better_value": 2.6,
+    "worse": "Essex",
+    "worse_value": 11.8,
+    "gap": 9.2
+   },
+   {
+    "dept": "Bones and joints",
+    "better": "North East London",
+    "better_value": 0.8,
+    "worse": "Essex",
+    "worse_value": 9.1,
+    "gap": 8.3
+   }
+  ]
+ },
+ "persistence": {
+  "a_share_under_18": {
+   "General surgery": {
+    "min": 20.0,
+    "median": 29.2,
+    "max": 35.7,
+    "sep_2024": 33.7,
+    "aug_2026": 20.0,
+    "top5_first_12": 0,
+    "top5_last_12": 0,
+    "status": "never top five"
+   },
+   "Urology": {
+    "min": 21.8,
+    "median": 25.0,
+    "max": 28.3,
+    "sep_2024": 28.3,
+    "aug_2026": 24.0,
+    "top5_first_12": 0,
+    "top5_last_12": 0,
+    "status": "never top five"
+   },
+   "Bones and joints": {
+    "min": 23.4,
+    "median": 27.0,
+    "max": 32.3,
+    "sep_2024": 32.3,
+    "aug_2026": 29.6,
+    "top5_first_12": 0,
+    "top5_last_12": 1,
+    "status": "in and out"
+   },
+   "Ear, nose and throat": {
+    "min": 25.8,
+    "median": 33.6,
+    "max": 41.0,
+    "sep_2024": 33.9,
+    "aug_2026": 25.8,
+    "top5_first_12": 7,
+    "top5_last_12": 0,
+    "status": "fading"
+   },
+   "Eyes": {
+    "min": 18.3,
+    "median": 23.6,
+    "max": 34.3,
+    "sep_2024": 30.9,
+    "aug_2026": 24.0,
+    "top5_first_12": 0,
+    "top5_last_12": 0,
+    "status": "never top five"
+   },
+   "Mouth and jaw": {
+    "min": 30.8,
+    "median": 34.9,
+    "max": 50.5,
+    "sep_2024": 31.4,
+    "aug_2026": 34.8,
+    "top5_first_12": 7,
+    "top5_last_12": 6,
+    "status": "in and out"
+   },
+   "Brain and spine surgery": {
+    "min": 14.8,
+    "median": 30.3,
+    "max": 37.0,
+    "sep_2024": 30.4,
+    "aug_2026": 14.8,
+    "top5_first_12": 3,
+    "top5_last_12": 0,
+    "status": "in and out"
+   },
+   "Plastic surgery": {
+    "min": 24.5,
+    "median": 29.3,
+    "max": 34.8,
+    "sep_2024": 33.4,
+    "aug_2026": 31.3,
+    "top5_first_12": 0,
+    "top5_last_12": 5,
+    "status": "in and out"
+   },
+   "General medicine": {
+    "min": 22.2,
+    "median": 30.7,
+    "max": 39.9,
+    "sep_2024": 22.2,
+    "aug_2026": NaN,
+    "top5_first_12": 4,
+    "top5_last_12": 5,
+    "status": "in and out"
+   },
+   "Stomach and bowel": {
+    "min": 28.3,
+    "median": 36.7,
+    "max": 44.7,
+    "sep_2024": 44.7,
+    "aug_2026": 28.3,
+    "top5_first_12": 9,
+    "top5_last_12": 9,
+    "status": "held"
+   },
+   "Heart": {
+    "min": 29.0,
+    "median": 31.0,
+    "max": 35.5,
+    "sep_2024": 29.1,
+    "aug_2026": 29.0,
+    "top5_first_12": 3,
+    "top5_last_12": 3,
+    "status": "in and out"
+   },
+   "Skin": {
+    "min": 25.8,
+    "median": 30.8,
+    "max": 38.1,
+    "sep_2024": 27.0,
+    "aug_2026": 27.5,
+    "top5_first_12": 2,
+    "top5_last_12": 1,
+    "status": "in and out"
+   },
+   "Lungs": {
+    "min": 29.8,
+    "median": 34.6,
+    "max": 43.4,
+    "sep_2024": 39.4,
+    "aug_2026": 32.3,
+    "top5_first_12": 9,
+    "top5_last_12": 7,
+    "status": "in and out"
+   },
+   "Brain and nerves": {
+    "min": 27.9,
+    "median": 37.4,
+    "max": 42.2,
+    "sep_2024": 42.1,
+    "aug_2026": 31.2,
+    "top5_first_12": 4,
+    "top5_last_12": 11,
+    "status": "in and out"
+   },
+   "Joints and muscles": {
+    "min": 40.4,
+    "median": 45.2,
+    "max": 56.2,
+    "sep_2024": 42.5,
+    "aug_2026": 53.1,
+    "top5_first_12": 12,
+    "top5_last_12": 12,
+    "status": "held"
+   },
+   "Gynaecology": {
+    "min": 15.1,
+    "median": 18.7,
+    "max": 25.8,
+    "sep_2024": 25.8,
+    "aug_2026": 18.1,
+    "top5_first_12": 0,
+    "top5_last_12": 0,
+    "status": "never top five"
+   }
+  },
+  "b_admitted_median_weeks": {
+   "General surgery": {
+    "min": 22,
+    "median": 28.5,
+    "max": 33,
+    "sep_2024": 32,
+    "aug_2026": 28,
+    "top5_first_12": 10,
+    "top5_last_12": 12,
+    "status": "held"
+   },
+   "Urology": {
+    "min": 8,
+    "median": 12.5,
+    "max": 20,
+    "sep_2024": 16,
+    "aug_2026": 20,
+    "top5_first_12": 0,
+    "top5_last_12": 0,
+    "status": "never top five"
+   },
+   "Bones and joints": {
+    "min": 13,
+    "median": 20.5,
+    "max": 29,
+    "sep_2024": 29,
+    "aug_2026": 15,
+    "top5_first_12": 0,
+    "top5_last_12": 0,
+    "status": "never top five"
+   },
+   "Ear, nose and throat": {
+    "min": 27,
+    "median": 31.5,
+    "max": 52,
+    "sep_2024": 52,
+    "aug_2026": 28,
+    "top5_first_12": 12,
+    "top5_last_12": 12,
+    "status": "held"
+   },
+   "Eyes": {
+    "min": 6,
+    "median": 8.5,
+    "max": 13,
+    "sep_2024": 10,
+    "aug_2026": 10,
+    "top5_first_12": 0,
+    "top5_last_12": 0,
+    "status": "never top five"
+   },
+   "Mouth and jaw": {
+    "min": 37,
+    "median": 43.5,
+    "max": 57,
+    "sep_2024": 57,
+    "aug_2026": 46,
+    "top5_first_12": 12,
+    "top5_last_12": 12,
+    "status": "held"
+   },
+   "Brain and spine surgery": {
+    "min": 12.0,
+    "median": 17.0,
+    "max": 27.0,
+    "sep_2024": 15.0,
+    "aug_2026": 16.0,
+    "top5_first_12": 0,
+    "top5_last_12": 0,
+    "status": "never top five"
+   },
+   "Plastic surgery": {
+    "min": 20,
+    "median": 28.5,
+    "max": 35,
+    "sep_2024": 35,
+    "aug_2026": 30,
+    "top5_first_12": 12,
+    "top5_last_12": 7,
+    "status": "in and out"
+   },
+   "Stomach and bowel": {
+    "min": 7,
+    "median": 10.0,
+    "max": 19,
+    "sep_2024": 11,
+    "aug_2026": 15,
+    "top5_first_12": 0,
+    "top5_last_12": 0,
+    "status": "never top five"
+   },
+   "Heart": {
+    "min": 13,
+    "median": 16.0,
+    "max": 36,
+    "sep_2024": 18,
+    "aug_2026": 14,
+    "top5_first_12": 0,
+    "top5_last_12": 3,
+    "status": "in and out"
+   },
+   "Skin": {
+    "min": 6,
+    "median": 8.0,
+    "max": 12,
+    "sep_2024": 6,
+    "aug_2026": 7,
+    "top5_first_12": 0,
+    "top5_last_12": 0,
+    "status": "never top five"
+   },
+   "Lungs": {
+    "min": 12,
+    "median": 18.5,
+    "max": 27,
+    "sep_2024": 12,
+    "aug_2026": 13,
+    "top5_first_12": 2,
+    "top5_last_12": 0,
+    "status": "in and out"
+   },
+   "Gynaecology": {
+    "min": 27,
+    "median": 34.0,
+    "max": 41,
+    "sep_2024": 31,
+    "aug_2026": 34,
+    "top5_first_12": 11,
+    "top5_last_12": 12,
+    "status": "held"
+   }
+  },
+  "c_share_over_52": {
+   "General surgery": {
+    "min": 3.8,
+    "median": 5.6,
+    "max": 7.7,
+    "sep_2024": 7.4,
+    "aug_2026": 5.2,
+    "top5_first_12": 1,
+    "top5_last_12": 0,
+    "status": "in and out"
+   },
+   "Urology": {
+    "min": 4.1,
+    "median": 5.3,
+    "max": 6.3,
+    "sep_2024": 5.2,
+    "aug_2026": 5.3,
+    "top5_first_12": 0,
+    "top5_last_12": 0,
+    "status": "never top five"
+   },
+   "Bones and joints": {
+    "min": 5.9,
+    "median": 8.6,
+    "max": 12.6,
+    "sep_2024": 9.7,
+    "aug_2026": 8.6,
+    "top5_first_12": 4,
+    "top5_last_12": 12,
+    "status": "in and out"
+   },
+   "Ear, nose and throat": {
+    "min": 6.0,
+    "median": 8.9,
+    "max": 14.3,
+    "sep_2024": 10.4,
+    "aug_2026": 8.8,
+    "top5_first_12": 12,
+    "top5_last_12": 10,
+    "status": "held"
+   },
+   "Eyes": {
+    "min": 2.0,
+    "median": 3.0,
+    "max": 5.6,
+    "sep_2024": 5.6,
+    "aug_2026": 2.6,
+    "top5_first_12": 0,
+    "top5_last_12": 0,
+    "status": "never top five"
+   },
+   "Mouth and jaw": {
+    "min": 9.4,
+    "median": 12.1,
+    "max": 14.6,
+    "sep_2024": 11.6,
+    "aug_2026": 10.5,
+    "top5_first_12": 12,
+    "top5_last_12": 12,
+    "status": "held"
+   },
+   "Brain and spine surgery": {
+    "min": 1.3,
+    "median": 6.2,
+    "max": 9.9,
+    "sep_2024": 7.0,
+    "aug_2026": 2.9,
+    "top5_first_12": 7,
+    "top5_last_12": 1,
+    "status": "fading"
+   },
+   "Plastic surgery": {
+    "min": 6.5,
+    "median": 9.1,
+    "max": 12.5,
+    "sep_2024": 11.2,
+    "aug_2026": 11.9,
+    "top5_first_12": 6,
+    "top5_last_12": 12,
+    "status": "in and out"
+   },
+   "General medicine": {
+    "min": 1.8,
+    "median": 3.3,
+    "max": 7.5,
+    "sep_2024": 3.0,
+    "aug_2026": NaN,
+    "top5_first_12": 0,
+    "top5_last_12": 0,
+    "status": "never top five"
+   },
+   "Stomach and bowel": {
+    "min": 3.5,
+    "median": 4.8,
+    "max": 6.9,
+    "sep_2024": 6.0,
+    "aug_2026": 5.4,
+    "top5_first_12": 0,
+    "top5_last_12": 0,
+    "status": "never top five"
+   },
+   "Heart": {
+    "min": 3.8,
+    "median": 4.9,
+    "max": 6.1,
+    "sep_2024": 5.6,
+    "aug_2026": 4.9,
+    "top5_first_12": 0,
+    "top5_last_12": 0,
+    "status": "never top five"
+   },
+   "Skin": {
+    "min": 5.4,
+    "median": 7.5,
+    "max": 15.4,
+    "sep_2024": 7.1,
+    "aug_2026": 6.5,
+    "top5_first_12": 7,
+    "top5_last_12": 8,
+    "status": "in and out"
+   },
+   "Lungs": {
+    "min": 1.5,
+    "median": 4.1,
+    "max": 8.8,
+    "sep_2024": 8.8,
+    "aug_2026": 2.0,
+    "top5_first_12": 0,
+    "top5_last_12": 0,
+    "status": "never top five"
+   },
+   "Brain and nerves": {
+    "min": 2.9,
+    "median": 6.4,
+    "max": 17.8,
+    "sep_2024": 15.5,
+    "aug_2026": 5.2,
+    "top5_first_12": 4,
+    "top5_last_12": 3,
+    "status": "in and out"
+   },
+   "Joints and muscles": {
+    "min": 3.8,
+    "median": 5.2,
+    "max": 11.7,
+    "sep_2024": 11.7,
+    "aug_2026": 5.7,
+    "top5_first_12": 3,
+    "top5_last_12": 0,
+    "status": "in and out"
+   },
+   "Gynaecology": {
+    "min": 3.7,
+    "median": 6.3,
+    "max": 7.5,
+    "sep_2024": 7.4,
+    "aug_2026": 5.7,
+    "top5_first_12": 2,
+    "top5_last_12": 1,
+    "status": "in and out"
+   }
+  }
+ },
+ "repeat": {
+  "a_share_under_18": {
+   "departments": 15,
+   "worst": [
+    [
+     "Essex",
+     9,
+     [
+      "General surgery",
+      "Urology",
+      "Bones and joints",
+      "Ear, nose and throat",
+      "Eyes",
+      "Mouth and jaw",
+      "Plastic surgery",
+      "Stomach and bowel",
+      "Gynaecology"
+     ]
+    ],
+    [
+     "Coventry and Warwickshire",
+     5,
+     [
+      "Urology",
+      "Ear, nose and throat",
+      "Eyes",
+      "Lungs",
+      "Brain and spine surgery"
+     ]
+    ],
+    [
+     "Humber and North Yorkshire",
+     5,
+     [
+      "Plastic surgery",
+      "Stomach and bowel",
+      "Heart",
+      "Skin",
+      "Lungs"
+     ]
+    ],
+    [
+     "Lincolnshire",
+     4,
+     [
+      "Ear, nose and throat",
+      "Skin",
+      "Joints and muscles",
+      "Gynaecology"
+     ]
+    ],
+    [
+     "Leicester, Leicestershire and Rutland",
+     3,
+     [
+      "Bones and joints",
+      "Brain and nerves",
+      "Joints and muscles"
+     ]
+    ],
+    [
+     "Kent and Medway",
+     3,
+     [
+      "Heart",
+      "Lungs",
+      "Joints and muscles"
+     ]
+    ]
+   ],
+   "best": [
+    [
+     "North East and North Cumbria",
+     6,
+     [
+      "General surgery",
+      "Ear, nose and throat",
+      "Plastic surgery",
+      "Heart",
+      "Gynaecology",
+      "Brain and spine surgery"
+     ]
+    ],
+    [
+     "Bristol, North Somerset and South Gloucestershire",
+     4,
+     [
+      "General surgery",
+      "Urology",
+      "Ear, nose and throat",
+      "Skin"
+     ]
+    ],
+    [
+     "Gloucestershire",
+     4,
+     [
+      "Urology",
+      "Eyes",
+      "Stomach and bowel",
+      "Brain and nerves"
+     ]
+    ],
+    [
+     "Coventry and Warwickshire",
+     4,
+     [
+      "Bones and joints",
+      "Heart",
+      "Skin",
+      "Joints and muscles"
+     ]
+    ],
+    [
+     "Birmingham and Solihull",
+     3,
+     [
+      "Bones and joints",
+      "Mouth and jaw",
+      "Joints and muscles"
+     ]
+    ],
+    [
+     "Dorset",
+     3,
+     [
+      "Stomach and bowel",
+      "Brain and nerves",
+      "Joints and muscles"
+     ]
+    ]
+   ]
+  },
+  "b_admitted_median_weeks": {
+   "departments": 13,
+   "worst": [
+    [
+     "South East London",
+     6,
+     [
+      "General surgery",
+      "Bones and joints",
+      "Eyes",
+      "Stomach and bowel",
+      "Brain and spine surgery",
+      "Lungs"
+     ]
+    ],
+    [
+     "Norfolk and Suffolk",
+     5,
+     [
+      "General surgery",
+      "Bones and joints",
+      "Ear, nose and throat",
+      "Heart",
+      "Lungs"
+     ]
+    ],
+    [
+     "Leicester, Leicestershire and Rutland",
+     5,
+     [
+      "Urology",
+      "Eyes",
+      "Mouth and jaw",
+      "Plastic surgery",
+      "Gynaecology"
+     ]
+    ],
+    [
+     "Gloucestershire",
+     4,
+     [
+      "Urology",
+      "Bones and joints",
+      "Heart",
+      "Gynaecology"
+     ]
+    ],
+    [
+     "West and North London",
+     2,
+     [
+      "General surgery",
+      "Plastic surgery"
+     ]
+    ],
+    [
+     "Black Country",
+     2,
+     [
+      "Urology",
+      "Ear, nose and throat"
+     ]
+    ]
+   ],
+   "best": [
+    [
+     "Birmingham and Solihull",
+     7,
+     [
+      "Urology",
+      "Bones and joints",
+      "Eyes",
+      "Stomach and bowel",
+      "Heart",
+      "Skin",
+      "Gynaecology"
+     ]
+    ],
+    [
+     "Bristol, North Somerset and South Gloucestershire",
+     4,
+     [
+      "Urology",
+      "Ear, nose and throat",
+      "Eyes",
+      "Brain and spine surgery"
+     ]
+    ],
+    [
+     "Bath and North East Somerset, Swindon and Wiltshire",
+     4,
+     [
+      "Urology",
+      "Bones and joints",
+      "Plastic surgery",
+      "Heart"
+     ]
+    ],
+    [
+     "North East and North Cumbria",
+     4,
+     [
+      "Ear, nose and throat",
+      "Mouth and jaw",
+      "Brain and spine surgery",
+      "Lungs"
+     ]
+    ],
+    [
+     "West Yorkshire",
+     2,
+     [
+      "General surgery",
+      "Mouth and jaw"
+     ]
+    ],
+    [
+     "Lincolnshire",
+     2,
+     [
+      "Ear, nose and throat",
+      "Mouth and jaw"
+     ]
+    ]
+   ]
+  },
+  "c_share_over_52": {
+   "departments": 15,
+   "worst": [
+    [
+     "Essex",
+     9,
+     [
+      "General surgery",
+      "Urology",
+      "Bones and joints",
+      "Ear, nose and throat",
+      "Mouth and jaw",
+      "Plastic surgery",
+      "Skin",
+      "Joints and muscles",
+      "Gynaecology"
+     ]
+    ],
+    [
+     "Somerset",
+     4,
+     [
+      "Urology",
+      "Ear, nose and throat",
+      "Mouth and jaw",
+      "Joints and muscles"
+     ]
+    ],
+    [
+     "Coventry and Warwickshire",
+     4,
+     [
+      "Ear, nose and throat",
+      "Eyes",
+      "Lungs",
+      "Brain and spine surgery"
+     ]
+    ],
+    [
+     "Humber and North Yorkshire",
+     4,
+     [
+      "Plastic surgery",
+      "Stomach and bowel",
+      "Heart",
+      "Lungs"
+     ]
+    ],
+    [
+     "Kent and Medway",
+     3,
+     [
+      "Heart",
+      "Brain and nerves",
+      "Joints and muscles"
+     ]
+    ],
+    [
+     "South East London",
+     2,
+     [
+      "General surgery",
+      "Eyes"
+     ]
+    ]
+   ],
+   "best": [
+    [
+     "Bristol, North Somerset and South Gloucestershire",
+     7,
+     [
+      "Urology",
+      "Ear, nose and throat",
+      "Mouth and jaw",
+      "Plastic surgery",
+      "Stomach and bowel",
+      "Heart",
+      "Lungs"
+     ]
+    ],
+    [
+     "Gloucestershire",
+     7,
+     [
+      "Urology",
+      "Bones and joints",
+      "Stomach and bowel",
+      "Heart",
+      "Skin",
+      "Brain and nerves",
+      "Gynaecology"
+     ]
+    ],
+    [
+     "Birmingham and Solihull",
+     5,
+     [
+      "General surgery",
+      "Bones and joints",
+      "Skin",
+      "Joints and muscles",
+      "Gynaecology"
+     ]
+    ],
+    [
+     "West Yorkshire",
+     4,
+     [
+      "Urology",
+      "Skin",
+      "Brain and nerves",
+      "Joints and muscles"
+     ]
+    ],
+    [
+     "Black Country",
+     4,
+     [
+      "Bones and joints",
+      "Plastic surgery",
+      "Lungs",
+      "Joints and muscles"
+     ]
+    ],
+    [
+     "Herefordshire and Worcestershire",
+     3,
+     [
+      "General surgery",
+      "Brain and nerves",
+      "Gynaecology"
+     ]
+    ]
+   ]
+  },
+  "all_measures": {
+   "slots": 129,
+   "worst": [
+    [
+     "Essex",
+     19
+    ],
+    [
+     "Coventry and Warwickshire",
+     10
+    ],
+    [
+     "Leicester, Leicestershire and Rutland",
+     10
+    ],
+    [
+     "Humber and North Yorkshire",
+     10
+    ],
+    [
+     "South East London",
+     9
+    ],
+    [
+     "Kent and Medway",
+     7
+    ]
+   ],
+   "best": [
+    [
+     "Bristol, North Somerset and South Gloucestershire",
+     15
+    ],
+    [
+     "Birmingham and Solihull",
+     15
+    ],
+    [
+     "North East and North Cumbria",
+     12
+    ],
+    [
+     "Gloucestershire",
+     11
+    ],
+    [
+     "West Yorkshire",
+     7
+    ],
+    [
+     "Coventry and Warwickshire",
+     6
+    ]
+   ]
+  }
+ },
+ "gynaecology": {
+  "b": {
+   "areas": 31,
+   "best": "Birmingham and Solihull",
+   "best_value": 8,
+   "worst": "Leicester, Leicestershire and Rutland",
+   "worst_value": 42,
+   "gap": 34
+  },
+  "rank": {
+   "a_share_under_18": [
+    14,
+    15
+   ],
+   "b_admitted_median_weeks": [
+    2,
+    13
+   ],
+   "c_share_over_52": [
+    7,
+    15
+   ]
+  },
+  "a": {
+   "areas": 31,
+   "best": "West and North London",
+   "best_value": 69.8,
+   "worst": "Lincolnshire",
+   "worst_value": 51.7,
+   "gap": 18.1
+  },
+  "c": {
+   "areas": 31,
+   "best": "Gloucestershire",
+   "best_value": 0.1,
+   "worst": "Nottingham and Nottinghamshire",
+   "worst_value": 5.9,
+   "gap": 5.7
+  },
+  "treated": {
+   "Birmingham and Solihull": 519,
+   "Leicestershire": 383
+  },
+  "leicestershire": {
+   "aug_2025": {
+    "waits": 8592,
+    "share_under_18": 49.5,
+    "over_52": 185,
+    "share_over_52": 2.2,
+    "pct_waits_missing": 0.0
+   },
+   "aug_2026": {
+    "waits": 10681,
+    "share_under_18": 59.1,
+    "over_52": 190,
+    "share_over_52": 1.8,
+    "pct_waits_missing": 0.1
+   }
+  },
+  "birmingham": {
+   "aug_2025": {
+    "waits": 14267,
+    "share_under_18": 53.4,
+    "over_52": 144,
+    "share_over_52": 1.0,
+    "pct_waits_missing": 0.0
+   },
+   "aug_2026": {
+    "waits": 16040,
+    "share_under_18": 52.4,
+    "over_52": 34,
+    "share_over_52": 0.2,
+    "pct_waits_missing": 0.0
+   }
+  },
+  "leics_rank_a_now": 18,
+  "leics_rank_c_now": 17,
+  "areas_a": 31,
+  "b_by_month": {
+   "2024-09": {
+    "leics": 17,
+    "bsol": 12
+   },
+   "2024-10": {
+    "leics": 18,
+    "bsol": 11
+   },
+   "2024-11": {
+    "leics": 18,
+    "bsol": 13
+   },
+   "2024-12": {
+    "leics": 21,
+    "bsol": 11
+   },
+   "2025-01": {
+    "leics": 23,
+    "bsol": 11
+   },
+   "2025-02": {
+    "leics": 27,
+    "bsol": 13
+   },
+   "2025-03": {
+    "leics": 29,
+    "bsol": 13
+   },
+   "2025-04": {
+    "leics": 26,
+    "bsol": 13
+   },
+   "2025-05": {
+    "leics": 24,
+    "bsol": 10
+   },
+   "2025-06": {
+    "leics": 24,
+    "bsol": 13
+   },
+   "2025-07": {
+    "leics": 27,
+    "bsol": 12
+   },
+   "2025-08": {
+    "leics": 32,
+    "bsol": 10
+   },
+   "2025-09": {
+    "leics": 35,
+    "bsol": 8
+   },
+   "2025-10": {
+    "leics": 37,
+    "bsol": 8
+   },
+   "2025-11": {
+    "leics": 39,
+    "bsol": 10
+   },
+   "2025-12": {
+    "leics": 43,
+    "bsol": 11
+   },
+   "2026-01": {
+    "leics": 47,
+    "bsol": 11
+   },
+   "2026-02": {
+    "leics": 48,
+    "bsol": 11
+   },
+   "2026-03": {
+    "leics": 48,
+    "bsol": 10
+   },
+   "2026-04": {
+    "leics": 48,
+    "bsol": 9
+   },
+   "2026-05": {
+    "leics": 49,
+    "bsol": 9
+   },
+   "2026-06": {
+    "leics": 48,
+    "bsol": 9
+   },
+   "2026-07": {
+    "leics": 46,
+    "bsol": 9
+   },
+   "2026-08": {
+    "leics": 42,
+    "bsol": 8
+   }
+  }
+ },
+ "gap_a_year_on_year": {
+  "General surgery": {
+   "aug_2025": 31.2,
+   "aug_2026": 20.0
+  },
+  "Urology": {
+   "aug_2025": 24.6,
+   "aug_2026": 24.0
+  },
+  "Bones and joints": {
+   "aug_2025": 25.6,
+   "aug_2026": 29.6
+  },
+  "Ear, nose and throat": {
+   "aug_2025": 37.5,
+   "aug_2026": 25.8
+  },
+  "Eyes": {
+   "aug_2025": 21.3,
+   "aug_2026": 24.0
+  },
+  "Mouth and jaw": {
+   "aug_2025": 42.4,
+   "aug_2026": 34.8
+  },
+  "Plastic surgery": {
+   "aug_2025": 33.1,
+   "aug_2026": 31.3
+  },
+  "Stomach and bowel": {
+   "aug_2025": 41.1,
+   "aug_2026": 28.3
+  },
+  "Heart": {
+   "aug_2025": 35.5,
+   "aug_2026": 29.0
+  },
+  "Skin": {
+   "aug_2025": 25.8,
+   "aug_2026": 27.5
+  },
+  "Lungs": {
+   "aug_2025": 32.0,
+   "aug_2026": 32.3
+  },
+  "Brain and nerves": {
+   "aug_2025": 29.3,
+   "aug_2026": 31.2
+  },
+  "Joints and muscles": {
+   "aug_2025": 45.1,
+   "aug_2026": 53.1
+  },
+  "Gynaecology": {
+   "aug_2025": 18.1,
+   "aug_2026": 18.1
+  },
+  "Brain and spine surgery": {
+   "aug_2025": 31.2,
+   "aug_2026": 14.8
+  }
+ }
+}

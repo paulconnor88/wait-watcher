@@ -1,0 +1,146 @@
+{
+ "gp_only_england_aug26": {
+  "ours_practice_level": 12827134,
+  "published_national_overview": 12827134,
+  "difference": 0
+ },
+ "gp_all_england_aug26": 28848524,
+ "gp_unknown_area_rows": 0,
+ "dm01_missing_aug26": {},
+ "dm01_missing_share_of_england_pct": 0.0,
+ "lincolnshire_RWD_pct_6_plus_by_month": {
+  "2025-08": 29.1,
+  "2025-09": 31.2,
+  "2025-10": 33.9,
+  "2025-11": 38.3,
+  "2025-12": 41.0,
+  "2026-01": 44.3,
+  "2026-02": 42.1,
+  "2026-03": 49.5,
+  "2026-04": 54.2,
+  "2026-05": 56.0,
+  "2026-06": 56.6,
+  "2026-07": 54.6,
+  "2026-08": 57.5
+ },
+ "lincolnshire_RWD_by_test_aug26": [
+  {
+   "test": "TOTAL",
+   "waiting": 35076,
+   "pct_6_plus": 57.5
+  },
+  {
+   "test": "NON_OBSTETRIC_ULTRASOUND",
+   "waiting": 17153,
+   "pct_6_plus": 61.3
+  },
+  {
+   "test": "MRI",
+   "waiting": 5936,
+   "pct_6_plus": 50.4
+  },
+  {
+   "test": "ECHOCARDIOGRAPHY",
+   "waiting": 4046,
+   "pct_6_plus": 72.9
+  },
+  {
+   "test": "AUDIOLOGY_ASSESSMENTS",
+   "waiting": 2276,
+   "pct_6_plus": 82.6
+  },
+  {
+   "test": "PERIPHERAL_NEUROPHYS",
+   "waiting": 1617,
+   "pct_6_plus": 58.0
+  },
+  {
+   "test": "CT",
+   "waiting": 1310,
+   "pct_6_plus": 0.7
+  },
+  {
+   "test": "DEXA_SCAN",
+   "waiting": 1253,
+   "pct_6_plus": 38.5
+  },
+  {
+   "test": "CYSTOSCOPY",
+   "waiting": 562,
+   "pct_6_plus": 61.2
+  }
+ ],
+ "gp_flags": {
+  "practices_flagged_jul_aug_2026": 36,
+  "max_area_change_pts": 0.8,
+  "area_with_max_change": "NHS GLOUCESTERSHIRE INTEGRATED CARE BOARD",
+  "rank_corr": 0.999
+ },
+ "slow_three_plus": [
+  {
+   "area": "Lincolnshire",
+   "slow_stages": [
+    "referral",
+    "hospital",
+    "tests"
+   ],
+   "stages_measured": 4
+  },
+  {
+   "area": "Essex",
+   "slow_stages": [
+    "referral",
+    "hospital",
+    "tests"
+   ],
+   "stages_measured": 4
+  },
+  {
+   "area": "Leicester, Leicestershire and Rutland",
+   "slow_stages": [
+    "gp",
+    "referral",
+    "hospital"
+   ],
+   "stages_measured": 4
+  },
+  {
+   "area": "Derby and Derbyshire",
+   "slow_stages": [
+    "gp",
+    "referral",
+    "tests"
+   ],
+   "stages_measured": 3
+  }
+ ],
+ "slowest_third_counts": {
+  "observed": {
+   "0": 4,
+   "1": 18,
+   "2": 5,
+   "3": 3
+  },
+  "expected_if_independent": {
+   "0": 6.8,
+   "1": 12.3,
+   "2": 8.2,
+   "3": 2.4,
+   "4": 0.3
+  },
+  "expected_if_independent_one_third_each": {
+   "0": 5.9,
+   "1": 11.9,
+   "2": 8.9,
+   "3": 3.0,
+   "4": 0.4
+  },
+  "stage_shares_in_slowest_third": [
+   0.267,
+   0.333,
+   0.367,
+   0.267
+  ],
+  "areas_with_all_four": 30
+ }
+}

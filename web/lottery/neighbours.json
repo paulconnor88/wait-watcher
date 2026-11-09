@@ -1,0 +1,521 @@
+{
+ "_about": "NHS areas (ONS ICB April 2026 codes) that share a border, by out/the-whole-wait/analyse.py's rule: any boundary point within 100 m. centroid_km: area-weighted centroid in British National Grid km, for ordering neighbours by distance. Made by web/lottery/neighbours.py.",
+ "pairs": [
+  [
+   "E54000008",
+   "E54000010"
+  ],
+  [
+   "E54000008",
+   "E54000011"
+  ],
+  [
+   "E54000008",
+   "E54000048"
+  ],
+  [
+   "E54000008",
+   "E54000057"
+  ],
+  [
+   "E54000008",
+   "E54000058"
+  ],
+  [
+   "E54000010",
+   "E54000011"
+  ],
+  [
+   "E54000010",
+   "E54000015"
+  ],
+  [
+   "E54000010",
+   "E54000018"
+  ],
+  [
+   "E54000010",
+   "E54000019"
+  ],
+  [
+   "E54000010",
+   "E54000055"
+  ],
+  [
+   "E54000010",
+   "E54000058"
+  ],
+  [
+   "E54000010",
+   "E54000062"
+  ],
+  [
+   "E54000011",
+   "E54000019"
+  ],
+  [
+   "E54000013",
+   "E54000015"
+  ],
+  [
+   "E54000013",
+   "E54000051"
+  ],
+  [
+   "E54000013",
+   "E54000059"
+  ],
+  [
+   "E54000013",
+   "E54000060"
+  ],
+  [
+   "E54000013",
+   "E54000065"
+  ],
+  [
+   "E54000013",
+   "E54000068"
+  ],
+  [
+   "E54000015",
+   "E54000018"
+  ],
+  [
+   "E54000015",
+   "E54000058"
+  ],
+  [
+   "E54000015",
+   "E54000059"
+  ],
+  [
+   "E54000015",
+   "E54000060"
+  ],
+  [
+   "E54000015",
+   "E54000065"
+  ],
+  [
+   "E54000018",
+   "E54000019"
+  ],
+  [
+   "E54000018",
+   "E54000043"
+  ],
+  [
+   "E54000018",
+   "E54000055"
+  ],
+  [
+   "E54000018",
+   "E54000059"
+  ],
+  [
+   "E54000018",
+   "E54000070"
+  ],
+  [
+   "E54000019",
+   "E54000043"
+  ],
+  [
+   "E54000019",
+   "E54000055"
+  ],
+  [
+   "E54000019",
+   "E54000062"
+  ],
+  [
+   "E54000029",
+   "E54000066"
+  ],
+  [
+   "E54000029",
+   "E54000071"
+  ],
+  [
+   "E54000030",
+   "E54000031"
+  ],
+  [
+   "E54000030",
+   "E54000032"
+  ],
+  [
+   "E54000030",
+   "E54000069"
+  ],
+  [
+   "E54000031",
+   "E54000069"
+  ],
+  [
+   "E54000031",
+   "E54000071"
+  ],
+  [
+   "E54000032",
+   "E54000069"
+  ],
+  [
+   "E54000036",
+   "E54000037"
+  ],
+  [
+   "E54000037",
+   "E54000038"
+  ],
+  [
+   "E54000037",
+   "E54000041"
+  ],
+  [
+   "E54000038",
+   "E54000039"
+  ],
+  [
+   "E54000038",
+   "E54000040"
+  ],
+  [
+   "E54000038",
+   "E54000041"
+  ],
+  [
+   "E54000039",
+   "E54000040"
+  ],
+  [
+   "E54000039",
+   "E54000043"
+  ],
+  [
+   "E54000040",
+   "E54000041"
+  ],
+  [
+   "E54000040",
+   "E54000043"
+  ],
+  [
+   "E54000040",
+   "E54000067"
+  ],
+  [
+   "E54000040",
+   "E54000070"
+  ],
+  [
+   "E54000041",
+   "E54000067"
+  ],
+  [
+   "E54000043",
+   "E54000070"
+  ],
+  [
+   "E54000048",
+   "E54000050"
+  ],
+  [
+   "E54000048",
+   "E54000051"
+  ],
+  [
+   "E54000048",
+   "E54000054"
+  ],
+  [
+   "E54000048",
+   "E54000057"
+  ],
+  [
+   "E54000050",
+   "E54000051"
+  ],
+  [
+   "E54000051",
+   "E54000054"
+  ],
+  [
+   "E54000051",
+   "E54000060"
+  ],
+  [
+   "E54000051",
+   "E54000061"
+  ],
+  [
+   "E54000054",
+   "E54000057"
+  ],
+  [
+   "E54000054",
+   "E54000058"
+  ],
+  [
+   "E54000054",
+   "E54000061"
+  ],
+  [
+   "E54000055",
+   "E54000062"
+  ],
+  [
+   "E54000057",
+   "E54000058"
+  ],
+  [
+   "E54000058",
+   "E54000060"
+  ],
+  [
+   "E54000058",
+   "E54000061"
+  ],
+  [
+   "E54000059",
+   "E54000065"
+  ],
+  [
+   "E54000059",
+   "E54000070"
+  ],
+  [
+   "E54000060",
+   "E54000061"
+  ],
+  [
+   "E54000065",
+   "E54000066"
+  ],
+  [
+   "E54000065",
+   "E54000068"
+  ],
+  [
+   "E54000065",
+   "E54000070"
+  ],
+  [
+   "E54000065",
+   "E54000071"
+  ],
+  [
+   "E54000066",
+   "E54000068"
+  ],
+  [
+   "E54000066",
+   "E54000071"
+  ],
+  [
+   "E54000067",
+   "E54000069"
+  ],
+  [
+   "E54000067",
+   "E54000070"
+  ],
+  [
+   "E54000069",
+   "E54000070"
+  ],
+  [
+   "E54000069",
+   "E54000071"
+  ],
+  [
+   "E54000070",
+   "E54000071"
+  ]
+ ],
+ "centroid_km": {
+  "E54000008": [
+   359.132,
+   373.891
+  ],
+  "E54000010": [
+   397.613,
+   328.863
+  ],
+  "E54000011": [
+   351.797,
+   305.24
+  ],
+  "E54000013": [
+   517.282,
+   358.83
+  ],
+  "E54000015": [
+   464.785,
+   307.985
+  ],
+  "E54000018": [
+   430.248,
+   267.614
+  ],
+  "E54000019": [
+   366.604,
+   251.094
+  ],
+  "E54000029": [
+   545.759,
+   186.818
+  ],
+  "E54000030": [
+   541.733,
+   171.295
+  ],
+  "E54000031": [
+   525.716,
+   167.802
+  ],
+  "E54000032": [
+   590.187,
+   151.391
+  ],
+  "E54000036": [
+   198.721,
+   59.888
+  ],
+  "E54000037": [
+   272.304,
+   96.467
+  ],
+  "E54000038": [
+   334.354,
+   133.759
+  ],
+  "E54000039": [
+   358.274,
+   175.346
+  ],
+  "E54000040": [
+   401.59,
+   158.014
+  ],
+  "E54000041": [
+   378.39,
+   100.584
+  ],
+  "E54000043": [
+   391.836,
+   214.314
+  ],
+  "E54000048": [
+   354.034,
+   457.678
+  ],
+  "E54000050": [
+   382.43,
+   555.952
+  ],
+  "E54000051": [
+   464.286,
+   463.454
+  ],
+  "E54000054": [
+   410.596,
+   439.689
+  ],
+  "E54000055": [
+   412.599,
+   284.499
+  ],
+  "E54000057": [
+   381.26,
+   402.103
+  ],
+  "E54000058": [
+   426.165,
+   359.805
+  ],
+  "E54000059": [
+   477.424,
+   268.297
+  ],
+  "E54000060": [
+   466.175,
+   359.341
+  ],
+  "E54000061": [
+   444.475,
+   398.852
+  ],
+  "E54000062": [
+   397.006,
+   294.186
+  ],
+  "E54000065": [
+   524.82,
+   253.177
+  ],
+  "E54000066": [
+   576.169,
+   213.799
+  ],
+  "E54000067": [
+   449.965,
+   125.596
+  ],
+  "E54000068": [
+   603.631,
+   291.651
+  ],
+  "E54000069": [
+   524.691,
+   128.299
+  ],
+  "E54000070": [
+   461.046,
+   200.026
+  ],
+  "E54000071": [
+   520.145,
+   186.463
+  ]
+ },
+ "names": {
+  "E54000008": "NHS Cheshire and Merseyside Integrated Care Board",
+  "E54000010": "NHS Staffordshire and Stoke-on-Trent Integrated Care Board",
+  "E54000011": "NHS Shropshire, Telford and Wrekin Integrated Care Board",
+  "E54000013": "NHS Lincolnshire Integrated Care Board",
+  "E54000015": "NHS Leicester, Leicestershire and Rutland Integrated Care Board",
+  "E54000018": "NHS Coventry and Warwickshire Integrated Care Board",
+  "E54000019": "NHS Herefordshire and Worcestershire Integrated Care Board",
+  "E54000029": "NHS North East London Integrated Care Board",
+  "E54000030": "NHS South East London Integrated Care Board",
+  "E54000031": "NHS South West London Integrated Care Board",
+  "E54000032": "NHS Kent and Medway Integrated Care Board",
+  "E54000036": "NHS Cornwall and the Isles of Scilly Integrated Care Board",
+  "E54000037": "NHS Devon Integrated Care Board",
+  "E54000038": "NHS Somerset Integrated Care Board",
+  "E54000039": "NHS Bristol, North Somerset and South Gloucestershire Integrated Care Board",
+  "E54000040": "NHS Bath and North East Somerset, Swindon and Wiltshire Integrated Care Board",
+  "E54000041": "NHS Dorset Integrated Care Board",
+  "E54000043": "NHS Gloucestershire Integrated Care Board",
+  "E54000048": "NHS Lancashire and South Cumbria Integrated Care Board",
+  "E54000050": "NHS North East and North Cumbria Integrated Care Board",
+  "E54000051": "NHS Humber and North Yorkshire Integrated Care Board",
+  "E54000054": "NHS West Yorkshire Integrated Care Board",
+  "E54000055": "NHS Birmingham and Solihull Integrated Care Board",
+  "E54000057": "NHS Greater Manchester Integrated Care Board",
+  "E54000058": "NHS Derby and Derbyshire Integrated Care Board",
+  "E54000059": "NHS Northamptonshire Integrated Care Board",
+  "E54000060": "NHS Nottingham and Nottinghamshire Integrated Care Board",
+  "E54000061": "NHS South Yorkshire Integrated Care Board",
+  "E54000062": "NHS Black Country Integrated Care Board",
+  "E54000065": "NHS Central East Integrated Care Board",
+  "E54000066": "NHS Essex Integrated Care Board",
+  "E54000067": "NHS Hampshire and Isle of Wight Integrated Care Board",
+  "E54000068": "NHS Norfolk and Suffolk Integrated Care Board",
+  "E54000069": "NHS Surrey and Sussex Integrated Care Board",
+  "E54000070": "NHS Thames Valley Integrated Care Board",
+  "E54000071": "NHS West and North London Integrated Care Board"
+ }
+}

@@ -127,6 +127,14 @@ th button { font: inherit; color: inherit; background: none; border: 0; padding:
 td.num, th.num { text-align: right; white-space: nowrap; }
 tr.selected td { font-weight: 500; background: color-mix(in srgb, var(--rule) 45%, transparent); }
 .flag { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.chart .flow-in { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.chart .flow-out { fill: none; stroke: var(--quicker); stroke-width: 2.5; }
+.chart .flow-other { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 6 4; }
+.flow-legend { list-style: none; padding: 0; margin: 4px 0 12px; font-size: 14px; }
+.flow-legend li { display: flex; align-items: center; gap: 8px; }
+.flow-legend svg { width: 26px; height: 10px; display: inline; }
+.prototype { display: inline-block; font-size: 13px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase;
+  border: 1px solid var(--warn); color: var(--ink); border-radius: 4px; padding: 2px 8px; margin-bottom: 8px; }
 .spark svg { display: block; width: 90px; height: 24px; }
 .spark .line { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 .spark .aim { stroke: var(--warn); stroke-width: 1; stroke-dasharray: 3 2; }
@@ -427,13 +435,15 @@ function parseHash() {
 async function route() {
   const { path, params } = parseHash();
   const page = $("#page");
-  const section = path.startsWith("/explore") ? "explore" : path.startsWith("/about") ? "about" : path.startsWith("/trust") ? "trust" : "home";
+  const section = path.startsWith("/explore") ? "explore" : path.startsWith("/about") ? "about" : path.startsWith("/trust") ? "trust"
+    : path.startsWith("/flow") ? "flow" : "home";
   $$("nav.main a[data-nav]").forEach((a) => a.toggleAttribute("aria-current", a.dataset.nav === section));
   if (a11yAnnounce) page.focus({ preventScroll: true });
   try {
     if (section === "explore") await renderExplore(params);
     else if (section === "about") renderAbout();
     else if (section === "trust") await renderTrust(decodeURIComponent(path.split("/")[2] || ""));
+    else if (section === "flow") await renderFlow(params);
     else await renderHome();
   } catch (error) {
     console.error(error);
@@ -602,7 +612,7 @@ async function dataFor(s) {
     const file = await load(`${s.ds}/${s.tf}.json`);
     const part = s.ds === "areas" ? "waiting" : s.part;
     const rows = file.parts[part] || {};
-    return { months: file.months, fields: file.fields, rows,
+    return { months: file.months, fields: file.fields, rows, gaps: file.gaps || {},
       source: `NHS England referral to treatment (RTT) statistics. ${PARTS[part]}, ${meta.treatments[s.tf]}.` };
   }
   if (s.ds === "dm01") {
@@ -735,6 +745,9 @@ async function renderExplore(params) {
   const what = s.view === "change" ? `${variant}${variant ? "change" : "Change"} in ${lowerFirst(measure.label)}, ${monthName(s.from, true)} to ${monthName(s.to, true)}`
              : s.view === "trend" ? `${variant}${measure.label}, ${monthName(s.from, true)} to ${monthName(s.to, true)}`
              : `${variant}${measure.label}, ${monthLabel}`;
+  // Areas left out because trusts holding a real share of their waits sent no figures (NHS England estimated them).
+  const gapMonths = [d.months.includes(s.to) ? s.to : d.months.at(-1)].concat(s.view === "change" ? [s.from] : []);
+  const gapped = Object.entries(d.gaps || {}).filter(([, byMonth]) => gapMonths.some((m) => byMonth[m])).map(([area]) => area).sort();
   const order = !measure.better ? (s.order === "best" ? "highest first" : "lowest first")
     : s.order === "best" ? (s.view === "change" ? "most improved first" : "best first") : (s.view === "change" ? "least improved first" : "worst first");
 
@@ -745,6 +758,9 @@ async function renderExplore(params) {
       ${s.view === "trend" ? "Dark lines: your selection. Grey lines: comparators." : "Dark bars: your selection."}
       ${measure.aim && s.view !== "change" ? `Dashed line: the NHS ${s.ds === "rtt" || s.ds === "areas" ? "aim" : "standard"} (${measure.aim}%).` : ""}
       ${s.view === "change" && rows.length > BAR_ROWS ? `The chart shows the top and bottom ${BAR_ROWS / 2 | 0}; the table has all of them.` : ""}</p>
+    ${gapped.length ? `<p class="note">No data for ${esc(gapped.join(", "))}: hospital trusts holding more than 2% of
+      ${gapped.length === 1 ? "this area's" : "these areas'"} waits sent no figures that month, so NHS England estimated them.
+      ${gapped.length === 1 ? "It's" : "They're"} left out rather than shown with part of ${gapped.length === 1 ? "its" : "their"} waits missing.</p>` : ""}
     ${isBestFirstView(s) ? `<p class="note">${excluded.length ? `${excluded.length} provider${excluded.length === 1 ? " is" : "s are"} left out of this
       ${s.view === "change" ? "most-improved" : "fastest"} view because this month's findings flag ${excluded.length === 1 ? "it" : "them"}
       "check before using" - ${esc(summariseFlags(excluded, s))}. They're still in the other views.`
@@ -1202,6 +1218,165 @@ function csvFile(rows, columns, name, comment = "") {
   link.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" }));
   link.download = `${name}.csv`;
   document.body.append(link); link.click(); link.remove();
+}
+
+
+// ---- Flow (prototype, not linked) -------------------------------------------------------
+// #/flow?d=<department>&u=<england | a:<area> | p:<provider code>>
+// The bath: referrals in are the tap, seen or treated the plughole, other removals a second plughole, people waiting
+// the water level. Data: data/flow/ (built by out/flow-view/lab_data.py). Sentences come from fixed templates.
+
+const FLOW_FIELDS = ["referrals_in", "seen_or_treated", "other_removals", "waiting", "waiting_u18"];
+const FLOW_CAPACITY_NOTE = "Capacity isn't published, so this view can't say why a list changed.";
+const FLOW_OTHER_NOTE = "Other removals are waits that left the list without a recorded treatment: for example, people who moved, " +
+  "went private, no longer needed it or died, and waits closed when hospitals checked their lists. They're worked out as last " +
+  "month's list, plus referrals in, minus seen or treated, minus this month's list, the same way NHS England does.";
+const FLOW_LOCAL_NOTE = "For a single area or hospital, patients who move between hospitals partway through their wait can be " +
+  "counted as joining in one place and leaving in another, so other removals can be large, or even below zero. Compare a place " +
+  "with itself over time rather than with other places.";
+
+// Fixed sentences, chosen by the numbers. Never free-written.
+function flowSentences(rows, months) {
+  const out = [];
+  const last = rows.length - 1, yearAgo = last - 12;
+  if (rows[last] && rows[yearAgo]) {
+    const change = (rows[last][3] / rows[yearAgo][3] - 1) * 100;
+    out.push(Math.abs(change) < 1 ? `The list is about the same size as a year ago.`
+      : `The list is ${Math.round(Math.abs(change))}% ${change > 0 ? "bigger" : "smaller"} than a year ago (${count(rows[yearAgo][3])} to ${count(rows[last][3])} waits).`);
+  }
+  const recent = rows.slice(-12).filter(Boolean);
+  if (recent.length === 12) {
+    const more = recent.filter((r) => r[0] > r[1]).length;
+    out.push(more === 12 ? "More waits joined this list than were seen or treated in every one of the last 12 months."
+      : more === 0 ? "Fewer waits joined this list than were seen or treated in every one of the last 12 months."
+      : `More waits joined this list than were seen or treated in ${more} of the last 12 months.`);
+    const other = recent.reduce((t, r) => t + (r[2] ?? 0), 0), seen = recent.reduce((t, r) => t + r[1], 0);
+    out.push(other >= 0 ? `About ${Math.round((other / (other + seen)) * 100)} in 100 waits that left in the last 12 months left without a recorded treatment (other removals).`
+      : "More waits were recorded as seen or treated than the list can account for. This usually means patients transferred in partway through their wait.");
+  }
+  return out;
+}
+
+function flowChart(rows, months, width, series, label) {
+  const narrow = width < 560;               // on a phone the labels go in a legend under the chart
+  const left = 64, right = narrow ? 14 : 150, top = 14, height = narrow ? 220 : 260, bottom = 26;
+  const vals = series.flatMap(([i]) => rows.map((r) => (r ? r[i] : null))).filter((v) => v != null);
+  // Round axis steps (1, 2 or 5 times a power of ten), with zero always on the axis.
+  const raw = (Math.max(...vals) - Math.min(0, ...vals)) / 4 || 1, pow = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 5, 10].map((m) => m * pow).find((s) => s >= raw);
+  const lo = Math.floor(Math.min(0, ...vals) / step) * step, hi = Math.ceil(Math.max(...vals) / step) * step;
+  const xs = (k) => left + (k / (months.length - 1)) * (width - left - right);
+  const ys = (v) => top + (1 - (v - lo) / (hi - lo || 1)) * (height - top - bottom);
+  let svg = "";
+  for (let v = lo; v <= hi + step / 2; v += step) {
+    svg += `<line class="grid" x1="${left}" x2="${width - right}" y1="${ys(v)}" y2="${ys(v)}"/>`;
+    svg += `<text x="${left - 6}" y="${ys(v) + 4}" text-anchor="end">${count(v)}</text>`;
+  }
+  if (lo < 0) svg += `<line class="zero" x1="${left}" x2="${width - right}" y1="${ys(0)}" y2="${ys(0)}"/>`;
+  svg += `<text x="${left}" y="${height - 6}">${esc(monthName(months[0]))}</text>`;
+  svg += `<text x="${width - right}" y="${height - 6}" text-anchor="end">${esc(monthName(months.at(-1)))}</text>`;
+  const labels = [];
+  for (const [i, cls, name] of series) {
+    // Break the line wherever a month can't be reported.
+    let seg = [], segs = [];
+    rows.forEach((r, k) => { if (r && r[i] != null) seg.push(`${xs(k)},${ys(r[i])}`); else { if (seg.length) segs.push(seg); seg = []; } });
+    if (seg.length) segs.push(seg);
+    for (const s of segs) svg += s.length > 1 ? `<polyline class="${cls}" points="${s.join(" ")}"/>` : "";
+    const k = rows.map((r, j) => (r && r[i] != null ? j : -1)).filter((j) => j >= 0).at(-1);
+    if (k != null) labels.push({ y: ys(rows[k][i]), text: `${name} ${count(rows[k][i])}` });
+  }
+  if (narrow) {
+    const legend = series.map(([, cls], k) => `<li><svg width="26" height="10" aria-hidden="true"><line class="${cls}" x1="0" x2="26" y1="5" y2="5"/></svg> ${esc(labels[k]?.text || "")}</li>`).join("");
+    return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(label)}">${svg}</svg><ul class="flow-legend">${legend}</ul>`;
+  }
+  labels.sort((a, b) => a.y - b.y);
+  for (let k = 1; k < labels.length; k++) labels[k].y = Math.max(labels[k].y, labels[k - 1].y + 15);
+  for (const l of labels) svg += `<text class="label strong halo" x="${width - right + 6}" y="${l.y + 4}">${esc(l.text)}</text>`;
+  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(label)}">${svg}</svg>`;
+}
+
+async function renderFlow(params) {
+  const page = $("#page");
+  const index = await load("flow/index.json");
+  const dept = index.departments[params.d] ? params.d : "C_999";
+  const d = await load(`flow/${dept}.json`);
+  const u = params.u || "england";
+  const [kind, key] = u === "england" ? ["england", ""] : [u.slice(0, 1), decodeURIComponent(u.slice(2))];
+  const rows = kind === "england" ? d.england : kind === "a" ? d.areas[key] : d.providers[key];
+  const place = kind === "england" ? "England" : kind === "a" ? key : index.providers[key] || key;
+  const months = index.months;
+  const go = (changes) => { location.hash = `#/flow?${new URLSearchParams({ d: dept, u, ...changes })}`; };
+
+  const deptOptions = Object.entries(index.departments).map(([c, n]) => `<option value="${c}" ${c === dept ? "selected" : ""}>${esc(n)}</option>`).join("");
+  const opt = (value, name) => `<option value="${esc(value)}" ${value === u ? "selected" : ""}>${esc(name)}</option>`;
+  const placeOptions = opt("england", "England") +
+    `<optgroup label="Areas (where patients live)">${Object.keys(d.areas).sort().map((a) => opt(`a:${a}`, a)).join("")}</optgroup>` +
+    `<optgroup label="Hospitals and providers">${Object.keys(d.providers).sort((a, b) => (index.providers[a] || a).localeCompare(index.providers[b] || b))
+      .map((p) => opt(`p:${p}`, index.providers[p] || p)).join("")}</optgroup>`;
+  const tooFew = [...d.too_few.areas, ...d.too_few.providers.map((p) => index.providers[p] || p)];
+
+  let body;
+  if (!rows) {
+    body = `<p>Too few to report for ${esc(place)} in ${esc(d.name.toLowerCase())}, or hospital figures are missing for recent months.</p>`;
+  } else {
+    const last = rows.length - 1;
+    const recent = rows.slice(-3).filter(Boolean);
+    const mtc = recent.length === 3 ? rows[last][3] / (recent.reduce((t, r) => t + r[1], 0) / 3) : null;
+    const share = (r) => (r ? (r[4] / r[3]) * 100 : null);
+    const width = Math.max(320, Math.min(900, ($("#page").clientWidth || 900)));
+    body = `
+      <div class="facts">
+        <div class="fact"><dt>People waiting, ${esc(monthName(months[last]))}</dt><dd>${count(rows[last]?.[3])}<span class="small">waits (one person can be on more than one list)</span></dd></div>
+        <div class="fact"><dt>Months to clear</dt><dd>${mtc == null ? "–" : one(mtc)} months<span class="small">at today's rate of treatment, if nobody else joined or left another way. Not a forecast.</span></dd></div>
+        <div class="fact"><dt>Waiting under 18 weeks</dt><dd>${one(share(rows[last]))}%<span class="small">a year ago: ${one(share(rows[last - 12]))}%</span></dd></div>
+      </div>
+      <ul class="plain">${flowSentences(rows, months).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+      <h2>Each month</h2>
+      <p class="chart-caption">Referrals in (the tap), seen or treated (the plughole) and other removals (the second plughole), waits per month.</p>
+      <div class="chart">${flowChart(rows, months, width, [[0, "flow-in", "Referrals in"], [1, "flow-out", "Seen or treated"], [2, "flow-other", "Other removals"]], "Referrals in, seen or treated and other removals each month")}</div>
+      <h2>People waiting</h2>
+      <p class="chart-caption">Waits on the list at the end of each month (the water level).</p>
+      <div class="chart">${flowChart(rows, months, width, [[3, "flow-in", "Waiting"]], "People waiting at the end of each month")}</div>
+      <p class="note">${esc(FLOW_CAPACITY_NOTE)}</p>
+      <p class="note">${esc(FLOW_OTHER_NOTE)}</p>
+      ${kind === "england" ? "" : `<p class="note">${esc(FLOW_LOCAL_NOTE)}</p>`}
+      <p class="note">"Seen or treated" is NHS England's completed pathways: people treated with an operation or procedure, plus people
+        whose wait ended in clinic, which includes being treated, discharged after being seen, or a decision not to treat.</p>
+      <div class="actions"><button class="button secondary" id="flow-csv">Download the table (CSV)</button></div>
+      <details><summary>The table</summary><div class="table-wrap"><table>
+        <thead><tr><th>Month</th><th class="num">Referrals in</th><th class="num">Seen or treated</th><th class="num">Other removals</th><th class="num">Waiting</th><th class="num">Under 18 weeks</th></tr></thead>
+        <tbody>${rows.map((r, k) => `<tr><td>${esc(monthName(months[k]))}</td>${r
+          ? `<td class="num">${count(r[0])}</td><td class="num">${count(r[1])}</td><td class="num">${count(r[2])}</td><td class="num">${count(r[3])}</td><td class="num">${one(share(r))}%</td>`
+          : `<td colspan="5" class="small">not reported (hospital figures missing, or the area's boundary changed)</td>`}</tr>`).join("")}</tbody>
+      </table></div></details>`;
+  }
+
+  page.innerHTML = `
+    <span class="prototype">Prototype</span>
+    <h1>The flow: who joins the list, who leaves, who's waiting</h1>
+    <p>Think of a waiting list as a bath. Referrals are the tap, treatment is the plughole, and the list is the water level.
+      Some waits also leave another way, so there's a second plughole. What we can't see is the size of the plughole: capacity isn't published.</p>
+    <div class="filters">
+      <div><label for="flow-dept">Department</label><select id="flow-dept">${deptOptions}</select></div>
+      <div class="wide"><label for="flow-place">England, an area or a hospital</label><select id="flow-place">${placeOptions}</select></div>
+    </div>
+    <h2>${esc(d.name)}, ${esc(place)}</h2>
+    ${body}
+    <p class="source">Source: NHS England, Referral to Treatment waiting times, April 2024 to ${esc(monthName(index.latest, true))}
+      (Open Government Licence v3.0). England matches NHS England's published totals every month. Areas are by where patients live;
+      hospitals and providers count everyone they see. Prototype for discussion: not for publication.</p>
+    ${tooFew.length ? `<details><summary>Not shown: too few to report, or figures missing (${tooFew.length})</summary><p class="small">${tooFew.map(esc).join("; ")}</p></details>` : ""}`;
+  $("#flow-dept").addEventListener("change", (e) => go({ d: e.target.value }));
+  $("#flow-place").addEventListener("change", (e) => go({ u: e.target.value }));
+  $("#flow-csv")?.addEventListener("click", () => {
+    const table = rows.map((r, k) => ({ month: months[k], referrals_in: r?.[0], seen_or_treated: r?.[1], other_removals: r?.[2], waiting: r?.[3],
+      share_under_18_weeks: r ? one((r[4] / r[3]) * 100) : null }));
+    csvFile(table, [["month", "month"], ["referrals_in", "referrals_in"], ["seen_or_treated", "seen_or_treated"], ["other_removals", "other_removals"],
+      ["waiting", "waiting"], ["share_under_18_weeks", "share_under_18_weeks"]],
+      `waiting-times-flow-${dept}-${u.replace(/[^a-z0-9]+/gi, "-")}`,
+      `# ${d.name}, ${place}. Source: NHS England, Referral to Treatment waiting times (OGL v3.0). Other removals = last month's list + referrals in - seen or treated - this month's list. Prototype.`);
+  });
+  document.title = "Flow (prototype) - Wait Watcher Lab";
 }
 
 

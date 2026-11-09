@@ -1,0 +1,8 @@
+# Alt text, postcode lottery v3 (week of 3 November)
+
+- **feed/0-tuesday-teaser:** A teaser slide: "Where you live in England changes how long you wait." In one part of England, 1 in 10 waits for mouth and jaw surgery have lasted over a year. Thursday: where.
+- **feed/1-pair:** Two large numbers compare waits for mouth and jaw surgery that had lasted over a year, August 2026: 1,069 of 10,146 in Essex and 4 of 10,574 in North East and North Cumbria.
+- **feed/2-map:** A map of England's local areas shaded from light (few year-long waits) to dark orange (many) for mouth and jaw surgery, August 2026. Highest and lowest shares of waits over a year: Essex 10.5%; Somerset 7.2%; Surrey and Sussex 4.9%; Bristol, North Somerset and South Gloucestershire under 0.1%; North East and North Cumbria under 0.1%; Cornwall and the Isles of Scilly 0.1%. 5 areas are grey with no figure.
+- **feed/3-neighbours:** Two bars compare the share of waits for mouth and jaw surgery over a year, August 2026, in two neighbouring areas: Essex 10.5% and North East London 1.1%, beside a map of England with the two areas highlighted.
+- **feed/4-essex-departments:** A large number: Essex is among the three areas with the highest share of year-long waits in 9 of 15 hospital departments, August 2026, shown as 15 squares with 9 filled: general surgery, urology, bones and joints, ear, nose and throat, mouth and jaw, plastic surgery, skin, joints and muscles, gynaecology.
+- **feed/5-follow:** The Waiting Times heartbeat logo above the words "Follow for more. NHS data, made clear for everyone.", with The Waiting Times on LinkedIn and substack.com/@thewaitingtimes on Substack.

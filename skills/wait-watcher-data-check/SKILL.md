@@ -11,6 +11,8 @@ The core rule: AI builds and checks the process, never the numbers. Every publis
 
 This skill is the gate. `leo-analyst` finds, `leo-infographic` draws, this checks. Keep them separate so the check is independent of the work it's checking.
 
+Any words for the public follow docs/VOICE.md. (Outside the repo, the same guide is bundled with this skill as `references/VOICE.md`.)
+
 ## The checklist
 
 ### 1. Official sources only
@@ -56,6 +58,7 @@ Before publishing, run a pre-publish pass over the write-up itself. Correct data
 - Causal claims: "this trust improved because of X" needs evidence of X, not just a coincidence in timing. If there is no evidence, write it as an observation, not a cause.
 - Evidence vs hypothesis: label which statements the data proves and which are interpretation or a guess. A good guess, clearly labelled, is fine. A guess presented as a finding is not.
 - Sensitive datasets (cancer, mental health, children's services): gentle wording, never "worst", always "furthest from the standard".
+- Voice: the post reads as the Wait Watcher voice (docs/VOICE.md), with the banned words absent. Check for: em dashes; "This isn't X, it's Y"; rhetorical questions used as a tic; exclamation marks; "dive into", "unpack", "insights", "landscape", "game-changer", "crucial", "passionate", "journey"; RTT, pathway, median, ICB or trust in the words for the public; "in every 100" in prose; and waits and people swapped for each other. Any one of these is a fix.
 
 ### 8. Licence and attribution
 - Every dataset in the post is cleared in `kitchen/registry.json`.
@@ -68,6 +71,7 @@ Before publishing, run a pre-publish pass over the write-up itself. Correct data
 - Even 20 minutes of human review per post is worth it. No post goes out with zero human review.
 
 ### 10. Show your working
+- Every post ends with a "Sources:" line naming the publication behind every figure (publisher and exact title, in the order the figures appear), and the first comment repeats it with a direct link to each (docs/VOICE.md).
 - Every post carries a short methodology line: sources, period, and definitions used.
 - Keep a visible corrections policy, and correct mistakes quickly and openly. Fast, honest corrections build more trust than never being wrong.
 

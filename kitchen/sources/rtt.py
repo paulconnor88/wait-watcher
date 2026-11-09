@@ -3,7 +3,7 @@ kitchen/sources/rtt.py - referral to treatment (RTT) waiting times.
 
 What this script does, in plain English:
   FETCH  Opens NHS England's RTT pages (one per financial year, from April
-         2024 to now), finds every "Full CSV data file" link and downloads
+         2023 to now), finds every "Full CSV data file" link and downloads
          any month we don't already have into data/raw/rtt/, then unzips it.
   CLEAN  Reads every monthly CSV, one at a time, and keeps three kinds of
          rows: people still waiting ("Incomplete Pathways") and people who
@@ -22,7 +22,9 @@ What this script does, in plain English:
          as icb_mapping.json.
   WRITE  data/processed/rtt/:
            history.csv              every provider group, every month
-           area_history.csv         every ICB + treatment, every month
+           area_history.csv         every ICB + treatment, every month, with missing_trusts and
+                                    pct_waits_missing (trusts NHS England had to estimate that month)
+           missing_trusts.json      NHS England's estimated trusts, every month
            icb_mapping.json         old commissioners and ICBs -> today's ICB
            by_treatment/<code>.json one file per treatment, for the website
            summary.json             the latest month only
@@ -48,14 +50,14 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from common import (SITE_DATA_DIR, coverage_summary, download, page_links,  # noqa: E402
-                    processed_dir, raw_dir, update_registry)
+                    processed_dir, raw_dir, read_xlsx_rows, update_registry)
 
 
 # ---------------------------------------------------------------------------
 # Settings
 # ---------------------------------------------------------------------------
 
-FIRST_FINANCIAL_YEAR = 2024
+FIRST_FINANCIAL_YEAR = 2023   # April 2023: full January-August periods for 2024, 2025 and 2026
 PAGE_URL = ("https://www.england.nhs.uk/statistics/statistical-work-areas/"
             "rtt-waiting-times/rtt-data-{start}-{end:02d}/")
 LINK_TEXT = "Full CSV data file"
@@ -70,6 +72,12 @@ WAITING = "Incomplete Pathways"
 PARTS_TO_KEEP = [WAITING, "Completed Pathways For Admitted Patients",
                  "Completed Pathways For Non-Admitted Patients"]
 PROVIDER_KEYS = ["Period", "Provider Org Code", "Treatment Function Code", "RTT Part Description"]
+
+# Trusts that sent no waiting-list figures in a month: NHS England estimates them and lists them in its
+# "Missing data adjustments" file. An area (ICB) with more than this share of its waits at such trusts
+# has no fair figure that month: findings and the Lab show it as "no data".
+ADJUSTMENTS_LINK = "Missing data adjustments"
+AREA_GAP_LIMIT = 2.0          # % of an area's waits at trusts that sent nothing
 
 CHECK_PROVIDER = "RJ2"        # Lewisham and Greenwich
 CHECK_TREATMENT = "C_110"     # Trauma and orthopaedics
@@ -96,7 +104,8 @@ def find_months():
             match = re.search(r"([A-Z][a-z]{2})(\d{2})\b", text)
             if match and match.group(1) in MONTH_NUMBERS:
                 month = f"{2000 + int(match.group(2))}-{MONTH_NUMBERS[match.group(1)]:02d}"
-                found.setdefault(month, href)
+                if month >= f"{FIRST_FINANCIAL_YEAR}-04":
+                    found.setdefault(month, href)
     return dict(sorted(found.items(), reverse=True))
 
 
@@ -118,6 +127,16 @@ def fetch():
                     old_csv.unlink()
                 archive.extract(name, RAW)
     return months
+
+
+def fetch_adjustments():
+    """NHS England's newest "Missing data adjustments" file: which trusts it estimated, each month."""
+    year = financial_year_start(date.today())
+    for start in (year, year - 1):
+        for text, href in page_links(PAGE_URL.format(start=start, end=(start + 1) % 100), allow_missing=True):
+            if text.startswith(ADJUSTMENTS_LINK):
+                return download(href, RAW)
+    raise SystemExit("rtt: no 'Missing data adjustments' file on NHS England's RTT pages")
 
 
 # ---------------------------------------------------------------------------
@@ -253,7 +272,8 @@ def read_raw_files():
 
 
 def write_england_basis(commissioners):
-    """England's people waiting and year-long waits each month, two ways (england_basis.csv):
+    """England's people waiting, waits within 18 weeks and year-long waits each month, two ways
+    (england_basis.csv):
       all       every row in the file - what our trust and department figures add up to
       NONC      patients at English providers not commissioned by an English ICB (code "NONC":
                 mostly people from Wales at border hospitals)
@@ -262,14 +282,20 @@ def write_england_basis(commissioners):
     total = commissioners[commissioners["Treatment Function Code"] == "C_999"]
     upper = band_upper_weeks(total.columns)
     over_52 = [b for b, week in upper.items() if week > 52]
+    within_18 = [b for b, week in upper.items() if week <= 18]
     total = total.assign(waiting=total[list(upper)].sum(axis=1), over_52=total[over_52].sum(axis=1),
-                         nonc=total["Commissioner Org Code"].eq("NONC"))
-    all_ = total.groupby("month")[["waiting", "over_52"]].sum()
-    nonc = total[total["nonc"]].groupby("month")[["waiting", "over_52"]].sum().reindex(all_.index, fill_value=0)
+                         within_18=total[within_18].sum(axis=1), nonc=total["Commissioner Org Code"].eq("NONC"))
+    measures_ = ["waiting", "over_52", "within_18"]
+    all_ = total.groupby("month")[measures_].sum()
+    nonc = total[total["nonc"]].groupby("month")[measures_].sum().reindex(all_.index, fill_value=0)
     out = pd.DataFrame({"waiting_all": all_["waiting"], "over_52_all": all_["over_52"],
                         "waiting_nonc": nonc["waiting"], "over_52_nonc": nonc["over_52"]})
     out["waiting_commissioner_basis"] = out["waiting_all"] - out["waiting_nonc"]
     out["over_52_commissioner_basis"] = out["over_52_all"] - out["over_52_nonc"]
+    # Added last, so existing readers of the columns above are unaffected.
+    out["within_18_all"] = all_["within_18"]
+    out["within_18_nonc"] = nonc["within_18"]
+    out["within_18_commissioner_basis"] = out["within_18_all"] - out["within_18_nonc"]
     out.astype(int).reset_index().to_csv(OUT / "england_basis.csv", index=False)
 
 
@@ -290,6 +316,73 @@ def area_history(grouped):
         "treatment_function_code": grouped["Treatment Function Code"],
     }), measures(grouped)], axis=1)
     return out.sort_values(["icb", "treatment_function_code", "month"]).reset_index(drop=True)
+
+
+def raw_csv_for(month):
+    label = datetime.strptime(month, "%Y-%m").strftime("RTT-%B-%Y")
+    found = sorted(RAW.glob(f"*{label}*.csv"))
+    return found[-1] if found else None
+
+
+def read_month_value(cell):
+    """A month in the adjustments file: an Excel date, or text."""
+    if isinstance(cell, (int, float)):
+        return (pd.Timestamp("1899-12-30") + pd.Timedelta(days=int(cell))).strftime("%Y-%m")
+    match = re.search(r"([A-Z][a-z]{2})-(\d{2})", str(cell or ""))
+    return pd.to_datetime(match.group(0), format="%b-%y").strftime("%Y-%m") if match else None
+
+
+def add_area_gaps(areas, mapping, adjustments_path):
+    """Adds two columns to the area history: missing_trusts (trusts NHS England had to estimate that month
+    because they sent no waiting-list figures) and pct_waits_missing (their share of the area's waits,
+    counted in the month NHS England based its estimate on). Over AREA_GAP_LIMIT, an area has no fair
+    figure that month. Returns (areas, {month: {trust: base month}})."""
+    rows = read_xlsx_rows(adjustments_path, "Adjustments")
+    head = rows[0]
+    i_code, i_est, i_base, i_type = (head.index(k) for k in ("Prov Code", "Estimated month", "Base month", "RTT Type"))
+    months = set(areas["month"])
+    estimated = {}
+    for r in rows[1:]:
+        if len(r) > i_type and r[i_type] == "Incomplete":
+            month = read_month_value(r[i_est])
+            if month in months:
+                estimated.setdefault(month, {})[r[i_code]] = read_month_value(r[i_base])
+    # Each estimated trust's waits by today's ICB and treatment, in its base month (or, if that month is
+    # before our files start, the earliest month we have for it).
+    waits = {}
+    needed = {}
+    for month, trusts in estimated.items():
+        for code, base in trusts.items():
+            needed.setdefault(base if raw_csv_for(base) else min(months), set()).add(code)
+    for base, codes in sorted(needed.items()):
+        path = raw_csv_for(base)
+        t = pd.read_csv(path, usecols=["Provider Org Code", "Commissioner Org Code", "Commissioner Parent Name",
+                                       "RTT Part Description", "Treatment Function Code", "Total All"], low_memory=False)
+        t = t[t["Provider Org Code"].isin(codes) & (t["RTT Part Description"] == WAITING)].copy()
+        t["icb"] = today_icb(t, mapping)
+        for (code, icb, tf), n in t.groupby(["Provider Org Code", "icb", "Treatment Function Code"])["Total All"].sum().items():
+            waits.setdefault((code, base), []).append((icb, tf, float(n)))
+    gap_rows = []
+    for month, trusts in estimated.items():
+        for code, base in trusts.items():
+            base = base if raw_csv_for(base) else min(months)
+            for icb, tf, n in waits.get((code, base), []):
+                gap_rows.append({"month": month, "icb": icb, "treatment_function_code": tf, "trust": code, "missing": n})
+    gaps = pd.DataFrame(gap_rows, columns=["month", "icb", "treatment_function_code", "trust", "missing"])
+    gaps = gaps[gaps["missing"] > 0]
+    keys = ["month", "icb", "treatment_function_code"]
+    gaps = gaps.groupby(keys + ["trust"], as_index=False)["missing"].sum()
+    totals = areas.set_index(keys)["total_patients"]
+    gaps["share"] = gaps["missing"] / (totals.reindex(pd.MultiIndex.from_frame(gaps[keys])).fillna(0).values
+                                       + gaps.groupby(keys)["missing"].transform("sum")) * 100
+    # Name only the trusts that matter to the area (at least 0.5% of its waits), biggest first.
+    named = gaps[gaps["share"] >= 0.5].sort_values("share", ascending=False)
+    summary = gaps.groupby(keys, as_index=False)["missing"].sum().merge(
+        named.groupby(keys)["trust"].agg(" ".join).rename("missing_trusts").reset_index(), on=keys, how="left")
+    out = areas.merge(summary, on=keys, how="left")
+    out["missing_trusts"] = out["missing_trusts"].fillna("")
+    out["pct_waits_missing"] = (out["missing"].fillna(0) / (out["total_patients"] + out["missing"].fillna(0)) * 100).round(1)
+    return out.drop(columns="missing"), estimated
 
 
 def latest_waiting_counts(grouped):
@@ -386,16 +479,22 @@ def sanity_check(history, lookup):
 
 def main():
     fetch()
+    adjustments = fetch_adjustments()
     print("\nCLEAN")
     grouped, area_grouped, names, mapping = read_raw_files()
     history = provider_history(grouped)
-    areas = area_history(area_grouped)
+    areas, estimated = add_area_gaps(area_history(area_grouped), mapping, adjustments)
+    (OUT / "missing_trusts.json").write_text(json.dumps(
+        {"_about": "Trusts NHS England estimated each month because they sent no waiting-list figures "
+                   "(its 'Missing data adjustments' file): {month: {trust: month the estimate is based on}}. "
+                   f"Areas with more than {AREA_GAP_LIMIT}% of their waits at these trusts show as no data.",
+         "source": adjustments.name, "months": dict(sorted(estimated.items()))}, indent=1))
     lookup = build_lookup(names)
     missing = sorted(set(history["provider_code"]) - set(lookup["providers"]))
     if missing:
         raise SystemExit(f"Provider codes with no name: {missing[:20]}")
     write(history, areas, lookup, mapping, latest_waiting_counts(grouped))
-    update_registry("rtt", latest_month=history["month"].max())
+    update_registry("rtt", latest_month=history["month"].max(), first_period=history["month"].min(), last_period=history["month"].max())
 
     latest = history["month"].max()
     icbs_now = areas[areas["month"] == latest]["icb"].nunique()
@@ -404,7 +503,12 @@ def main():
         f"ICB mapping:         {len(mapping['by_commissioner_code'])} local commissioners, "
         f"{len(mapping['old_icb_to_today'])} older ICB names mapped",
         f"unmapped area rows:  {int((~areas['icb'].str.contains('INTEGRATED CARE BOARD')).sum()):,} "
-        f"(NHS England specialised commissioning and unknown commissioners)"])
+        f"(NHS England specialised commissioning and unknown commissioners)",
+        f"missing trusts {latest}: {', '.join(sorted(estimated.get(latest, {}))) or 'none'} (NHS England estimated them)",
+        "areas with no data " + latest + ": " + (", ".join(sorted(
+            areas[(areas['month'] == latest) & (areas['treatment_function_code'] == 'C_999')
+                  & (areas['pct_waits_missing'] > AREA_GAP_LIMIT)]['icb'].str.replace(' INTEGRATED CARE BOARD', '').str.replace('NHS ', '')))
+            or "none")])
     sanity_check(history, lookup)
 
 

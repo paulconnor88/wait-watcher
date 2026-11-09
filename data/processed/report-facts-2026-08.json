@@ -147,13 +147,6 @@
    "change_points": 0.4
   },
   {
-   "name": "Devon",
-   "waiting_now": 78994,
-   "pct_18_then": 62.1,
-   "pct_18_now": 62.8,
-   "change_points": 0.6
-  },
-  {
    "name": "Hampshire and Isle of Wight",
    "waiting_now": 212432,
    "pct_18_then": 62.0,
@@ -166,6 +159,13 @@
    "pct_18_then": 62.7,
    "pct_18_now": 63.9,
    "change_points": 1.3
+  },
+  {
+   "name": "North East and North Cumbria",
+   "waiting_now": 375486,
+   "pct_18_then": 70.2,
+   "pct_18_now": 71.7,
+   "change_points": 1.5
   }
  ],
  "most_year_long_waits": {
@@ -218,15 +218,15 @@
   },
   "gp_access_best_icb": {
    "name": "North East London",
-   "pct_over_28_days": 2.0,
-   "pct_same_day": 46.5,
-   "appointments": 888279
+   "pct_over_28_days": 2.2,
+   "pct_same_day": 45.7,
+   "appointments": 1061469
   },
   "gp_access_worst_icb": {
    "name": "Gloucestershire",
-   "pct_over_28_days": 11.1,
-   "pct_same_day": 41.6,
-   "appointments": 354265
+   "pct_over_28_days": 12.4,
+   "pct_same_day": 41.4,
+   "appointments": 421699
   },
   "ae_england_pct_within_4_hours": 74.4,
   "ae_furthest_from_four_hours": {

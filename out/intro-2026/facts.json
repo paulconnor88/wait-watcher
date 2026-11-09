@@ -1,0 +1,766 @@
+{
+  "latest_month": "2026-08",
+  "basis": "commissioner basis: NHS England's reported figures, no estimates for missing trusts",
+  "1_now": {
+    "waiting": 7158164,
+    "within_18": 4667554,
+    "pct_under_18": 65.21,
+    "pct_longer": 34.79,
+    "pct_under_18_with_estimates": 65.211,
+    "waiting_with_estimates": 7370100,
+    "people_estimate_press_notice": {
+      "title": "Statistical Press Notice: NHS referral to treatment (RTT) waiting times data, August 2026",
+      "published": "8 October 2026",
+      "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/10/Aug26-RTT-statistical-press-notice-PDF-389K-vjgRdG.pdf",
+      "quote": "The number of unique patients is estimated to be around 6.2 million",
+      "footnote": "based on the Waiting List Minimum Data Set ratio of unique NHS numbers to pathways on 30 August 2026, 85:100"
+    },
+    "people_estimate_timeseries": 6242270.833899189,
+    "change_points_vs_year_ago_with_estimates": 4.2,
+    "waiting_with_estimates_million": 7.4
+  },
+  "2_standard": {
+    "pct": 92.0,
+    "last_met_reported": "2016-02",
+    "last_met_with_estimates": "2015-09",
+    "pct_at_last_met": 92.122,
+    "first_month_below_after": "2016-03",
+    "last_met": "2016-02",
+    "last_met_sources": [
+      "NHS England, Statistical Press Notice, RTT waiting times data, February 2016: 92.1 per cent up to 18 weeks",
+      "NHS England, RTT Annual Report 2018-19, 1.1.2: 'with the exception of February 2016, the operational standard for incomplete pathways has not met been met since November 2015'"
+    ]
+  },
+  "2_long_run": [
+    {
+      "month": "2015-01",
+      "pct_18": 92.573,
+      "pct_18_with_estimates": 92.321
+    },
+    {
+      "month": "2015-02",
+      "pct_18": 93.071,
+      "pct_18_with_estimates": 92.785
+    },
+    {
+      "month": "2015-03",
+      "pct_18": 93.148,
+      "pct_18_with_estimates": 92.856
+    },
+    {
+      "month": "2015-04",
+      "pct_18": 93.336,
+      "pct_18_with_estimates": 93.027
+    },
+    {
+      "month": "2015-05",
+      "pct_18": 93.487,
+      "pct_18_with_estimates": 93.236
+    },
+    {
+      "month": "2015-06",
+      "pct_18": 93.221,
+      "pct_18_with_estimates": 92.97
+    },
+    {
+      "month": "2015-07",
+      "pct_18": 92.868,
+      "pct_18_with_estimates": 92.638
+    },
+    {
+      "month": "2015-08",
+      "pct_18": 92.598,
+      "pct_18_with_estimates": 92.389
+    },
+    {
+      "month": "2015-09",
+      "pct_18": 92.517,
+      "pct_18_with_estimates": 92.311
+    },
+    {
+      "month": "2015-10",
+      "pct_18": 92.337,
+      "pct_18_with_estimates": 91.911
+    },
+    {
+      "month": "2015-11",
+      "pct_18": 92.397,
+      "pct_18_with_estimates": 91.967
+    },
+    {
+      "month": "2015-12",
+      "pct_18": 91.839,
+      "pct_18_with_estimates": 91.403
+    },
+    {
+      "month": "2016-01",
+      "pct_18": 91.995,
+      "pct_18_with_estimates": 91.548
+    },
+    {
+      "month": "2016-02",
+      "pct_18": 92.122,
+      "pct_18_with_estimates": 91.673
+    },
+    {
+      "month": "2016-03",
+      "pct_18": 91.475,
+      "pct_18_with_estimates": 91.059
+    },
+    {
+      "month": "2016-04",
+      "pct_18": 91.595,
+      "pct_18_with_estimates": 91.188
+    },
+    {
+      "month": "2016-05",
+      "pct_18": 91.82,
+      "pct_18_with_estimates": 91.409
+    },
+    {
+      "month": "2016-06",
+      "pct_18": 91.533,
+      "pct_18_with_estimates": 91.125
+    },
+    {
+      "month": "2016-07",
+      "pct_18": 91.254,
+      "pct_18_with_estimates": 90.866
+    },
+    {
+      "month": "2016-08",
+      "pct_18": 90.886,
+      "pct_18_with_estimates": 90.521
+    },
+    {
+      "month": "2016-09",
+      "pct_18": 90.586,
+      "pct_18_with_estimates": 90.239
+    },
+    {
+      "month": "2016-10",
+      "pct_18": 90.411,
+      "pct_18_with_estimates": 90.268
+    },
+    {
+      "month": "2016-11",
+      "pct_18": 90.496,
+      "pct_18_with_estimates": 90.341
+    },
+    {
+      "month": "2016-12",
+      "pct_18": 89.705,
+      "pct_18_with_estimates": 89.55
+    },
+    {
+      "month": "2017-01",
+      "pct_18": 89.967,
+      "pct_18_with_estimates": 89.795
+    },
+    {
+      "month": "2017-02",
+      "pct_18": 89.981,
+      "pct_18_with_estimates": 89.841
+    },
+    {
+      "month": "2017-03",
+      "pct_18": 90.293,
+      "pct_18_with_estimates": 90.143
+    },
+    {
+      "month": "2017-04",
+      "pct_18": 89.888,
+      "pct_18_with_estimates": 89.756
+    },
+    {
+      "month": "2017-05",
+      "pct_18": 90.404,
+      "pct_18_with_estimates": 90.252
+    },
+    {
+      "month": "2017-06",
+      "pct_18": 90.26,
+      "pct_18_with_estimates": 90.099
+    },
+    {
+      "month": "2017-07",
+      "pct_18": 89.856,
+      "pct_18_with_estimates": 89.714
+    },
+    {
+      "month": "2017-08",
+      "pct_18": 89.405,
+      "pct_18_with_estimates": 89.284
+    },
+    {
+      "month": "2017-09",
+      "pct_18": 89.102,
+      "pct_18_with_estimates": 88.954
+    },
+    {
+      "month": "2017-10",
+      "pct_18": 89.309,
+      "pct_18_with_estimates": 89.14
+    },
+    {
+      "month": "2017-11",
+      "pct_18": 89.479,
+      "pct_18_with_estimates": 89.17
+    },
+    {
+      "month": "2017-12",
+      "pct_18": 88.178,
+      "pct_18_with_estimates": 88.093
+    },
+    {
+      "month": "2018-01",
+      "pct_18": 88.182,
+      "pct_18_with_estimates": 87.89
+    },
+    {
+      "month": "2018-02",
+      "pct_18": 87.928,
+      "pct_18_with_estimates": 87.65
+    },
+    {
+      "month": "2018-03",
+      "pct_18": 87.247,
+      "pct_18_with_estimates": 87.017
+    },
+    {
+      "month": "2018-04",
+      "pct_18": 87.559,
+      "pct_18_with_estimates": 87.367
+    },
+    {
+      "month": "2018-05",
+      "pct_18": 88.136,
+      "pct_18_with_estimates": 87.951
+    },
+    {
+      "month": "2018-06",
+      "pct_18": 87.828,
+      "pct_18_with_estimates": 87.658
+    },
+    {
+      "month": "2018-07",
+      "pct_18": 87.804,
+      "pct_18_with_estimates": 87.635
+    },
+    {
+      "month": "2018-08",
+      "pct_18": 87.261,
+      "pct_18_with_estimates": 87.117
+    },
+    {
+      "month": "2018-09",
+      "pct_18": 86.688,
+      "pct_18_with_estimates": 86.568
+    },
+    {
+      "month": "2018-10",
+      "pct_18": 87.095,
+      "pct_18_with_estimates": 86.969
+    },
+    {
+      "month": "2018-11",
+      "pct_18": 87.295,
+      "pct_18_with_estimates": 87.161
+    },
+    {
+      "month": "2018-12",
+      "pct_18": 86.607,
+      "pct_18_with_estimates": 86.46
+    },
+    {
+      "month": "2019-01",
+      "pct_18": 86.743,
+      "pct_18_with_estimates": 86.56
+    },
+    {
+      "month": "2019-02",
+      "pct_18": 86.973,
+      "pct_18_with_estimates": 86.585
+    },
+    {
+      "month": "2019-03",
+      "pct_18": 86.702,
+      "pct_18_with_estimates": 86.324
+    },
+    {
+      "month": "2019-04",
+      "pct_18": 86.518,
+      "pct_18_with_estimates": 86.15
+    },
+    {
+      "month": "2019-05",
+      "pct_18": 86.861,
+      "pct_18_with_estimates": 86.492
+    },
+    {
+      "month": "2019-06",
+      "pct_18": 86.324,
+      "pct_18_with_estimates": 85.969
+    },
+    {
+      "month": "2019-07",
+      "pct_18": 85.81,
+      "pct_18_with_estimates": 85.466
+    },
+    {
+      "month": "2019-08",
+      "pct_18": 84.981,
+      "pct_18_with_estimates": 84.667
+    },
+    {
+      "month": "2019-09",
+      "pct_18": 84.783,
+      "pct_18_with_estimates": 84.476
+    },
+    {
+      "month": "2019-10",
+      "pct_18": 84.665,
+      "pct_18_with_estimates": 84.364
+    },
+    {
+      "month": "2019-11",
+      "pct_18": 84.364,
+      "pct_18_with_estimates": 84.07
+    },
+    {
+      "month": "2019-12",
+      "pct_18": 83.657,
+      "pct_18_with_estimates": 83.387
+    },
+    {
+      "month": "2020-01",
+      "pct_18": 83.462,
+      "pct_18_with_estimates": 83.198
+    },
+    {
+      "month": "2020-02",
+      "pct_18": 83.158,
+      "pct_18_with_estimates": 82.904
+    },
+    {
+      "month": "2020-03",
+      "pct_18": 79.69,
+      "pct_18_with_estimates": 79.545
+    },
+    {
+      "month": "2020-04",
+      "pct_18": 71.268,
+      "pct_18_with_estimates": 71.445
+    },
+    {
+      "month": "2020-05",
+      "pct_18": 62.202,
+      "pct_18_with_estimates": 62.623
+    },
+    {
+      "month": "2020-06",
+      "pct_18": 51.963,
+      "pct_18_with_estimates": 52.651
+    },
+    {
+      "month": "2020-07",
+      "pct_18": 46.835,
+      "pct_18_with_estimates": 47.304
+    },
+    {
+      "month": "2020-08",
+      "pct_18": 53.563,
+      "pct_18_with_estimates": 53.876
+    },
+    {
+      "month": "2020-09",
+      "pct_18": 60.582,
+      "pct_18_with_estimates": 60.781
+    },
+    {
+      "month": "2020-10",
+      "pct_18": 65.439,
+      "pct_18_with_estimates": 65.562
+    },
+    {
+      "month": "2020-11",
+      "pct_18": 68.169,
+      "pct_18_with_estimates": 68.252
+    },
+    {
+      "month": "2020-12",
+      "pct_18": 67.849,
+      "pct_18_with_estimates": 67.935
+    },
+    {
+      "month": "2021-01",
+      "pct_18": 66.157,
+      "pct_18_with_estimates": 66.266
+    },
+    {
+      "month": "2021-02",
+      "pct_18": 64.5,
+      "pct_18_with_estimates": 64.63
+    },
+    {
+      "month": "2021-03",
+      "pct_18": 64.379,
+      "pct_18_with_estimates": 64.379
+    },
+    {
+      "month": "2021-04",
+      "pct_18": 64.636,
+      "pct_18_with_estimates": 64.636
+    },
+    {
+      "month": "2021-05",
+      "pct_18": 67.406,
+      "pct_18_with_estimates": 67.406
+    },
+    {
+      "month": "2021-06",
+      "pct_18": 68.749,
+      "pct_18_with_estimates": 68.749
+    },
+    {
+      "month": "2021-07",
+      "pct_18": 68.267,
+      "pct_18_with_estimates": 68.267
+    },
+    {
+      "month": "2021-08",
+      "pct_18": 67.625,
+      "pct_18_with_estimates": 67.579
+    },
+    {
+      "month": "2021-09",
+      "pct_18": 66.499,
+      "pct_18_with_estimates": 66.449
+    },
+    {
+      "month": "2021-10",
+      "pct_18": 65.635,
+      "pct_18_with_estimates": 65.635
+    },
+    {
+      "month": "2021-11",
+      "pct_18": 65.543,
+      "pct_18_with_estimates": 65.543
+    },
+    {
+      "month": "2021-12",
+      "pct_18": 63.854,
+      "pct_18_with_estimates": 63.854
+    },
+    {
+      "month": "2022-01",
+      "pct_18": 62.448,
+      "pct_18_with_estimates": 62.448
+    },
+    {
+      "month": "2022-02",
+      "pct_18": 62.183,
+      "pct_18_with_estimates": 62.183
+    },
+    {
+      "month": "2022-03",
+      "pct_18": 62.153,
+      "pct_18_with_estimates": 62.153
+    },
+    {
+      "month": "2022-04",
+      "pct_18": 61.669,
+      "pct_18_with_estimates": 61.694
+    },
+    {
+      "month": "2022-05",
+      "pct_18": 63.512,
+      "pct_18_with_estimates": 63.572
+    },
+    {
+      "month": "2022-06",
+      "pct_18": 62.236,
+      "pct_18_with_estimates": 62.301
+    },
+    {
+      "month": "2022-07",
+      "pct_18": 61.029,
+      "pct_18_with_estimates": 61.093
+    },
+    {
+      "month": "2022-08",
+      "pct_18": 60.792,
+      "pct_18_with_estimates": 60.79
+    },
+    {
+      "month": "2022-09",
+      "pct_18": 59.428,
+      "pct_18_with_estimates": 59.438
+    },
+    {
+      "month": "2022-10",
+      "pct_18": 60.151,
+      "pct_18_with_estimates": 59.693
+    },
+    {
+      "month": "2022-11",
+      "pct_18": 60.065,
+      "pct_18_with_estimates": 59.608
+    },
+    {
+      "month": "2022-12",
+      "pct_18": 58.026,
+      "pct_18_with_estimates": 57.62
+    },
+    {
+      "month": "2023-01",
+      "pct_18": 58.333,
+      "pct_18_with_estimates": 58.333
+    },
+    {
+      "month": "2023-02",
+      "pct_18": 58.511,
+      "pct_18_with_estimates": 58.511
+    },
+    {
+      "month": "2023-03",
+      "pct_18": 58.644,
+      "pct_18_with_estimates": 58.644
+    },
+    {
+      "month": "2023-04",
+      "pct_18": 58.314,
+      "pct_18_with_estimates": 58.314
+    },
+    {
+      "month": "2023-05",
+      "pct_18": 59.488,
+      "pct_18_with_estimates": 59.488
+    },
+    {
+      "month": "2023-06",
+      "pct_18": 59.189,
+      "pct_18_with_estimates": 59.189
+    },
+    {
+      "month": "2023-07",
+      "pct_18": 58.614,
+      "pct_18_with_estimates": 58.614
+    },
+    {
+      "month": "2023-08",
+      "pct_18": 58.031,
+      "pct_18_with_estimates": 58.031
+    },
+    {
+      "month": "2023-09",
+      "pct_18": 57.622,
+      "pct_18_with_estimates": 57.6
+    },
+    {
+      "month": "2023-10",
+      "pct_18": 58.174,
+      "pct_18_with_estimates": 58.174
+    },
+    {
+      "month": "2023-11",
+      "pct_18": 58.253,
+      "pct_18_with_estimates": 58.253
+    },
+    {
+      "month": "2023-12",
+      "pct_18": 56.578,
+      "pct_18_with_estimates": 56.578
+    },
+    {
+      "month": "2024-01",
+      "pct_18": 57.04,
+      "pct_18_with_estimates": 57.04
+    },
+    {
+      "month": "2024-02",
+      "pct_18": 57.558,
+      "pct_18_with_estimates": 57.558
+    },
+    {
+      "month": "2024-03",
+      "pct_18": 57.207,
+      "pct_18_with_estimates": 57.207
+    },
+    {
+      "month": "2024-04",
+      "pct_18": 58.24,
+      "pct_18_with_estimates": 58.24
+    },
+    {
+      "month": "2024-05",
+      "pct_18": 59.09,
+      "pct_18_with_estimates": 59.09
+    },
+    {
+      "month": "2024-06",
+      "pct_18": 58.876,
+      "pct_18_with_estimates": 58.876
+    },
+    {
+      "month": "2024-07",
+      "pct_18": 58.821,
+      "pct_18_with_estimates": 58.821
+    },
+    {
+      "month": "2024-08",
+      "pct_18": 58.262,
+      "pct_18_with_estimates": 58.262
+    },
+    {
+      "month": "2024-09",
+      "pct_18": 58.507,
+      "pct_18_with_estimates": 58.507
+    },
+    {
+      "month": "2024-10",
+      "pct_18": 58.935,
+      "pct_18_with_estimates": 58.935
+    },
+    {
+      "month": "2024-11",
+      "pct_18": 59.155,
+      "pct_18_with_estimates": 59.155
+    },
+    {
+      "month": "2024-12",
+      "pct_18": 58.937,
+      "pct_18_with_estimates": 58.937
+    },
+    {
+      "month": "2025-01",
+      "pct_18": 58.859,
+      "pct_18_with_estimates": 58.859
+    },
+    {
+      "month": "2025-02",
+      "pct_18": 59.179,
+      "pct_18_with_estimates": 59.179
+    },
+    {
+      "month": "2025-03",
+      "pct_18": 59.778,
+      "pct_18_with_estimates": 59.778
+    },
+    {
+      "month": "2025-04",
+      "pct_18": 59.733,
+      "pct_18_with_estimates": 59.733
+    },
+    {
+      "month": "2025-05",
+      "pct_18": 60.931,
+      "pct_18_with_estimates": 60.931
+    },
+    {
+      "month": "2025-06",
+      "pct_18": 61.525,
+      "pct_18_with_estimates": 61.525
+    },
+    {
+      "month": "2025-07",
+      "pct_18": 61.22,
+      "pct_18_with_estimates": 61.28
+    },
+    {
+      "month": "2025-08",
+      "pct_18": 60.972,
+      "pct_18_with_estimates": 61.034
+    },
+    {
+      "month": "2025-09",
+      "pct_18": 61.748,
+      "pct_18_with_estimates": 61.801
+    },
+    {
+      "month": "2025-10",
+      "pct_18": 61.704,
+      "pct_18_with_estimates": 61.758
+    },
+    {
+      "month": "2025-11",
+      "pct_18": 61.641,
+      "pct_18_with_estimates": 61.768
+    },
+    {
+      "month": "2025-12",
+      "pct_18": 61.451,
+      "pct_18_with_estimates": 61.508
+    },
+    {
+      "month": "2026-01",
+      "pct_18": 61.431,
+      "pct_18_with_estimates": 61.489
+    },
+    {
+      "month": "2026-02",
+      "pct_18": 62.544,
+      "pct_18_with_estimates": 62.589
+    },
+    {
+      "month": "2026-03",
+      "pct_18": 65.295,
+      "pct_18_with_estimates": 65.304
+    },
+    {
+      "month": "2026-04",
+      "pct_18": 64.949,
+      "pct_18_with_estimates": 64.97
+    },
+    {
+      "month": "2026-05",
+      "pct_18": 65.555,
+      "pct_18_with_estimates": 65.565
+    },
+    {
+      "month": "2026-06",
+      "pct_18": 65.826,
+      "pct_18_with_estimates": 65.831
+    },
+    {
+      "month": "2026-07",
+      "pct_18": 65.301,
+      "pct_18_with_estimates": 65.399
+    },
+    {
+      "month": "2026-08",
+      "pct_18": 65.206,
+      "pct_18_with_estimates": 65.211
+    }
+  ],
+  "2_long_run_note": "Reported basis throughout; the 'with estimates' series differs by at most 0.69 points in these months.",
+  "3_population": {
+    "england_mid_2025": 58834812,
+    "source": "ONS mid-year population estimates, mid-2025",
+    "people_waiting_published": 6200000,
+    "one_in_published": 9.49,
+    "one_in_timeseries_estimate": 9.43,
+    "one_in_waits": 8.22,
+    "ons_bulletin_rounded": 58834800
+  },
+  "2_long_run_basis": "reported (no estimates for missing trusts), the same basis as our England figures",
+  "2_series_breaks": [
+    {
+      "month": "2024-02",
+      "note": "Community services no longer counted",
+      "source": "RTT Overview Timeseries, footnote 11: from Feb-24 data onwards, community service pathways should no longer be reported in RTT datasets"
+    }
+  ],
+  "2_targets": [
+    {
+      "label": "Target 2026/27",
+      "pct": 70,
+      "source": "NHS England, Medium Term Planning Framework 2026/27 to 2028/29 (October 2025): '(to deliver national performance target of 70%)'"
+    },
+    {
+      "label": "Target by March 2029",
+      "pct": 92,
+      "source": "NHS England, Reforming elective care for patients (January 2025): 'we will meet this standard by March 2029'"
+    }
+  ]
+}

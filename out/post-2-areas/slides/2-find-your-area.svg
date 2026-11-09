@@ -1,0 +1,3240 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="777.6pt" height="972pt" viewBox="0 0 777.6 972" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-23T22:49:11.556073</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 972 
+L 777.6 972 
+L 777.6 0 
+L 0 0 
+z
+" style="fill: #f7f1e6"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 57.6 858.24 
+L 720 858.24 
+" clip-path="url(#p8e7ad4e371)" style="fill: none; stroke: #d3d1c7; stroke-linecap: square"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 311.31 225.925159 
+L 568.347246 225.925159 
+L 568.347246 236.902235 
+L 311.31 236.902235 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 311.31 243.630121 
+L 566.233335 243.630121 
+L 566.233335 254.607197 
+L 311.31 254.607197 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 311.31 261.335083 
+L 563.868621 261.335083 
+L 563.868621 272.312159 
+L 311.31 272.312159 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 311.31 279.040045 
+L 563.044554 279.040045 
+L 563.044554 290.017121 
+L 311.31 290.017121 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 311.31 296.745007 
+L 559.96326 296.745007 
+L 559.96326 307.722083 
+L 311.31 307.722083 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 311.31 314.449969 
+L 554.9472 314.449969 
+L 554.9472 325.427045 
+L 311.31 325.427045 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 311.31 332.154931 
+L 554.696397 332.154931 
+L 554.696397 343.132007 
+L 311.31 343.132007 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 311.31 349.859893 
+L 554.660568 349.859893 
+L 554.660568 360.836969 
+L 311.31 360.836969 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 311.31 367.564855 
+L 552.331683 367.564855 
+L 552.331683 378.541931 
+L 311.31 378.541931 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 311.31 385.269817 
+L 550.181943 385.269817 
+L 550.181943 396.246893 
+L 311.31 396.246893 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 311.31 402.974779 
+L 547.602255 402.974779 
+L 547.602255 413.951855 
+L 311.31 413.951855 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 311.31 420.679741 
+L 547.387281 420.679741 
+L 547.387281 431.656817 
+L 311.31 431.656817 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 311.31 438.384703 
+L 547.028991 438.384703 
+L 547.028991 449.361779 
+L 311.31 449.361779 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 311.31 456.089665 
+L 546.563214 456.089665 
+L 546.563214 467.066741 
+L 311.31 467.066741 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 311.31 473.794627 
+L 545.595831 473.794627 
+L 545.595831 484.771703 
+L 311.31 484.771703 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 311.31 491.499589 
+L 545.237541 491.499589 
+L 545.237541 502.476665 
+L 311.31 502.476665 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 311.31 509.204551 
+L 544.950909 509.204551 
+L 544.950909 520.181627 
+L 311.31 520.181627 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #1f2a26; stroke: #1f2a26; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 311.31 526.909513 
+L 543.625236 526.909513 
+L 543.625236 537.886589 
+L 311.31 537.886589 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 311.31 544.614475 
+L 541.547154 544.614475 
+L 541.547154 555.591551 
+L 311.31 555.591551 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 311.31 562.319437 
+L 540.436455 562.319437 
+L 540.436455 573.296513 
+L 311.31 573.296513 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 311.31 580.024399 
+L 539.289927 580.024399 
+L 539.289927 591.001475 
+L 311.31 591.001475 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 311.31 597.729361 
+L 538.394202 597.729361 
+L 538.394202 608.706437 
+L 311.31 608.706437 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 311.31 615.434323 
+L 538.286715 615.434323 
+L 538.286715 626.411399 
+L 311.31 626.411399 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 311.31 633.139285 
+L 537.283503 633.139285 
+L 537.283503 644.116361 
+L 311.31 644.116361 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 311.31 650.844247 
+L 537.247674 650.844247 
+L 537.247674 661.821323 
+L 311.31 661.821323 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 311.31 668.549209 
+L 537.211845 668.549209 
+L 537.211845 679.526285 
+L 311.31 679.526285 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 311.31 686.254171 
+L 537.068529 686.254171 
+L 537.068529 697.231247 
+L 311.31 697.231247 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 311.31 703.959133 
+L 536.996871 703.959133 
+L 536.996871 714.936209 
+L 311.31 714.936209 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 311.31 721.664095 
+L 534.990447 721.664095 
+L 534.990447 732.641171 
+L 311.31 732.641171 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 311.31 739.369057 
+L 530.296848 739.369057 
+L 530.296848 750.346133 
+L 311.31 750.346133 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 311.31 757.074019 
+L 527.967963 757.074019 
+L 527.967963 768.051095 
+L 311.31 768.051095 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 311.31 774.778981 
+L 511.414965 774.778981 
+L 511.414965 785.756057 
+L 311.31 785.756057 
+z
+" clip-path="url(#p8e7ad4e371)" style="fill: #2f6b4f; stroke: #2f6b4f; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <!-- Find your area. -->
+    <g style="fill: #1f2a26" transform="translate(57.6 98.516562) scale(0.46 -0.46)">
+     <defs>
+      <path id="Figtree-Light-46" d="M 486 0 
+L 486 4480 
+L 3360 4480 
+L 3360 3680 
+L 1363 3680 
+L 1363 2605 
+L 3027 2605 
+L 3027 1805 
+L 1363 1805 
+L 1363 0 
+L 486 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-69" d="M 416 0 
+L 416 3200 
+L 1261 3200 
+L 1261 0 
+L 416 0 
+z
+M 838 3718 
+Q 646 3718 499 3862 
+Q 352 4006 352 4205 
+Q 352 4403 499 4547 
+Q 646 4691 838 4691 
+Q 1037 4691 1181 4547 
+Q 1325 4403 1325 4205 
+Q 1325 4006 1181 3862 
+Q 1037 3718 838 3718 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-6e" d="M 365 0 
+L 365 3200 
+L 1158 3200 
+L 1197 2765 
+Q 1350 3014 1590 3145 
+Q 1830 3277 2138 3277 
+Q 2515 3277 2784 3123 
+Q 3053 2970 3193 2646 
+Q 3334 2323 3328 1811 
+L 3328 0 
+L 2483 0 
+L 2483 1638 
+Q 2483 1965 2409 2144 
+Q 2336 2323 2201 2403 
+Q 2067 2483 1888 2483 
+Q 1562 2490 1386 2285 
+Q 1210 2080 1210 1677 
+L 1210 0 
+L 365 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-64" d="M 1638 -77 
+Q 1197 -77 873 128 
+Q 550 333 371 710 
+Q 192 1088 192 1600 
+Q 192 2118 371 2492 
+Q 550 2867 873 3072 
+Q 1197 3277 1638 3277 
+Q 1952 3277 2198 3145 
+Q 2445 3014 2598 2771 
+L 2598 4480 
+L 3443 4480 
+L 3443 0 
+L 2643 0 
+L 2618 448 
+Q 2458 198 2208 60 
+Q 1958 -77 1638 -77 
+z
+M 1856 698 
+Q 2067 698 2230 803 
+Q 2394 909 2490 1101 
+Q 2586 1293 2598 1536 
+L 2598 1664 
+Q 2586 1907 2490 2096 
+Q 2394 2285 2227 2390 
+Q 2061 2496 1850 2496 
+Q 1619 2496 1443 2384 
+Q 1267 2272 1168 2067 
+Q 1069 1862 1069 1600 
+Q 1069 1338 1171 1133 
+Q 1274 928 1450 813 
+Q 1626 698 1856 698 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-20" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-79" d="M 1005 -1357 
+Q 832 -1357 624 -1289 
+Q 416 -1222 256 -1133 
+L 570 -448 
+Q 678 -506 771 -541 
+Q 864 -576 934 -576 
+Q 1069 -576 1171 -502 
+Q 1274 -429 1338 -288 
+L 1472 38 
+L 26 3200 
+L 954 3200 
+L 1862 992 
+L 2733 3200 
+L 3661 3200 
+L 2208 -275 
+Q 2074 -595 1926 -841 
+Q 1779 -1088 1564 -1222 
+Q 1350 -1357 1005 -1357 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-6f" d="M 1869 -77 
+Q 1382 -77 1001 137 
+Q 621 352 406 729 
+Q 192 1107 192 1600 
+Q 192 2093 403 2470 
+Q 614 2848 992 3062 
+Q 1370 3277 1856 3277 
+Q 2349 3277 2726 3062 
+Q 3104 2848 3315 2470 
+Q 3526 2093 3526 1600 
+Q 3526 1107 3315 729 
+Q 3104 352 2729 137 
+Q 2355 -77 1869 -77 
+z
+M 1869 704 
+Q 2106 704 2285 819 
+Q 2464 934 2563 1136 
+Q 2662 1338 2662 1600 
+Q 2662 1862 2560 2064 
+Q 2458 2266 2275 2381 
+Q 2093 2496 1856 2496 
+Q 1626 2496 1443 2381 
+Q 1261 2266 1158 2064 
+Q 1056 1862 1056 1600 
+Q 1056 1338 1158 1136 
+Q 1261 934 1446 819 
+Q 1632 704 1869 704 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-75" d="M 1504 -77 
+Q 1120 -77 854 76 
+Q 589 230 448 553 
+Q 307 877 307 1389 
+L 307 3200 
+L 1152 3200 
+L 1152 1562 
+Q 1152 1242 1225 1059 
+Q 1299 877 1436 797 
+Q 1574 717 1747 717 
+Q 2080 710 2253 918 
+Q 2426 1126 2426 1523 
+L 2426 3200 
+L 3270 3200 
+L 3270 0 
+L 2477 0 
+L 2445 435 
+Q 2285 192 2045 57 
+Q 1805 -77 1504 -77 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-72" d="M 365 0 
+L 365 3200 
+L 1210 3200 
+L 1210 2611 
+Q 1408 2912 1712 3062 
+Q 2016 3213 2342 3213 
+L 2342 2394 
+Q 2048 2394 1789 2323 
+Q 1530 2253 1370 2093 
+Q 1210 1933 1210 1683 
+L 1210 0 
+L 365 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-61" d="M 1402 -77 
+Q 826 -77 509 179 
+Q 192 435 192 902 
+Q 192 1414 534 1673 
+Q 877 1933 1498 1933 
+L 2253 1933 
+Q 2208 2227 2067 2384 
+Q 1926 2541 1664 2541 
+Q 1459 2541 1292 2451 
+Q 1126 2362 1011 2176 
+L 269 2432 
+Q 358 2637 531 2832 
+Q 704 3027 982 3152 
+Q 1261 3277 1664 3277 
+Q 2150 3277 2473 3091 
+Q 2797 2906 2953 2570 
+Q 3110 2234 3104 1773 
+L 3085 0 
+L 2298 0 
+L 2285 371 
+Q 2163 154 1942 38 
+Q 1722 -77 1402 -77 
+z
+M 1542 627 
+Q 1747 627 1913 723 
+Q 2080 819 2176 972 
+Q 2272 1126 2272 1293 
+L 2272 1306 
+L 1792 1306 
+Q 1376 1306 1216 1206 
+Q 1056 1107 1056 928 
+Q 1056 787 1184 707 
+Q 1312 627 1542 627 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-65" d="M 1811 -77 
+Q 1338 -77 973 137 
+Q 608 352 400 729 
+Q 192 1107 192 1600 
+Q 192 2093 406 2470 
+Q 621 2848 995 3062 
+Q 1370 3277 1856 3277 
+Q 2278 3277 2633 3056 
+Q 2989 2835 3203 2409 
+Q 3418 1984 3418 1376 
+L 1075 1376 
+Q 1107 1056 1350 867 
+Q 1594 678 1901 678 
+Q 2163 678 2329 790 
+Q 2496 902 2586 1082 
+L 3341 787 
+Q 3206 518 2992 323 
+Q 2778 128 2483 25 
+Q 2189 -77 1811 -77 
+z
+M 1120 2003 
+L 2502 2003 
+Q 2483 2202 2374 2323 
+Q 2266 2445 2118 2502 
+Q 1971 2560 1830 2560 
+Q 1696 2560 1539 2505 
+Q 1382 2451 1264 2329 
+Q 1146 2208 1120 2003 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-2e" d="M 794 -96 
+Q 582 -96 432 57 
+Q 282 211 282 422 
+Q 282 627 432 780 
+Q 582 934 794 934 
+Q 1005 934 1155 780 
+Q 1306 627 1306 422 
+Q 1306 211 1155 57 
+Q 1005 -96 794 -96 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Figtree-Light-46"/>
+     <use xlink:href="#Figtree-Light-69" x="55.399994"/>
+     <use xlink:href="#Figtree-Light-6e" x="81.599991"/>
+     <use xlink:href="#Figtree-Light-64" x="138.399979"/>
+     <use xlink:href="#Figtree-Light-20" x="197.899963"/>
+     <use xlink:href="#Figtree-Light-79" x="221.699951"/>
+     <use xlink:href="#Figtree-Light-6f" x="279.299942"/>
+     <use xlink:href="#Figtree-Light-75" x="337.399933"/>
+     <use xlink:href="#Figtree-Light-72" x="394.199921"/>
+     <use xlink:href="#Figtree-Light-20" x="432.099915"/>
+     <use xlink:href="#Figtree-Light-61" x="455.899902"/>
+     <use xlink:href="#Figtree-Light-72" x="509.19989"/>
+     <use xlink:href="#Figtree-Light-65" x="547.099884"/>
+     <use xlink:href="#Figtree-Light-61" x="602.499878"/>
+     <use xlink:href="#Figtree-Light-2e" x="655.799866"/>
+    </g>
+   </g>
+   <g id="text_2">
+    <!-- Share of waits under 18 weeks, August 2026, in -->
+    <g style="fill: #5f5e5a" transform="translate(57.6 147.959966) scale(0.2 -0.2)">
+     <defs>
+      <path id="Figtree-Light-53" d="M 2029 -77 
+Q 1658 -77 1370 3 
+Q 1082 83 870 227 
+Q 659 371 524 547 
+Q 390 723 326 922 
+L 845 1101 
+Q 941 819 1232 611 
+Q 1523 403 1946 403 
+Q 2464 403 2758 608 
+Q 3053 813 3053 1152 
+Q 3053 1466 2790 1661 
+Q 2528 1856 2099 1965 
+L 1606 2093 
+Q 1306 2170 1053 2320 
+Q 800 2470 649 2704 
+Q 499 2938 499 3264 
+Q 499 3872 892 4214 
+Q 1286 4557 2029 4557 
+Q 2470 4557 2790 4413 
+Q 3110 4269 3312 4048 
+Q 3514 3827 3597 3571 
+L 3085 3392 
+Q 2963 3712 2675 3894 
+Q 2387 4077 1978 4077 
+Q 1549 4077 1296 3869 
+Q 1043 3661 1043 3302 
+Q 1043 2995 1241 2832 
+Q 1440 2669 1760 2592 
+L 2253 2470 
+Q 2906 2317 3254 1961 
+Q 3603 1606 3603 1197 
+Q 3603 845 3424 553 
+Q 3245 262 2896 92 
+Q 2547 -77 2029 -77 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-68" d="M 448 0 
+L 448 4480 
+L 960 4480 
+L 960 2733 
+Q 1120 2995 1376 3136 
+Q 1632 3277 1971 3277 
+Q 2342 3277 2624 3126 
+Q 2906 2976 3062 2649 
+Q 3219 2323 3213 1792 
+L 3213 0 
+L 2701 0 
+L 2701 1638 
+Q 2701 2112 2589 2361 
+Q 2477 2611 2285 2704 
+Q 2093 2797 1850 2797 
+Q 1427 2797 1193 2499 
+Q 960 2202 960 1658 
+L 960 0 
+L 448 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-66" d="M 768 0 
+L 768 2758 
+L 179 2758 
+L 179 3200 
+L 768 3200 
+L 768 3565 
+Q 768 4064 1001 4317 
+Q 1235 4570 1715 4570 
+Q 1843 4570 2003 4525 
+Q 2163 4480 2342 4397 
+L 2150 3994 
+Q 2003 4051 1900 4083 
+Q 1798 4115 1728 4115 
+Q 1504 4115 1392 3971 
+Q 1280 3827 1280 3526 
+L 1280 3200 
+L 2208 3200 
+L 2208 2758 
+L 1280 2758 
+L 1280 0 
+L 768 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-77" d="M 1152 0 
+L 64 3200 
+L 582 3200 
+L 1414 717 
+L 2259 3200 
+L 2771 3200 
+L 3603 736 
+L 4435 3200 
+L 4954 3200 
+L 3866 0 
+L 3354 0 
+L 2515 2502 
+L 1670 0 
+L 1152 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-74" d="M 1651 -77 
+Q 1184 -77 928 166 
+Q 672 410 672 851 
+L 672 2746 
+L 115 2746 
+L 115 3200 
+L 672 3200 
+L 672 4198 
+L 1184 4198 
+L 1184 3200 
+L 2144 3200 
+L 2144 2746 
+L 1184 2746 
+L 1184 902 
+Q 1184 659 1315 528 
+Q 1446 397 1683 397 
+Q 1760 397 1833 419 
+Q 1907 442 2029 531 
+L 2227 115 
+Q 2061 6 1926 -35 
+Q 1792 -77 1651 -77 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-73" d="M 1568 -77 
+Q 1216 -77 953 28 
+Q 691 134 515 307 
+Q 339 480 262 685 
+L 710 870 
+Q 819 653 1036 518 
+Q 1254 384 1517 384 
+Q 1818 384 2022 502 
+Q 2227 621 2227 838 
+Q 2227 1037 2076 1158 
+Q 1926 1280 1632 1357 
+L 1325 1440 
+Q 890 1555 646 1788 
+Q 403 2022 403 2317 
+Q 403 2771 700 3024 
+Q 998 3277 1587 3277 
+Q 1869 3277 2099 3193 
+Q 2330 3110 2496 2960 
+Q 2662 2810 2739 2605 
+L 2291 2406 
+Q 2208 2624 2016 2720 
+Q 1824 2816 1549 2816 
+Q 1254 2816 1088 2691 
+Q 922 2566 922 2342 
+Q 922 2214 1059 2102 
+Q 1197 1990 1466 1920 
+L 1786 1837 
+Q 2099 1760 2310 1609 
+Q 2522 1459 2630 1267 
+Q 2739 1075 2739 858 
+Q 2739 570 2585 358 
+Q 2432 147 2169 35 
+Q 1907 -77 1568 -77 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-31" d="M 1389 0 
+L 1389 3770 
+Q 1146 3571 893 3446 
+Q 640 3322 384 3328 
+L 384 3821 
+Q 518 3814 704 3910 
+Q 890 4006 1088 4160 
+Q 1286 4314 1434 4480 
+L 1920 4480 
+L 1920 0 
+L 1389 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-38" d="M 1958 -77 
+Q 1478 -77 1113 80 
+Q 749 237 550 515 
+Q 352 794 352 1165 
+Q 352 1562 569 1866 
+Q 787 2170 1165 2323 
+Q 864 2470 691 2732 
+Q 518 2995 518 3341 
+Q 518 3699 697 3974 
+Q 877 4250 1203 4403 
+Q 1530 4557 1958 4557 
+Q 2400 4557 2723 4403 
+Q 3046 4250 3228 3974 
+Q 3411 3699 3411 3341 
+Q 3411 2995 3238 2732 
+Q 3066 2470 2765 2323 
+Q 3142 2170 3360 1866 
+Q 3578 1562 3578 1165 
+Q 3578 794 3376 515 
+Q 3174 237 2812 80 
+Q 2451 -77 1958 -77 
+z
+M 1958 397 
+Q 2432 397 2733 624 
+Q 3034 851 3034 1216 
+Q 3034 1587 2733 1820 
+Q 2432 2054 1958 2054 
+Q 1651 2054 1411 1948 
+Q 1171 1843 1033 1654 
+Q 896 1466 896 1216 
+Q 896 973 1033 787 
+Q 1171 602 1411 499 
+Q 1651 397 1958 397 
+z
+M 1958 2560 
+Q 2368 2560 2624 2761 
+Q 2880 2963 2880 3290 
+Q 2880 3648 2624 3869 
+Q 2368 4090 1958 4090 
+Q 1562 4090 1306 3869 
+Q 1050 3648 1050 3290 
+Q 1050 2963 1306 2761 
+Q 1562 2560 1958 2560 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-6b" d="M 448 0 
+L 448 4480 
+L 960 4480 
+L 960 1754 
+L 2323 3200 
+L 2970 3200 
+L 1779 1920 
+L 3098 0 
+L 2464 0 
+L 1440 1549 
+L 960 1043 
+L 960 0 
+L 448 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-2c" d="M 256 -736 
+L 621 614 
+L 1197 614 
+L 698 -736 
+L 256 -736 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-41" d="M 58 0 
+L 1882 4480 
+L 2445 4480 
+L 4269 0 
+L 3699 0 
+L 3181 1274 
+L 1152 1274 
+L 634 0 
+L 58 0 
+z
+M 1338 1760 
+L 2989 1760 
+L 2163 3802 
+L 1338 1760 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-67" d="M 1728 -1357 
+Q 1421 -1357 1168 -1296 
+Q 915 -1235 739 -1161 
+Q 563 -1088 486 -1037 
+L 678 -621 
+Q 762 -666 915 -733 
+Q 1069 -800 1277 -848 
+Q 1485 -896 1722 -896 
+Q 2029 -896 2275 -771 
+Q 2522 -646 2659 -380 
+Q 2797 -115 2797 301 
+L 2797 640 
+Q 2624 352 2342 189 
+Q 2061 26 1709 26 
+Q 1280 26 953 230 
+Q 627 435 444 803 
+Q 262 1171 262 1645 
+Q 262 2131 444 2499 
+Q 627 2867 953 3072 
+Q 1280 3277 1709 3277 
+Q 2061 3277 2342 3117 
+Q 2624 2957 2797 2662 
+L 2797 3200 
+L 3309 3200 
+L 3309 307 
+Q 3309 -243 3104 -614 
+Q 2899 -986 2540 -1171 
+Q 2182 -1357 1728 -1357 
+z
+M 1830 467 
+Q 2112 467 2329 620 
+Q 2547 774 2668 1040 
+Q 2790 1306 2790 1658 
+Q 2790 1997 2665 2262 
+Q 2541 2528 2326 2678 
+Q 2112 2829 1824 2829 
+Q 1523 2829 1289 2678 
+Q 1056 2528 925 2262 
+Q 794 1997 794 1658 
+Q 794 1306 928 1040 
+Q 1062 774 1296 620 
+Q 1530 467 1830 467 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-32" d="M 365 0 
+L 365 448 
+Q 365 659 451 867 
+Q 538 1075 701 1280 
+Q 864 1485 1101 1664 
+L 2029 2362 
+Q 2195 2477 2320 2627 
+Q 2445 2778 2515 2941 
+Q 2586 3104 2586 3258 
+Q 2586 3482 2477 3664 
+Q 2368 3846 2169 3955 
+Q 1971 4064 1702 4064 
+Q 1440 4064 1241 3965 
+Q 1043 3866 915 3702 
+Q 787 3539 730 3354 
+L 179 3462 
+Q 256 3750 457 4000 
+Q 659 4250 972 4403 
+Q 1286 4557 1670 4557 
+Q 2118 4557 2444 4387 
+Q 2771 4218 2953 3926 
+Q 3136 3635 3136 3264 
+Q 3136 2912 2944 2598 
+Q 2752 2285 2387 1990 
+L 1510 1325 
+Q 1254 1133 1116 921 
+Q 979 710 960 480 
+L 3200 480 
+L 3200 0 
+L 365 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-30" d="M 2048 -77 
+Q 1536 -77 1139 220 
+Q 742 518 518 1040 
+Q 294 1562 294 2240 
+Q 294 2918 518 3440 
+Q 742 3962 1136 4259 
+Q 1530 4557 2048 4557 
+Q 2566 4557 2960 4259 
+Q 3354 3962 3581 3440 
+Q 3808 2918 3808 2240 
+Q 3808 1562 3584 1040 
+Q 3360 518 2963 220 
+Q 2566 -77 2048 -77 
+z
+M 2048 410 
+Q 2406 410 2684 646 
+Q 2963 883 3120 1292 
+Q 3277 1702 3277 2240 
+Q 3277 2778 3120 3190 
+Q 2963 3603 2684 3836 
+Q 2406 4070 2048 4070 
+Q 1690 4070 1414 3836 
+Q 1139 3603 982 3190 
+Q 826 2778 826 2240 
+Q 826 1702 982 1292 
+Q 1139 883 1417 646 
+Q 1696 410 2048 410 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-36" d="M 1907 -77 
+Q 1446 -77 1132 99 
+Q 819 275 633 576 
+Q 448 877 368 1270 
+Q 288 1664 288 2106 
+Q 288 2682 406 3136 
+Q 525 3590 749 3907 
+Q 973 4224 1293 4390 
+Q 1613 4557 2016 4557 
+Q 2349 4557 2678 4451 
+Q 3008 4346 3264 4160 
+L 2963 3776 
+Q 2758 3917 2521 3997 
+Q 2285 4077 2067 4077 
+Q 1414 4077 1075 3526 
+Q 736 2976 774 1856 
+L 659 1971 
+Q 813 2362 1152 2589 
+Q 1491 2816 1952 2816 
+Q 2381 2816 2717 2630 
+Q 3053 2445 3241 2115 
+Q 3430 1786 3430 1363 
+Q 3430 947 3238 617 
+Q 3046 288 2704 105 
+Q 2362 -77 1907 -77 
+z
+M 1907 397 
+Q 2195 397 2416 521 
+Q 2637 646 2761 867 
+Q 2886 1088 2886 1376 
+Q 2886 1664 2761 1885 
+Q 2637 2106 2416 2227 
+Q 2195 2349 1907 2349 
+Q 1626 2349 1402 2227 
+Q 1178 2106 1050 1885 
+Q 922 1664 922 1376 
+Q 922 1088 1050 867 
+Q 1178 646 1402 521 
+Q 1626 397 1907 397 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Figtree-Light-53"/>
+     <use xlink:href="#Figtree-Light-68" x="61.399994"/>
+     <use xlink:href="#Figtree-Light-61" x="117.199982"/>
+     <use xlink:href="#Figtree-Light-72" x="168.199966"/>
+     <use xlink:href="#Figtree-Light-65" x="201.999954"/>
+     <use xlink:href="#Figtree-Light-20" x="256.599945"/>
+     <use xlink:href="#Figtree-Light-6f" x="281.299942"/>
+     <use xlink:href="#Figtree-Light-66" x="339.299927"/>
+     <use xlink:href="#Figtree-Light-20" x="376.199921"/>
+     <use xlink:href="#Figtree-Light-77" x="400.899918"/>
+     <use xlink:href="#Figtree-Light-61" x="479.299911"/>
+     <use xlink:href="#Figtree-Light-69" x="530.299896"/>
+     <use xlink:href="#Figtree-Light-74" x="553.499893"/>
+     <use xlink:href="#Figtree-Light-73" x="591.299881"/>
+     <use xlink:href="#Figtree-Light-20" x="637.899872"/>
+     <use xlink:href="#Figtree-Light-75" x="662.599869"/>
+     <use xlink:href="#Figtree-Light-6e" x="718.399857"/>
+     <use xlink:href="#Figtree-Light-64" x="774.199844"/>
+     <use xlink:href="#Figtree-Light-65" x="832.799835"/>
+     <use xlink:href="#Figtree-Light-72" x="887.399826"/>
+     <use xlink:href="#Figtree-Light-20" x="921.199814"/>
+     <use xlink:href="#Figtree-Light-31" x="945.899811"/>
+     <use xlink:href="#Figtree-Light-38" x="987.199799"/>
+     <use xlink:href="#Figtree-Light-20" x="1048.599792"/>
+     <use xlink:href="#Figtree-Light-77" x="1073.299789"/>
+     <use xlink:href="#Figtree-Light-65" x="1151.699783"/>
+     <use xlink:href="#Figtree-Light-65" x="1206.299774"/>
+     <use xlink:href="#Figtree-Light-6b" x="1260.899765"/>
+     <use xlink:href="#Figtree-Light-73" x="1309.39975"/>
+     <use xlink:href="#Figtree-Light-2c" x="1355.999741"/>
+     <use xlink:href="#Figtree-Light-20" x="1378.599731"/>
+     <use xlink:href="#Figtree-Light-41" x="1403.299728"/>
+     <use xlink:href="#Figtree-Light-75" x="1470.99971"/>
+     <use xlink:href="#Figtree-Light-67" x="1526.799698"/>
+     <use xlink:href="#Figtree-Light-75" x="1585.499695"/>
+     <use xlink:href="#Figtree-Light-73" x="1641.299683"/>
+     <use xlink:href="#Figtree-Light-74" x="1687.899673"/>
+     <use xlink:href="#Figtree-Light-20" x="1725.699661"/>
+     <use xlink:href="#Figtree-Light-32" x="1750.399658"/>
+     <use xlink:href="#Figtree-Light-30" x="1806.299652"/>
+     <use xlink:href="#Figtree-Light-32" x="1870.399643"/>
+     <use xlink:href="#Figtree-Light-36" x="1926.299637"/>
+     <use xlink:href="#Figtree-Light-2c" x="1982.899628"/>
+     <use xlink:href="#Figtree-Light-20" x="2005.499619"/>
+     <use xlink:href="#Figtree-Light-69" x="2030.199615"/>
+     <use xlink:href="#Figtree-Light-6e" x="2053.399612"/>
+    </g>
+    <!-- England's 36 local NHS areas. The target is 92%. -->
+    <g style="fill: #5f5e5a" transform="translate(57.6 170.099029) scale(0.2 -0.2)">
+     <defs>
+      <path id="Figtree-Light-45" d="M 595 0 
+L 595 4480 
+L 3245 4480 
+L 3245 3987 
+L 1139 3987 
+L 1139 2541 
+L 3059 2541 
+L 3059 2054 
+L 1139 2054 
+L 1139 493 
+L 3258 493 
+L 3258 0 
+L 595 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-6c" d="M 448 0 
+L 448 4480 
+L 960 4480 
+L 960 0 
+L 448 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-27" d="M 435 3085 
+L 384 4582 
+L 896 4582 
+L 845 3085 
+L 435 3085 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-33" d="M 1722 -77 
+Q 1395 -77 1129 22 
+Q 864 122 675 282 
+Q 486 442 378 621 
+L 826 870 
+Q 896 781 1001 669 
+Q 1107 557 1273 480 
+Q 1440 403 1683 403 
+Q 2118 403 2380 652 
+Q 2643 902 2643 1280 
+Q 2643 1568 2486 1766 
+Q 2330 1965 2035 2067 
+Q 1741 2170 1331 2170 
+L 1210 2170 
+L 1210 2630 
+L 1331 2630 
+Q 1882 2630 2205 2819 
+Q 2528 3008 2528 3360 
+Q 2528 3552 2425 3715 
+Q 2323 3878 2128 3977 
+Q 1933 4077 1677 4077 
+Q 1504 4077 1353 4029 
+Q 1203 3981 1078 3888 
+Q 954 3795 851 3654 
+L 429 3898 
+Q 550 4096 739 4243 
+Q 928 4390 1171 4473 
+Q 1414 4557 1702 4557 
+Q 2093 4557 2403 4403 
+Q 2714 4250 2893 3984 
+Q 3072 3718 3072 3386 
+Q 3072 3046 2880 2800 
+Q 2688 2554 2355 2406 
+Q 2739 2240 2960 1949 
+Q 3181 1658 3181 1242 
+Q 3181 845 2985 547 
+Q 2790 250 2457 86 
+Q 2125 -77 1722 -77 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-63" d="M 1875 -77 
+Q 1402 -77 1037 137 
+Q 672 352 467 729 
+Q 262 1107 262 1600 
+Q 262 2093 464 2470 
+Q 666 2848 1030 3062 
+Q 1395 3277 1862 3277 
+Q 2323 3277 2688 3065 
+Q 3053 2854 3245 2470 
+L 2778 2259 
+Q 2650 2515 2406 2659 
+Q 2163 2803 1850 2803 
+Q 1536 2803 1296 2649 
+Q 1056 2496 918 2224 
+Q 781 1952 781 1600 
+Q 781 1248 918 976 
+Q 1056 704 1302 550 
+Q 1549 397 1862 397 
+Q 2176 397 2422 557 
+Q 2669 717 2797 1005 
+L 3264 794 
+Q 3072 384 2707 153 
+Q 2342 -77 1875 -77 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-4e" d="M 595 0 
+L 595 4480 
+L 1146 4480 
+L 3814 883 
+L 3814 4480 
+L 4358 4480 
+L 4358 0 
+L 3814 0 
+L 1139 3616 
+L 1139 0 
+L 595 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-48" d="M 595 0 
+L 595 4480 
+L 1139 4480 
+L 1139 2554 
+L 3674 2554 
+L 3674 4480 
+L 4211 4480 
+L 4211 0 
+L 3674 0 
+L 3674 2061 
+L 1139 2061 
+L 1139 0 
+L 595 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-54" d="M 1498 0 
+L 1498 3987 
+L 70 3987 
+L 70 4480 
+L 3462 4480 
+L 3462 3987 
+L 2035 3987 
+L 2035 0 
+L 1498 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-39" d="M 1709 4557 
+Q 2182 4557 2489 4381 
+Q 2797 4205 2985 3904 
+Q 3174 3603 3254 3209 
+Q 3334 2816 3334 2374 
+Q 3334 1798 3212 1344 
+Q 3091 890 2867 573 
+Q 2643 256 2326 89 
+Q 2010 -77 1606 -77 
+Q 1274 -77 944 28 
+Q 614 134 352 320 
+L 653 704 
+Q 858 563 1098 483 
+Q 1338 403 1555 403 
+Q 2208 403 2550 953 
+Q 2893 1504 2848 2618 
+L 2963 2509 
+Q 2810 2118 2470 1888 
+Q 2131 1658 1670 1658 
+Q 1235 1658 902 1846 
+Q 570 2035 381 2361 
+Q 192 2688 192 3117 
+Q 192 3539 384 3862 
+Q 576 4186 918 4371 
+Q 1261 4557 1709 4557 
+z
+M 1709 4083 
+Q 1427 4083 1203 3958 
+Q 979 3834 854 3613 
+Q 730 3392 730 3104 
+Q 730 2816 854 2595 
+Q 979 2374 1203 2249 
+Q 1427 2125 1709 2125 
+Q 2003 2125 2224 2249 
+Q 2445 2374 2569 2595 
+Q 2694 2816 2694 3104 
+Q 2694 3392 2569 3613 
+Q 2445 3834 2224 3958 
+Q 2003 4083 1709 4083 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-25" d="M 621 0 
+L 3802 4480 
+L 4397 4480 
+L 1197 0 
+L 621 0 
+z
+M 3725 -102 
+Q 3437 -102 3209 35 
+Q 2982 173 2857 413 
+Q 2733 653 2733 960 
+Q 2733 1274 2857 1510 
+Q 2982 1747 3209 1884 
+Q 3437 2022 3725 2022 
+Q 4019 2022 4243 1884 
+Q 4467 1747 4595 1510 
+Q 4723 1274 4723 960 
+Q 4723 653 4595 413 
+Q 4467 173 4243 35 
+Q 4019 -102 3725 -102 
+z
+M 3725 307 
+Q 3974 307 4128 492 
+Q 4282 678 4282 960 
+Q 4282 1242 4128 1427 
+Q 3974 1613 3725 1613 
+Q 3488 1613 3331 1427 
+Q 3174 1242 3174 960 
+Q 3174 678 3331 492 
+Q 3488 307 3725 307 
+z
+M 1299 2458 
+Q 1005 2458 781 2595 
+Q 557 2733 429 2973 
+Q 301 3213 301 3520 
+Q 301 3834 429 4070 
+Q 557 4307 781 4444 
+Q 1005 4582 1299 4582 
+Q 1594 4582 1818 4444 
+Q 2042 4307 2170 4070 
+Q 2298 3834 2298 3520 
+Q 2298 3213 2170 2973 
+Q 2042 2733 1818 2595 
+Q 1594 2458 1299 2458 
+z
+M 1299 2867 
+Q 1542 2867 1696 3052 
+Q 1850 3238 1850 3520 
+Q 1850 3802 1696 3987 
+Q 1542 4173 1299 4173 
+Q 1062 4173 905 3987 
+Q 749 3802 749 3520 
+Q 749 3238 905 3052 
+Q 1062 2867 1299 2867 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Figtree-Light-45"/>
+     <use xlink:href="#Figtree-Light-6e" x="59.199997"/>
+     <use xlink:href="#Figtree-Light-67" x="114.999985"/>
+     <use xlink:href="#Figtree-Light-6c" x="173.699982"/>
+     <use xlink:href="#Figtree-Light-61" x="195.699966"/>
+     <use xlink:href="#Figtree-Light-6e" x="246.699951"/>
+     <use xlink:href="#Figtree-Light-64" x="302.499939"/>
+     <use xlink:href="#Figtree-Light-27" x="361.09993"/>
+     <use xlink:href="#Figtree-Light-73" x="381.099915"/>
+     <use xlink:href="#Figtree-Light-20" x="427.699905"/>
+     <use xlink:href="#Figtree-Light-33" x="452.399902"/>
+     <use xlink:href="#Figtree-Light-36" x="506.799896"/>
+     <use xlink:href="#Figtree-Light-20" x="563.399887"/>
+     <use xlink:href="#Figtree-Light-6c" x="588.099884"/>
+     <use xlink:href="#Figtree-Light-6f" x="610.099869"/>
+     <use xlink:href="#Figtree-Light-63" x="668.099854"/>
+     <use xlink:href="#Figtree-Light-61" x="722.199844"/>
+     <use xlink:href="#Figtree-Light-6c" x="773.199829"/>
+     <use xlink:href="#Figtree-Light-20" x="795.199814"/>
+     <use xlink:href="#Figtree-Light-4e" x="819.899811"/>
+     <use xlink:href="#Figtree-Light-48" x="897.299805"/>
+     <use xlink:href="#Figtree-Light-53" x="972.399796"/>
+     <use xlink:href="#Figtree-Light-20" x="1033.799789"/>
+     <use xlink:href="#Figtree-Light-61" x="1058.499786"/>
+     <use xlink:href="#Figtree-Light-72" x="1109.499771"/>
+     <use xlink:href="#Figtree-Light-65" x="1143.299759"/>
+     <use xlink:href="#Figtree-Light-61" x="1197.89975"/>
+     <use xlink:href="#Figtree-Light-73" x="1248.899734"/>
+     <use xlink:href="#Figtree-Light-2e" x="1295.499725"/>
+     <use xlink:href="#Figtree-Light-20" x="1316.299713"/>
+     <use xlink:href="#Figtree-Light-54" x="1340.99971"/>
+     <use xlink:href="#Figtree-Light-68" x="1396.199707"/>
+     <use xlink:href="#Figtree-Light-65" x="1451.999695"/>
+     <use xlink:href="#Figtree-Light-20" x="1506.599686"/>
+     <use xlink:href="#Figtree-Light-74" x="1531.299683"/>
+     <use xlink:href="#Figtree-Light-61" x="1569.09967"/>
+     <use xlink:href="#Figtree-Light-72" x="1620.099655"/>
+     <use xlink:href="#Figtree-Light-67" x="1653.899643"/>
+     <use xlink:href="#Figtree-Light-65" x="1712.59964"/>
+     <use xlink:href="#Figtree-Light-74" x="1767.199631"/>
+     <use xlink:href="#Figtree-Light-20" x="1804.999619"/>
+     <use xlink:href="#Figtree-Light-69" x="1829.699615"/>
+     <use xlink:href="#Figtree-Light-73" x="1852.899612"/>
+     <use xlink:href="#Figtree-Light-20" x="1899.499603"/>
+     <use xlink:href="#Figtree-Light-39" x="1924.1996"/>
+     <use xlink:href="#Figtree-Light-32" x="1980.799591"/>
+     <use xlink:href="#Figtree-Light-25" x="2036.699585"/>
+     <use xlink:href="#Figtree-Light-2e" x="2115.299576"/>
+    </g>
+   </g>
+   <g id="text_3">
+    <!-- Share of waits under 18 weeks, August 2026, by where patients live. Source: NHS England -->
+    <g style="fill: #888780" transform="translate(57.6 882.655) scale(0.16 -0.16)">
+     <defs>
+      <path id="Figtree-Light-62" d="M 2042 -77 
+Q 1690 -77 1414 89 
+Q 1139 256 960 544 
+L 934 0 
+L 448 0 
+L 448 4480 
+L 960 4480 
+L 960 2662 
+Q 1139 2950 1414 3113 
+Q 1690 3277 2042 3277 
+Q 2470 3277 2796 3065 
+Q 3123 2854 3305 2476 
+Q 3488 2099 3488 1600 
+Q 3488 1107 3305 726 
+Q 3123 346 2796 134 
+Q 2470 -77 2042 -77 
+z
+M 1926 390 
+Q 2227 390 2460 544 
+Q 2694 698 2832 973 
+Q 2970 1248 2970 1600 
+Q 2970 1952 2838 2227 
+Q 2707 2502 2470 2656 
+Q 2234 2810 1933 2810 
+Q 1651 2810 1430 2656 
+Q 1210 2502 1085 2227 
+Q 960 1952 960 1600 
+Q 960 1248 1085 973 
+Q 1210 698 1427 544 
+Q 1645 390 1926 390 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-70" d="M 480 -1280 
+L 480 3200 
+L 960 3200 
+L 986 2656 
+Q 1165 2944 1443 3110 
+Q 1722 3277 2074 3277 
+Q 2502 3277 2828 3065 
+Q 3155 2854 3337 2476 
+Q 3520 2099 3520 1600 
+Q 3520 1107 3337 726 
+Q 3155 346 2828 134 
+Q 2502 -77 2074 -77 
+Q 1722 -77 1446 86 
+Q 1171 250 992 538 
+L 992 -1280 
+L 480 -1280 
+z
+M 1958 390 
+Q 2259 390 2492 544 
+Q 2726 698 2864 973 
+Q 3002 1248 3002 1600 
+Q 3002 1952 2870 2227 
+Q 2739 2502 2502 2656 
+Q 2266 2810 1965 2810 
+Q 1683 2810 1462 2656 
+Q 1242 2502 1117 2227 
+Q 992 1952 992 1600 
+Q 992 1248 1117 973 
+Q 1242 698 1459 544 
+Q 1677 390 1958 390 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-76" d="M 1395 0 
+L 58 3200 
+L 589 3200 
+L 1664 595 
+L 2733 3200 
+L 3270 3200 
+L 1933 0 
+L 1395 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-3a" d="M 806 2502 
+Q 659 2502 553 2604 
+Q 448 2707 448 2854 
+Q 448 3002 553 3107 
+Q 659 3213 806 3213 
+Q 947 3213 1052 3107 
+Q 1158 3002 1158 2854 
+Q 1158 2707 1052 2604 
+Q 947 2502 806 2502 
+z
+M 813 -13 
+Q 666 -13 563 92 
+Q 461 198 461 346 
+Q 461 493 563 595 
+Q 666 698 813 698 
+Q 960 698 1065 595 
+Q 1171 493 1171 346 
+Q 1171 198 1065 92 
+Q 960 -13 813 -13 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Figtree-Light-53"/>
+     <use xlink:href="#Figtree-Light-68" x="61.399994"/>
+     <use xlink:href="#Figtree-Light-61" x="117.199982"/>
+     <use xlink:href="#Figtree-Light-72" x="168.199966"/>
+     <use xlink:href="#Figtree-Light-65" x="201.999954"/>
+     <use xlink:href="#Figtree-Light-20" x="256.599945"/>
+     <use xlink:href="#Figtree-Light-6f" x="281.299942"/>
+     <use xlink:href="#Figtree-Light-66" x="339.299927"/>
+     <use xlink:href="#Figtree-Light-20" x="376.199921"/>
+     <use xlink:href="#Figtree-Light-77" x="400.899918"/>
+     <use xlink:href="#Figtree-Light-61" x="479.299911"/>
+     <use xlink:href="#Figtree-Light-69" x="530.299896"/>
+     <use xlink:href="#Figtree-Light-74" x="553.499893"/>
+     <use xlink:href="#Figtree-Light-73" x="591.299881"/>
+     <use xlink:href="#Figtree-Light-20" x="637.899872"/>
+     <use xlink:href="#Figtree-Light-75" x="662.599869"/>
+     <use xlink:href="#Figtree-Light-6e" x="718.399857"/>
+     <use xlink:href="#Figtree-Light-64" x="774.199844"/>
+     <use xlink:href="#Figtree-Light-65" x="832.799835"/>
+     <use xlink:href="#Figtree-Light-72" x="887.399826"/>
+     <use xlink:href="#Figtree-Light-20" x="921.199814"/>
+     <use xlink:href="#Figtree-Light-31" x="945.899811"/>
+     <use xlink:href="#Figtree-Light-38" x="987.199799"/>
+     <use xlink:href="#Figtree-Light-20" x="1048.599792"/>
+     <use xlink:href="#Figtree-Light-77" x="1073.299789"/>
+     <use xlink:href="#Figtree-Light-65" x="1151.699783"/>
+     <use xlink:href="#Figtree-Light-65" x="1206.299774"/>
+     <use xlink:href="#Figtree-Light-6b" x="1260.899765"/>
+     <use xlink:href="#Figtree-Light-73" x="1309.39975"/>
+     <use xlink:href="#Figtree-Light-2c" x="1355.999741"/>
+     <use xlink:href="#Figtree-Light-20" x="1378.599731"/>
+     <use xlink:href="#Figtree-Light-41" x="1403.299728"/>
+     <use xlink:href="#Figtree-Light-75" x="1470.99971"/>
+     <use xlink:href="#Figtree-Light-67" x="1526.799698"/>
+     <use xlink:href="#Figtree-Light-75" x="1585.499695"/>
+     <use xlink:href="#Figtree-Light-73" x="1641.299683"/>
+     <use xlink:href="#Figtree-Light-74" x="1687.899673"/>
+     <use xlink:href="#Figtree-Light-20" x="1725.699661"/>
+     <use xlink:href="#Figtree-Light-32" x="1750.399658"/>
+     <use xlink:href="#Figtree-Light-30" x="1806.299652"/>
+     <use xlink:href="#Figtree-Light-32" x="1870.399643"/>
+     <use xlink:href="#Figtree-Light-36" x="1926.299637"/>
+     <use xlink:href="#Figtree-Light-2c" x="1982.899628"/>
+     <use xlink:href="#Figtree-Light-20" x="2005.499619"/>
+     <use xlink:href="#Figtree-Light-62" x="2030.199615"/>
+     <use xlink:href="#Figtree-Light-79" x="2088.799606"/>
+     <use xlink:href="#Figtree-Light-20" x="2141.399597"/>
+     <use xlink:href="#Figtree-Light-77" x="2166.099594"/>
+     <use xlink:href="#Figtree-Light-68" x="2244.499588"/>
+     <use xlink:href="#Figtree-Light-65" x="2300.299576"/>
+     <use xlink:href="#Figtree-Light-72" x="2354.899567"/>
+     <use xlink:href="#Figtree-Light-65" x="2388.699554"/>
+     <use xlink:href="#Figtree-Light-20" x="2443.299545"/>
+     <use xlink:href="#Figtree-Light-70" x="2467.999542"/>
+     <use xlink:href="#Figtree-Light-61" x="2527.099533"/>
+     <use xlink:href="#Figtree-Light-74" x="2578.099518"/>
+     <use xlink:href="#Figtree-Light-69" x="2615.899506"/>
+     <use xlink:href="#Figtree-Light-65" x="2639.099503"/>
+     <use xlink:href="#Figtree-Light-6e" x="2693.699493"/>
+     <use xlink:href="#Figtree-Light-74" x="2749.499481"/>
+     <use xlink:href="#Figtree-Light-73" x="2787.299469"/>
+     <use xlink:href="#Figtree-Light-20" x="2833.89946"/>
+     <use xlink:href="#Figtree-Light-6c" x="2858.599457"/>
+     <use xlink:href="#Figtree-Light-69" x="2880.599442"/>
+     <use xlink:href="#Figtree-Light-76" x="2903.799438"/>
+     <use xlink:href="#Figtree-Light-65" x="2955.799423"/>
+     <use xlink:href="#Figtree-Light-2e" x="3010.399414"/>
+     <use xlink:href="#Figtree-Light-20" x="3031.199402"/>
+     <use xlink:href="#Figtree-Light-53" x="3055.899399"/>
+     <use xlink:href="#Figtree-Light-6f" x="3117.299393"/>
+     <use xlink:href="#Figtree-Light-75" x="3175.299377"/>
+     <use xlink:href="#Figtree-Light-72" x="3231.099365"/>
+     <use xlink:href="#Figtree-Light-63" x="3264.899353"/>
+     <use xlink:href="#Figtree-Light-65" x="3318.999344"/>
+     <use xlink:href="#Figtree-Light-3a" x="3373.599335"/>
+     <use xlink:href="#Figtree-Light-20" x="3398.899323"/>
+     <use xlink:href="#Figtree-Light-4e" x="3423.599319"/>
+     <use xlink:href="#Figtree-Light-48" x="3500.999313"/>
+     <use xlink:href="#Figtree-Light-53" x="3576.099304"/>
+     <use xlink:href="#Figtree-Light-20" x="3637.499298"/>
+     <use xlink:href="#Figtree-Light-45" x="3662.199295"/>
+     <use xlink:href="#Figtree-Light-6e" x="3721.399292"/>
+     <use xlink:href="#Figtree-Light-67" x="3777.19928"/>
+     <use xlink:href="#Figtree-Light-6c" x="3835.899277"/>
+     <use xlink:href="#Figtree-Light-61" x="3857.899261"/>
+     <use xlink:href="#Figtree-Light-6e" x="3908.899246"/>
+     <use xlink:href="#Figtree-Light-64" x="3964.699234"/>
+    </g>
+   </g>
+   <g id="text_4">
+    <!-- referral to treatment statistics. -->
+    <g style="fill: #888780" transform="translate(57.6 901.12) scale(0.16 -0.16)">
+     <defs>
+      <path id="Figtree-Light-6d" d="M 448 0 
+L 448 3200 
+L 928 3200 
+L 954 2752 
+Q 1101 3008 1331 3142 
+Q 1562 3277 1869 3277 
+Q 2253 3277 2525 3097 
+Q 2797 2918 2918 2554 
+Q 3053 2906 3312 3091 
+Q 3571 3277 3930 3277 
+Q 4467 3277 4777 2918 
+Q 5088 2560 5082 1830 
+L 5082 0 
+L 4570 0 
+L 4570 1638 
+Q 4570 2112 4470 2361 
+Q 4371 2611 4204 2704 
+Q 4038 2797 3821 2797 
+Q 3443 2797 3232 2499 
+Q 3021 2202 3021 1658 
+L 3021 0 
+L 2509 0 
+L 2509 1638 
+Q 2509 2112 2409 2361 
+Q 2310 2611 2140 2704 
+Q 1971 2797 1754 2797 
+Q 1382 2797 1171 2499 
+Q 960 2202 960 1658 
+L 960 0 
+L 448 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Figtree-Light-72"/>
+     <use xlink:href="#Figtree-Light-65" x="33.799988"/>
+     <use xlink:href="#Figtree-Light-66" x="88.399979"/>
+     <use xlink:href="#Figtree-Light-65" x="125.299973"/>
+     <use xlink:href="#Figtree-Light-72" x="179.899963"/>
+     <use xlink:href="#Figtree-Light-72" x="213.699951"/>
+     <use xlink:href="#Figtree-Light-61" x="247.499939"/>
+     <use xlink:href="#Figtree-Light-6c" x="298.499924"/>
+     <use xlink:href="#Figtree-Light-20" x="320.499908"/>
+     <use xlink:href="#Figtree-Light-74" x="345.199905"/>
+     <use xlink:href="#Figtree-Light-6f" x="382.999893"/>
+     <use xlink:href="#Figtree-Light-20" x="440.999878"/>
+     <use xlink:href="#Figtree-Light-74" x="465.699875"/>
+     <use xlink:href="#Figtree-Light-72" x="503.499863"/>
+     <use xlink:href="#Figtree-Light-65" x="537.29985"/>
+     <use xlink:href="#Figtree-Light-61" x="591.899841"/>
+     <use xlink:href="#Figtree-Light-74" x="642.899826"/>
+     <use xlink:href="#Figtree-Light-6d" x="680.699814"/>
+     <use xlink:href="#Figtree-Light-65" x="765.799805"/>
+     <use xlink:href="#Figtree-Light-6e" x="820.399796"/>
+     <use xlink:href="#Figtree-Light-74" x="876.199783"/>
+     <use xlink:href="#Figtree-Light-20" x="913.999771"/>
+     <use xlink:href="#Figtree-Light-73" x="938.699768"/>
+     <use xlink:href="#Figtree-Light-74" x="985.299759"/>
+     <use xlink:href="#Figtree-Light-61" x="1023.099747"/>
+     <use xlink:href="#Figtree-Light-74" x="1074.099731"/>
+     <use xlink:href="#Figtree-Light-69" x="1111.899719"/>
+     <use xlink:href="#Figtree-Light-73" x="1135.099716"/>
+     <use xlink:href="#Figtree-Light-74" x="1181.699707"/>
+     <use xlink:href="#Figtree-Light-69" x="1219.499695"/>
+     <use xlink:href="#Figtree-Light-63" x="1242.699692"/>
+     <use xlink:href="#Figtree-Light-73" x="1296.799683"/>
+     <use xlink:href="#Figtree-Light-2e" x="1343.399673"/>
+    </g>
+   </g>
+   <g id="text_5">
+    <!-- wait watcher -->
+    <g style="fill: #1f2a26" transform="translate(57.6 947) scale(0.26 -0.26)">
+     <use xlink:href="#Figtree-Light-77"/>
+     <use xlink:href="#Figtree-Light-61" x="83.499985"/>
+     <use xlink:href="#Figtree-Light-69" x="136.799973"/>
+     <use xlink:href="#Figtree-Light-74" x="162.999969"/>
+     <use xlink:href="#Figtree-Light-20" x="203.199966"/>
+     <use xlink:href="#Figtree-Light-77" x="226.999954"/>
+     <use xlink:href="#Figtree-Light-61" x="310.499939"/>
+     <use xlink:href="#Figtree-Light-74" x="363.799927"/>
+     <use xlink:href="#Figtree-Light-63" x="403.999924"/>
+     <use xlink:href="#Figtree-Light-68" x="458.599915"/>
+     <use xlink:href="#Figtree-Light-65" x="515.599899"/>
+     <use xlink:href="#Figtree-Light-72" x="570.999893"/>
+    </g>
+   </g>
+   <g id="text_6">
+    <!-- . -->
+    <g style="fill: #d85a30" transform="translate(217.44 947) scale(0.26 -0.26)">
+     <use xlink:href="#Figtree-Light-2e"/>
+    </g>
+   </g>
+   <g id="text_7">
+    <!-- Target 92% -->
+    <g style="fill: #d85a30" transform="translate(598.8318 210.976216) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-54"/>
+     <use xlink:href="#Figtree-Light-61" x="58.399994"/>
+     <use xlink:href="#Figtree-Light-72" x="111.699982"/>
+     <use xlink:href="#Figtree-Light-67" x="149.599976"/>
+     <use xlink:href="#Figtree-Light-65" x="209.699966"/>
+     <use xlink:href="#Figtree-Light-74" x="265.09996"/>
+     <use xlink:href="#Figtree-Light-20" x="305.299957"/>
+     <use xlink:href="#Figtree-Light-39" x="329.099945"/>
+     <use xlink:href="#Figtree-Light-32" x="387.09993"/>
+     <use xlink:href="#Figtree-Light-25" x="444.999924"/>
+    </g>
+   </g>
+   <g id="text_8">
+    <!-- North East and North Cumbria -->
+    <g style="fill: #1f2a26" transform="translate(57.6 233.973697) scale(0.16 -0.16)">
+     <defs>
+      <path id="Figtree-Light-43" d="M 2483 -77 
+Q 1843 -77 1350 220 
+Q 858 518 576 1040 
+Q 294 1562 294 2240 
+Q 294 2918 572 3440 
+Q 851 3962 1340 4259 
+Q 1830 4557 2464 4557 
+Q 2867 4557 3238 4413 
+Q 3610 4269 3904 4009 
+Q 4198 3750 4358 3411 
+L 3891 3174 
+Q 3763 3443 3539 3641 
+Q 3315 3840 3040 3952 
+Q 2765 4064 2464 4064 
+Q 1997 4064 1625 3830 
+Q 1254 3597 1046 3187 
+Q 838 2778 838 2240 
+Q 838 1702 1049 1286 
+Q 1261 870 1635 636 
+Q 2010 403 2483 403 
+Q 2790 403 3065 528 
+Q 3341 653 3561 870 
+Q 3782 1088 3910 1370 
+L 4384 1133 
+Q 4218 781 3926 505 
+Q 3635 230 3260 76 
+Q 2886 -77 2483 -77 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Figtree-Light-4e"/>
+     <use xlink:href="#Figtree-Light-6f" x="77.399994"/>
+     <use xlink:href="#Figtree-Light-72" x="135.399979"/>
+     <use xlink:href="#Figtree-Light-74" x="169.199966"/>
+     <use xlink:href="#Figtree-Light-68" x="206.999954"/>
+     <use xlink:href="#Figtree-Light-20" x="262.799942"/>
+     <use xlink:href="#Figtree-Light-45" x="287.499939"/>
+     <use xlink:href="#Figtree-Light-61" x="346.699936"/>
+     <use xlink:href="#Figtree-Light-73" x="397.699921"/>
+     <use xlink:href="#Figtree-Light-74" x="444.299911"/>
+     <use xlink:href="#Figtree-Light-20" x="482.099899"/>
+     <use xlink:href="#Figtree-Light-61" x="506.799896"/>
+     <use xlink:href="#Figtree-Light-6e" x="557.799881"/>
+     <use xlink:href="#Figtree-Light-64" x="613.599869"/>
+     <use xlink:href="#Figtree-Light-20" x="672.19986"/>
+     <use xlink:href="#Figtree-Light-4e" x="696.899857"/>
+     <use xlink:href="#Figtree-Light-6f" x="774.29985"/>
+     <use xlink:href="#Figtree-Light-72" x="832.299835"/>
+     <use xlink:href="#Figtree-Light-74" x="866.099823"/>
+     <use xlink:href="#Figtree-Light-68" x="903.899811"/>
+     <use xlink:href="#Figtree-Light-20" x="959.699799"/>
+     <use xlink:href="#Figtree-Light-43" x="984.399796"/>
+     <use xlink:href="#Figtree-Light-75" x="1056.499786"/>
+     <use xlink:href="#Figtree-Light-6d" x="1112.299774"/>
+     <use xlink:href="#Figtree-Light-62" x="1197.399765"/>
+     <use xlink:href="#Figtree-Light-72" x="1255.999756"/>
+     <use xlink:href="#Figtree-Light-69" x="1289.799744"/>
+     <use xlink:href="#Figtree-Light-61" x="1312.999741"/>
+    </g>
+   </g>
+   <g id="text_9">
+    <!-- 71.7% -->
+    <g style="fill: #5f5e5a" transform="translate(574.107246 233.973697) scale(0.16 -0.16)">
+     <defs>
+      <path id="Figtree-Light-37" d="M 595 0 
+L 2394 3680 
+L 211 3680 
+L 211 4480 
+L 3366 4480 
+L 3366 3834 
+L 1568 0 
+L 595 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Figtree-Light-37"/>
+     <use xlink:href="#Figtree-Light-31" x="55.599991"/>
+     <use xlink:href="#Figtree-Light-2e" x="97.799988"/>
+     <use xlink:href="#Figtree-Light-37" x="122.599976"/>
+     <use xlink:href="#Figtree-Light-25" x="178.199966"/>
+    </g>
+   </g>
+   <g id="text_10">
+    <!-- Bristol, N Somerset and S Glos -->
+    <g style="fill: #1f2a26" transform="translate(57.6 251.678659) scale(0.16 -0.16)">
+     <defs>
+      <path id="Figtree-Light-42" d="M 595 0 
+L 595 4480 
+L 2010 4480 
+Q 2470 4480 2796 4339 
+Q 3123 4198 3302 3926 
+Q 3482 3654 3482 3264 
+Q 3482 2938 3334 2691 
+Q 3187 2445 2918 2291 
+Q 3251 2131 3433 1862 
+Q 3616 1594 3616 1222 
+Q 3616 832 3443 560 
+Q 3270 288 2953 144 
+Q 2637 0 2195 0 
+L 595 0 
+z
+M 1133 486 
+L 2170 486 
+Q 2592 486 2832 688 
+Q 3072 890 3072 1242 
+Q 3072 1619 2797 1833 
+Q 2522 2048 2029 2048 
+L 1133 2048 
+L 1133 486 
+z
+M 1133 2515 
+L 2144 2515 
+Q 2515 2515 2726 2713 
+Q 2938 2912 2938 3264 
+Q 2938 3629 2691 3824 
+Q 2445 4019 1997 4019 
+L 1133 4019 
+L 1133 2515 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-47" d="M 2624 -77 
+Q 1939 -77 1414 220 
+Q 890 518 592 1040 
+Q 294 1562 294 2234 
+Q 294 2918 592 3440 
+Q 890 3962 1414 4259 
+Q 1939 4557 2624 4557 
+Q 2982 4557 3321 4438 
+Q 3661 4320 3942 4115 
+Q 4224 3910 4397 3648 
+L 3968 3354 
+Q 3840 3558 3622 3721 
+Q 3405 3885 3145 3974 
+Q 2886 4064 2624 4064 
+Q 2106 4064 1702 3830 
+Q 1299 3597 1068 3187 
+Q 838 2778 838 2234 
+Q 838 1709 1065 1296 
+Q 1293 883 1699 646 
+Q 2106 410 2624 410 
+Q 3053 410 3389 589 
+Q 3725 768 3917 1088 
+Q 4109 1408 4115 1818 
+L 3014 1818 
+L 3014 2285 
+L 4634 2285 
+L 4634 1862 
+Q 4634 1280 4374 845 
+Q 4115 410 3660 166 
+Q 3206 -77 2624 -77 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Figtree-Light-42"/>
+     <use xlink:href="#Figtree-Light-72" x="61.099991"/>
+     <use xlink:href="#Figtree-Light-69" x="94.899979"/>
+     <use xlink:href="#Figtree-Light-73" x="118.099976"/>
+     <use xlink:href="#Figtree-Light-74" x="164.699966"/>
+     <use xlink:href="#Figtree-Light-6f" x="202.499954"/>
+     <use xlink:href="#Figtree-Light-6c" x="260.499939"/>
+     <use xlink:href="#Figtree-Light-2c" x="282.499924"/>
+     <use xlink:href="#Figtree-Light-20" x="305.099915"/>
+     <use xlink:href="#Figtree-Light-4e" x="329.799911"/>
+     <use xlink:href="#Figtree-Light-20" x="407.199905"/>
+     <use xlink:href="#Figtree-Light-53" x="431.899902"/>
+     <use xlink:href="#Figtree-Light-6f" x="493.299896"/>
+     <use xlink:href="#Figtree-Light-6d" x="551.299881"/>
+     <use xlink:href="#Figtree-Light-65" x="636.399872"/>
+     <use xlink:href="#Figtree-Light-72" x="690.999863"/>
+     <use xlink:href="#Figtree-Light-73" x="724.79985"/>
+     <use xlink:href="#Figtree-Light-65" x="771.399841"/>
+     <use xlink:href="#Figtree-Light-74" x="825.999832"/>
+     <use xlink:href="#Figtree-Light-20" x="863.79982"/>
+     <use xlink:href="#Figtree-Light-61" x="888.499817"/>
+     <use xlink:href="#Figtree-Light-6e" x="939.499802"/>
+     <use xlink:href="#Figtree-Light-64" x="995.299789"/>
+     <use xlink:href="#Figtree-Light-20" x="1053.89978"/>
+     <use xlink:href="#Figtree-Light-53" x="1078.599777"/>
+     <use xlink:href="#Figtree-Light-20" x="1139.999771"/>
+     <use xlink:href="#Figtree-Light-47" x="1164.699768"/>
+     <use xlink:href="#Figtree-Light-6c" x="1240.699753"/>
+     <use xlink:href="#Figtree-Light-6f" x="1262.699738"/>
+     <use xlink:href="#Figtree-Light-73" x="1320.699722"/>
+    </g>
+   </g>
+   <g id="text_11">
+    <!-- 71.2% -->
+    <g style="fill: #5f5e5a" transform="translate(571.993335 251.678659) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-37"/>
+     <use xlink:href="#Figtree-Light-31" x="55.599991"/>
+     <use xlink:href="#Figtree-Light-2e" x="97.799988"/>
+     <use xlink:href="#Figtree-Light-32" x="122.599976"/>
+     <use xlink:href="#Figtree-Light-25" x="180.499969"/>
+    </g>
+   </g>
+   <g id="text_12">
+    <!-- West Yorkshire -->
+    <g style="fill: #1f2a26" transform="translate(57.6 269.383621) scale(0.16 -0.16)">
+     <defs>
+      <path id="Figtree-Light-57" d="M 1427 0 
+L 58 4480 
+L 602 4480 
+L 1722 826 
+L 2803 4480 
+L 3341 4480 
+L 4403 838 
+L 5536 4480 
+L 6080 4480 
+L 4691 0 
+L 4109 0 
+L 3072 3603 
+L 2003 0 
+L 1427 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-59" d="M 1664 0 
+L 1664 1875 
+L 58 4480 
+L 685 4480 
+L 1933 2426 
+L 3187 4480 
+L 3808 4480 
+L 2202 1875 
+L 2202 0 
+L 1664 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Figtree-Light-57"/>
+     <use xlink:href="#Figtree-Light-65" x="95.999985"/>
+     <use xlink:href="#Figtree-Light-73" x="150.599976"/>
+     <use xlink:href="#Figtree-Light-74" x="197.199966"/>
+     <use xlink:href="#Figtree-Light-20" x="234.999954"/>
+     <use xlink:href="#Figtree-Light-59" x="259.699951"/>
+     <use xlink:href="#Figtree-Light-6f" x="320.099945"/>
+     <use xlink:href="#Figtree-Light-72" x="378.09993"/>
+     <use xlink:href="#Figtree-Light-6b" x="411.899918"/>
+     <use xlink:href="#Figtree-Light-73" x="460.399902"/>
+     <use xlink:href="#Figtree-Light-68" x="506.999893"/>
+     <use xlink:href="#Figtree-Light-69" x="562.799881"/>
+     <use xlink:href="#Figtree-Light-72" x="585.999878"/>
+     <use xlink:href="#Figtree-Light-65" x="619.799866"/>
+    </g>
+   </g>
+   <g id="text_13">
+    <!-- 70.5% -->
+    <g style="fill: #5f5e5a" transform="translate(569.628621 269.383621) scale(0.16 -0.16)">
+     <defs>
+      <path id="Figtree-Light-35" d="M 1875 -77 
+Q 1568 -77 1245 25 
+Q 922 128 662 333 
+Q 403 538 282 838 
+L 1082 1075 
+Q 1222 870 1417 774 
+Q 1613 678 1824 678 
+Q 2157 678 2365 880 
+Q 2573 1082 2573 1421 
+Q 2573 1734 2371 1945 
+Q 2170 2157 1837 2157 
+Q 1638 2157 1472 2067 
+Q 1306 1978 1216 1856 
+L 429 2029 
+L 698 4480 
+L 3232 4480 
+L 3232 3686 
+L 1446 3686 
+L 1318 2611 
+Q 1491 2707 1702 2768 
+Q 1914 2829 2157 2822 
+Q 2522 2822 2822 2646 
+Q 3123 2470 3299 2166 
+Q 3475 1862 3475 1459 
+Q 3475 1005 3270 659 
+Q 3066 314 2707 118 
+Q 2349 -77 1875 -77 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Figtree-Light-37"/>
+     <use xlink:href="#Figtree-Light-30" x="55.599991"/>
+     <use xlink:href="#Figtree-Light-2e" x="120.399979"/>
+     <use xlink:href="#Figtree-Light-35" x="145.199966"/>
+     <use xlink:href="#Figtree-Light-25" x="203.299957"/>
+    </g>
+   </g>
+   <g id="text_14">
+    <!-- Gloucestershire -->
+    <g style="fill: #1f2a26" transform="translate(57.6 287.088583) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-47"/>
+     <use xlink:href="#Figtree-Light-6c" x="75.999985"/>
+     <use xlink:href="#Figtree-Light-6f" x="97.999969"/>
+     <use xlink:href="#Figtree-Light-75" x="155.999954"/>
+     <use xlink:href="#Figtree-Light-63" x="211.799942"/>
+     <use xlink:href="#Figtree-Light-65" x="265.899933"/>
+     <use xlink:href="#Figtree-Light-73" x="320.499924"/>
+     <use xlink:href="#Figtree-Light-74" x="367.099915"/>
+     <use xlink:href="#Figtree-Light-65" x="404.899902"/>
+     <use xlink:href="#Figtree-Light-72" x="459.499893"/>
+     <use xlink:href="#Figtree-Light-73" x="493.299881"/>
+     <use xlink:href="#Figtree-Light-68" x="539.899872"/>
+     <use xlink:href="#Figtree-Light-69" x="595.69986"/>
+     <use xlink:href="#Figtree-Light-72" x="618.899857"/>
+     <use xlink:href="#Figtree-Light-65" x="652.699844"/>
+    </g>
+   </g>
+   <g id="text_15">
+    <!-- 70.3% -->
+    <g style="fill: #5f5e5a" transform="translate(568.804554 287.088583) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-37"/>
+     <use xlink:href="#Figtree-Light-30" x="55.599991"/>
+     <use xlink:href="#Figtree-Light-2e" x="120.399979"/>
+     <use xlink:href="#Figtree-Light-33" x="145.199966"/>
+     <use xlink:href="#Figtree-Light-25" x="200.799957"/>
+    </g>
+   </g>
+   <g id="text_16">
+    <!-- Shropshire, Telford and Wrekin -->
+    <g style="fill: #1f2a26" transform="translate(57.6 305.048545) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-53"/>
+     <use xlink:href="#Figtree-Light-68" x="61.399994"/>
+     <use xlink:href="#Figtree-Light-72" x="117.199982"/>
+     <use xlink:href="#Figtree-Light-6f" x="150.999969"/>
+     <use xlink:href="#Figtree-Light-70" x="208.999954"/>
+     <use xlink:href="#Figtree-Light-73" x="268.099945"/>
+     <use xlink:href="#Figtree-Light-68" x="314.699936"/>
+     <use xlink:href="#Figtree-Light-69" x="370.499924"/>
+     <use xlink:href="#Figtree-Light-72" x="393.699921"/>
+     <use xlink:href="#Figtree-Light-65" x="427.499908"/>
+     <use xlink:href="#Figtree-Light-2c" x="482.099899"/>
+     <use xlink:href="#Figtree-Light-20" x="504.69989"/>
+     <use xlink:href="#Figtree-Light-54" x="529.399887"/>
+     <use xlink:href="#Figtree-Light-65" x="584.599884"/>
+     <use xlink:href="#Figtree-Light-6c" x="639.199875"/>
+     <use xlink:href="#Figtree-Light-66" x="661.19986"/>
+     <use xlink:href="#Figtree-Light-6f" x="698.099854"/>
+     <use xlink:href="#Figtree-Light-72" x="756.099838"/>
+     <use xlink:href="#Figtree-Light-64" x="789.899826"/>
+     <use xlink:href="#Figtree-Light-20" x="848.499817"/>
+     <use xlink:href="#Figtree-Light-61" x="873.199814"/>
+     <use xlink:href="#Figtree-Light-6e" x="924.199799"/>
+     <use xlink:href="#Figtree-Light-64" x="979.999786"/>
+     <use xlink:href="#Figtree-Light-20" x="1038.599777"/>
+     <use xlink:href="#Figtree-Light-57" x="1063.299774"/>
+     <use xlink:href="#Figtree-Light-72" x="1159.299759"/>
+     <use xlink:href="#Figtree-Light-65" x="1193.099747"/>
+     <use xlink:href="#Figtree-Light-6b" x="1247.699738"/>
+     <use xlink:href="#Figtree-Light-69" x="1296.199722"/>
+     <use xlink:href="#Figtree-Light-6e" x="1319.399719"/>
+    </g>
+   </g>
+   <g id="text_17">
+    <!-- 69.4% -->
+    <g style="fill: #5f5e5a" transform="translate(565.72326 304.793545) scale(0.16 -0.16)">
+     <defs>
+      <path id="Figtree-Light-34" d="M 2253 0 
+L 2253 883 
+L 166 883 
+L 166 1581 
+L 2150 4480 
+L 3078 4480 
+L 3078 1632 
+L 3859 1632 
+L 3859 883 
+L 3078 883 
+L 3078 0 
+L 2253 0 
+z
+M 1069 1632 
+L 2253 1632 
+L 2253 3366 
+L 1069 1632 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-39" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="115.999969"/>
+     <use xlink:href="#Figtree-Light-34" x="140.799957"/>
+     <use xlink:href="#Figtree-Light-25" x="204.099945"/>
+    </g>
+   </g>
+   <g id="text_18">
+    <!-- North East London -->
+    <g style="fill: #1f2a26" transform="translate(57.6 322.498507) scale(0.16 -0.16)">
+     <defs>
+      <path id="Figtree-Light-4c" d="M 595 0 
+L 595 4480 
+L 1139 4480 
+L 1139 493 
+L 3251 493 
+L 3251 0 
+L 595 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Figtree-Light-4e"/>
+     <use xlink:href="#Figtree-Light-6f" x="77.399994"/>
+     <use xlink:href="#Figtree-Light-72" x="135.399979"/>
+     <use xlink:href="#Figtree-Light-74" x="169.199966"/>
+     <use xlink:href="#Figtree-Light-68" x="206.999954"/>
+     <use xlink:href="#Figtree-Light-20" x="262.799942"/>
+     <use xlink:href="#Figtree-Light-45" x="287.499939"/>
+     <use xlink:href="#Figtree-Light-61" x="346.699936"/>
+     <use xlink:href="#Figtree-Light-73" x="397.699921"/>
+     <use xlink:href="#Figtree-Light-74" x="444.299911"/>
+     <use xlink:href="#Figtree-Light-20" x="482.099899"/>
+     <use xlink:href="#Figtree-Light-4c" x="506.799896"/>
+     <use xlink:href="#Figtree-Light-6f" x="558.799881"/>
+     <use xlink:href="#Figtree-Light-6e" x="616.799866"/>
+     <use xlink:href="#Figtree-Light-64" x="672.599854"/>
+     <use xlink:href="#Figtree-Light-6f" x="731.199844"/>
+     <use xlink:href="#Figtree-Light-6e" x="789.199829"/>
+    </g>
+   </g>
+   <g id="text_19">
+    <!-- 68.0% -->
+    <g style="fill: #5f5e5a" transform="translate(560.7072 322.498507) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-38" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="119.199982"/>
+     <use xlink:href="#Figtree-Light-30" x="143.999969"/>
+     <use xlink:href="#Figtree-Light-25" x="208.799957"/>
+    </g>
+   </g>
+   <g id="text_20">
+    <!-- South West London -->
+    <g style="fill: #1f2a26" transform="translate(57.6 340.203469) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-53"/>
+     <use xlink:href="#Figtree-Light-6f" x="61.399994"/>
+     <use xlink:href="#Figtree-Light-75" x="119.399979"/>
+     <use xlink:href="#Figtree-Light-74" x="175.199966"/>
+     <use xlink:href="#Figtree-Light-68" x="212.999954"/>
+     <use xlink:href="#Figtree-Light-20" x="268.799942"/>
+     <use xlink:href="#Figtree-Light-57" x="293.499939"/>
+     <use xlink:href="#Figtree-Light-65" x="389.499924"/>
+     <use xlink:href="#Figtree-Light-73" x="444.099915"/>
+     <use xlink:href="#Figtree-Light-74" x="490.699905"/>
+     <use xlink:href="#Figtree-Light-20" x="528.499893"/>
+     <use xlink:href="#Figtree-Light-4c" x="553.19989"/>
+     <use xlink:href="#Figtree-Light-6f" x="605.199875"/>
+     <use xlink:href="#Figtree-Light-6e" x="663.19986"/>
+     <use xlink:href="#Figtree-Light-64" x="718.999847"/>
+     <use xlink:href="#Figtree-Light-6f" x="777.599838"/>
+     <use xlink:href="#Figtree-Light-6e" x="835.599823"/>
+    </g>
+   </g>
+   <g id="text_21">
+    <!-- 67.9% -->
+    <g style="fill: #5f5e5a" transform="translate(560.456397 340.203469) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-37" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="113.599976"/>
+     <use xlink:href="#Figtree-Light-39" x="138.399963"/>
+     <use xlink:href="#Figtree-Light-25" x="196.399948"/>
+    </g>
+   </g>
+   <g id="text_22">
+    <!-- West and North London -->
+    <g style="fill: #1f2a26" transform="translate(57.6 357.908431) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-57"/>
+     <use xlink:href="#Figtree-Light-65" x="95.999985"/>
+     <use xlink:href="#Figtree-Light-73" x="150.599976"/>
+     <use xlink:href="#Figtree-Light-74" x="197.199966"/>
+     <use xlink:href="#Figtree-Light-20" x="234.999954"/>
+     <use xlink:href="#Figtree-Light-61" x="259.699951"/>
+     <use xlink:href="#Figtree-Light-6e" x="310.699936"/>
+     <use xlink:href="#Figtree-Light-64" x="366.499924"/>
+     <use xlink:href="#Figtree-Light-20" x="425.099915"/>
+     <use xlink:href="#Figtree-Light-4e" x="449.799911"/>
+     <use xlink:href="#Figtree-Light-6f" x="527.199905"/>
+     <use xlink:href="#Figtree-Light-72" x="585.19989"/>
+     <use xlink:href="#Figtree-Light-74" x="618.999878"/>
+     <use xlink:href="#Figtree-Light-68" x="656.799866"/>
+     <use xlink:href="#Figtree-Light-20" x="712.599854"/>
+     <use xlink:href="#Figtree-Light-4c" x="737.29985"/>
+     <use xlink:href="#Figtree-Light-6f" x="789.299835"/>
+     <use xlink:href="#Figtree-Light-6e" x="847.29982"/>
+     <use xlink:href="#Figtree-Light-64" x="903.099808"/>
+     <use xlink:href="#Figtree-Light-6f" x="961.699799"/>
+     <use xlink:href="#Figtree-Light-6e" x="1019.699783"/>
+    </g>
+   </g>
+   <g id="text_23">
+    <!-- 67.9% -->
+    <g style="fill: #5f5e5a" transform="translate(560.420568 357.908431) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-37" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="113.599976"/>
+     <use xlink:href="#Figtree-Light-39" x="138.399963"/>
+     <use xlink:href="#Figtree-Light-25" x="196.399948"/>
+    </g>
+   </g>
+   <g id="text_24">
+    <!-- Birmingham and Solihull -->
+    <g style="fill: #1f2a26" transform="translate(57.6 375.868393) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-42"/>
+     <use xlink:href="#Figtree-Light-69" x="61.099991"/>
+     <use xlink:href="#Figtree-Light-72" x="84.299988"/>
+     <use xlink:href="#Figtree-Light-6d" x="118.099976"/>
+     <use xlink:href="#Figtree-Light-69" x="203.199966"/>
+     <use xlink:href="#Figtree-Light-6e" x="226.399963"/>
+     <use xlink:href="#Figtree-Light-67" x="282.199951"/>
+     <use xlink:href="#Figtree-Light-68" x="340.899948"/>
+     <use xlink:href="#Figtree-Light-61" x="396.699936"/>
+     <use xlink:href="#Figtree-Light-6d" x="447.699921"/>
+     <use xlink:href="#Figtree-Light-20" x="532.799911"/>
+     <use xlink:href="#Figtree-Light-61" x="557.499908"/>
+     <use xlink:href="#Figtree-Light-6e" x="608.499893"/>
+     <use xlink:href="#Figtree-Light-64" x="664.299881"/>
+     <use xlink:href="#Figtree-Light-20" x="722.899872"/>
+     <use xlink:href="#Figtree-Light-53" x="747.599869"/>
+     <use xlink:href="#Figtree-Light-6f" x="808.999863"/>
+     <use xlink:href="#Figtree-Light-6c" x="866.999847"/>
+     <use xlink:href="#Figtree-Light-69" x="888.999832"/>
+     <use xlink:href="#Figtree-Light-68" x="912.199829"/>
+     <use xlink:href="#Figtree-Light-75" x="967.999817"/>
+     <use xlink:href="#Figtree-Light-6c" x="1023.799805"/>
+     <use xlink:href="#Figtree-Light-6c" x="1045.799789"/>
+    </g>
+   </g>
+   <g id="text_25">
+    <!-- 67.3% -->
+    <g style="fill: #5f5e5a" transform="translate(558.091683 375.613393) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-37" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="113.599976"/>
+     <use xlink:href="#Figtree-Light-33" x="138.399963"/>
+     <use xlink:href="#Figtree-Light-25" x="193.999954"/>
+    </g>
+   </g>
+   <g id="text_26">
+    <!-- South East London -->
+    <g style="fill: #1f2a26" transform="translate(57.6 393.318355) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-53"/>
+     <use xlink:href="#Figtree-Light-6f" x="61.399994"/>
+     <use xlink:href="#Figtree-Light-75" x="119.399979"/>
+     <use xlink:href="#Figtree-Light-74" x="175.199966"/>
+     <use xlink:href="#Figtree-Light-68" x="212.999954"/>
+     <use xlink:href="#Figtree-Light-20" x="268.799942"/>
+     <use xlink:href="#Figtree-Light-45" x="293.499939"/>
+     <use xlink:href="#Figtree-Light-61" x="352.699936"/>
+     <use xlink:href="#Figtree-Light-73" x="403.699921"/>
+     <use xlink:href="#Figtree-Light-74" x="450.299911"/>
+     <use xlink:href="#Figtree-Light-20" x="488.099899"/>
+     <use xlink:href="#Figtree-Light-4c" x="512.799896"/>
+     <use xlink:href="#Figtree-Light-6f" x="564.799881"/>
+     <use xlink:href="#Figtree-Light-6e" x="622.799866"/>
+     <use xlink:href="#Figtree-Light-64" x="678.599854"/>
+     <use xlink:href="#Figtree-Light-6f" x="737.199844"/>
+     <use xlink:href="#Figtree-Light-6e" x="795.199829"/>
+    </g>
+   </g>
+   <g id="text_27">
+    <!-- 66.7% -->
+    <g style="fill: #5f5e5a" transform="translate(555.941943 393.318355) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-36" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="115.999969"/>
+     <use xlink:href="#Figtree-Light-37" x="140.799957"/>
+     <use xlink:href="#Figtree-Light-25" x="196.399948"/>
+    </g>
+   </g>
+   <g id="text_28">
+    <!-- Cheshire and Merseyside -->
+    <g style="fill: #1f2a26" transform="translate(57.6 411.278317) scale(0.16 -0.16)">
+     <defs>
+      <path id="Figtree-Light-4d" d="M 595 0 
+L 595 4480 
+L 1158 4480 
+L 2707 2189 
+L 4256 4480 
+L 4813 4480 
+L 4813 0 
+L 4275 0 
+L 4275 3610 
+L 2707 1274 
+L 1139 3597 
+L 1139 0 
+L 595 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Figtree-Light-43"/>
+     <use xlink:href="#Figtree-Light-68" x="72.099991"/>
+     <use xlink:href="#Figtree-Light-65" x="127.899979"/>
+     <use xlink:href="#Figtree-Light-73" x="182.499969"/>
+     <use xlink:href="#Figtree-Light-68" x="229.09996"/>
+     <use xlink:href="#Figtree-Light-69" x="284.899948"/>
+     <use xlink:href="#Figtree-Light-72" x="308.099945"/>
+     <use xlink:href="#Figtree-Light-65" x="341.899933"/>
+     <use xlink:href="#Figtree-Light-20" x="396.499924"/>
+     <use xlink:href="#Figtree-Light-61" x="421.199921"/>
+     <use xlink:href="#Figtree-Light-6e" x="472.199905"/>
+     <use xlink:href="#Figtree-Light-64" x="527.999893"/>
+     <use xlink:href="#Figtree-Light-20" x="586.599884"/>
+     <use xlink:href="#Figtree-Light-4d" x="611.299881"/>
+     <use xlink:href="#Figtree-Light-65" x="695.899872"/>
+     <use xlink:href="#Figtree-Light-72" x="750.499863"/>
+     <use xlink:href="#Figtree-Light-73" x="784.29985"/>
+     <use xlink:href="#Figtree-Light-65" x="830.899841"/>
+     <use xlink:href="#Figtree-Light-79" x="885.499832"/>
+     <use xlink:href="#Figtree-Light-73" x="938.099823"/>
+     <use xlink:href="#Figtree-Light-69" x="984.699814"/>
+     <use xlink:href="#Figtree-Light-64" x="1007.899811"/>
+     <use xlink:href="#Figtree-Light-65" x="1066.499802"/>
+    </g>
+   </g>
+   <g id="text_29">
+    <!-- 66.0% -->
+    <g style="fill: #5f5e5a" transform="translate(553.362255 411.023317) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-36" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="115.999969"/>
+     <use xlink:href="#Figtree-Light-30" x="140.799957"/>
+     <use xlink:href="#Figtree-Light-25" x="205.599945"/>
+    </g>
+   </g>
+   <g id="text_30">
+    <!-- Thames Valley -->
+    <g style="fill: #1f2a26" transform="translate(57.6 428.728279) scale(0.16 -0.16)">
+     <defs>
+      <path id="Figtree-Light-56" d="M 1914 0 
+L 58 4480 
+L 627 4480 
+L 2214 614 
+L 3802 4480 
+L 4371 4480 
+L 2515 0 
+L 1914 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Figtree-Light-54"/>
+     <use xlink:href="#Figtree-Light-68" x="55.199997"/>
+     <use xlink:href="#Figtree-Light-61" x="110.999985"/>
+     <use xlink:href="#Figtree-Light-6d" x="161.999969"/>
+     <use xlink:href="#Figtree-Light-65" x="247.09996"/>
+     <use xlink:href="#Figtree-Light-73" x="301.699951"/>
+     <use xlink:href="#Figtree-Light-20" x="348.299942"/>
+     <use xlink:href="#Figtree-Light-56" x="372.999939"/>
+     <use xlink:href="#Figtree-Light-61" x="442.299927"/>
+     <use xlink:href="#Figtree-Light-6c" x="493.299911"/>
+     <use xlink:href="#Figtree-Light-6c" x="515.299896"/>
+     <use xlink:href="#Figtree-Light-65" x="537.299881"/>
+     <use xlink:href="#Figtree-Light-79" x="591.899872"/>
+    </g>
+   </g>
+   <g id="text_31">
+    <!-- 65.9% -->
+    <g style="fill: #5f5e5a" transform="translate(553.147281 428.728279) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-35" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="116.099976"/>
+     <use xlink:href="#Figtree-Light-39" x="140.899963"/>
+     <use xlink:href="#Figtree-Light-25" x="198.899948"/>
+    </g>
+   </g>
+   <g id="text_32">
+    <!-- Lancashire and South Cumbria -->
+    <g style="fill: #1f2a26" transform="translate(57.6 446.433241) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-4c"/>
+     <use xlink:href="#Figtree-Light-61" x="51.999985"/>
+     <use xlink:href="#Figtree-Light-6e" x="102.999969"/>
+     <use xlink:href="#Figtree-Light-63" x="158.799957"/>
+     <use xlink:href="#Figtree-Light-61" x="212.899948"/>
+     <use xlink:href="#Figtree-Light-73" x="263.899933"/>
+     <use xlink:href="#Figtree-Light-68" x="310.499924"/>
+     <use xlink:href="#Figtree-Light-69" x="366.299911"/>
+     <use xlink:href="#Figtree-Light-72" x="389.499908"/>
+     <use xlink:href="#Figtree-Light-65" x="423.299896"/>
+     <use xlink:href="#Figtree-Light-20" x="477.899887"/>
+     <use xlink:href="#Figtree-Light-61" x="502.599884"/>
+     <use xlink:href="#Figtree-Light-6e" x="553.599869"/>
+     <use xlink:href="#Figtree-Light-64" x="609.399857"/>
+     <use xlink:href="#Figtree-Light-20" x="667.999847"/>
+     <use xlink:href="#Figtree-Light-53" x="692.699844"/>
+     <use xlink:href="#Figtree-Light-6f" x="754.099838"/>
+     <use xlink:href="#Figtree-Light-75" x="812.099823"/>
+     <use xlink:href="#Figtree-Light-74" x="867.899811"/>
+     <use xlink:href="#Figtree-Light-68" x="905.699799"/>
+     <use xlink:href="#Figtree-Light-20" x="961.499786"/>
+     <use xlink:href="#Figtree-Light-43" x="986.199783"/>
+     <use xlink:href="#Figtree-Light-75" x="1058.299774"/>
+     <use xlink:href="#Figtree-Light-6d" x="1114.099762"/>
+     <use xlink:href="#Figtree-Light-62" x="1199.199753"/>
+     <use xlink:href="#Figtree-Light-72" x="1257.799744"/>
+     <use xlink:href="#Figtree-Light-69" x="1291.599731"/>
+     <use xlink:href="#Figtree-Light-61" x="1314.799728"/>
+    </g>
+   </g>
+   <g id="text_33">
+    <!-- 65.8% -->
+    <g style="fill: #5f5e5a" transform="translate(552.788991 446.433241) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-35" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="116.099976"/>
+     <use xlink:href="#Figtree-Light-38" x="140.899963"/>
+     <use xlink:href="#Figtree-Light-25" x="202.09996"/>
+    </g>
+   </g>
+   <g id="text_34">
+    <!-- Bath, Swindon and Wiltshire -->
+    <g style="fill: #1f2a26" transform="translate(57.6 464.138203) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-42"/>
+     <use xlink:href="#Figtree-Light-61" x="61.099991"/>
+     <use xlink:href="#Figtree-Light-74" x="112.099976"/>
+     <use xlink:href="#Figtree-Light-68" x="149.899963"/>
+     <use xlink:href="#Figtree-Light-2c" x="205.699951"/>
+     <use xlink:href="#Figtree-Light-20" x="228.299942"/>
+     <use xlink:href="#Figtree-Light-53" x="252.999939"/>
+     <use xlink:href="#Figtree-Light-77" x="314.399933"/>
+     <use xlink:href="#Figtree-Light-69" x="392.799927"/>
+     <use xlink:href="#Figtree-Light-6e" x="415.999924"/>
+     <use xlink:href="#Figtree-Light-64" x="471.799911"/>
+     <use xlink:href="#Figtree-Light-6f" x="530.399902"/>
+     <use xlink:href="#Figtree-Light-6e" x="588.399887"/>
+     <use xlink:href="#Figtree-Light-20" x="644.199875"/>
+     <use xlink:href="#Figtree-Light-61" x="668.899872"/>
+     <use xlink:href="#Figtree-Light-6e" x="719.899857"/>
+     <use xlink:href="#Figtree-Light-64" x="775.699844"/>
+     <use xlink:href="#Figtree-Light-20" x="834.299835"/>
+     <use xlink:href="#Figtree-Light-57" x="858.999832"/>
+     <use xlink:href="#Figtree-Light-69" x="954.999817"/>
+     <use xlink:href="#Figtree-Light-6c" x="978.199814"/>
+     <use xlink:href="#Figtree-Light-74" x="1000.199799"/>
+     <use xlink:href="#Figtree-Light-73" x="1037.999786"/>
+     <use xlink:href="#Figtree-Light-68" x="1084.599777"/>
+     <use xlink:href="#Figtree-Light-69" x="1140.399765"/>
+     <use xlink:href="#Figtree-Light-72" x="1163.599762"/>
+     <use xlink:href="#Figtree-Light-65" x="1197.39975"/>
+    </g>
+   </g>
+   <g id="text_35">
+    <!-- 65.7% -->
+    <g style="fill: #5f5e5a" transform="translate(552.323214 464.138203) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-35" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="116.099976"/>
+     <use xlink:href="#Figtree-Light-37" x="140.899963"/>
+     <use xlink:href="#Figtree-Light-25" x="196.499954"/>
+    </g>
+   </g>
+   <g id="text_36">
+    <!-- Somerset -->
+    <g style="fill: #1f2a26" transform="translate(57.6 481.843165) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-53"/>
+     <use xlink:href="#Figtree-Light-6f" x="61.399994"/>
+     <use xlink:href="#Figtree-Light-6d" x="119.399979"/>
+     <use xlink:href="#Figtree-Light-65" x="204.499969"/>
+     <use xlink:href="#Figtree-Light-72" x="259.09996"/>
+     <use xlink:href="#Figtree-Light-73" x="292.899948"/>
+     <use xlink:href="#Figtree-Light-65" x="339.499939"/>
+     <use xlink:href="#Figtree-Light-74" x="394.09993"/>
+    </g>
+   </g>
+   <g id="text_37">
+    <!-- 65.4% -->
+    <g style="fill: #5f5e5a" transform="translate(551.355831 481.843165) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-35" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="116.099976"/>
+     <use xlink:href="#Figtree-Light-34" x="140.899963"/>
+     <use xlink:href="#Figtree-Light-25" x="204.199951"/>
+    </g>
+   </g>
+   <g id="text_38">
+    <!-- Dorset -->
+    <g style="fill: #1f2a26" transform="translate(57.6 499.548127) scale(0.16 -0.16)">
+     <defs>
+      <path id="Figtree-Light-44" d="M 595 0 
+L 595 4480 
+L 1958 4480 
+Q 2592 4480 3075 4195 
+Q 3558 3910 3833 3404 
+Q 4109 2899 4109 2240 
+Q 4109 1587 3833 1081 
+Q 3558 576 3075 288 
+Q 2592 0 1958 0 
+L 595 0 
+z
+M 1139 499 
+L 1958 499 
+Q 2298 499 2586 630 
+Q 2874 762 3094 1005 
+Q 3315 1248 3440 1565 
+Q 3565 1882 3565 2240 
+Q 3565 2598 3440 2915 
+Q 3315 3232 3094 3475 
+Q 2874 3718 2586 3849 
+Q 2298 3981 1958 3981 
+L 1139 3981 
+L 1139 499 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Figtree-Light-44"/>
+     <use xlink:href="#Figtree-Light-6f" x="68.799988"/>
+     <use xlink:href="#Figtree-Light-72" x="126.799973"/>
+     <use xlink:href="#Figtree-Light-73" x="160.59996"/>
+     <use xlink:href="#Figtree-Light-65" x="207.199951"/>
+     <use xlink:href="#Figtree-Light-74" x="261.799942"/>
+    </g>
+   </g>
+   <g id="text_39">
+    <!-- 65.3% -->
+    <g style="fill: #5f5e5a" transform="translate(550.997541 499.548127) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-35" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="116.099976"/>
+     <use xlink:href="#Figtree-Light-33" x="140.899963"/>
+     <use xlink:href="#Figtree-Light-25" x="196.499954"/>
+    </g>
+   </g>
+   <g id="text_40">
+    <!-- England -->
+    <g style="fill: #1f2a26" transform="translate(57.6 517.253089) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-45"/>
+     <use xlink:href="#Figtree-Light-6e" x="58.899994"/>
+     <use xlink:href="#Figtree-Light-67" x="115.699982"/>
+     <use xlink:href="#Figtree-Light-6c" x="175.799973"/>
+     <use xlink:href="#Figtree-Light-61" x="200.399963"/>
+     <use xlink:href="#Figtree-Light-6e" x="253.699951"/>
+     <use xlink:href="#Figtree-Light-64" x="310.499939"/>
+    </g>
+   </g>
+   <g id="text_41">
+    <!-- 65.2% -->
+    <g style="fill: #1f2a26" transform="translate(550.710909 517.253089) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-35" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="116.099976"/>
+     <use xlink:href="#Figtree-Light-32" x="140.899963"/>
+     <use xlink:href="#Figtree-Light-25" x="198.799957"/>
+    </g>
+   </g>
+   <g id="text_42">
+    <!-- Black Country -->
+    <g style="fill: #1f2a26" transform="translate(57.6 535.150551) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-42"/>
+     <use xlink:href="#Figtree-Light-6c" x="61.099991"/>
+     <use xlink:href="#Figtree-Light-61" x="83.099976"/>
+     <use xlink:href="#Figtree-Light-63" x="134.09996"/>
+     <use xlink:href="#Figtree-Light-6b" x="188.199951"/>
+     <use xlink:href="#Figtree-Light-20" x="236.699936"/>
+     <use xlink:href="#Figtree-Light-43" x="261.399933"/>
+     <use xlink:href="#Figtree-Light-6f" x="333.499924"/>
+     <use xlink:href="#Figtree-Light-75" x="391.499908"/>
+     <use xlink:href="#Figtree-Light-6e" x="447.299896"/>
+     <use xlink:href="#Figtree-Light-74" x="503.099884"/>
+     <use xlink:href="#Figtree-Light-72" x="540.899872"/>
+     <use xlink:href="#Figtree-Light-79" x="574.69986"/>
+    </g>
+   </g>
+   <g id="text_43">
+    <!-- 64.8% -->
+    <g style="fill: #5f5e5a" transform="translate(549.385236 534.958051) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-34" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="121.299973"/>
+     <use xlink:href="#Figtree-Light-38" x="146.09996"/>
+     <use xlink:href="#Figtree-Light-25" x="207.299957"/>
+    </g>
+   </g>
+   <g id="text_44">
+    <!-- Norfolk and Suffolk -->
+    <g style="fill: #1f2a26" transform="translate(57.6 552.663013) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-4e"/>
+     <use xlink:href="#Figtree-Light-6f" x="77.399994"/>
+     <use xlink:href="#Figtree-Light-72" x="135.399979"/>
+     <use xlink:href="#Figtree-Light-66" x="169.199966"/>
+     <use xlink:href="#Figtree-Light-6f" x="206.09996"/>
+     <use xlink:href="#Figtree-Light-6c" x="264.099945"/>
+     <use xlink:href="#Figtree-Light-6b" x="286.09993"/>
+     <use xlink:href="#Figtree-Light-20" x="334.599915"/>
+     <use xlink:href="#Figtree-Light-61" x="359.299911"/>
+     <use xlink:href="#Figtree-Light-6e" x="410.299896"/>
+     <use xlink:href="#Figtree-Light-64" x="466.099884"/>
+     <use xlink:href="#Figtree-Light-20" x="524.699875"/>
+     <use xlink:href="#Figtree-Light-53" x="549.399872"/>
+     <use xlink:href="#Figtree-Light-75" x="610.799866"/>
+     <use xlink:href="#Figtree-Light-66" x="666.599854"/>
+     <use xlink:href="#Figtree-Light-66" x="703.499847"/>
+     <use xlink:href="#Figtree-Light-6f" x="740.399841"/>
+     <use xlink:href="#Figtree-Light-6c" x="798.399826"/>
+     <use xlink:href="#Figtree-Light-6b" x="820.399811"/>
+    </g>
+   </g>
+   <g id="text_45">
+    <!-- 64.3% -->
+    <g style="fill: #5f5e5a" transform="translate(547.307154 552.663013) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-34" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="121.299973"/>
+     <use xlink:href="#Figtree-Light-33" x="146.09996"/>
+     <use xlink:href="#Figtree-Light-25" x="201.699951"/>
+    </g>
+   </g>
+   <g id="text_46">
+    <!-- Nottingham and Nottinghamshire -->
+    <g style="fill: #1f2a26" transform="translate(57.6 570.622975) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-4e"/>
+     <use xlink:href="#Figtree-Light-6f" x="77.399994"/>
+     <use xlink:href="#Figtree-Light-74" x="135.399979"/>
+     <use xlink:href="#Figtree-Light-74" x="173.199966"/>
+     <use xlink:href="#Figtree-Light-69" x="210.999954"/>
+     <use xlink:href="#Figtree-Light-6e" x="234.199951"/>
+     <use xlink:href="#Figtree-Light-67" x="289.999939"/>
+     <use xlink:href="#Figtree-Light-68" x="348.699936"/>
+     <use xlink:href="#Figtree-Light-61" x="404.499924"/>
+     <use xlink:href="#Figtree-Light-6d" x="455.499908"/>
+     <use xlink:href="#Figtree-Light-20" x="540.599899"/>
+     <use xlink:href="#Figtree-Light-61" x="565.299896"/>
+     <use xlink:href="#Figtree-Light-6e" x="616.299881"/>
+     <use xlink:href="#Figtree-Light-64" x="672.099869"/>
+     <use xlink:href="#Figtree-Light-20" x="730.69986"/>
+     <use xlink:href="#Figtree-Light-4e" x="755.399857"/>
+     <use xlink:href="#Figtree-Light-6f" x="832.79985"/>
+     <use xlink:href="#Figtree-Light-74" x="890.799835"/>
+     <use xlink:href="#Figtree-Light-74" x="928.599823"/>
+     <use xlink:href="#Figtree-Light-69" x="966.399811"/>
+     <use xlink:href="#Figtree-Light-6e" x="989.599808"/>
+     <use xlink:href="#Figtree-Light-67" x="1045.399796"/>
+     <use xlink:href="#Figtree-Light-68" x="1104.099792"/>
+     <use xlink:href="#Figtree-Light-61" x="1159.89978"/>
+     <use xlink:href="#Figtree-Light-6d" x="1210.899765"/>
+     <use xlink:href="#Figtree-Light-73" x="1295.999756"/>
+     <use xlink:href="#Figtree-Light-68" x="1342.599747"/>
+     <use xlink:href="#Figtree-Light-69" x="1398.399734"/>
+     <use xlink:href="#Figtree-Light-72" x="1421.599731"/>
+     <use xlink:href="#Figtree-Light-65" x="1455.399719"/>
+    </g>
+   </g>
+   <g id="text_47">
+    <!-- 64.0% -->
+    <g style="fill: #5f5e5a" transform="translate(546.196455 570.367975) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-34" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="121.299973"/>
+     <use xlink:href="#Figtree-Light-30" x="146.09996"/>
+     <use xlink:href="#Figtree-Light-25" x="210.899948"/>
+    </g>
+   </g>
+   <g id="text_48">
+    <!-- Staffordshire and Stoke-on-Trent -->
+    <g style="fill: #1f2a26" transform="translate(57.6 588.072937) scale(0.16 -0.16)">
+     <defs>
+      <path id="Figtree-Light-2d" d="M 371 1670 
+L 371 2138 
+L 2291 2138 
+L 2291 1670 
+L 371 1670 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Figtree-Light-53"/>
+     <use xlink:href="#Figtree-Light-74" x="61.399994"/>
+     <use xlink:href="#Figtree-Light-61" x="99.199982"/>
+     <use xlink:href="#Figtree-Light-66" x="150.199966"/>
+     <use xlink:href="#Figtree-Light-66" x="187.09996"/>
+     <use xlink:href="#Figtree-Light-6f" x="223.999954"/>
+     <use xlink:href="#Figtree-Light-72" x="281.999939"/>
+     <use xlink:href="#Figtree-Light-64" x="315.799927"/>
+     <use xlink:href="#Figtree-Light-73" x="374.399918"/>
+     <use xlink:href="#Figtree-Light-68" x="420.999908"/>
+     <use xlink:href="#Figtree-Light-69" x="476.799896"/>
+     <use xlink:href="#Figtree-Light-72" x="499.999893"/>
+     <use xlink:href="#Figtree-Light-65" x="533.799881"/>
+     <use xlink:href="#Figtree-Light-20" x="588.399872"/>
+     <use xlink:href="#Figtree-Light-61" x="613.099869"/>
+     <use xlink:href="#Figtree-Light-6e" x="664.099854"/>
+     <use xlink:href="#Figtree-Light-64" x="719.899841"/>
+     <use xlink:href="#Figtree-Light-20" x="778.499832"/>
+     <use xlink:href="#Figtree-Light-53" x="803.199829"/>
+     <use xlink:href="#Figtree-Light-74" x="864.599823"/>
+     <use xlink:href="#Figtree-Light-6f" x="902.399811"/>
+     <use xlink:href="#Figtree-Light-6b" x="960.399796"/>
+     <use xlink:href="#Figtree-Light-65" x="1008.89978"/>
+     <use xlink:href="#Figtree-Light-2d" x="1063.499771"/>
+     <use xlink:href="#Figtree-Light-6f" x="1105.199768"/>
+     <use xlink:href="#Figtree-Light-6e" x="1163.199753"/>
+     <use xlink:href="#Figtree-Light-2d" x="1218.999741"/>
+     <use xlink:href="#Figtree-Light-54" x="1260.699738"/>
+     <use xlink:href="#Figtree-Light-72" x="1315.899734"/>
+     <use xlink:href="#Figtree-Light-65" x="1349.699722"/>
+     <use xlink:href="#Figtree-Light-6e" x="1404.299713"/>
+     <use xlink:href="#Figtree-Light-74" x="1460.099701"/>
+    </g>
+   </g>
+   <g id="text_49">
+    <!-- 63.6% -->
+    <g style="fill: #5f5e5a" transform="translate(545.049927 588.072937) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-33" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="113.599976"/>
+     <use xlink:href="#Figtree-Light-36" x="138.399963"/>
+     <use xlink:href="#Figtree-Light-25" x="196.399948"/>
+    </g>
+   </g>
+   <g id="text_50">
+    <!-- Kent and Medway -->
+    <g style="fill: #1f2a26" transform="translate(57.6 605.777899) scale(0.16 -0.16)">
+     <defs>
+      <path id="Figtree-Light-4b" d="M 595 0 
+L 595 4480 
+L 1114 4480 
+L 1114 2413 
+L 3104 4480 
+L 3782 4480 
+L 1856 2464 
+L 3866 0 
+L 3206 0 
+L 1504 2099 
+L 1114 1690 
+L 1114 0 
+L 595 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Figtree-Light-4b"/>
+     <use xlink:href="#Figtree-Light-65" x="60.999985"/>
+     <use xlink:href="#Figtree-Light-6e" x="115.599976"/>
+     <use xlink:href="#Figtree-Light-74" x="171.399963"/>
+     <use xlink:href="#Figtree-Light-20" x="209.199951"/>
+     <use xlink:href="#Figtree-Light-61" x="233.899948"/>
+     <use xlink:href="#Figtree-Light-6e" x="284.899933"/>
+     <use xlink:href="#Figtree-Light-64" x="340.699921"/>
+     <use xlink:href="#Figtree-Light-20" x="399.299911"/>
+     <use xlink:href="#Figtree-Light-4d" x="423.999908"/>
+     <use xlink:href="#Figtree-Light-65" x="508.599899"/>
+     <use xlink:href="#Figtree-Light-64" x="563.19989"/>
+     <use xlink:href="#Figtree-Light-77" x="621.799881"/>
+     <use xlink:href="#Figtree-Light-61" x="700.199875"/>
+     <use xlink:href="#Figtree-Light-79" x="751.19986"/>
+    </g>
+   </g>
+   <g id="text_51">
+    <!-- 63.4% -->
+    <g style="fill: #5f5e5a" transform="translate(544.154202 605.777899) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-33" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="113.599976"/>
+     <use xlink:href="#Figtree-Light-34" x="138.399963"/>
+     <use xlink:href="#Figtree-Light-25" x="201.699951"/>
+    </g>
+   </g>
+   <g id="text_52">
+    <!-- Central East -->
+    <g style="fill: #1f2a26" transform="translate(57.6 623.482861) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-43"/>
+     <use xlink:href="#Figtree-Light-65" x="72.099991"/>
+     <use xlink:href="#Figtree-Light-6e" x="126.699982"/>
+     <use xlink:href="#Figtree-Light-74" x="182.499969"/>
+     <use xlink:href="#Figtree-Light-72" x="220.299957"/>
+     <use xlink:href="#Figtree-Light-61" x="254.099945"/>
+     <use xlink:href="#Figtree-Light-6c" x="305.09993"/>
+     <use xlink:href="#Figtree-Light-20" x="327.099915"/>
+     <use xlink:href="#Figtree-Light-45" x="351.799911"/>
+     <use xlink:href="#Figtree-Light-61" x="410.999908"/>
+     <use xlink:href="#Figtree-Light-73" x="461.999893"/>
+     <use xlink:href="#Figtree-Light-74" x="508.599884"/>
+    </g>
+   </g>
+   <g id="text_53">
+    <!-- 63.4% -->
+    <g style="fill: #5f5e5a" transform="translate(544.046715 623.482861) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-33" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="113.599976"/>
+     <use xlink:href="#Figtree-Light-34" x="138.399963"/>
+     <use xlink:href="#Figtree-Light-25" x="201.699951"/>
+    </g>
+   </g>
+   <g id="text_54">
+    <!-- Surrey and Sussex -->
+    <g style="fill: #1f2a26" transform="translate(57.6 641.380323) scale(0.16 -0.16)">
+     <defs>
+      <path id="Figtree-Light-78" d="M 64 0 
+L 1248 1658 
+L 147 3200 
+L 755 3200 
+L 1530 2074 
+L 2291 3200 
+L 2899 3200 
+L 1818 1651 
+L 2976 0 
+L 2362 0 
+L 1530 1242 
+L 685 0 
+L 64 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Figtree-Light-53"/>
+     <use xlink:href="#Figtree-Light-75" x="61.399994"/>
+     <use xlink:href="#Figtree-Light-72" x="117.199982"/>
+     <use xlink:href="#Figtree-Light-72" x="150.999969"/>
+     <use xlink:href="#Figtree-Light-65" x="184.799957"/>
+     <use xlink:href="#Figtree-Light-79" x="239.399948"/>
+     <use xlink:href="#Figtree-Light-20" x="291.999939"/>
+     <use xlink:href="#Figtree-Light-61" x="316.699936"/>
+     <use xlink:href="#Figtree-Light-6e" x="367.699921"/>
+     <use xlink:href="#Figtree-Light-64" x="423.499908"/>
+     <use xlink:href="#Figtree-Light-20" x="482.099899"/>
+     <use xlink:href="#Figtree-Light-53" x="506.799896"/>
+     <use xlink:href="#Figtree-Light-75" x="568.19989"/>
+     <use xlink:href="#Figtree-Light-73" x="623.999878"/>
+     <use xlink:href="#Figtree-Light-73" x="670.599869"/>
+     <use xlink:href="#Figtree-Light-65" x="717.19986"/>
+     <use xlink:href="#Figtree-Light-78" x="771.79985"/>
+    </g>
+   </g>
+   <g id="text_55">
+    <!-- 63.1% -->
+    <g style="fill: #5f5e5a" transform="translate(543.043503 641.187823) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-33" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="113.599976"/>
+     <use xlink:href="#Figtree-Light-31" x="138.399963"/>
+     <use xlink:href="#Figtree-Light-25" x="180.59996"/>
+    </g>
+   </g>
+   <g id="text_56">
+    <!-- Coventry and Warwickshire -->
+    <g style="fill: #1f2a26" transform="translate(57.6 659.147785) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-43"/>
+     <use xlink:href="#Figtree-Light-6f" x="72.099991"/>
+     <use xlink:href="#Figtree-Light-76" x="130.099976"/>
+     <use xlink:href="#Figtree-Light-65" x="182.09996"/>
+     <use xlink:href="#Figtree-Light-6e" x="236.699951"/>
+     <use xlink:href="#Figtree-Light-74" x="292.499939"/>
+     <use xlink:href="#Figtree-Light-72" x="330.299927"/>
+     <use xlink:href="#Figtree-Light-79" x="364.099915"/>
+     <use xlink:href="#Figtree-Light-20" x="416.699905"/>
+     <use xlink:href="#Figtree-Light-61" x="441.399902"/>
+     <use xlink:href="#Figtree-Light-6e" x="492.399887"/>
+     <use xlink:href="#Figtree-Light-64" x="548.199875"/>
+     <use xlink:href="#Figtree-Light-20" x="606.799866"/>
+     <use xlink:href="#Figtree-Light-57" x="631.499863"/>
+     <use xlink:href="#Figtree-Light-61" x="727.499847"/>
+     <use xlink:href="#Figtree-Light-72" x="778.499832"/>
+     <use xlink:href="#Figtree-Light-77" x="812.29982"/>
+     <use xlink:href="#Figtree-Light-69" x="890.699814"/>
+     <use xlink:href="#Figtree-Light-63" x="913.899811"/>
+     <use xlink:href="#Figtree-Light-6b" x="967.999802"/>
+     <use xlink:href="#Figtree-Light-73" x="1016.499786"/>
+     <use xlink:href="#Figtree-Light-68" x="1063.099777"/>
+     <use xlink:href="#Figtree-Light-69" x="1118.899765"/>
+     <use xlink:href="#Figtree-Light-72" x="1142.099762"/>
+     <use xlink:href="#Figtree-Light-65" x="1175.89975"/>
+    </g>
+   </g>
+   <g id="text_57">
+    <!-- 63.1% -->
+    <g style="fill: #5f5e5a" transform="translate(543.007674 658.892785) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-33" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="113.599976"/>
+     <use xlink:href="#Figtree-Light-31" x="138.399963"/>
+     <use xlink:href="#Figtree-Light-25" x="180.59996"/>
+    </g>
+   </g>
+   <g id="text_58">
+    <!-- Hampshire and Isle of Wight -->
+    <g style="fill: #1f2a26" transform="translate(57.6 676.852747) scale(0.16 -0.16)">
+     <defs>
+      <path id="Figtree-Light-49" d="M 595 0 
+L 595 4480 
+L 1139 4480 
+L 1139 0 
+L 595 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Figtree-Light-48"/>
+     <use xlink:href="#Figtree-Light-61" x="75.099991"/>
+     <use xlink:href="#Figtree-Light-6d" x="126.099976"/>
+     <use xlink:href="#Figtree-Light-70" x="211.199966"/>
+     <use xlink:href="#Figtree-Light-73" x="270.299957"/>
+     <use xlink:href="#Figtree-Light-68" x="316.899948"/>
+     <use xlink:href="#Figtree-Light-69" x="372.699936"/>
+     <use xlink:href="#Figtree-Light-72" x="395.899933"/>
+     <use xlink:href="#Figtree-Light-65" x="429.699921"/>
+     <use xlink:href="#Figtree-Light-20" x="484.299911"/>
+     <use xlink:href="#Figtree-Light-61" x="508.999908"/>
+     <use xlink:href="#Figtree-Light-6e" x="559.999893"/>
+     <use xlink:href="#Figtree-Light-64" x="615.799881"/>
+     <use xlink:href="#Figtree-Light-20" x="674.399872"/>
+     <use xlink:href="#Figtree-Light-49" x="699.099869"/>
+     <use xlink:href="#Figtree-Light-73" x="726.19986"/>
+     <use xlink:href="#Figtree-Light-6c" x="772.79985"/>
+     <use xlink:href="#Figtree-Light-65" x="794.799835"/>
+     <use xlink:href="#Figtree-Light-20" x="849.399826"/>
+     <use xlink:href="#Figtree-Light-6f" x="874.099823"/>
+     <use xlink:href="#Figtree-Light-66" x="932.099808"/>
+     <use xlink:href="#Figtree-Light-20" x="968.999802"/>
+     <use xlink:href="#Figtree-Light-57" x="993.699799"/>
+     <use xlink:href="#Figtree-Light-69" x="1089.699783"/>
+     <use xlink:href="#Figtree-Light-67" x="1112.89978"/>
+     <use xlink:href="#Figtree-Light-68" x="1171.599777"/>
+     <use xlink:href="#Figtree-Light-74" x="1227.399765"/>
+    </g>
+   </g>
+   <g id="text_59">
+    <!-- 63.0% -->
+    <g style="fill: #5f5e5a" transform="translate(542.971845 676.597747) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-33" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="113.599976"/>
+     <use xlink:href="#Figtree-Light-30" x="138.399963"/>
+     <use xlink:href="#Figtree-Light-25" x="203.199951"/>
+    </g>
+   </g>
+   <g id="text_60">
+    <!-- Herefordshire and Worcestershire -->
+    <g style="fill: #1f2a26" transform="translate(57.6 694.302709) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-48"/>
+     <use xlink:href="#Figtree-Light-65" x="75.099991"/>
+     <use xlink:href="#Figtree-Light-72" x="129.699982"/>
+     <use xlink:href="#Figtree-Light-65" x="163.499969"/>
+     <use xlink:href="#Figtree-Light-66" x="218.09996"/>
+     <use xlink:href="#Figtree-Light-6f" x="254.999954"/>
+     <use xlink:href="#Figtree-Light-72" x="312.999939"/>
+     <use xlink:href="#Figtree-Light-64" x="346.799927"/>
+     <use xlink:href="#Figtree-Light-73" x="405.399918"/>
+     <use xlink:href="#Figtree-Light-68" x="451.999908"/>
+     <use xlink:href="#Figtree-Light-69" x="507.799896"/>
+     <use xlink:href="#Figtree-Light-72" x="530.999893"/>
+     <use xlink:href="#Figtree-Light-65" x="564.799881"/>
+     <use xlink:href="#Figtree-Light-20" x="619.399872"/>
+     <use xlink:href="#Figtree-Light-61" x="644.099869"/>
+     <use xlink:href="#Figtree-Light-6e" x="695.099854"/>
+     <use xlink:href="#Figtree-Light-64" x="750.899841"/>
+     <use xlink:href="#Figtree-Light-20" x="809.499832"/>
+     <use xlink:href="#Figtree-Light-57" x="834.199829"/>
+     <use xlink:href="#Figtree-Light-6f" x="930.199814"/>
+     <use xlink:href="#Figtree-Light-72" x="988.199799"/>
+     <use xlink:href="#Figtree-Light-63" x="1021.999786"/>
+     <use xlink:href="#Figtree-Light-65" x="1076.099777"/>
+     <use xlink:href="#Figtree-Light-73" x="1130.699768"/>
+     <use xlink:href="#Figtree-Light-74" x="1177.299759"/>
+     <use xlink:href="#Figtree-Light-65" x="1215.099747"/>
+     <use xlink:href="#Figtree-Light-72" x="1269.699738"/>
+     <use xlink:href="#Figtree-Light-73" x="1303.499725"/>
+     <use xlink:href="#Figtree-Light-68" x="1350.099716"/>
+     <use xlink:href="#Figtree-Light-69" x="1405.899704"/>
+     <use xlink:href="#Figtree-Light-72" x="1429.099701"/>
+     <use xlink:href="#Figtree-Light-65" x="1462.899689"/>
+    </g>
+   </g>
+   <g id="text_61">
+    <!-- 63.0% -->
+    <g style="fill: #5f5e5a" transform="translate(542.828529 694.302709) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-33" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="113.599976"/>
+     <use xlink:href="#Figtree-Light-30" x="138.399963"/>
+     <use xlink:href="#Figtree-Light-25" x="203.199951"/>
+    </g>
+   </g>
+   <g id="text_62">
+    <!-- Greater Manchester -->
+    <g style="fill: #1f2a26" transform="translate(57.6 712.007671) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-47"/>
+     <use xlink:href="#Figtree-Light-72" x="75.999985"/>
+     <use xlink:href="#Figtree-Light-65" x="109.799973"/>
+     <use xlink:href="#Figtree-Light-61" x="164.399963"/>
+     <use xlink:href="#Figtree-Light-74" x="215.399948"/>
+     <use xlink:href="#Figtree-Light-65" x="253.199936"/>
+     <use xlink:href="#Figtree-Light-72" x="307.799927"/>
+     <use xlink:href="#Figtree-Light-20" x="341.599915"/>
+     <use xlink:href="#Figtree-Light-4d" x="366.299911"/>
+     <use xlink:href="#Figtree-Light-61" x="450.899902"/>
+     <use xlink:href="#Figtree-Light-6e" x="501.899887"/>
+     <use xlink:href="#Figtree-Light-63" x="557.699875"/>
+     <use xlink:href="#Figtree-Light-68" x="611.799866"/>
+     <use xlink:href="#Figtree-Light-65" x="667.599854"/>
+     <use xlink:href="#Figtree-Light-73" x="722.199844"/>
+     <use xlink:href="#Figtree-Light-74" x="768.799835"/>
+     <use xlink:href="#Figtree-Light-65" x="806.599823"/>
+     <use xlink:href="#Figtree-Light-72" x="861.199814"/>
+    </g>
+   </g>
+   <g id="text_63">
+    <!-- 63.0% -->
+    <g style="fill: #5f5e5a" transform="translate(542.756871 712.007671) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-33" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="113.599976"/>
+     <use xlink:href="#Figtree-Light-30" x="138.399963"/>
+     <use xlink:href="#Figtree-Light-25" x="203.199951"/>
+    </g>
+   </g>
+   <g id="text_64">
+    <!-- Lincolnshire -->
+    <g style="fill: #1f2a26" transform="translate(57.6 729.712633) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-4c"/>
+     <use xlink:href="#Figtree-Light-69" x="51.999985"/>
+     <use xlink:href="#Figtree-Light-6e" x="75.199982"/>
+     <use xlink:href="#Figtree-Light-63" x="130.999969"/>
+     <use xlink:href="#Figtree-Light-6f" x="185.09996"/>
+     <use xlink:href="#Figtree-Light-6c" x="243.099945"/>
+     <use xlink:href="#Figtree-Light-6e" x="265.09993"/>
+     <use xlink:href="#Figtree-Light-73" x="320.899918"/>
+     <use xlink:href="#Figtree-Light-68" x="367.499908"/>
+     <use xlink:href="#Figtree-Light-69" x="423.299896"/>
+     <use xlink:href="#Figtree-Light-72" x="446.499893"/>
+     <use xlink:href="#Figtree-Light-65" x="480.299881"/>
+    </g>
+   </g>
+   <g id="text_65">
+    <!-- 62.4% -->
+    <g style="fill: #5f5e5a" transform="translate(540.750447 729.712633) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-32" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="115.899979"/>
+     <use xlink:href="#Figtree-Light-34" x="140.699966"/>
+     <use xlink:href="#Figtree-Light-25" x="203.999954"/>
+    </g>
+   </g>
+   <g id="text_66">
+    <!-- Leicester, Leics and Rutland -->
+    <g style="fill: #1f2a26" transform="translate(57.6 747.417595) scale(0.16 -0.16)">
+     <defs>
+      <path id="Figtree-Light-52" d="M 595 0 
+L 595 4480 
+L 2054 4480 
+Q 2490 4480 2826 4307 
+Q 3162 4134 3350 3827 
+Q 3539 3520 3539 3123 
+Q 3539 2682 3286 2352 
+Q 3034 2022 2624 1869 
+L 3718 0 
+L 3123 0 
+L 2093 1766 
+Q 2048 1760 2003 1760 
+Q 1958 1760 1914 1760 
+L 1139 1760 
+L 1139 0 
+L 595 0 
+z
+M 1139 2259 
+L 2131 2259 
+Q 2374 2259 2566 2371 
+Q 2758 2483 2876 2678 
+Q 2995 2874 2995 3123 
+Q 2995 3507 2729 3747 
+Q 2464 3987 2042 3987 
+L 1139 3987 
+L 1139 2259 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Figtree-Light-4c"/>
+     <use xlink:href="#Figtree-Light-65" x="51.999985"/>
+     <use xlink:href="#Figtree-Light-69" x="106.599976"/>
+     <use xlink:href="#Figtree-Light-63" x="129.799973"/>
+     <use xlink:href="#Figtree-Light-65" x="183.899963"/>
+     <use xlink:href="#Figtree-Light-73" x="238.499954"/>
+     <use xlink:href="#Figtree-Light-74" x="285.099945"/>
+     <use xlink:href="#Figtree-Light-65" x="322.899933"/>
+     <use xlink:href="#Figtree-Light-72" x="377.499924"/>
+     <use xlink:href="#Figtree-Light-2c" x="411.299911"/>
+     <use xlink:href="#Figtree-Light-20" x="433.899902"/>
+     <use xlink:href="#Figtree-Light-4c" x="458.599899"/>
+     <use xlink:href="#Figtree-Light-65" x="510.599884"/>
+     <use xlink:href="#Figtree-Light-69" x="565.199875"/>
+     <use xlink:href="#Figtree-Light-63" x="588.399872"/>
+     <use xlink:href="#Figtree-Light-73" x="642.499863"/>
+     <use xlink:href="#Figtree-Light-20" x="689.099854"/>
+     <use xlink:href="#Figtree-Light-61" x="713.79985"/>
+     <use xlink:href="#Figtree-Light-6e" x="764.799835"/>
+     <use xlink:href="#Figtree-Light-64" x="820.599823"/>
+     <use xlink:href="#Figtree-Light-20" x="879.199814"/>
+     <use xlink:href="#Figtree-Light-52" x="903.899811"/>
+     <use xlink:href="#Figtree-Light-75" x="966.499802"/>
+     <use xlink:href="#Figtree-Light-74" x="1022.299789"/>
+     <use xlink:href="#Figtree-Light-6c" x="1060.099777"/>
+     <use xlink:href="#Figtree-Light-61" x="1082.099762"/>
+     <use xlink:href="#Figtree-Light-6e" x="1133.099747"/>
+     <use xlink:href="#Figtree-Light-64" x="1188.899734"/>
+    </g>
+   </g>
+   <g id="text_67">
+    <!-- 61.1% -->
+    <g style="fill: #5f5e5a" transform="translate(536.056848 747.417595) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-31" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="100.199982"/>
+     <use xlink:href="#Figtree-Light-31" x="124.999969"/>
+     <use xlink:href="#Figtree-Light-25" x="167.199966"/>
+    </g>
+   </g>
+   <g id="text_68">
+    <!-- Humber and North Yorkshire -->
+    <g style="fill: #1f2a26" transform="translate(57.6 765.122557) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-48"/>
+     <use xlink:href="#Figtree-Light-75" x="75.099991"/>
+     <use xlink:href="#Figtree-Light-6d" x="130.899979"/>
+     <use xlink:href="#Figtree-Light-62" x="215.999969"/>
+     <use xlink:href="#Figtree-Light-65" x="274.59996"/>
+     <use xlink:href="#Figtree-Light-72" x="329.199951"/>
+     <use xlink:href="#Figtree-Light-20" x="362.999939"/>
+     <use xlink:href="#Figtree-Light-61" x="387.699936"/>
+     <use xlink:href="#Figtree-Light-6e" x="438.699921"/>
+     <use xlink:href="#Figtree-Light-64" x="494.499908"/>
+     <use xlink:href="#Figtree-Light-20" x="553.099899"/>
+     <use xlink:href="#Figtree-Light-4e" x="577.799896"/>
+     <use xlink:href="#Figtree-Light-6f" x="655.19989"/>
+     <use xlink:href="#Figtree-Light-72" x="713.199875"/>
+     <use xlink:href="#Figtree-Light-74" x="746.999863"/>
+     <use xlink:href="#Figtree-Light-68" x="784.79985"/>
+     <use xlink:href="#Figtree-Light-20" x="840.599838"/>
+     <use xlink:href="#Figtree-Light-59" x="865.299835"/>
+     <use xlink:href="#Figtree-Light-6f" x="925.699829"/>
+     <use xlink:href="#Figtree-Light-72" x="983.699814"/>
+     <use xlink:href="#Figtree-Light-6b" x="1017.499802"/>
+     <use xlink:href="#Figtree-Light-73" x="1065.999786"/>
+     <use xlink:href="#Figtree-Light-68" x="1112.599777"/>
+     <use xlink:href="#Figtree-Light-69" x="1168.399765"/>
+     <use xlink:href="#Figtree-Light-72" x="1191.599762"/>
+     <use xlink:href="#Figtree-Light-65" x="1225.39975"/>
+    </g>
+   </g>
+   <g id="text_69">
+    <!-- 60.5% -->
+    <g style="fill: #5f5e5a" transform="translate(533.727963 765.122557) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-36"/>
+     <use xlink:href="#Figtree-Light-30" x="57.999985"/>
+     <use xlink:href="#Figtree-Light-2e" x="122.799973"/>
+     <use xlink:href="#Figtree-Light-35" x="147.59996"/>
+     <use xlink:href="#Figtree-Light-25" x="205.699951"/>
+    </g>
+   </g>
+   <g id="text_70">
+    <!-- Essex -->
+    <g style="fill: #1f2a26" transform="translate(57.6 782.827519) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-45"/>
+     <use xlink:href="#Figtree-Light-73" x="59.199997"/>
+     <use xlink:href="#Figtree-Light-73" x="105.799988"/>
+     <use xlink:href="#Figtree-Light-65" x="152.399979"/>
+     <use xlink:href="#Figtree-Light-78" x="206.999969"/>
+    </g>
+   </g>
+   <g id="text_71">
+    <!-- 55.9% -->
+    <g style="fill: #5f5e5a" transform="translate(517.174965 782.827519) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-35"/>
+     <use xlink:href="#Figtree-Light-35" x="58.099991"/>
+     <use xlink:href="#Figtree-Light-2e" x="116.199982"/>
+     <use xlink:href="#Figtree-Light-39" x="140.999969"/>
+     <use xlink:href="#Figtree-Light-25" x="198.999954"/>
+    </g>
+   </g>
+   <g id="text_72">
+    <!-- No data (some hospital figures missing): Cornwall and the Isles of Scilly, Derby and -->
+    <g style="fill: #5f5e5a" transform="translate(57.6 814.88) scale(0.16 -0.16)">
+     <defs>
+      <path id="Figtree-Light-28" d="M 1427 -640 
+Q 1133 -250 889 208 
+Q 646 666 505 1178 
+Q 365 1690 365 2240 
+Q 365 2797 505 3305 
+Q 646 3814 889 4272 
+Q 1133 4730 1427 5120 
+L 1952 5120 
+Q 1658 4710 1414 4243 
+Q 1171 3776 1030 3273 
+Q 890 2771 890 2240 
+Q 890 1715 1030 1209 
+Q 1171 704 1414 240 
+Q 1658 -224 1952 -640 
+L 1427 -640 
+z
+" transform="scale(0.015625)"/>
+      <path id="Figtree-Light-29" d="M 826 -640 
+L 301 -640 
+Q 602 -224 842 240 
+Q 1082 704 1222 1209 
+Q 1363 1715 1363 2240 
+Q 1363 2771 1222 3273 
+Q 1082 3776 842 4243 
+Q 602 4710 301 5120 
+L 826 5120 
+Q 1126 4730 1366 4272 
+Q 1606 3814 1747 3305 
+Q 1888 2797 1888 2240 
+Q 1888 1690 1747 1178 
+Q 1606 666 1366 208 
+Q 1126 -250 826 -640 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Figtree-Light-4e"/>
+     <use xlink:href="#Figtree-Light-6f" x="77.399994"/>
+     <use xlink:href="#Figtree-Light-20" x="135.399979"/>
+     <use xlink:href="#Figtree-Light-64" x="160.099976"/>
+     <use xlink:href="#Figtree-Light-61" x="218.699966"/>
+     <use xlink:href="#Figtree-Light-74" x="269.699951"/>
+     <use xlink:href="#Figtree-Light-61" x="307.499939"/>
+     <use xlink:href="#Figtree-Light-20" x="358.499924"/>
+     <use xlink:href="#Figtree-Light-28" x="383.199921"/>
+     <use xlink:href="#Figtree-Light-73" x="418.399918"/>
+     <use xlink:href="#Figtree-Light-6f" x="464.999908"/>
+     <use xlink:href="#Figtree-Light-6d" x="522.999893"/>
+     <use xlink:href="#Figtree-Light-65" x="608.099884"/>
+     <use xlink:href="#Figtree-Light-20" x="662.699875"/>
+     <use xlink:href="#Figtree-Light-68" x="687.399872"/>
+     <use xlink:href="#Figtree-Light-6f" x="743.19986"/>
+     <use xlink:href="#Figtree-Light-73" x="801.199844"/>
+     <use xlink:href="#Figtree-Light-70" x="847.799835"/>
+     <use xlink:href="#Figtree-Light-69" x="906.899826"/>
+     <use xlink:href="#Figtree-Light-74" x="930.099823"/>
+     <use xlink:href="#Figtree-Light-61" x="967.899811"/>
+     <use xlink:href="#Figtree-Light-6c" x="1018.899796"/>
+     <use xlink:href="#Figtree-Light-20" x="1040.89978"/>
+     <use xlink:href="#Figtree-Light-66" x="1065.599777"/>
+     <use xlink:href="#Figtree-Light-69" x="1102.499771"/>
+     <use xlink:href="#Figtree-Light-67" x="1125.699768"/>
+     <use xlink:href="#Figtree-Light-75" x="1184.399765"/>
+     <use xlink:href="#Figtree-Light-72" x="1240.199753"/>
+     <use xlink:href="#Figtree-Light-65" x="1273.999741"/>
+     <use xlink:href="#Figtree-Light-73" x="1328.599731"/>
+     <use xlink:href="#Figtree-Light-20" x="1375.199722"/>
+     <use xlink:href="#Figtree-Light-6d" x="1399.899719"/>
+     <use xlink:href="#Figtree-Light-69" x="1484.99971"/>
+     <use xlink:href="#Figtree-Light-73" x="1508.199707"/>
+     <use xlink:href="#Figtree-Light-73" x="1554.799698"/>
+     <use xlink:href="#Figtree-Light-69" x="1601.399689"/>
+     <use xlink:href="#Figtree-Light-6e" x="1624.599686"/>
+     <use xlink:href="#Figtree-Light-67" x="1680.399673"/>
+     <use xlink:href="#Figtree-Light-29" x="1739.09967"/>
+     <use xlink:href="#Figtree-Light-3a" x="1774.299667"/>
+     <use xlink:href="#Figtree-Light-20" x="1799.599655"/>
+     <use xlink:href="#Figtree-Light-43" x="1824.299652"/>
+     <use xlink:href="#Figtree-Light-6f" x="1896.399643"/>
+     <use xlink:href="#Figtree-Light-72" x="1954.399628"/>
+     <use xlink:href="#Figtree-Light-6e" x="1988.199615"/>
+     <use xlink:href="#Figtree-Light-77" x="2043.999603"/>
+     <use xlink:href="#Figtree-Light-61" x="2122.399597"/>
+     <use xlink:href="#Figtree-Light-6c" x="2173.399582"/>
+     <use xlink:href="#Figtree-Light-6c" x="2195.399567"/>
+     <use xlink:href="#Figtree-Light-20" x="2217.399551"/>
+     <use xlink:href="#Figtree-Light-61" x="2242.099548"/>
+     <use xlink:href="#Figtree-Light-6e" x="2293.099533"/>
+     <use xlink:href="#Figtree-Light-64" x="2348.899521"/>
+     <use xlink:href="#Figtree-Light-20" x="2407.499512"/>
+     <use xlink:href="#Figtree-Light-74" x="2432.199509"/>
+     <use xlink:href="#Figtree-Light-68" x="2469.999496"/>
+     <use xlink:href="#Figtree-Light-65" x="2525.799484"/>
+     <use xlink:href="#Figtree-Light-20" x="2580.399475"/>
+     <use xlink:href="#Figtree-Light-49" x="2605.099472"/>
+     <use xlink:href="#Figtree-Light-73" x="2632.199463"/>
+     <use xlink:href="#Figtree-Light-6c" x="2678.799454"/>
+     <use xlink:href="#Figtree-Light-65" x="2700.799438"/>
+     <use xlink:href="#Figtree-Light-73" x="2755.399429"/>
+     <use xlink:href="#Figtree-Light-20" x="2801.99942"/>
+     <use xlink:href="#Figtree-Light-6f" x="2826.699417"/>
+     <use xlink:href="#Figtree-Light-66" x="2884.699402"/>
+     <use xlink:href="#Figtree-Light-20" x="2921.599396"/>
+     <use xlink:href="#Figtree-Light-53" x="2946.299393"/>
+     <use xlink:href="#Figtree-Light-63" x="3007.699387"/>
+     <use xlink:href="#Figtree-Light-69" x="3061.799377"/>
+     <use xlink:href="#Figtree-Light-6c" x="3084.999374"/>
+     <use xlink:href="#Figtree-Light-6c" x="3106.999359"/>
+     <use xlink:href="#Figtree-Light-79" x="3128.999344"/>
+     <use xlink:href="#Figtree-Light-2c" x="3181.599335"/>
+     <use xlink:href="#Figtree-Light-20" x="3204.199326"/>
+     <use xlink:href="#Figtree-Light-44" x="3228.899323"/>
+     <use xlink:href="#Figtree-Light-65" x="3297.69931"/>
+     <use xlink:href="#Figtree-Light-72" x="3352.299301"/>
+     <use xlink:href="#Figtree-Light-62" x="3386.099289"/>
+     <use xlink:href="#Figtree-Light-79" x="3444.69928"/>
+     <use xlink:href="#Figtree-Light-20" x="3497.299271"/>
+     <use xlink:href="#Figtree-Light-61" x="3521.999268"/>
+     <use xlink:href="#Figtree-Light-6e" x="3572.999252"/>
+     <use xlink:href="#Figtree-Light-64" x="3628.79924"/>
+    </g>
+    <!-- Derbyshire, Devon, Northamptonshire, South Yorkshire. -->
+    <g style="fill: #5f5e5a" transform="translate(57.6 831.44575) scale(0.16 -0.16)">
+     <use xlink:href="#Figtree-Light-44"/>
+     <use xlink:href="#Figtree-Light-65" x="68.799988"/>
+     <use xlink:href="#Figtree-Light-72" x="123.399979"/>
+     <use xlink:href="#Figtree-Light-62" x="157.199966"/>
+     <use xlink:href="#Figtree-Light-79" x="215.799957"/>
+     <use xlink:href="#Figtree-Light-73" x="268.399948"/>
+     <use xlink:href="#Figtree-Light-68" x="314.999939"/>
+     <use xlink:href="#Figtree-Light-69" x="370.799927"/>
+     <use xlink:href="#Figtree-Light-72" x="393.999924"/>
+     <use xlink:href="#Figtree-Light-65" x="427.799911"/>
+     <use xlink:href="#Figtree-Light-2c" x="482.399902"/>
+     <use xlink:href="#Figtree-Light-20" x="504.999893"/>
+     <use xlink:href="#Figtree-Light-44" x="529.69989"/>
+     <use xlink:href="#Figtree-Light-65" x="598.499878"/>
+     <use xlink:href="#Figtree-Light-76" x="653.099869"/>
+     <use xlink:href="#Figtree-Light-6f" x="705.099854"/>
+     <use xlink:href="#Figtree-Light-6e" x="763.099838"/>
+     <use xlink:href="#Figtree-Light-2c" x="818.899826"/>
+     <use xlink:href="#Figtree-Light-20" x="841.499817"/>
+     <use xlink:href="#Figtree-Light-4e" x="866.199814"/>
+     <use xlink:href="#Figtree-Light-6f" x="943.599808"/>
+     <use xlink:href="#Figtree-Light-72" x="1001.599792"/>
+     <use xlink:href="#Figtree-Light-74" x="1035.39978"/>
+     <use xlink:href="#Figtree-Light-68" x="1073.199768"/>
+     <use xlink:href="#Figtree-Light-61" x="1128.999756"/>
+     <use xlink:href="#Figtree-Light-6d" x="1179.999741"/>
+     <use xlink:href="#Figtree-Light-70" x="1265.099731"/>
+     <use xlink:href="#Figtree-Light-74" x="1324.199722"/>
+     <use xlink:href="#Figtree-Light-6f" x="1361.99971"/>
+     <use xlink:href="#Figtree-Light-6e" x="1419.999695"/>
+     <use xlink:href="#Figtree-Light-73" x="1475.799683"/>
+     <use xlink:href="#Figtree-Light-68" x="1522.399673"/>
+     <use xlink:href="#Figtree-Light-69" x="1578.199661"/>
+     <use xlink:href="#Figtree-Light-72" x="1601.399658"/>
+     <use xlink:href="#Figtree-Light-65" x="1635.199646"/>
+     <use xlink:href="#Figtree-Light-2c" x="1689.799637"/>
+     <use xlink:href="#Figtree-Light-20" x="1712.399628"/>
+     <use xlink:href="#Figtree-Light-53" x="1737.099625"/>
+     <use xlink:href="#Figtree-Light-6f" x="1798.499619"/>
+     <use xlink:href="#Figtree-Light-75" x="1856.499603"/>
+     <use xlink:href="#Figtree-Light-74" x="1912.299591"/>
+     <use xlink:href="#Figtree-Light-68" x="1950.099579"/>
+     <use xlink:href="#Figtree-Light-20" x="2005.899567"/>
+     <use xlink:href="#Figtree-Light-59" x="2030.599564"/>
+     <use xlink:href="#Figtree-Light-6f" x="2090.999557"/>
+     <use xlink:href="#Figtree-Light-72" x="2148.999542"/>
+     <use xlink:href="#Figtree-Light-6b" x="2182.79953"/>
+     <use xlink:href="#Figtree-Light-73" x="2231.299515"/>
+     <use xlink:href="#Figtree-Light-68" x="2277.899506"/>
+     <use xlink:href="#Figtree-Light-69" x="2333.699493"/>
+     <use xlink:href="#Figtree-Light-72" x="2356.89949"/>
+     <use xlink:href="#Figtree-Light-65" x="2390.699478"/>
+     <use xlink:href="#Figtree-Light-2e" x="2445.299469"/>
+    </g>
+   </g>
+   <g id="line2d_2">
+    <path d="M 640.9368 218.241216 
+L 640.9368 789.12 
+" clip-path="url(#p8e7ad4e371)" style="fill: none; stroke-dasharray: 6.4,4.8; stroke-dashoffset: 0; stroke: #d85a30; stroke-width: 1.6"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8e7ad4e371">
+   <rect x="0" y="0" width="777.6" height="972"/>
+  </clipPath>
+ </defs>
+</svg>

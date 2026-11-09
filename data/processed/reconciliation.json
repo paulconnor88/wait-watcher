@@ -2,6 +2,438 @@
  {
   "source": "rtt",
   "measure": "people waiting",
+  "period": "2023-04",
+  "ours": 7444044,
+  "published": 7415352,
+  "explained": 28692,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting over 52 weeks",
+  "period": "2023-04",
+  "ours": 373286,
+  "published": 371111,
+  "explained": 2175,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2023-04",
+  "ours": 4339426,
+  "published": 4324159,
+  "explained": 15267,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "people waiting",
+  "period": "2023-05",
+  "ours": 7504357,
+  "published": 7475194,
+  "explained": 29163,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting over 52 weeks",
+  "period": "2023-05",
+  "ours": 387276,
+  "published": 385027,
+  "explained": 2249,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2023-05",
+  "ours": 4462690,
+  "published": 4446821,
+  "explained": 15869,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "people waiting",
+  "period": "2023-06",
+  "ours": 7604069,
+  "published": 7574649,
+  "explained": 29420,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting over 52 weeks",
+  "period": "2023-06",
+  "ours": 385233,
+  "published": 383083,
+  "explained": 2150,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2023-06",
+  "ours": 4499232,
+  "published": 4483361,
+  "explained": 15871,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "people waiting",
+  "period": "2023-07",
+  "ours": 7703744,
+  "published": 7674305,
+  "explained": 29439,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting over 52 weeks",
+  "period": "2023-07",
+  "ours": 390639,
+  "published": 388505,
+  "explained": 2134,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2023-07",
+  "ours": 4513864,
+  "published": 4498221,
+  "explained": 15643,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "people waiting",
+  "period": "2023-08",
+  "ours": 7775409,
+  "published": 7745784,
+  "explained": 29625,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting over 52 weeks",
+  "period": "2023-08",
+  "ours": 397350,
+  "published": 395170,
+  "explained": 2180,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2023-08",
+  "ours": 4510557,
+  "published": 4494969,
+  "explained": 15588,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "people waiting",
+  "period": "2023-09",
+  "ours": 7773526,
+  "published": 7744585,
+  "explained": 28941,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting over 52 weeks",
+  "period": "2023-09",
+  "ours": 392497,
+  "published": 390320,
+  "explained": 2177,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2023-09",
+  "ours": 4477856,
+  "published": 4462623,
+  "explained": 15233,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "people waiting",
+  "period": "2023-10",
+  "ours": 7734325,
+  "published": 7703867,
+  "explained": 30458,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting over 52 weeks",
+  "period": "2023-10",
+  "ours": 379543,
+  "published": 377315,
+  "explained": 2228,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2023-10",
+  "ours": 4497766,
+  "published": 4481644,
+  "explained": 16122,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "people waiting",
+  "period": "2023-11",
+  "ours": 7643652,
+  "published": 7613842,
+  "explained": 29810,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting over 52 weeks",
+  "period": "2023-11",
+  "ours": 357966,
+  "published": 355712,
+  "explained": 2254,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2023-11",
+  "ours": 4451080,
+  "published": 4435328,
+  "explained": 15752,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "people waiting",
+  "period": "2023-12",
+  "ours": 7637273,
+  "published": 7607585,
+  "explained": 29688,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting over 52 weeks",
+  "period": "2023-12",
+  "ours": 340230,
+  "published": 338070,
+  "explained": 2160,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2023-12",
+  "ours": 4319345,
+  "published": 4304249,
+  "explained": 15096,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "people waiting",
+  "period": "2024-01",
+  "ours": 7605708,
+  "published": 7575914,
+  "explained": 29794,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting over 52 weeks",
+  "period": "2024-01",
+  "ours": 323471,
+  "published": 321394,
+  "explained": 2077,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2024-01",
+  "ours": 4336756,
+  "published": 4321271,
+  "explained": 15485,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "people waiting",
+  "period": "2024-02",
+  "ours": 7566443,
+  "published": 7536907,
+  "explained": 29536,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting over 52 weeks",
+  "period": "2024-02",
+  "ours": 306956,
+  "published": 304919,
+  "explained": 2037,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2024-02",
+  "ours": 4353299,
+  "published": 4338109,
+  "explained": 15190,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "people waiting",
+  "period": "2024-03",
+  "ours": 7568737,
+  "published": 7538830,
+  "explained": 29907,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting over 52 weeks",
+  "period": "2024-03",
+  "ours": 311419,
+  "published": 309299,
+  "explained": 2120,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2024-03",
+  "ours": 4328020,
+  "published": 4312728,
+  "explained": 15292,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "people waiting",
   "period": "2024-04",
   "ours": 7600455,
   "published": 7570371,
@@ -18,6 +450,18 @@
   "ours": 304730,
   "published": 302589,
   "explained": 2141,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2024-04",
+  "ours": 4424665,
+  "published": 4408948,
+  "explained": 15717,
   "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
   "residual": 0.0,
   "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
@@ -49,6 +493,18 @@
  },
  {
   "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2024-05",
+  "ours": 4507649,
+  "published": 4491807,
+  "explained": 15842,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
   "measure": "people waiting",
   "period": "2024-06",
   "ours": 7651959,
@@ -66,6 +522,18 @@
   "ours": 305215,
   "published": 302693,
   "explained": 2522,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2024-06",
+  "ours": 4503188,
+  "published": 4487082,
+  "explained": 16106,
   "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
   "residual": 0.0,
   "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
@@ -97,6 +565,18 @@
  },
  {
   "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2024-07",
+  "ours": 4499986,
+  "published": 4484009,
+  "explained": 15977,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
   "measure": "people waiting",
   "period": "2024-08",
   "ours": 7673036,
@@ -114,6 +594,18 @@
   "ours": 285269,
   "published": 282664,
   "explained": 2605,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2024-08",
+  "ours": 4468527,
+  "published": 4452245,
+  "explained": 16282,
   "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
   "residual": 0.0,
   "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
@@ -145,6 +637,18 @@
  },
  {
   "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2024-09",
+  "ours": 4446154,
+  "published": 4429902,
+  "explained": 16252,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
   "measure": "people waiting",
   "period": "2024-10",
   "ours": 7572784,
@@ -162,6 +666,18 @@
   "ours": 237541,
   "published": 234914,
   "explained": 2627,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2024-10",
+  "ours": 4460454,
+  "published": 4444500,
+  "explained": 15954,
   "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
   "residual": 0.0,
   "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
@@ -193,6 +709,18 @@
  },
  {
   "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2024-11",
+  "ours": 4440607,
+  "published": 4424701,
+  "explained": 15906,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
   "measure": "people waiting",
   "period": "2024-12",
   "ours": 7494301,
@@ -210,6 +738,18 @@
   "ours": 203023,
   "published": 200402,
   "explained": 2621,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2024-12",
+  "ours": 4414290,
+  "published": 4398544,
+  "explained": 15746,
   "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
   "residual": 0.0,
   "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
@@ -241,6 +781,18 @@
  },
  {
   "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2025-01",
+  "ours": 4387442,
+  "published": 4371844,
+  "explained": 15598,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
   "measure": "people waiting",
   "period": "2025-02",
   "ours": 7431912,
@@ -258,6 +810,18 @@
   "ours": 195921,
   "published": 193525,
   "explained": 2396,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2025-02",
+  "ours": 4395632,
+  "published": 4379951,
+  "explained": 15681,
   "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
   "residual": 0.0,
   "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
@@ -289,6 +853,18 @@
  },
  {
   "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2025-03",
+  "ours": 4450523,
+  "published": 4434722,
+  "explained": 15801,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
   "measure": "people waiting",
   "period": "2025-04",
   "ours": 7421453,
@@ -306,6 +882,18 @@
   "ours": 192560,
   "published": 190023,
   "explained": 2537,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2025-04",
+  "ours": 4430301,
+  "published": 4413682,
+  "explained": 16619,
   "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
   "residual": 0.0,
   "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
@@ -337,6 +925,18 @@
  },
  {
   "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2025-05",
+  "ours": 4499048,
+  "published": 4482076,
+  "explained": 16972,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
   "measure": "people waiting",
   "period": "2025-06",
   "ours": 7400275,
@@ -354,6 +954,18 @@
   "ours": 194715,
   "published": 191755,
   "explained": 2960,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2025-06",
+  "ours": 4550091,
+  "published": 4533070,
+  "explained": 17021,
   "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
   "residual": 0.0,
   "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
@@ -385,6 +997,18 @@
  },
  {
   "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2025-07",
+  "ours": 4486685,
+  "published": 4468469,
+  "explained": 18216,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
   "measure": "people waiting",
   "period": "2025-08",
   "ours": 7345544,
@@ -402,6 +1026,18 @@
   "ours": 192024,
   "published": 188702,
   "explained": 3322,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2025-08",
+  "ours": 4475566,
+  "published": 4458454,
+  "explained": 17112,
   "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
   "residual": 0.0,
   "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
@@ -433,6 +1069,18 @@
  },
  {
   "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2025-09",
+  "ours": 4522668,
+  "published": 4505684,
+  "explained": 16984,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
   "measure": "people waiting",
   "period": "2025-10",
   "ours": 7337076,
@@ -450,6 +1098,18 @@
   "ours": 174373,
   "published": 170759,
   "explained": 3614,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2025-10",
+  "ours": 4523866,
+  "published": 4506981,
+  "explained": 16885,
   "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
   "residual": 0.0,
   "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
@@ -481,6 +1141,18 @@
  },
  {
   "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2025-11",
+  "ours": 4429395,
+  "published": 4412862,
+  "explained": 16533,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
   "measure": "people waiting",
   "period": "2025-12",
   "ours": 7231880,
@@ -498,6 +1170,18 @@
   "ours": 142204,
   "published": 138711,
   "explained": 3493,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2025-12",
+  "ours": 4440594,
+  "published": 4424207,
+  "explained": 16387,
   "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
   "residual": 0.0,
   "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
@@ -529,6 +1213,18 @@
  },
  {
   "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2026-01",
+  "ours": 4412147,
+  "published": 4395958,
+  "explained": 16189,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
   "measure": "people waiting",
   "period": "2026-02",
   "ours": 7156212,
@@ -546,6 +1242,18 @@
   "ours": 124280,
   "published": 120871,
   "explained": 3409,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2026-02",
+  "ours": 4472365,
+  "published": 4456261,
+  "explained": 16104,
   "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
   "residual": 0.0,
   "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
@@ -577,6 +1285,18 @@
  },
  {
   "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2026-03",
+  "ours": 4596622,
+  "published": 4580320,
+  "explained": 16302,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
   "measure": "people waiting",
   "period": "2026-04",
   "ours": 7123980,
@@ -594,6 +1314,18 @@
   "ours": 100665,
   "published": 97388,
   "explained": 3277,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2026-04",
+  "ours": 4623405,
+  "published": 4607182,
+  "explained": 16223,
   "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
   "residual": 0.0,
   "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
@@ -625,6 +1357,18 @@
  },
  {
   "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2026-05",
+  "ours": 4706017,
+  "published": 4689601,
+  "explained": 16416,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
   "measure": "people waiting",
   "period": "2026-06",
   "ours": 7178718,
@@ -642,6 +1386,18 @@
   "ours": 106621,
   "published": 103318,
   "explained": 3303,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2026-06",
+  "ours": 4721677,
+  "published": 4704942,
+  "explained": 16735,
   "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
   "residual": 0.0,
   "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
@@ -673,6 +1429,18 @@
  },
  {
   "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2026-07",
+  "ours": 4673731,
+  "published": 4657059,
+  "explained": 16672,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
   "measure": "people waiting",
   "period": "2026-08",
   "ours": 7189213,
@@ -690,6 +1458,18 @@
   "ours": 112958,
   "published": 109936,
   "explained": 3022,
+  "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
+  "residual": 0.0,
+  "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "status": "PASS"
+ },
+ {
+  "source": "rtt",
+  "measure": "waiting within 18 weeks",
+  "period": "2026-08",
+  "ours": 4684589,
+  "published": 4667554,
+  "explained": 17035,
   "reason": "NONC: patients not commissioned by an English ICB (NHS England's England series is commissioner basis)",
   "residual": 0.0,
   "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
@@ -15745,6 +16525,30 @@
  },
  {
   "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2024-04",
+  "ours": "682624116",
+  "published": "682624116",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2024-04",
+  "ours": 1821,
+  "published": "1821",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
   "measure": "category 1 incidents",
   "period": "2024-05",
   "ours": "81771",
@@ -15761,6 +16565,30 @@
   "period": "2024-05",
   "ours": "392305",
   "published": "392305",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2024-05",
+  "ours": "770301282",
+  "published": "770301282",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2024-05",
+  "ours": 1964,
+  "published": "1964",
   "explained": 0,
   "reason": "",
   "residual": 0.0,
@@ -15793,6 +16621,30 @@
  },
  {
   "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2024-06",
+  "ours": "783287705",
+  "published": "783287705",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2024-06",
+  "ours": 2077,
+  "published": "2077",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
   "measure": "category 1 incidents",
   "period": "2024-07",
   "ours": "80409",
@@ -15809,6 +16661,30 @@
   "period": "2024-07",
   "ours": "389259",
   "published": "389259",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2024-07",
+  "ours": "780103405",
+  "published": "780103405",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2024-07",
+  "ours": 2004,
+  "published": "2004",
   "explained": 0,
   "reason": "",
   "residual": 0.0,
@@ -15841,6 +16717,30 @@
  },
  {
   "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2024-08",
+  "ours": "609047018",
+  "published": "609047018",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2024-08",
+  "ours": 1644,
+  "published": "1644",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
   "measure": "category 1 incidents",
   "period": "2024-09",
   "ours": "77638",
@@ -15857,6 +16757,30 @@
   "period": "2024-09",
   "ours": "374054",
   "published": "374054",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2024-09",
+  "ours": "808952955",
+  "published": "808952955",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2024-09",
+  "ours": 2163,
+  "published": "2163",
   "explained": 0,
   "reason": "",
   "residual": 0.0,
@@ -15889,6 +16813,30 @@
  },
  {
   "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2024-10",
+  "ours": "1008604488",
+  "published": "1008604488",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2024-10",
+  "ours": 2535,
+  "published": "2535",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
   "measure": "category 1 incidents",
   "period": "2024-11",
   "ours": "84310",
@@ -15905,6 +16853,30 @@
   "period": "2024-11",
   "ours": "396097",
   "published": "396097",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2024-11",
+  "ours": "1008256244",
+  "published": "1008256244",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2024-11",
+  "ours": 2545,
+  "published": "2545",
   "explained": 0,
   "reason": "",
   "residual": 0.0,
@@ -15937,6 +16909,30 @@
  },
  {
   "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2024-12",
+  "ours": "1203108092",
+  "published": "1203108092",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2024-12",
+  "ours": 2846,
+  "published": "2846",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
   "measure": "category 1 incidents",
   "period": "2025-01",
   "ours": "81391",
@@ -15953,6 +16949,30 @@
   "period": "2025-01",
   "ours": "401333",
   "published": "401333",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2025-01",
+  "ours": "858643039",
+  "published": "858643039",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2025-01",
+  "ours": 2139,
+  "published": "2139",
   "explained": 0,
   "reason": "",
   "residual": 0.0,
@@ -15985,6 +17005,30 @@
  },
  {
   "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2025-02",
+  "ours": "670215507",
+  "published": "670215507",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2025-02",
+  "ours": 1883,
+  "published": "1883",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
   "measure": "category 1 incidents",
   "period": "2025-03",
   "ours": "79181",
@@ -16001,6 +17045,30 @@
   "period": "2025-03",
   "ours": "391619",
   "published": "391619",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2025-03",
+  "ours": "670878140",
+  "published": "670878140",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2025-03",
+  "ours": 1713,
+  "published": "1713",
   "explained": 0,
   "reason": "",
   "residual": 0.0,
@@ -16033,6 +17101,30 @@
  },
  {
   "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2025-04",
+  "ours": "622209665",
+  "published": "622209665",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2025-04",
+  "ours": 1652,
+  "published": "1652",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
   "measure": "category 1 incidents",
   "period": "2025-05",
   "ours": "78099",
@@ -16049,6 +17141,30 @@
   "period": "2025-05",
   "ours": "384685",
   "published": "384685",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2025-05",
+  "ours": "640837300",
+  "published": "640837300",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2025-05",
+  "ours": 1666,
+  "published": "1666",
   "explained": 0,
   "reason": "",
   "residual": 0.0,
@@ -16081,6 +17197,30 @@
  },
  {
   "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2025-06",
+  "ours": "671839625",
+  "published": "671839625",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2025-06",
+  "ours": 1774,
+  "published": "1774",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
   "measure": "category 1 incidents",
   "period": "2025-07",
   "ours": "79647",
@@ -16097,6 +17237,30 @@
   "period": "2025-07",
   "ours": "393473",
   "published": "393473",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2025-07",
+  "ours": "675104445",
+  "published": "675104445",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2025-07",
+  "ours": 1716,
+  "published": "1716",
   "explained": 0,
   "reason": "",
   "residual": 0.0,
@@ -16129,6 +17293,30 @@
  },
  {
   "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2025-08",
+  "ours": "624670545",
+  "published": "624670545",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2025-08",
+  "ours": 1619,
+  "published": "1619",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
   "measure": "category 1 incidents",
   "period": "2025-09",
   "ours": "74474",
@@ -16145,6 +17333,30 @@
   "period": "2025-09",
   "ours": "385197",
   "published": "385197",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2025-09",
+  "ours": "711101115",
+  "published": "711101115",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2025-09",
+  "ours": 1846,
+  "published": "1846",
   "explained": 0,
   "reason": "",
   "residual": 0.0,
@@ -16177,6 +17389,30 @@
  },
  {
   "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2025-10",
+  "ours": "802405457",
+  "published": "802405457",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2025-10",
+  "ours": 1957,
+  "published": "1957",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
   "measure": "category 1 incidents",
   "period": "2025-11",
   "ours": "80426",
@@ -16193,6 +17429,30 @@
   "period": "2025-11",
   "ours": "407266",
   "published": "407266",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2025-11",
+  "ours": "800882631",
+  "published": "800882631",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2025-11",
+  "ours": 1966,
+  "published": "1966",
   "explained": 0,
   "reason": "",
   "residual": 0.0,
@@ -16225,6 +17485,30 @@
  },
  {
   "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2025-12",
+  "ours": "842888597",
+  "published": "842888597",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2025-12",
+  "ours": 1963,
+  "published": "1963",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
   "measure": "category 1 incidents",
   "period": "2026-01",
   "ours": "82592",
@@ -16241,6 +17525,30 @@
   "period": "2026-01",
   "ours": "429192",
   "published": "429192",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2026-01",
+  "ours": "903169821",
+  "published": "903169821",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2026-01",
+  "ours": 2104,
+  "published": "2104",
   "explained": 0,
   "reason": "",
   "residual": 0.0,
@@ -16273,6 +17581,30 @@
  },
  {
   "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2026-02",
+  "ours": "646134398",
+  "published": "646134398",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2026-02",
+  "ours": 1737,
+  "published": "1737",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
   "measure": "category 1 incidents",
   "period": "2026-03",
   "ours": "78290",
@@ -16289,6 +17621,30 @@
   "period": "2026-03",
   "ours": "403681",
   "published": "403681",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2026-03",
+  "ours": "637313899",
+  "published": "637313899",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2026-03",
+  "ours": 1579,
+  "published": "1579",
   "explained": 0,
   "reason": "",
   "residual": 0.0,
@@ -16321,6 +17677,30 @@
  },
  {
   "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2026-04",
+  "ours": "571777712",
+  "published": "571777712",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2026-04",
+  "ours": 1467,
+  "published": "1467",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
   "measure": "category 1 incidents",
   "period": "2026-05",
   "ours": "82666",
@@ -16337,6 +17717,30 @@
   "period": "2026-05",
   "ours": "407809",
   "published": "407809",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2026-05",
+  "ours": "714921727",
+  "published": "714921727",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2026-05",
+  "ours": 1753,
+  "published": "1753",
   "explained": 0,
   "reason": "",
   "residual": 0.0,
@@ -16369,6 +17773,30 @@
  },
  {
   "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2026-06",
+  "ours": "781141192",
+  "published": "781141192",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2026-06",
+  "ours": 1951,
+  "published": "1951",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
   "measure": "category 1 incidents",
   "period": "2026-07",
   "ours": "81766",
@@ -16385,6 +17813,30 @@
   "period": "2026-07",
   "ours": "405943",
   "published": "405943",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2026-07",
+  "ours": "726372818",
+  "published": "726372818",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2026-07",
+  "ours": 1789,
+  "published": "1789",
   "explained": 0,
   "reason": "",
   "residual": 0.0,
@@ -16417,6 +17869,30 @@
  },
  {
   "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2026-08",
+  "ours": "689547282",
+  "published": "689547282",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2026-08",
+  "ours": 1732,
+  "published": "1732",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
   "measure": "category 1 incidents",
   "period": "2026-09",
   "ours": "78493",
@@ -16433,6 +17909,30 @@
   "period": "2026-09",
   "ours": "399842",
   "published": "399842",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 total response seconds",
+  "period": "2026-09",
+  "ours": "751050247",
+  "published": "751050247",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "AmbSYS-to-Sep-2026-as6t8.csv (Eng row)",
+  "status": "PASS"
+ },
+ {
+  "source": "ambulance",
+  "measure": "category 2 mean (seconds)",
+  "period": "2026-09",
+  "ours": 1878,
+  "published": "1878",
   "explained": 0,
   "reason": "",
   "residual": 0.0,
@@ -17533,7 +19033,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2024-06.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 30,100,521 (-0.92%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 30,100,521 (-0.92%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17546,7 +19046,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2024-07.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 30,081,749 (-1.08%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 30,081,749 (-1.08%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17559,7 +19059,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2024-08.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 28,129,584 (+0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 28,129,584 (+0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17572,7 +19072,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2024-09.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 31,195,117 (-0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 31,195,117 (-0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17585,7 +19085,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2024-10.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 27,512,710 (-0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 27,512,710 (-0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17598,7 +19098,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2024-11.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 29,868,302 (-0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 29,868,302 (-0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17611,7 +19111,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2024-12.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 38,518,889 (+0.14%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 38,518,889 (+0.14%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17624,7 +19124,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2025-01.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 31,460,325 (+0.05%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 31,460,325 (+0.05%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17637,7 +19137,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2025-02.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 28,269,033 (-0.00%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 28,269,033 (-0.00%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17650,7 +19150,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2025-03.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 32,984,069 (-0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 32,984,069 (-0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17663,7 +19163,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2025-04.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 29,627,607 (-0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 29,627,607 (-0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17676,7 +19176,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2025-05.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 31,343,177 (-0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 31,343,177 (-0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17689,7 +19189,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2025-06.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 29,246,036 (+0.17%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 29,246,036 (+0.17%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17702,7 +19202,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2025-07.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 29,129,740 (+0.03%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 29,129,740 (+0.03%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17715,7 +19215,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2025-08.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 30,503,772 (+0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 30,503,772 (+0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17728,7 +19228,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2025-09.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 32,524,934 (+0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 32,524,956 (+0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17741,7 +19241,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2025-10.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 27,188,966 (+0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 27,189,005 (+0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17754,7 +19254,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2025-11.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 32,101,376 (+0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 32,101,430 (+0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17767,7 +19267,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2025-12.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 39,332,896 (-0.03%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 39,343,847 (-0.00%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17780,7 +19280,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2026-01.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 31,146,723 (+0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 31,147,910 (+0.02%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17793,7 +19293,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2026-02.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 30,870,384 (+0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 30,870,403 (+0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17806,7 +19306,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2026-03.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 32,767,766 (+0.06%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 32,767,727 (+0.06%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17819,7 +19319,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2026-04.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 30,866,969 (-0.00%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 30,866,993 (-0.00%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17832,7 +19332,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2026-05.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 33,999,060 (-0.00%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 33,999,075 (-0.00%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17845,7 +19345,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2026-06.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 31,026,394 (+0.04%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 31,031,051 (+0.06%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17858,7 +19358,7 @@
   "residual": 0.0,
   "against": "gpad-national-overview-2026-07.csv",
   "status": "PASS",
-  "note": "since revised by NHS England to 29,064,385 (+0.02%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished"
+  "note": "since revised by NHS England to 29,066,449 (+0.02%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
@@ -17870,30 +19370,43 @@
   "reason": "",
   "residual": 0.0,
   "against": "gpad-national-overview-2026-08.csv",
-  "status": "PASS"
+  "status": "PASS",
+  "note": "since revised by NHS England to 33,846,799 (+0.00%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished"
  },
  {
   "source": "gpad",
   "measure": "appointments",
   "period": "2026-07",
-  "ours": 33935300,
-  "published": "33935300",
+  "ours": 33935575,
+  "published": "33935575",
   "explained": 0,
   "reason": "",
   "residual": 0.0,
-  "against": "gpad-national-overview-2026-08.csv",
+  "against": "gpad-national-overview-2026-09.csv",
   "status": "PASS"
  },
  {
   "source": "gpad",
   "measure": "appointments",
   "period": "2026-08",
-  "ours": 28848524,
-  "published": "28848524",
+  "ours": 28856228,
+  "published": "28856228",
   "explained": 0,
   "reason": "",
   "residual": 0.0,
-  "against": "gpad-national-overview-2026-08.csv",
+  "against": "gpad-national-overview-2026-09.csv",
+  "status": "PASS"
+ },
+ {
+  "source": "gpad",
+  "measure": "appointments",
+  "period": "2026-09",
+  "ours": 34134084,
+  "published": "34134084",
+  "explained": 0,
+  "reason": "",
+  "residual": 0.0,
+  "against": "gpad-national-overview-2026-09.csv",
   "status": "PASS"
  },
  {

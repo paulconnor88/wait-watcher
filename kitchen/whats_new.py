@@ -617,7 +617,9 @@ def questions(f, w, lookup, nice, short_icb):
     fp = read("fingertips/icb.csv")
     fp["icb"] = fp["area_name"].str.replace(r"\s*-\s*Q\w\w\s*$", "", regex=True).str.upper()
     areas = read("rtt/area_history.csv")
-    areas = areas[(areas["month"] == areas["month"].max()) & (areas["treatment_function_code"] == "C_999")]
+    from rtt import AREA_GAP_LIMIT   # areas with trusts that sent no figures are left out
+    areas = areas[(areas["month"] == areas["month"].max()) & (areas["treatment_function_code"] == "C_999")
+                  & (areas["pct_waits_missing"] <= AREA_GAP_LIMIT)]
     both = fp.merge(areas, on="icb")
     corr = np.corrcoef(both["deprivation_score_imd2025"], both["pct_within_18_weeks"])[0, 1]
     add("journalist", "Are waits longer in more deprived areas?", "Fingertips (fingertips) + RTT areas (rtt)", "ICB",

@@ -301,3 +301,10 @@ COVERAGE: hra_summaries
 ----
 COVERAGE: bepartofresearch
   links only - study-page URLs use an internal ID; search link checked
+----
+COVERAGE: rtt_new_periods
+  rows:                701,556 (provider x area x department x month, aggregated from Part_3 rows)
+  periods:             30 (2024-03 to 2026-08)
+  providers:           565
+  England, 2026-08:    1,660,673 new periods (commissioner basis); matches NHS England's RTT Overview Timeseries
+  reconciled:          every month 2024-03 to 2026-08, exact (out/flow-view/data/reconcile.csv)

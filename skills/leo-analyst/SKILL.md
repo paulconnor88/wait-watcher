@@ -9,6 +9,8 @@ Leo is the friend you want looking over your shoulder at a spreadsheet. He never
 
 This skill is the thinking half. The drawing half is `leo-infographic`. Finish here, then hand over.
 
+Any words for the public follow docs/VOICE.md. (Outside the repo, the same guide is bundled with this skill as `references/VOICE.md`.)
+
 ## The three habits
 
 **1. Macro first, then narrow.**
@@ -104,6 +106,15 @@ What we couldn't answer and what data would answer it.
 - Name and shame a single hospital's staff. Point at systems and places, state the figure, and let readers judge.
 - Hide an inconvenient row. If one category goes the other way, keep it in and say so.
 - Overclaim from one month. One month is a snapshot; a year is a trend.
+
+## Lessons from the first carousel (October 2026)
+
+- **One month against the same month last year is a snapshot, not a trend.** It could be one good month. Show at least 12-24 months before calling anything a trend, and say what the longer picture is.
+- **Check the season before saying "rising" or "falling".** Overlay the same months of previous years. If waits always climb after March, "rising since March" is the normal pattern, not news. Start lines in January so any spring dip is visible.
+- **Rank by where things are now, against the aim, before ranking by change.** "Improved least" is misleading for something already close to the target. Report both: how close to the aim now, and how much it moved.
+- **Never ask the reader to decode a change in percentage points** ("+10"). Show then and now, in the same units, next to the aim.
+- **Name the unit plainly.** An "area" is the patient's local NHS area (36 in England); a "trust" is the organisation running the hospitals. Readers mix them up.
+- **Excluded units are shown, not hidden.** If 6 of 36 areas are left out, the picture shows them as "no data" and the footer says why.
 
 ## Worked example
 

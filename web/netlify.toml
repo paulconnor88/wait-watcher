@@ -1,0 +1,6 @@
+# The Waiting Times (Netlify site "the-waiting-times"). The site is static: python3 web/build.py writes web/dist/.
+# The data tool's one serverless function, event-log, lives in web/netlify/functions/.
+# Deploy from this folder: netlify deploy --dir dist --functions netlify/functions (add --prod when ready).
+[build]
+  publish = "dist"
+  functions = "netlify/functions"

@@ -1,0 +1,405 @@
+{
+  "latest_month": "2026-09",
+  "now_months": [
+    "2026-07",
+    "2026-08",
+    "2026-09"
+  ],
+  "this_year_months": [
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09"
+  ],
+  "last_year_months": [
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09"
+  ],
+  "standard_minutes": 18,
+  "target_2026_27_minutes": 25,
+  "aim_2023_24_minutes": 30,
+  "england": {
+    "now_minutes": 30.0,
+    "this_year_minutes": 29.39,
+    "last_year_minutes": 28.54,
+    "published_monthly_minutes": {
+      "2026-07": 29.8,
+      "2026-08": 28.9,
+      "2026-09": 31.3
+    }
+  },
+  "services": [
+    {
+      "code": "R1F",
+      "name": "Isle of Wight",
+      "full_name": "Isle Of Wight Nhs Trust",
+      "now_minutes": 27.65,
+      "now_incidents": 3578,
+      "this_year_minutes": 27.67,
+      "last_year_minutes": 25.83,
+      "change_minutes": 1.84,
+      "monthly_now": {
+        "2026-07": 28.3,
+        "2026-08": 28.8,
+        "2026-09": 25.8
+      }
+    },
+    {
+      "code": "RRU",
+      "name": "London",
+      "full_name": "London Ambulance Service Nhs Trust",
+      "now_minutes": 33.32,
+      "now_incidents": 183664,
+      "this_year_minutes": 31.75,
+      "last_year_minutes": 29.87,
+      "change_minutes": 1.88,
+      "monthly_now": {
+        "2026-07": 34.1,
+        "2026-08": 32.4,
+        "2026-09": 33.5
+      }
+    },
+    {
+      "code": "RX6",
+      "name": "North East",
+      "full_name": "North East Ambulance Service Nhs Foundation Trust",
+      "now_minutes": 20.48,
+      "now_incidents": 59997,
+      "this_year_minutes": 19.53,
+      "last_year_minutes": 20.66,
+      "change_minutes": -1.13,
+      "monthly_now": {
+        "2026-07": 20.5,
+        "2026-08": 19.8,
+        "2026-09": 21.1
+      }
+    },
+    {
+      "code": "RX7",
+      "name": "North West",
+      "full_name": "North West Ambulance Service Nhs Trust",
+      "now_minutes": 23.63,
+      "now_incidents": 140850,
+      "this_year_minutes": 24.37,
+      "last_year_minutes": 24.53,
+      "change_minutes": -0.16,
+      "monthly_now": {
+        "2026-07": 23.5,
+        "2026-08": 23.1,
+        "2026-09": 24.3
+      }
+    },
+    {
+      "code": "RX8",
+      "name": "Yorkshire",
+      "full_name": "Yorkshire Ambulance Service Nhs Trust",
+      "now_minutes": 25.55,
+      "now_incidents": 115477,
+      "this_year_minutes": 24.76,
+      "last_year_minutes": 25.75,
+      "change_minutes": -0.98,
+      "monthly_now": {
+        "2026-07": 24.7,
+        "2026-08": 24.4,
+        "2026-09": 27.4
+      }
+    },
+    {
+      "code": "RX9",
+      "name": "East Midlands",
+      "full_name": "East Midlands Ambulance Service Nhs Trust",
+      "now_minutes": 33.18,
+      "now_incidents": 119364,
+      "this_year_minutes": 33.96,
+      "last_year_minutes": 34.11,
+      "change_minutes": -0.15,
+      "monthly_now": {
+        "2026-07": 33.9,
+        "2026-08": 31.8,
+        "2026-09": 33.9
+      }
+    },
+    {
+      "code": "RYA",
+      "name": "West Midlands",
+      "full_name": "West Midlands Ambulance Service University Nhs Foundation Trust",
+      "now_minutes": 21.67,
+      "now_incidents": 132981,
+      "this_year_minutes": 21.32,
+      "last_year_minutes": 22.04,
+      "change_minutes": -0.72,
+      "monthly_now": {
+        "2026-07": 19.6,
+        "2026-08": 20.9,
+        "2026-09": 24.5
+      }
+    },
+    {
+      "code": "RYC",
+      "name": "East of England",
+      "full_name": "East Of England Ambulance Service Nhs Trust",
+      "now_minutes": 36.79,
+      "now_incidents": 134192,
+      "this_year_minutes": 34.2,
+      "last_year_minutes": 33.44,
+      "change_minutes": 0.76,
+      "monthly_now": {
+        "2026-07": 34.9,
+        "2026-08": 34.3,
+        "2026-09": 41.4
+      }
+    },
+    {
+      "code": "RYD",
+      "name": "South East Coast",
+      "full_name": "South East Coast Ambulance Service Nhs Foundation Trust",
+      "now_minutes": 30.86,
+      "now_incidents": 103255,
+      "this_year_minutes": 28.29,
+      "last_year_minutes": 28.6,
+      "change_minutes": -0.3,
+      "monthly_now": {
+        "2026-07": 30.7,
+        "2026-08": 29.4,
+        "2026-09": 32.5
+      }
+    },
+    {
+      "code": "RYE",
+      "name": "South Central",
+      "full_name": "South Central Ambulance Service Nhs Foundation Trust",
+      "now_minutes": 30.58,
+      "now_incidents": 77944,
+      "this_year_minutes": 32.06,
+      "last_year_minutes": 28.03,
+      "change_minutes": 4.03,
+      "monthly_now": {
+        "2026-07": 31.2,
+        "2026-08": 28.7,
+        "2026-09": 31.7
+      }
+    },
+    {
+      "code": "RYF",
+      "name": "South West",
+      "full_name": "South Western Ambulance Service Nhs Foundation Trust",
+      "now_minutes": 38.02,
+      "now_incidents": 132552,
+      "this_year_minutes": 38.4,
+      "last_year_minutes": 34.88,
+      "change_minutes": 3.53,
+      "monthly_now": {
+        "2026-07": 39.4,
+        "2026-08": 37.7,
+        "2026-09": 37.0
+      }
+    }
+  ],
+  "1_longest_now": [
+    {
+      "code": "RYF",
+      "name": "South West",
+      "full_name": "South Western Ambulance Service Nhs Foundation Trust",
+      "now_minutes": 38.02,
+      "now_incidents": 132552,
+      "this_year_minutes": 38.4,
+      "last_year_minutes": 34.88,
+      "change_minutes": 3.53,
+      "monthly_now": {
+        "2026-07": 39.4,
+        "2026-08": 37.7,
+        "2026-09": 37.0
+      }
+    },
+    {
+      "code": "RYC",
+      "name": "East of England",
+      "full_name": "East Of England Ambulance Service Nhs Trust",
+      "now_minutes": 36.79,
+      "now_incidents": 134192,
+      "this_year_minutes": 34.2,
+      "last_year_minutes": 33.44,
+      "change_minutes": 0.76,
+      "monthly_now": {
+        "2026-07": 34.9,
+        "2026-08": 34.3,
+        "2026-09": 41.4
+      }
+    },
+    {
+      "code": "RRU",
+      "name": "London",
+      "full_name": "London Ambulance Service Nhs Trust",
+      "now_minutes": 33.32,
+      "now_incidents": 183664,
+      "this_year_minutes": 31.75,
+      "last_year_minutes": 29.87,
+      "change_minutes": 1.88,
+      "monthly_now": {
+        "2026-07": 34.1,
+        "2026-08": 32.4,
+        "2026-09": 33.5
+      }
+    }
+  ],
+  "2_shortest_now": [
+    {
+      "code": "RX6",
+      "name": "North East",
+      "full_name": "North East Ambulance Service Nhs Foundation Trust",
+      "now_minutes": 20.48,
+      "now_incidents": 59997,
+      "this_year_minutes": 19.53,
+      "last_year_minutes": 20.66,
+      "change_minutes": -1.13,
+      "monthly_now": {
+        "2026-07": 20.5,
+        "2026-08": 19.8,
+        "2026-09": 21.1
+      }
+    },
+    {
+      "code": "RYA",
+      "name": "West Midlands",
+      "full_name": "West Midlands Ambulance Service University Nhs Foundation Trust",
+      "now_minutes": 21.67,
+      "now_incidents": 132981,
+      "this_year_minutes": 21.32,
+      "last_year_minutes": 22.04,
+      "change_minutes": -0.72,
+      "monthly_now": {
+        "2026-07": 19.6,
+        "2026-08": 20.9,
+        "2026-09": 24.5
+      }
+    },
+    {
+      "code": "RX7",
+      "name": "North West",
+      "full_name": "North West Ambulance Service Nhs Trust",
+      "now_minutes": 23.63,
+      "now_incidents": 140850,
+      "this_year_minutes": 24.37,
+      "last_year_minutes": 24.53,
+      "change_minutes": -0.16,
+      "monthly_now": {
+        "2026-07": 23.5,
+        "2026-08": 23.1,
+        "2026-09": 24.3
+      }
+    }
+  ],
+  "3_most_improved": [
+    {
+      "code": "RX6",
+      "name": "North East",
+      "full_name": "North East Ambulance Service Nhs Foundation Trust",
+      "now_minutes": 20.48,
+      "now_incidents": 59997,
+      "this_year_minutes": 19.53,
+      "last_year_minutes": 20.66,
+      "change_minutes": -1.13,
+      "monthly_now": {
+        "2026-07": 20.5,
+        "2026-08": 19.8,
+        "2026-09": 21.1
+      }
+    },
+    {
+      "code": "RX8",
+      "name": "Yorkshire",
+      "full_name": "Yorkshire Ambulance Service Nhs Trust",
+      "now_minutes": 25.55,
+      "now_incidents": 115477,
+      "this_year_minutes": 24.76,
+      "last_year_minutes": 25.75,
+      "change_minutes": -0.98,
+      "monthly_now": {
+        "2026-07": 24.7,
+        "2026-08": 24.4,
+        "2026-09": 27.4
+      }
+    },
+    {
+      "code": "RYA",
+      "name": "West Midlands",
+      "full_name": "West Midlands Ambulance Service University Nhs Foundation Trust",
+      "now_minutes": 21.67,
+      "now_incidents": 132981,
+      "this_year_minutes": 21.32,
+      "last_year_minutes": 22.04,
+      "change_minutes": -0.72,
+      "monthly_now": {
+        "2026-07": 19.6,
+        "2026-08": 20.9,
+        "2026-09": 24.5
+      }
+    }
+  ],
+  "4_least_improved": [
+    {
+      "code": "RYE",
+      "name": "South Central",
+      "full_name": "South Central Ambulance Service Nhs Foundation Trust",
+      "now_minutes": 30.58,
+      "now_incidents": 77944,
+      "this_year_minutes": 32.06,
+      "last_year_minutes": 28.03,
+      "change_minutes": 4.03,
+      "monthly_now": {
+        "2026-07": 31.2,
+        "2026-08": 28.7,
+        "2026-09": 31.7
+      }
+    },
+    {
+      "code": "RYF",
+      "name": "South West",
+      "full_name": "South Western Ambulance Service Nhs Foundation Trust",
+      "now_minutes": 38.02,
+      "now_incidents": 132552,
+      "this_year_minutes": 38.4,
+      "last_year_minutes": 34.88,
+      "change_minutes": 3.53,
+      "monthly_now": {
+        "2026-07": 39.4,
+        "2026-08": 37.7,
+        "2026-09": 37.0
+      }
+    },
+    {
+      "code": "RRU",
+      "name": "London",
+      "full_name": "London Ambulance Service Nhs Trust",
+      "now_minutes": 33.32,
+      "now_incidents": 183664,
+      "this_year_minutes": 31.75,
+      "last_year_minutes": 29.87,
+      "change_minutes": 1.88,
+      "monthly_now": {
+        "2026-07": 34.1,
+        "2026-08": 32.4,
+        "2026-09": 33.5
+      }
+    }
+  ],
+  "meeting_standard_now": [],
+  "meeting_2026_27_target_now": [
+    "North East",
+    "North West",
+    "West Midlands"
+  ],
+  "worsened": [
+    "Isle of Wight",
+    "London",
+    "East of England",
+    "South Central",
+    "South West"
+  ]
+}

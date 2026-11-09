@@ -47,7 +47,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import PROCESSED_DIR, PROJECT_DIR, REGISTRY_PATH  # noqa: E402
-from make_findings import nice, short_icb, treatment_name  # noqa: E402
+from make_findings import AREA_GAP_LIMIT, nice, short_icb, treatment_name  # noqa: E402  (AREA_GAP_LIMIT is rtt.py's)
 
 LAB_DATA = PROJECT_DIR / "lab" / "data"
 MAX_BYTES = 5 * 1024 * 1024
@@ -116,13 +116,22 @@ def main():
                       for part, part_rows in rows.groupby("rtt_part")}})
 
     # Waiting times by area (ICB), one file per treatment.
+    # An area-month where trusts holding more than AREA_GAP_LIMIT% of the waits sent no figures (NHS England
+    # estimated them) has no fair figure: left out (null), with the reason in "gaps".
     areas = pd.read_csv(PROCESSED_DIR / "rtt" / "area_history.csv").rename(columns={"total_patients": "people"})
     areas = areas[areas["icb"].str.contains("INTEGRATED CARE BOARD")]
     areas["icb"] = areas["icb"].map(short_icb)
+    gap = areas["pct_waits_missing"] > AREA_GAP_LIMIT
     for code, rows in areas.groupby("treatment_function_code"):
+        flagged = rows[gap.loc[rows.index]]
+        gaps = {}
+        for r in flagged.itertuples():
+            gaps.setdefault(r.icb, {})[r.month] = (f"No data: {r.missing_trusts} sent no figures "
+                                                   f"({r.pct_waits_missing:g}% of the area's waits)")
         write(LAB_DATA / "areas" / f"{code}.json", {
             "treatment": code, "months": months, "fields": RTT_FIELDS,
-            "parts": {"waiting": series(rows, "icb", months, RTT_FIELDS)}})
+            "parts": {"waiting": series(rows[~gap.loc[rows.index]], "icb", months, RTT_FIELDS)},
+            "gaps": gaps})
 
     # Diagnostic waits, one file per test.
     dm01 = pd.read_csv(PROCESSED_DIR / "dm01" / "dm01.csv")

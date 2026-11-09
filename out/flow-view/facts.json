@@ -1,0 +1,1577 @@
+{
+ "period": [
+  "2024-04",
+  "2026-08"
+ ],
+ "last12": [
+  "2025-09",
+  "2026-08"
+ ],
+ "prev12": [
+  "2024-09",
+  "2025-08"
+ ],
+ "england_by_month": {
+  "2024-04": {
+   "referrals_in": 1757363.0,
+   "treated_adm": 310436.0,
+   "treated_non": 1171488.0,
+   "treated": 1481924.0,
+   "waiting": 7570371.0,
+   "net_flow": 275439.0,
+   "list_change": 31541.0,
+   "other_removals": 243898.0,
+   "months_to_clear": null,
+   "share_u18": 58.2
+  },
+  "2024-05": {
+   "referrals_in": 1784578.0,
+   "treated_adm": 312479.0,
+   "treated_non": 1204100.0,
+   "treated": 1516579.0,
+   "waiting": 7601650.0,
+   "net_flow": 267999.0,
+   "list_change": 31279.0,
+   "other_removals": 236720.0,
+   "months_to_clear": 5.2,
+   "share_u18": 59.1
+  },
+  "2024-06": {
+   "referrals_in": 1687024.0,
+   "treated_adm": 298634.0,
+   "treated_non": 1155938.0,
+   "treated": 1454572.0,
+   "waiting": 7621297.0,
+   "net_flow": 232452.0,
+   "list_change": 19647.0,
+   "other_removals": 212805.0,
+   "months_to_clear": 5.1,
+   "share_u18": 58.9
+  },
+  "2024-07": {
+   "referrals_in": 1855532.0,
+   "treated_adm": 329991.0,
+   "treated_non": 1268500.0,
+   "treated": 1598491.0,
+   "waiting": 7623081.0,
+   "net_flow": 257041.0,
+   "list_change": 1784.0,
+   "other_removals": 255257.0,
+   "months_to_clear": 5.0,
+   "share_u18": 58.8
+  },
+  "2024-08": {
+   "referrals_in": 1646244.0,
+   "treated_adm": 299270.0,
+   "treated_non": 1105195.0,
+   "treated": 1404465.0,
+   "waiting": 7641774.0,
+   "net_flow": 241779.0,
+   "list_change": 18693.0,
+   "other_removals": 223086.0,
+   "months_to_clear": 5.1,
+   "share_u18": 58.3
+  },
+  "2024-09": {
+   "referrals_in": 1707356.0,
+   "treated_adm": 310070.0,
+   "treated_non": 1206753.0,
+   "treated": 1516823.0,
+   "waiting": 7571549.0,
+   "net_flow": 190533.0,
+   "list_change": -70225.0,
+   "other_removals": 260758.0,
+   "months_to_clear": 5.0,
+   "share_u18": 58.5
+  },
+  "2024-10": {
+   "referrals_in": 1899054.0,
+   "treated_adm": 339195.0,
+   "treated_non": 1321283.0,
+   "treated": 1660478.0,
+   "waiting": 7541371.0,
+   "net_flow": 238576.0,
+   "list_change": -30178.0,
+   "other_removals": 268754.0,
+   "months_to_clear": 4.9,
+   "share_u18": 58.9
+  },
+  "2024-11": {
+   "referrals_in": 1743388.0,
+   "treated_adm": 324710.0,
+   "treated_non": 1232573.0,
+   "treated": 1557283.0,
+   "waiting": 7479867.0,
+   "net_flow": 186105.0,
+   "list_change": -61504.0,
+   "other_removals": 247609.0,
+   "months_to_clear": 4.7,
+   "share_u18": 59.2
+  },
+  "2024-12": {
+   "referrals_in": 1549302.0,
+   "treated_adm": 275133.0,
+   "treated_non": 1059942.0,
+   "treated": 1335075.0,
+   "waiting": 7463085.0,
+   "net_flow": 214227.0,
+   "list_change": -16782.0,
+   "other_removals": 231009.0,
+   "months_to_clear": 4.9,
+   "share_u18": 58.9
+  },
+  "2025-01": {
+   "referrals_in": 1822647.0,
+   "treated_adm": 329611.0,
+   "treated_non": 1261899.0,
+   "treated": 1591510.0,
+   "waiting": 7427669.0,
+   "net_flow": 231137.0,
+   "list_change": -35416.0,
+   "other_removals": 266553.0,
+   "months_to_clear": 5.0,
+   "share_u18": 58.9
+  },
+  "2025-02": {
+   "referrals_in": 1688412.0,
+   "treated_adm": 310439.0,
+   "treated_non": 1147900.0,
+   "treated": 1458339.0,
+   "waiting": 7401153.0,
+   "net_flow": 230073.0,
+   "list_change": -26516.0,
+   "other_removals": 256589.0,
+   "months_to_clear": 5.1,
+   "share_u18": 59.2
+  },
+  "2025-03": {
+   "referrals_in": 1798871.0,
+   "treated_adm": 327652.0,
+   "treated_non": 1208332.0,
+   "treated": 1535984.0,
+   "waiting": 7418598.0,
+   "net_flow": 262887.0,
+   "list_change": 17445.0,
+   "other_removals": 245442.0,
+   "months_to_clear": 4.9,
+   "share_u18": 59.8
+  },
+  "2025-04": {
+   "referrals_in": 1707444.0,
+   "treated_adm": 305948.0,
+   "treated_non": 1144146.0,
+   "treated": 1450094.0,
+   "waiting": 7389065.0,
+   "net_flow": 257350.0,
+   "list_change": -29533.0,
+   "other_removals": 286883.0,
+   "months_to_clear": 5.0,
+   "share_u18": 59.7
+  },
+  "2025-05": {
+   "referrals_in": 1757217.0,
+   "treated_adm": 312800.0,
+   "treated_non": 1187895.0,
+   "treated": 1500695.0,
+   "waiting": 7355950.0,
+   "net_flow": 256522.0,
+   "list_change": -33115.0,
+   "other_removals": 289637.0,
+   "months_to_clear": 4.9,
+   "share_u18": 60.9
+  },
+  "2025-06": {
+   "referrals_in": 1828309.0,
+   "treated_adm": 320661.0,
+   "treated_non": 1237971.0,
+   "treated": 1558632.0,
+   "waiting": 7367836.0,
+   "net_flow": 269677.0,
+   "list_change": 11886.0,
+   "other_removals": 257791.0,
+   "months_to_clear": 4.9,
+   "share_u18": 61.5
+  },
+  "2025-07": {
+   "referrals_in": 1913956.0,
+   "treated_adm": 328683.0,
+   "treated_non": 1297865.0,
+   "treated": 1626548.0,
+   "waiting": 7299023.0,
+   "net_flow": 287408.0,
+   "list_change": -68813.0,
+   "other_removals": 356221.0,
+   "months_to_clear": 4.7,
+   "share_u18": 61.2
+  },
+  "2025-08": {
+   "referrals_in": 1602010.0,
+   "treated_adm": 287582.0,
+   "treated_non": 1097031.0,
+   "treated": 1384613.0,
+   "waiting": 7312356.0,
+   "net_flow": 217397.0,
+   "list_change": 13333.0,
+   "other_removals": 204064.0,
+   "months_to_clear": 4.8,
+   "share_u18": 61.0
+  },
+  "2025-09": {
+   "referrals_in": 1818303.0,
+   "treated_adm": 319060.0,
+   "treated_non": 1276900.0,
+   "treated": 1595960.0,
+   "waiting": 7296893.0,
+   "net_flow": 222343.0,
+   "list_change": -15463.0,
+   "other_removals": 237806.0,
+   "months_to_clear": 4.8,
+   "share_u18": 61.7
+  },
+  "2025-10": {
+   "referrals_in": 1901620.0,
+   "treated_adm": 329903.0,
+   "treated_non": 1325569.0,
+   "treated": 1655472.0,
+   "waiting": 7304189.0,
+   "net_flow": 246148.0,
+   "list_change": 7296.0,
+   "other_removals": 238852.0,
+   "months_to_clear": 4.7,
+   "share_u18": 61.7
+  },
+  "2025-11": {
+   "referrals_in": 1669006.0,
+   "treated_adm": 295278.0,
+   "treated_non": 1207449.0,
+   "treated": 1502727.0,
+   "waiting": 7159010.0,
+   "net_flow": 166279.0,
+   "list_change": -145179.0,
+   "other_removals": 311458.0,
+   "months_to_clear": 4.5,
+   "share_u18": 61.6
+  },
+  "2025-12": {
+   "referrals_in": 1620904.0,
+   "treated_adm": 270395.0,
+   "treated_non": 1136006.0,
+   "treated": 1406401.0,
+   "waiting": 7199624.0,
+   "net_flow": 214503.0,
+   "list_change": 40614.0,
+   "other_removals": 173889.0,
+   "months_to_clear": 4.7,
+   "share_u18": 61.5
+  },
+  "2026-01": {
+   "referrals_in": 1767584.0,
+   "treated_adm": 301671.0,
+   "treated_non": 1246943.0,
+   "treated": 1548614.0,
+   "waiting": 7155958.0,
+   "net_flow": 218970.0,
+   "list_change": -43666.0,
+   "other_removals": 262636.0,
+   "months_to_clear": 4.8,
+   "share_u18": 61.4
+  },
+  "2026-02": {
+   "referrals_in": 1722325.0,
+   "treated_adm": 289643.0,
+   "treated_non": 1207513.0,
+   "treated": 1497156.0,
+   "waiting": 7124952.0,
+   "net_flow": 225169.0,
+   "list_change": -31006.0,
+   "other_removals": 256175.0,
+   "months_to_clear": 4.8,
+   "share_u18": 62.5
+  },
+  "2026-03": {
+   "referrals_in": 1925823.0,
+   "treated_adm": 319211.0,
+   "treated_non": 1370774.0,
+   "treated": 1689985.0,
+   "waiting": 7014835.0,
+   "net_flow": 235838.0,
+   "list_change": -110117.0,
+   "other_removals": 345955.0,
+   "months_to_clear": 4.4,
+   "share_u18": 65.3
+  },
+  "2026-04": {
+   "referrals_in": 1763633.0,
+   "treated_adm": 287310.0,
+   "treated_non": 1160443.0,
+   "treated": 1447753.0,
+   "waiting": 7093502.0,
+   "net_flow": 315880.0,
+   "list_change": 78667.0,
+   "other_removals": 237213.0,
+   "months_to_clear": 4.6,
+   "share_u18": 64.9
+  },
+  "2026-05": {
+   "referrals_in": 1693449.0,
+   "treated_adm": 288873.0,
+   "treated_non": 1112529.0,
+   "treated": 1401402.0,
+   "waiting": 7153655.0,
+   "net_flow": 292047.0,
+   "list_change": 60153.0,
+   "other_removals": 231894.0,
+   "months_to_clear": 4.7,
+   "share_u18": 65.6
+  },
+  "2026-06": {
+   "referrals_in": 1930912.0,
+   "treated_adm": 318650.0,
+   "treated_non": 1307837.0,
+   "treated": 1626487.0,
+   "waiting": 7147562.0,
+   "net_flow": 304425.0,
+   "list_change": -6093.0,
+   "other_removals": 310518.0,
+   "months_to_clear": 4.8,
+   "share_u18": 65.8
+  },
+  "2026-07": {
+   "referrals_in": 1918089.0,
+   "treated_adm": 319071.0,
+   "treated_non": 1273584.0,
+   "treated": 1592655.0,
+   "waiting": 7131685.0,
+   "net_flow": 325434.0,
+   "list_change": -15877.0,
+   "other_removals": 341311.0,
+   "months_to_clear": 4.6,
+   "share_u18": 65.3
+  },
+  "2026-08": {
+   "referrals_in": 1660673.0,
+   "treated_adm": 282687.0,
+   "treated_non": 1099466.0,
+   "treated": 1382153.0,
+   "waiting": 7158164.0,
+   "net_flow": 278520.0,
+   "list_change": 26479.0,
+   "other_removals": 252041.0,
+   "months_to_clear": 4.7,
+   "share_u18": 65.2
+  }
+ },
+ "england_last12": {
+  "referrals_in": 21392321,
+  "treated": 18346765,
+  "net_flow": 3045556,
+  "list_change": -154192,
+  "other_removals": 3199748,
+  "filling_months": 12,
+  "months": 12,
+  "other_removals_pct_of_leavers": 14.9
+ },
+ "england_prev12": {
+  "referrals_in": 21017966,
+  "treated": 18176074,
+  "net_flow": 2841892,
+  "list_change": -329418,
+  "other_removals": 3171310,
+  "filling_months": 12,
+  "months": 12,
+  "other_removals_pct_of_leavers": 14.9
+ },
+ "england_now": {
+  "waiting": 7158164,
+  "months_to_clear": 4.7,
+  "months_to_clear_year_ago": 4.8,
+  "share_u18": 65.2,
+  "share_u18_year_ago": 61.0,
+  "waiting_start": 7538830
+ },
+ "departments": [
+  {
+   "dept": "C_300",
+   "plain": "General medicine",
+   "waiting": 28907,
+   "net_flow_12m": 31690,
+   "net_flow_pct_of_list": 97.4,
+   "list_change_12m": -3640,
+   "list_change_pct": -11.2,
+   "other_removals_12m": 35330,
+   "filling_months": 12,
+   "referrals_change_pct": -4.9,
+   "treated_change_pct": -0.0,
+   "months_to_clear": 3.2,
+   "months_to_clear_year_ago": 3.8,
+   "share_u18": 74.2,
+   "share_u18_year_ago": 67.8,
+   "mtc_change": -0.5999999999999996
+  },
+  {
+   "dept": "C_301",
+   "plain": "Stomach and bowel",
+   "waiting": 357430,
+   "net_flow_12m": 322775,
+   "net_flow_pct_of_list": 85.5,
+   "list_change_12m": -20139,
+   "list_change_pct": -5.3,
+   "other_removals_12m": 342914,
+   "filling_months": 12,
+   "referrals_change_pct": 1.8,
+   "treated_change_pct": 4.8,
+   "months_to_clear": 5.2,
+   "months_to_clear_year_ago": 5.6,
+   "share_u18": 69.7,
+   "share_u18_year_ago": 64.0,
+   "mtc_change": -0.39999999999999947
+  },
+  {
+   "dept": "C_430",
+   "plain": "Care of older people",
+   "waiting": 27386,
+   "net_flow_12m": 22098,
+   "net_flow_pct_of_list": 85.3,
+   "list_change_12m": 1491,
+   "list_change_pct": 5.8,
+   "other_removals_12m": 20607,
+   "filling_months": 12,
+   "referrals_change_pct": 7.3,
+   "treated_change_pct": 3.8,
+   "months_to_clear": 3.1,
+   "months_to_clear_year_ago": 2.9,
+   "share_u18": 84.3,
+   "share_u18_year_ago": 83.6,
+   "mtc_change": 0.20000000000000018
+  },
+  {
+   "dept": "C_340",
+   "plain": "Lungs",
+   "waiting": 182132,
+   "net_flow_12m": 118841,
+   "net_flow_pct_of_list": 60.5,
+   "list_change_12m": -14333,
+   "list_change_pct": -7.3,
+   "other_removals_12m": 133174,
+   "filling_months": 12,
+   "referrals_change_pct": 3.5,
+   "treated_change_pct": 2.1,
+   "months_to_clear": 4.2,
+   "months_to_clear_year_ago": 4.7,
+   "share_u18": 74.2,
+   "share_u18_year_ago": 65.7,
+   "mtc_change": -0.5
+  },
+  {
+   "dept": "C_320",
+   "plain": "Heart",
+   "waiting": 360799,
+   "net_flow_12m": 216740,
+   "net_flow_pct_of_list": 56.0,
+   "list_change_12m": -25918,
+   "list_change_pct": -6.7,
+   "other_removals_12m": 242658,
+   "filling_months": 12,
+   "referrals_change_pct": 3.3,
+   "treated_change_pct": 3.5,
+   "months_to_clear": 5.2,
+   "months_to_clear_year_ago": 5.7,
+   "share_u18": 67.9,
+   "share_u18_year_ago": 61.1,
+   "mtc_change": -0.5
+  },
+  {
+   "dept": "C_101",
+   "plain": "Urology",
+   "waiting": 366130,
+   "net_flow_12m": 215112,
+   "net_flow_pct_of_list": 55.6,
+   "list_change_12m": -20818,
+   "list_change_pct": -5.4,
+   "other_removals_12m": 235930,
+   "filling_months": 12,
+   "referrals_change_pct": 1.7,
+   "treated_change_pct": 1.0,
+   "months_to_clear": 4.9,
+   "months_to_clear_year_ago": 5.3,
+   "share_u18": 64.9,
+   "share_u18_year_ago": 59.9,
+   "mtc_change": -0.39999999999999947
+  },
+  {
+   "dept": "C_100",
+   "plain": "General surgery",
+   "waiting": 384427,
+   "net_flow_12m": 172257,
+   "net_flow_pct_of_list": 43.6,
+   "list_change_12m": -11063,
+   "list_change_pct": -2.8,
+   "other_removals_12m": 183320,
+   "filling_months": 12,
+   "referrals_change_pct": -4.1,
+   "treated_change_pct": -6.0,
+   "months_to_clear": 5.1,
+   "months_to_clear_year_ago": 5.0,
+   "share_u18": 63.2,
+   "share_u18_year_ago": 61.1,
+   "mtc_change": 0.09999999999999964
+  },
+  {
+   "dept": "C_400",
+   "plain": "Brain and nerves",
+   "waiting": 205335,
+   "net_flow_12m": 93986,
+   "net_flow_pct_of_list": 42.9,
+   "list_change_12m": -13800,
+   "list_change_pct": -6.3,
+   "other_removals_12m": 107786,
+   "filling_months": 12,
+   "referrals_change_pct": 1.5,
+   "treated_change_pct": 1.7,
+   "months_to_clear": 6.3,
+   "months_to_clear_year_ago": 7.0,
+   "share_u18": 62.4,
+   "share_u18_year_ago": 56.0,
+   "mtc_change": -0.7000000000000002
+  },
+  {
+   "dept": "C_502",
+   "plain": "Gynaecology",
+   "waiting": 585378,
+   "net_flow_12m": 236606,
+   "net_flow_pct_of_list": 41.1,
+   "list_change_12m": 9934,
+   "list_change_pct": 1.7,
+   "other_removals_12m": 226672,
+   "filling_months": 12,
+   "referrals_change_pct": 1.3,
+   "treated_change_pct": -0.6,
+   "months_to_clear": 5.7,
+   "months_to_clear_year_ago": 5.6,
+   "share_u18": 59.6,
+   "share_u18_year_ago": 56.3,
+   "mtc_change": 0.10000000000000053
+  },
+  {
+   "dept": "C_150",
+   "plain": "Brain and spine surgery",
+   "waiting": 53980,
+   "net_flow_12m": 23301,
+   "net_flow_pct_of_list": 40.5,
+   "list_change_12m": -3512,
+   "list_change_pct": -6.1,
+   "other_removals_12m": 26813,
+   "filling_months": 12,
+   "referrals_change_pct": -2.4,
+   "treated_change_pct": -3.6,
+   "months_to_clear": 5.4,
+   "months_to_clear_year_ago": 5.7,
+   "share_u18": 62.0,
+   "share_u18_year_ago": 59.4,
+   "mtc_change": -0.2999999999999998
+  },
+  {
+   "dept": "C_130",
+   "plain": "Eyes",
+   "waiting": 622784,
+   "net_flow_12m": 222279,
+   "net_flow_pct_of_list": 37.8,
+   "list_change_12m": 35407,
+   "list_change_pct": 6.0,
+   "other_removals_12m": 186872,
+   "filling_months": 12,
+   "referrals_change_pct": -0.7,
+   "treated_change_pct": -4.2,
+   "months_to_clear": 3.8,
+   "months_to_clear_year_ago": 3.5,
+   "share_u18": 72.2,
+   "share_u18_year_ago": 69.8,
+   "mtc_change": 0.2999999999999998
+  },
+  {
+   "dept": "C_330",
+   "plain": "Skin",
+   "waiting": 422625,
+   "net_flow_12m": 164183,
+   "net_flow_pct_of_list": 37.3,
+   "list_change_12m": -17068,
+   "list_change_pct": -3.9,
+   "other_removals_12m": 181251,
+   "filling_months": 11,
+   "referrals_change_pct": 3.2,
+   "treated_change_pct": 1.1,
+   "months_to_clear": 3.8,
+   "months_to_clear_year_ago": 3.8,
+   "share_u18": 69.0,
+   "share_u18_year_ago": 64.2,
+   "mtc_change": 0.0
+  },
+  {
+   "dept": "C_410",
+   "plain": "Joints and muscles",
+   "waiting": 118118,
+   "net_flow_12m": 45506,
+   "net_flow_pct_of_list": 36.8,
+   "list_change_12m": -5659,
+   "list_change_pct": -4.6,
+   "other_removals_12m": 51165,
+   "filling_months": 12,
+   "referrals_change_pct": -3.0,
+   "treated_change_pct": -1.9,
+   "months_to_clear": 4.4,
+   "months_to_clear_year_ago": 4.5,
+   "share_u18": 70.4,
+   "share_u18_year_ago": 67.2,
+   "mtc_change": -0.09999999999999964
+  },
+  {
+   "dept": "C_110",
+   "plain": "Bones and joints",
+   "waiting": 843419,
+   "net_flow_12m": 234068,
+   "net_flow_pct_of_list": 27.3,
+   "list_change_12m": -13052,
+   "list_change_pct": -1.5,
+   "other_removals_12m": 247120,
+   "filling_months": 12,
+   "referrals_change_pct": 0.3,
+   "treated_change_pct": 1.5,
+   "months_to_clear": 5.5,
+   "months_to_clear_year_ago": 5.8,
+   "share_u18": 61.1,
+   "share_u18_year_ago": 58.9,
+   "mtc_change": -0.2999999999999998
+  },
+  {
+   "dept": "C_120",
+   "plain": "Ear, nose and throat",
+   "waiting": 589316,
+   "net_flow_12m": 148921,
+   "net_flow_pct_of_list": 23.9,
+   "list_change_12m": -34320,
+   "list_change_pct": -5.5,
+   "other_removals_12m": 183241,
+   "filling_months": 12,
+   "referrals_change_pct": 4.0,
+   "treated_change_pct": 2.6,
+   "months_to_clear": 6.0,
+   "months_to_clear_year_ago": 6.3,
+   "share_u18": 56.8,
+   "share_u18_year_ago": 50.2,
+   "mtc_change": -0.2999999999999998
+  },
+  {
+   "dept": "C_140",
+   "plain": "Mouth and jaw",
+   "waiting": 315652,
+   "net_flow_12m": 37614,
+   "net_flow_pct_of_list": 11.7,
+   "list_change_12m": -5353,
+   "list_change_pct": -1.7,
+   "other_removals_12m": 42967,
+   "filling_months": 12,
+   "referrals_change_pct": 4.3,
+   "treated_change_pct": 1.6,
+   "months_to_clear": 6.0,
+   "months_to_clear_year_ago": 6.1,
+   "share_u18": 53.8,
+   "share_u18_year_ago": 50.5,
+   "mtc_change": -0.09999999999999964
+  },
+  {
+   "dept": "C_170",
+   "plain": "Heart and lung surgery",
+   "waiting": 8551,
+   "net_flow_12m": 953,
+   "net_flow_pct_of_list": 10.5,
+   "list_change_12m": -522,
+   "list_change_pct": -5.8,
+   "other_removals_12m": 1475,
+   "filling_months": 10,
+   "referrals_change_pct": -5.5,
+   "treated_change_pct": -9.6,
+   "months_to_clear": 3.4,
+   "months_to_clear_year_ago": 3.2,
+   "share_u18": 73.9,
+   "share_u18_year_ago": 69.4,
+   "mtc_change": 0.19999999999999973
+  },
+  {
+   "dept": "C_160",
+   "plain": "Plastic surgery",
+   "waiting": 108674,
+   "net_flow_12m": 8725,
+   "net_flow_pct_of_list": 8.5,
+   "list_change_12m": 6373,
+   "list_change_pct": 6.2,
+   "other_removals_12m": 2352,
+   "filling_months": 7,
+   "referrals_change_pct": 0.3,
+   "treated_change_pct": -2.0,
+   "months_to_clear": 4.5,
+   "months_to_clear_year_ago": 4.4,
+   "share_u18": 59.5,
+   "share_u18_year_ago": 57.9,
+   "mtc_change": 0.09999999999999964
+  }
+ ],
+ "areas": [
+  {
+   "area": "Gloucestershire",
+   "waiting": 73901,
+   "referrals_12m": 252947,
+   "treated_12m": 163952,
+   "net_flow_12m": 88995,
+   "net_flow_pct_of_list": 133.1,
+   "list_change_pct": 10.5,
+   "other_removals_pct_of_list": 122.6,
+   "months_to_clear": 5.5,
+   "share_u18": 70.3
+  },
+  {
+   "area": "Dorset",
+   "waiting": 98174,
+   "referrals_12m": 314416,
+   "treated_12m": 251778,
+   "net_flow_12m": 62638,
+   "net_flow_pct_of_list": 67.7,
+   "list_change_pct": 6.1,
+   "other_removals_pct_of_list": 61.6,
+   "months_to_clear": 4.6,
+   "share_u18": 65.3
+  },
+  {
+   "area": "Central East",
+   "waiting": 410252,
+   "referrals_12m": 1106557,
+   "treated_12m": 863142,
+   "net_flow_12m": 243415,
+   "net_flow_pct_of_list": 60.2,
+   "list_change_pct": 1.5,
+   "other_removals_pct_of_list": 58.7,
+   "months_to_clear": 5.5,
+   "share_u18": 63.4
+  },
+  {
+   "area": "Coventry and Warwickshire",
+   "waiting": 120555,
+   "referrals_12m": 339788,
+   "treated_12m": 263621,
+   "net_flow_12m": 76167,
+   "net_flow_pct_of_list": 59.1,
+   "list_change_pct": -6.4,
+   "other_removals_pct_of_list": 65.5,
+   "months_to_clear": 5.2,
+   "share_u18": 63.1
+  },
+  {
+   "area": "Lancashire and South Cumbria",
+   "waiting": 231851,
+   "referrals_12m": 713194,
+   "treated_12m": 578018,
+   "net_flow_12m": 135176,
+   "net_flow_pct_of_list": 54.2,
+   "list_change_pct": -7.0,
+   "other_removals_pct_of_list": 61.2,
+   "months_to_clear": 4.8,
+   "share_u18": 65.8
+  },
+  {
+   "area": "Staffordshire and Stoke-On-Trent",
+   "waiting": 149128,
+   "referrals_12m": 449290,
+   "treated_12m": 375688,
+   "net_flow_12m": 73602,
+   "net_flow_pct_of_list": 52.9,
+   "list_change_pct": 7.3,
+   "other_removals_pct_of_list": 45.7,
+   "months_to_clear": 4.7,
+   "share_u18": 63.6
+  },
+  {
+   "area": "Greater Manchester",
+   "waiting": 411464,
+   "referrals_12m": 1141605,
+   "treated_12m": 917300,
+   "net_flow_12m": 224305,
+   "net_flow_pct_of_list": 52.6,
+   "list_change_pct": -3.6,
+   "other_removals_pct_of_list": 56.1,
+   "months_to_clear": 5.4,
+   "share_u18": 63.0
+  },
+  {
+   "area": "West and North London",
+   "waiting": 490660,
+   "referrals_12m": 1439974,
+   "treated_12m": 1180636,
+   "net_flow_12m": 259338,
+   "net_flow_pct_of_list": 51.4,
+   "list_change_pct": -2.7,
+   "other_removals_pct_of_list": 54.1,
+   "months_to_clear": 4.9,
+   "share_u18": 67.9
+  },
+  {
+   "area": "North East and North Cumbria",
+   "waiting": 375486,
+   "referrals_12m": 1278656,
+   "treated_12m": 1103527,
+   "net_flow_12m": 175129,
+   "net_flow_pct_of_list": 50.4,
+   "list_change_pct": 8.0,
+   "other_removals_pct_of_list": 42.4,
+   "months_to_clear": 4.0,
+   "share_u18": 71.7
+  },
+  {
+   "area": "Somerset",
+   "waiting": 68105,
+   "referrals_12m": 202642,
+   "treated_12m": 172758,
+   "net_flow_12m": 29884,
+   "net_flow_pct_of_list": 43.9,
+   "list_change_pct": -0.0,
+   "other_removals_pct_of_list": 43.9,
+   "months_to_clear": 4.7,
+   "share_u18": 65.4
+  },
+  {
+   "area": "South West London",
+   "waiting": 215557,
+   "referrals_12m": 631618,
+   "treated_12m": 540769,
+   "net_flow_12m": 90849,
+   "net_flow_pct_of_list": 43.8,
+   "list_change_pct": 4.0,
+   "other_removals_pct_of_list": 39.9,
+   "months_to_clear": 4.5,
+   "share_u18": 67.9
+  },
+  {
+   "area": "South East London",
+   "waiting": 223705,
+   "referrals_12m": 682067,
+   "treated_12m": 583505,
+   "net_flow_12m": 98562,
+   "net_flow_pct_of_list": 43.7,
+   "list_change_pct": -0.8,
+   "other_removals_pct_of_list": 44.5,
+   "months_to_clear": 4.5,
+   "share_u18": 66.7
+  },
+  {
+   "area": "Essex",
+   "waiting": 283275,
+   "referrals_12m": 720335,
+   "treated_12m": 592986,
+   "net_flow_12m": 127349,
+   "net_flow_pct_of_list": 43.1,
+   "list_change_pct": -4.1,
+   "other_removals_pct_of_list": 47.2,
+   "months_to_clear": 5.7,
+   "share_u18": 55.9
+  },
+  {
+   "area": "Cheshire and Merseyside",
+   "waiting": 340941,
+   "referrals_12m": 1037192,
+   "treated_12m": 880055,
+   "net_flow_12m": 157137,
+   "net_flow_pct_of_list": 43.0,
+   "list_change_pct": -6.7,
+   "other_removals_pct_of_list": 49.7,
+   "months_to_clear": 4.6,
+   "share_u18": 65.9
+  },
+  {
+   "area": "Humber and North Yorkshire",
+   "waiting": 227338,
+   "referrals_12m": 696551,
+   "treated_12m": 605842,
+   "net_flow_12m": 90709,
+   "net_flow_pct_of_list": 41.8,
+   "list_change_pct": 4.8,
+   "other_removals_pct_of_list": 37.0,
+   "months_to_clear": 4.5,
+   "share_u18": 60.5
+  },
+  {
+   "area": "Bath and North East Somerset, Swindon and Wiltshire",
+   "waiting": 115531,
+   "referrals_12m": 328713,
+   "treated_12m": 283500,
+   "net_flow_12m": 45213,
+   "net_flow_pct_of_list": 41.5,
+   "list_change_pct": 6.1,
+   "other_removals_pct_of_list": 35.4,
+   "months_to_clear": 4.7,
+   "share_u18": 65.7
+  },
+  {
+   "area": "Norfolk and Suffolk",
+   "waiting": 212871,
+   "referrals_12m": 579296,
+   "treated_12m": 491717,
+   "net_flow_12m": 87579,
+   "net_flow_pct_of_list": 36.7,
+   "list_change_pct": -10.8,
+   "other_removals_pct_of_list": 47.5,
+   "months_to_clear": 5.2,
+   "share_u18": 64.3
+  },
+  {
+   "area": "Lincolnshire",
+   "waiting": 109727,
+   "referrals_12m": 260381,
+   "treated_12m": 221890,
+   "net_flow_12m": 38491,
+   "net_flow_pct_of_list": 35.4,
+   "list_change_pct": 0.8,
+   "other_removals_pct_of_list": 34.6,
+   "months_to_clear": 6.2,
+   "share_u18": 62.4
+  },
+  {
+   "area": "Herefordshire and Worcestershire",
+   "waiting": 97654,
+   "referrals_12m": 272298,
+   "treated_12m": 242692,
+   "net_flow_12m": 29606,
+   "net_flow_pct_of_list": 31.4,
+   "list_change_pct": 3.5,
+   "other_removals_pct_of_list": 27.9,
+   "months_to_clear": 4.8,
+   "share_u18": 63.0
+  },
+  {
+   "area": "Birmingham and Solihull",
+   "waiting": 161173,
+   "referrals_12m": 500235,
+   "treated_12m": 453420,
+   "net_flow_12m": 46815,
+   "net_flow_pct_of_list": 28.6,
+   "list_change_pct": -1.5,
+   "other_removals_pct_of_list": 30.1,
+   "months_to_clear": 4.2,
+   "share_u18": 67.3
+  },
+  {
+   "area": "Bristol, North Somerset and South Gloucestershire",
+   "waiting": 94894,
+   "referrals_12m": 314617,
+   "treated_12m": 288593,
+   "net_flow_12m": 26024,
+   "net_flow_pct_of_list": 28.4,
+   "list_change_pct": 3.5,
+   "other_removals_pct_of_list": 24.9,
+   "months_to_clear": 3.8,
+   "share_u18": 71.2
+  },
+  {
+   "area": "Black Country",
+   "waiting": 172245,
+   "referrals_12m": 476985,
+   "treated_12m": 443825,
+   "net_flow_12m": 33160,
+   "net_flow_pct_of_list": 19.2,
+   "list_change_pct": -0.0,
+   "other_removals_pct_of_list": 19.3,
+   "months_to_clear": 4.6,
+   "share_u18": 64.8
+  },
+  {
+   "area": "Kent and Medway",
+   "waiting": 247693,
+   "referrals_12m": 700815,
+   "treated_12m": 673712,
+   "net_flow_12m": 27103,
+   "net_flow_pct_of_list": 11.4,
+   "list_change_pct": 3.8,
+   "other_removals_pct_of_list": 7.6,
+   "months_to_clear": 4.5,
+   "share_u18": 63.4
+  },
+  {
+   "area": "Leicester, Leicestershire and Rutland",
+   "waiting": 131898,
+   "referrals_12m": 318903,
+   "treated_12m": 316471,
+   "net_flow_12m": 2432,
+   "net_flow_pct_of_list": 1.9,
+   "list_change_pct": 5.0,
+   "other_removals_pct_of_list": -3.1,
+   "months_to_clear": 4.8,
+   "share_u18": 61.1
+  },
+  {
+   "area": "Shropshire, Telford and Wrekin",
+   "waiting": 68115,
+   "referrals_12m": 177437,
+   "treated_12m": 205732,
+   "net_flow_12m": -28295,
+   "net_flow_pct_of_list": -43.9,
+   "list_change_pct": 5.7,
+   "other_removals_pct_of_list": -49.6,
+   "months_to_clear": 4.0,
+   "share_u18": 69.4
+  }
+ ],
+ "areas_excluded": [
+  [
+   "Cornwall and the Isles of Scilly",
+   "hospitals with no figures held over 2.0% of waits in 2 months"
+  ],
+  [
+   "Derby and Derbyshire",
+   "hospitals with no figures held over 2.0% of waits in 13 months"
+  ],
+  [
+   "Devon",
+   "hospitals with no figures held over 2.0% of waits in 5 months"
+  ],
+  [
+   "Hampshire and Isle of Wight",
+   "Frimley areas: boundary changed April 2026"
+  ],
+  [
+   "North East London",
+   "hospitals with no figures held over 2.0% of waits in 1 months"
+  ],
+  [
+   "Northamptonshire",
+   "hospitals with no figures held over 2.0% of waits in 1 months"
+  ],
+  [
+   "Nottingham and Nottinghamshire",
+   "hospitals with no figures held over 2.0% of waits in 1 months"
+  ],
+  [
+   "South Yorkshire",
+   "hospitals with no figures held over 2.0% of waits in 13 months"
+  ],
+  [
+   "Surrey and Sussex",
+   "Frimley areas: boundary changed April 2026"
+  ],
+  [
+   "Thames Valley",
+   "Frimley areas: boundary changed April 2026"
+  ],
+  [
+   "West Yorkshire",
+   "hospitals with no figures held over 2.0% of waits in 1 months"
+  ]
+ ],
+ "providers_compared": 223,
+ "providers_top10_filling": [
+  {
+   "provider": "Locala Community Partnerships Cic (NL8)",
+   "code": "NL8",
+   "waiting": 1552,
+   "net_flow_12m": 3155,
+   "net_flow_pct_of_list": 253.4,
+   "list_change_pct": 24.7,
+   "other_removals_pct_of_list": 228.8,
+   "months_to_clear": 13.4
+  },
+  {
+   "provider": "Midlands Partnership University Nhs Foundation Trust (RRE)",
+   "code": "RRE",
+   "waiting": 10166,
+   "net_flow_12m": 18513,
+   "net_flow_pct_of_list": 252.6,
+   "list_change_pct": 38.7,
+   "other_removals_pct_of_list": 213.9,
+   "months_to_clear": 3.1
+  },
+  {
+   "provider": "Nuffield Health The Holly Hospital (H4I8B)",
+   "code": "H4I8B",
+   "waiting": 4499,
+   "net_flow_12m": 5435,
+   "net_flow_pct_of_list": 209.8,
+   "list_change_pct": 73.6,
+   "other_removals_pct_of_list": 136.1,
+   "months_to_clear": 4.1
+  },
+  {
+   "provider": "Tees Valley Hospital (NVC0R)",
+   "code": "NVC0R",
+   "waiting": 4284,
+   "net_flow_12m": 7872,
+   "net_flow_pct_of_list": 194.9,
+   "list_change_pct": 6.1,
+   "other_removals_pct_of_list": 188.8,
+   "months_to_clear": 5.0
+  },
+  {
+   "provider": "Royal Berkshire Nhs Foundation Trust (RHW)",
+   "code": "RHW",
+   "waiting": 34597,
+   "net_flow_12m": 66847,
+   "net_flow_pct_of_list": 190.9,
+   "list_change_pct": -1.2,
+   "other_removals_pct_of_list": 192.1,
+   "months_to_clear": 8.1
+  },
+  {
+   "provider": "Omnes Healthcare Ltd (DXV)",
+   "code": "DXV",
+   "waiting": 14240,
+   "net_flow_12m": 21004,
+   "net_flow_pct_of_list": 190.0,
+   "list_change_pct": 28.8,
+   "other_removals_pct_of_list": 161.2,
+   "months_to_clear": 30.4
+  },
+  {
+   "provider": "The Yorkshire Clinic (NVC20)",
+   "code": "NVC20",
+   "waiting": 7440,
+   "net_flow_12m": 13764,
+   "net_flow_pct_of_list": 187.8,
+   "list_change_pct": 1.5,
+   "other_removals_pct_of_list": 186.3,
+   "months_to_clear": 8.0
+  },
+  {
+   "provider": "Ashtead Hospital (NVC01)",
+   "code": "NVC01",
+   "waiting": 1020,
+   "net_flow_12m": 1973,
+   "net_flow_pct_of_list": 186.0,
+   "list_change_pct": -3.9,
+   "other_removals_pct_of_list": 189.8,
+   "months_to_clear": 9.3
+  },
+  {
+   "provider": "Dmc Healthcare (NCN)",
+   "code": "NCN",
+   "waiting": 2656,
+   "net_flow_12m": 2796,
+   "net_flow_pct_of_list": 180.3,
+   "list_change_pct": 71.2,
+   "other_removals_pct_of_list": 109.0,
+   "months_to_clear": 1.0
+  },
+  {
+   "provider": "Practice Plus Group Hospital - Plymouth (NTPH5)",
+   "code": "NTPH5",
+   "waiting": 1835,
+   "net_flow_12m": 4076,
+   "net_flow_pct_of_list": 176.8,
+   "list_change_pct": -20.4,
+   "other_removals_pct_of_list": 197.2,
+   "months_to_clear": 2.4
+  }
+ ],
+ "providers_top10_draining": [
+  {
+   "provider": "Spire Wellesley Hospital (NT313)",
+   "code": "NT313",
+   "waiting": 1176,
+   "net_flow_12m": -3021,
+   "net_flow_pct_of_list": -276.9,
+   "list_change_pct": 7.8,
+   "other_removals_pct_of_list": -284.7,
+   "months_to_clear": 3.8
+  },
+  {
+   "provider": "The Royal Marsden Nhs Foundation Trust (RPY)",
+   "code": "RPY",
+   "waiting": 1681,
+   "net_flow_12m": -4886,
+   "net_flow_pct_of_list": -254.9,
+   "list_change_pct": -12.3,
+   "other_removals_pct_of_list": -242.6,
+   "months_to_clear": 0.8
+  },
+  {
+   "provider": "Spire Alexandra Hospital (NT312)",
+   "code": "NT312",
+   "waiting": 1583,
+   "net_flow_12m": -2720,
+   "net_flow_pct_of_list": -246.2,
+   "list_change_pct": 43.3,
+   "other_removals_pct_of_list": -289.4,
+   "months_to_clear": 3.1
+  },
+  {
+   "provider": "Spire London East (NT314)",
+   "code": "NT314",
+   "waiting": 3517,
+   "net_flow_12m": -3957,
+   "net_flow_pct_of_list": -161.3,
+   "list_change_pct": 43.4,
+   "other_removals_pct_of_list": -204.7,
+   "months_to_clear": 4.4
+  },
+  {
+   "provider": "The Horder Centre - St Johns Road (NXM01)",
+   "code": "NXM01",
+   "waiting": 1313,
+   "net_flow_12m": -1494,
+   "net_flow_pct_of_list": -139.2,
+   "list_change_pct": 22.4,
+   "other_removals_pct_of_list": -161.6,
+   "months_to_clear": 4.4
+  },
+  {
+   "provider": "Lancashire & South Cumbria Nhs Foundation Trust (RW5)",
+   "code": "RW5",
+   "waiting": 3267,
+   "net_flow_12m": -2565,
+   "net_flow_pct_of_list": -115.7,
+   "list_change_pct": 47.4,
+   "other_removals_pct_of_list": -163.1,
+   "months_to_clear": 1.3
+  },
+  {
+   "provider": "Spire Methley Park Hospital (NT350)",
+   "code": "NT350",
+   "waiting": 1032,
+   "net_flow_12m": -1042,
+   "net_flow_pct_of_list": -89.4,
+   "list_change_pct": -11.5,
+   "other_removals_pct_of_list": -77.9,
+   "months_to_clear": 2.2
+  },
+  {
+   "provider": "The Christie Nhs Foundation Trust (RBV)",
+   "code": "RBV",
+   "waiting": 3144,
+   "net_flow_12m": -1902,
+   "net_flow_pct_of_list": -68.8,
+   "list_change_pct": 13.7,
+   "other_removals_pct_of_list": -82.5,
+   "months_to_clear": 1.5
+  },
+  {
+   "provider": "St Michael'S Clinic Limited (AHP)",
+   "code": "AHP",
+   "waiting": 1958,
+   "net_flow_12m": -1164,
+   "net_flow_pct_of_list": -66.3,
+   "list_change_pct": 11.6,
+   "other_removals_pct_of_list": -77.9,
+   "months_to_clear": 7.3
+  },
+  {
+   "provider": "About Health Hq (NPR01)",
+   "code": "NPR01",
+   "waiting": 1946,
+   "net_flow_12m": -722,
+   "net_flow_pct_of_list": -62.9,
+   "list_change_pct": 69.7,
+   "other_removals_pct_of_list": -132.6,
+   "months_to_clear": 1.3
+  }
+ ],
+ "march_2026_england": {
+  "2026-01": {
+   "referrals_in": 1767584.0,
+   "treated_adm": 301671.0,
+   "treated_non": 1246943.0,
+   "treated": 1548614.0,
+   "waiting": 7155958.0,
+   "net_flow": 218970.0,
+   "list_change": -43666.0,
+   "other_removals": 262636.0,
+   "months_to_clear": 4.8,
+   "share_u18": 61.4
+  },
+  "2026-02": {
+   "referrals_in": 1722325.0,
+   "treated_adm": 289643.0,
+   "treated_non": 1207513.0,
+   "treated": 1497156.0,
+   "waiting": 7124952.0,
+   "net_flow": 225169.0,
+   "list_change": -31006.0,
+   "other_removals": 256175.0,
+   "months_to_clear": 4.8,
+   "share_u18": 62.5
+  },
+  "2026-03": {
+   "referrals_in": 1925823.0,
+   "treated_adm": 319211.0,
+   "treated_non": 1370774.0,
+   "treated": 1689985.0,
+   "waiting": 7014835.0,
+   "net_flow": 235838.0,
+   "list_change": -110117.0,
+   "other_removals": 345955.0,
+   "months_to_clear": 4.4,
+   "share_u18": 65.3
+  },
+  "2026-04": {
+   "referrals_in": 1763633.0,
+   "treated_adm": 287310.0,
+   "treated_non": 1160443.0,
+   "treated": 1447753.0,
+   "waiting": 7093502.0,
+   "net_flow": 315880.0,
+   "list_change": 78667.0,
+   "other_removals": 237213.0,
+   "months_to_clear": 4.6,
+   "share_u18": 64.9
+  },
+  "2026-05": {
+   "referrals_in": 1693449.0,
+   "treated_adm": 288873.0,
+   "treated_non": 1112529.0,
+   "treated": 1401402.0,
+   "waiting": 7153655.0,
+   "net_flow": 292047.0,
+   "list_change": 60153.0,
+   "other_removals": 231894.0,
+   "months_to_clear": 4.7,
+   "share_u18": 65.6
+  }
+ },
+ "march_2025_england": {
+  "2025-01": {
+   "referrals_in": 1822647.0,
+   "treated_adm": 329611.0,
+   "treated_non": 1261899.0,
+   "treated": 1591510.0,
+   "waiting": 7427669.0,
+   "net_flow": 231137.0,
+   "list_change": -35416.0,
+   "other_removals": 266553.0,
+   "months_to_clear": 5.0,
+   "share_u18": 58.9
+  },
+  "2025-02": {
+   "referrals_in": 1688412.0,
+   "treated_adm": 310439.0,
+   "treated_non": 1147900.0,
+   "treated": 1458339.0,
+   "waiting": 7401153.0,
+   "net_flow": 230073.0,
+   "list_change": -26516.0,
+   "other_removals": 256589.0,
+   "months_to_clear": 5.1,
+   "share_u18": 59.2
+  },
+  "2025-03": {
+   "referrals_in": 1798871.0,
+   "treated_adm": 327652.0,
+   "treated_non": 1208332.0,
+   "treated": 1535984.0,
+   "waiting": 7418598.0,
+   "net_flow": 262887.0,
+   "list_change": 17445.0,
+   "other_removals": 245442.0,
+   "months_to_clear": 4.9,
+   "share_u18": 59.8
+  },
+  "2025-04": {
+   "referrals_in": 1707444.0,
+   "treated_adm": 305948.0,
+   "treated_non": 1144146.0,
+   "treated": 1450094.0,
+   "waiting": 7389065.0,
+   "net_flow": 257350.0,
+   "list_change": -29533.0,
+   "other_removals": 286883.0,
+   "months_to_clear": 5.0,
+   "share_u18": 59.7
+  },
+  "2025-05": {
+   "referrals_in": 1757217.0,
+   "treated_adm": 312800.0,
+   "treated_non": 1187895.0,
+   "treated": 1500695.0,
+   "waiting": 7355950.0,
+   "net_flow": 256522.0,
+   "list_change": -33115.0,
+   "other_removals": 289637.0,
+   "months_to_clear": 4.9,
+   "share_u18": 60.9
+  }
+ },
+ "march_2026_movers": [
+  {
+   "provider": "Nottingham University Hospitals Nhs Trust (RX1)",
+   "list_change": -8536,
+   "referrals_in": 20423,
+   "treated": 15137,
+   "other_removals": 13822,
+   "flagged": false
+  },
+  {
+   "provider": "Barts Health Nhs Trust (R1H)",
+   "list_change": -6821,
+   "referrals_in": 28538,
+   "treated": 25555,
+   "other_removals": 9804,
+   "flagged": false
+  },
+  {
+   "provider": "Royal Free London Nhs Foundation Trust (RAL)",
+   "list_change": -6597,
+   "referrals_in": 32157,
+   "treated": 26821,
+   "other_removals": 11933,
+   "flagged": false
+  },
+  {
+   "provider": "Manchester University Nhs Foundation Trust (R0A)",
+   "list_change": -5863,
+   "referrals_in": 40873,
+   "treated": 36492,
+   "other_removals": 10244,
+   "flagged": false
+  },
+  {
+   "provider": "East Kent Hospitals University Nhs Foundation Trust (RVV)",
+   "list_change": 5335,
+   "referrals_in": 19007,
+   "treated": 20335,
+   "other_removals": -6663,
+   "flagged": false
+  },
+  {
+   "provider": "The Royal Wolverhampton Nhs Trust (RL4)",
+   "list_change": -5298,
+   "referrals_in": 16032,
+   "treated": 16400,
+   "other_removals": 4930,
+   "flagged": false
+  },
+  {
+   "provider": "Maidstone And Tunbridge Wells Nhs Trust (RWF)",
+   "list_change": -4033,
+   "referrals_in": 13531,
+   "treated": 17468,
+   "other_removals": 96,
+   "flagged": false
+  },
+  {
+   "provider": "Mid Cheshire Hospitals Nhs Foundation Trust (RBT)",
+   "list_change": -3976,
+   "referrals_in": 9450,
+   "treated": 9232,
+   "other_removals": 4194,
+   "flagged": false
+  },
+  {
+   "provider": "Portsmouth Hospitals University Nhs Trust (RHU)",
+   "list_change": -3916,
+   "referrals_in": 14806,
+   "treated": 13809,
+   "other_removals": 4913,
+   "flagged": false
+  },
+  {
+   "provider": "University Hospitals Of Derby And Burton Nhs Foundation Trust (RTG)",
+   "list_change": -3569,
+   "referrals_in": 24861,
+   "treated": 23216,
+   "other_removals": 5214,
+   "flagged": false
+  }
+ ],
+ "surprises_opposite": [
+  {
+   "plain": "Urology",
+   "referrals_change_pct": 1.7,
+   "treated_change_pct": 1.0,
+   "list_change_pct": -5.4
+  },
+  {
+   "plain": "Bones and joints",
+   "referrals_change_pct": 0.3,
+   "treated_change_pct": 1.5,
+   "list_change_pct": -1.5
+  },
+  {
+   "plain": "Ear, nose and throat",
+   "referrals_change_pct": 4.0,
+   "treated_change_pct": 2.6,
+   "list_change_pct": -5.5
+  },
+  {
+   "plain": "Eyes",
+   "referrals_change_pct": -0.7,
+   "treated_change_pct": -4.2,
+   "list_change_pct": 6.0
+  },
+  {
+   "plain": "Mouth and jaw",
+   "referrals_change_pct": 4.3,
+   "treated_change_pct": 1.6,
+   "list_change_pct": -1.7
+  },
+  {
+   "plain": "Stomach and bowel",
+   "referrals_change_pct": 1.8,
+   "treated_change_pct": 4.8,
+   "list_change_pct": -5.3
+  },
+  {
+   "plain": "Heart",
+   "referrals_change_pct": 3.3,
+   "treated_change_pct": 3.5,
+   "list_change_pct": -6.7
+  },
+  {
+   "plain": "Skin",
+   "referrals_change_pct": 3.2,
+   "treated_change_pct": 1.1,
+   "list_change_pct": -3.9
+  },
+  {
+   "plain": "Lungs",
+   "referrals_change_pct": 3.5,
+   "treated_change_pct": 2.1,
+   "list_change_pct": -7.3
+  },
+  {
+   "plain": "Brain and nerves",
+   "referrals_change_pct": 1.5,
+   "treated_change_pct": 1.7,
+   "list_change_pct": -6.3
+  }
+ ],
+ "surprises_mtc": [
+  {
+   "plain": "Brain and nerves",
+   "months_to_clear_year_ago": 7.0,
+   "months_to_clear": 6.3,
+   "mtc_change": -0.7000000000000002
+  },
+  {
+   "plain": "General medicine",
+   "months_to_clear_year_ago": 3.8,
+   "months_to_clear": 3.2,
+   "mtc_change": -0.5999999999999996
+  },
+  {
+   "plain": "Lungs",
+   "months_to_clear_year_ago": 4.7,
+   "months_to_clear": 4.2,
+   "mtc_change": -0.5
+  },
+  {
+   "plain": "Heart",
+   "months_to_clear_year_ago": 5.7,
+   "months_to_clear": 5.2,
+   "mtc_change": -0.5
+  },
+  {
+   "plain": "Urology",
+   "months_to_clear_year_ago": 5.3,
+   "months_to_clear": 4.9,
+   "mtc_change": -0.39999999999999947
+  },
+  {
+   "plain": "Stomach and bowel",
+   "months_to_clear_year_ago": 5.6,
+   "months_to_clear": 5.2,
+   "mtc_change": -0.39999999999999947
+  }
+ ]
+}

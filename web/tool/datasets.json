@@ -1,0 +1,106 @@
+{
+  "_about": "Every word the explorer shows, by dataset. web/tool/index.py merges this with the checked cuts (things' months, areas, publication dates) into /data/index.json. The page reads all its vocabulary from there: nothing in the UI names RTT. A dataset with status 'coming' is listed, disabled, with its note, until its cuts pass the data check; to add one, fill in things, measures and geographies here (same shape as rtt) and add its cuts. Templates: {name} fills from the state; a word missing from the template data is a build error.",
+
+  "views": [
+    {"id": "rank", "label": "Where is it highest?"},
+    {"id": "compare", "label": "How does mine compare?"},
+    {"id": "trend", "label": "How has it changed?"}
+  ],
+  "highlightMax": 3,
+  "defaults": {"sp": "all-treatments", "by": "icb", "measure": "over52w", "window": "all", "view": "rank"},
+  "suppressedText": "too few to report",
+  "suppressedNote": "Fewer than five people. Suppressed, not zero: small numbers can identify patients and mislead.",
+  "gapText": "no fair figure",
+  "noneText": "no figures",
+  "gapNote": "No fair figure: more than {gapLimitPct}% of this area's waits were at trusts that sent NHS England no figures that month.",
+  "missPrompt": "Can't find it? Tell us what you need",
+
+  "datasets": [
+    {
+      "id": "rtt",
+      "status": "live",
+      "pickerHeading": "Treatments",
+      "thingPicker": {"title": "Which treatment?", "search": "Try “oral surgery” or “knee”"},
+      "source": {"short": "RTT, NHS England", "copy": "NHS England RTT data", "title": "NHS England, Referral to Treatment (RTT) waiting times",
+                 "page": "https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/", "licence": "Open Government Licence v3.0"},
+      "footnote": "NHS England referral to treatment (RTT) data. England only. Not a prediction of anyone's own wait.",
+      "lag": "NHS England publishes each month's figures on the second Thursday of the month after next.",
+      "cutPath": "/data/cuts/rtt/{sp}/{month}.json",
+      "seriesPath": "/data/cuts/rtt/{sp}/series.json",
+      "things": [
+        {"id": "all-treatments", "code": "C_999", "label": "All treatments", "name": "all treatments", "waits": "all waits", "typical": "wait", "synonyms": ["everything", "total", "overall", "whole waiting list", "all specialties"]},
+        {"id": "mouth-and-jaw-surgery", "code": "C_140", "label": "Mouth and jaw surgery (oral surgery)", "name": "mouth and jaw surgery", "waits": "mouth and jaw surgery waits", "typical": "mouth and jaw surgery wait", "synonyms": ["oral surgery", "dental", "wisdom teeth", "jaw"]},
+        {"id": "bones-and-joints", "code": "C_110", "label": "Bone and joint treatment (trauma and orthopaedics)", "name": "bone and joint treatment", "waits": "bone and joint waits", "typical": "bone and joint wait", "synonyms": ["orthopaedics", "orthopedics", "trauma", "hip", "knee", "bones", "joints"]},
+        {"id": "eyes", "code": "C_130", "label": "Eye treatment (ophthalmology)", "name": "eye treatment", "waits": "eye waits", "typical": "eye wait", "synonyms": ["ophthalmology", "cataract", "vision", "eyes"]},
+        {"id": "ear-nose-and-throat", "code": "C_120", "label": "Ear, nose and throat treatment", "name": "ear, nose and throat treatment", "waits": "ear, nose and throat waits", "typical": "ear, nose and throat wait", "synonyms": ["ent", "tonsils", "hearing"]},
+        {"id": "gynaecology", "code": "C_502", "label": "Gynaecology", "name": "gynaecology", "waits": "gynaecology waits", "typical": "gynaecology wait", "synonyms": ["women's health", "gynecology", "gynae"]},
+        {"id": "skin", "code": "C_330", "label": "Skin treatment (dermatology)", "name": "skin treatment", "waits": "skin waits", "typical": "skin wait", "synonyms": ["dermatology"]},
+        {"id": "heart", "code": "C_320", "label": "Heart treatment (cardiology)", "name": "heart treatment", "waits": "heart waits", "typical": "heart wait", "synonyms": ["cardiology", "cardiac"]},
+        {"id": "stomach-and-bowel", "code": "C_301", "label": "Stomach and bowel treatment (gastroenterology)", "name": "stomach and bowel treatment", "waits": "stomach and bowel waits", "typical": "stomach and bowel wait", "synonyms": ["gastroenterology", "gut", "digestive"]},
+        {"id": "general-surgery", "code": "C_100", "label": "General surgery", "name": "general surgery", "waits": "general surgery waits", "typical": "general surgery wait", "synonyms": ["surgery", "hernia"]},
+        {"id": "urology", "code": "C_101", "label": "Urology", "name": "urology", "waits": "urology waits", "typical": "urology wait", "synonyms": ["bladder", "kidney", "prostate"]},
+        {"id": "brain-and-nerves", "code": "C_400", "label": "Brain and nerve treatment (neurology)", "name": "brain and nerve treatment", "waits": "brain and nerve waits", "typical": "brain and nerve wait", "synonyms": ["neurology"]},
+        {"id": "plastic-surgery", "code": "C_160", "label": "Plastic surgery", "name": "plastic surgery", "waits": "plastic surgery waits", "typical": "plastic surgery wait", "synonyms": ["reconstructive", "plastics"]},
+        {"id": "brain-and-spine-surgery", "code": "C_150", "label": "Brain and spine surgery (neurosurgery)", "name": "brain and spine surgery", "waits": "brain and spine surgery waits", "typical": "brain and spine surgery wait", "synonyms": ["neurosurgery", "spinal surgery"]},
+        {"id": "heart-and-lung-surgery", "code": "C_170", "label": "Heart and lung surgery (cardiothoracic)", "name": "heart and lung surgery", "waits": "heart and lung surgery waits", "typical": "heart and lung surgery wait", "synonyms": ["cardiothoracic", "heart surgery", "bypass"]},
+        {"id": "lungs", "code": "C_340", "label": "Lung treatment (respiratory medicine)", "name": "lung treatment", "waits": "lung waits", "typical": "lung wait", "synonyms": ["respiratory", "breathing", "asthma"]},
+        {"id": "joints-and-muscles", "code": "C_410", "label": "Joint and muscle treatment (rheumatology)", "name": "joint and muscle treatment", "waits": "joint and muscle waits", "typical": "joint and muscle wait", "synonyms": ["rheumatology", "arthritis"]},
+        {"id": "general-medicine", "code": "C_300", "label": "General medicine", "name": "general medicine", "waits": "general medicine waits", "typical": "general medicine wait", "synonyms": ["internal medicine"]},
+        {"id": "care-of-older-people", "code": "C_430", "label": "Care of older people (elderly medicine)", "name": "care of older people", "waits": "care of older people waits", "typical": "care of older people wait", "synonyms": ["geriatric", "elderly medicine"]}
+      ],
+      "measures": [
+        {"id": "over52w", "kind": "month", "label": "Waits over a year", "field": "over52wPct", "count": "over52w", "total": "total", "unit": "percent", "dp": 1,
+         "chart": "{v}%", "words": "{v}%", "diffUnit": "points", "rankBy": "rankOver52w",
+         "caption": {
+           "area": "In {area}, {value} of {waits} had passed a year by {month}, about 1 in {oneIn}. Across England it was {england}.",
+           "england": "Across England, {england} of {waits} had passed a year by {month}. Across {geos} it ranged from {min} to {max}.",
+           "englandOnly": "Across England, {england} of {waits} had passed a year by {month}."
+         }},
+        {"id": "median", "kind": "month", "label": "Typical wait", "field": "medianWeeks", "total": "total", "unit": "weeks", "dp": 1,
+         "chart": "{v} wks", "words": "{v} weeks", "diffUnit": "weeks", "rankBy": "rankMedian",
+         "caption": {
+           "area": "In {area}, the typical {typical} was {value} in {month}, against {england} across England.",
+           "england": "Across England, the typical {typical} was {england} in {month}. Across {geos} it ranged from {min} to {max}.",
+           "englandOnly": "Across England, the typical {typical} was {england} in {month}."
+         }},
+        {"id": "trend", "kind": "series", "of": "over52w", "label": "Waits over a year", "field": "over52wPct", "unit": "percent", "dp": 1, "chart": "{v}%", "words": "{v}%",
+         "windows": [
+           {"id": "12", "months": 12, "label": "last 12 months"},
+           {"id": "24", "months": 24, "label": "last 24 months"},
+           {"id": "all", "months": null, "label": "since {firstMonth}", "note": "as far back as the data goes"}
+         ],
+         "caption": {
+           "area": "In {area}, the share of {waits} over a year went from {start} in {startMonth} to {end} in {month}. Across England it went from {eStart} to {eEnd}.",
+           "england": "Across England, the share of {waits} over a year went from {eStart} in {startMonth} to {eEnd} in {month}."
+         }}
+      ],
+      "suppressedCaption": "In {area}, too few people were waiting for {name} to report a figure for {month}.",
+      "gapCaption": "In {area}, there's no fair figure for {month}: trusts that treat its patients sent NHS England no figures.",
+      "absentCaption": "{area} had no {waits} in {month}.",
+      "geographies": [
+        {"id": "icb", "status": "live", "label": "NHS areas", "one": "NHS area", "add": "an NHS area", "about": "The {count} areas that plan local NHS care", "rows": "byIcb", "series": true},
+        {"id": "trust", "status": "live", "label": "hospital trusts", "one": "trust", "add": "a trust", "about": "Individual NHS hospital trusts. Independent providers count in England but aren't listed.", "rows": "byTrust", "series": true},
+        {"id": "region", "status": "unavailable", "label": "Regions", "reason": "Not in the checked data yet"}
+      ],
+      "question": {"month": "{measure} for {thing} across {geo}, {month}", "series": "{measure} for {thing} across {geo}, up to {month}"}
+    },
+    {
+      "id": "diagnostics",
+      "status": "coming",
+      "pickerHeading": "Other waits",
+      "label": "Tests and scans",
+      "note": "MRI, CT, endoscopy and 12 more tests, by trust. Coming when the cuts are checked.",
+      "synonyms": ["mri", "ct", "scan", "endoscopy", "diagnostics", "test", "ultrasound", "colonoscopy"],
+      "kitchen": "data/processed/dm01/dm01.csv: 15 tests and a total, by provider, weekly bands to 13+ weeks; pct_6_weeks_plus and pct_13_weeks_plus"
+    },
+    {
+      "id": "ambulance",
+      "status": "coming",
+      "pickerHeading": "Other waits",
+      "label": "Ambulance response times",
+      "note": "Category 1 and 2 calls, by ambulance service. Coming when the cuts are checked.",
+      "synonyms": ["ambulance", "999", "category", "response", "paramedic", "stroke", "heart attack"],
+      "kitchen": "data/processed/ambulance/response_month.csv: category 1 and 2, mean and 90th centile, by ambulance service and England"
+    }
+  ]
+}

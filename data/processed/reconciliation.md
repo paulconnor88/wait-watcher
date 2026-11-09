@@ -1,11 +1,12 @@
 # Reconciliation
 
-2,739 checks: 2,739 exact, 0 failed.
+2,865 checks: 2,865 exact, 0 failed.
 
 | Source | Measure | Periods | Exact | Latest | Ours | Published | Explained gap | Residual |
 |---|---|---|---|---|---|---|---|---|
-| rtt | people waiting | 29 | 29 | 2026-08 | 7,189,213 | 7,158,164 | +31,049 | +0 |
-| rtt | waiting over 52 weeks | 29 | 29 | 2026-08 | 112,958 | 109,936 | +3,022 | +0 |
+| rtt | people waiting | 41 | 41 | 2026-08 | 7,189,213 | 7,158,164 | +31,049 | +0 |
+| rtt | waiting over 52 weeks | 41 | 41 | 2026-08 | 112,958 | 109,936 | +3,022 | +0 |
+| rtt | waiting within 18 weeks | 41 | 41 | 2026-08 | 4,684,589 | 4,667,554 | +17,035 | +0 |
 | dm01 | people waiting (each test and the total) | 464 | 464 | 2026-08 | 1,833,070 | 1,827,219 | +5,851 | +0 |
 | dm01 | waiting 6+ weeks (each test and the total) | 464 | 464 | 2026-08 | 452,306 | 451,008 | +1,298 | +0 |
 | cancer | 31D patients | 29 | 29 | 2026-08 | 55,049 | 55,049 | +0 | +0 |
@@ -21,10 +22,12 @@
 | ers | bookings | 30 | 30 | 2026-09 | 1,000,214 | 1,000,214 | +0 | +0 |
 | ambulance | category 1 incidents | 30 | 30 | 2026-09 | 78,493 | 78,493 | +0 | +0 |
 | ambulance | category 2 incidents | 30 | 30 | 2026-09 | 399,842 | 399,842 | +0 | +0 |
+| ambulance | category 2 total response seconds | 30 | 30 | 2026-09 | 751,050,247 | 751,050,247 | +0 | +0 |
+| ambulance | category 2 mean | 30 | 30 | 2026-09 | 1,878 | 1,878 | +0 | +0 |
 | wlmds | people waiting | 29 | 29 | 2026-08-30 | 7,122,072 | 7,122,072 | +0 | +0 |
 | wlmds | waiting over 52 weeks | 29 | 29 | 2026-08-30 | 116,365 | 116,365 | +0 | +0 |
 | community | people waiting, all services | 29 | 29 | 2026-08 | 1,249,906 | 1,251,534 | -1,628 | +0 |
-| gpad | appointments | 29 | 29 | 2026-08 | 28,848,524 | 28,848,524 | +0 | +0 |
+| gpad | appointments | 30 | 30 | 2026-09 | 34,134,084 | 34,134,084 | +0 | +0 |
 | uec_sitreps | G&A beds open | 250 | 250 | 2026-03-28 | 100,461 | 100,461 | +0 | +0 |
 | uec_sitreps | G&A beds occupied | 250 | 250 | 2026-03-28 | 92,951 | 92,951 | +0 | +0 |
 | uec_sitreps | handovers: handover time known | 252 | 252 | 2026-03-29 | 12,491 | 12,491 | +0 | +0 |
@@ -77,32 +80,33 @@ These figures match the publication they came from exactly; the publisher has si
 | wlmds | waiting over 52 weeks | 2025-11-30 | 160,405 | newest file revises this week to 160,653 (+0.15%) |
 | wlmds | people waiting | 2025-12-28 | 6,905,611 | newest file revises this week to 7,129,076 (+3.24%) |
 | wlmds | waiting over 52 weeks | 2025-12-28 | 144,176 | newest file revises this week to 149,823 (+3.92%) |
-| gpad | appointments | 2024-04 | 30,379,221 | since revised by NHS England to 30,100,521 (-0.92%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2024-05 | 30,411,525 | since revised by NHS England to 30,081,749 (-1.08%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2024-06 | 28,127,143 | since revised by NHS England to 28,129,584 (+0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2024-07 | 31,198,495 | since revised by NHS England to 31,195,117 (-0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2024-08 | 27,514,687 | since revised by NHS England to 27,512,710 (-0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2024-09 | 29,871,287 | since revised by NHS England to 29,868,302 (-0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2024-10 | 38,464,604 | since revised by NHS England to 38,518,889 (+0.14%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2024-11 | 31,445,575 | since revised by NHS England to 31,460,325 (+0.05%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2024-12 | 28,269,487 | since revised by NHS England to 28,269,033 (-0.00%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2025-01 | 32,985,794 | since revised by NHS England to 32,984,069 (-0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2025-02 | 29,629,300 | since revised by NHS England to 29,627,607 (-0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2025-03 | 31,344,909 | since revised by NHS England to 31,343,177 (-0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2025-04 | 29,197,130 | since revised by NHS England to 29,246,036 (+0.17%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2025-05 | 29,120,733 | since revised by NHS England to 29,129,740 (+0.03%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2025-06 | 30,501,985 | since revised by NHS England to 30,503,772 (+0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2025-07 | 32,523,286 | since revised by NHS England to 32,524,934 (+0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2025-08 | 27,187,188 | since revised by NHS England to 27,188,966 (+0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2025-09 | 32,099,245 | since revised by NHS England to 32,101,376 (+0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2025-10 | 39,345,659 | since revised by NHS England to 39,332,896 (-0.03%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2025-11 | 31,142,817 | since revised by NHS England to 31,146,723 (+0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2025-12 | 30,866,967 | since revised by NHS England to 30,870,384 (+0.01%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2026-01 | 32,748,006 | since revised by NHS England to 32,767,766 (+0.06%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2026-02 | 30,867,685 | since revised by NHS England to 30,866,969 (-0.00%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2026-03 | 33,999,953 | since revised by NHS England to 33,999,060 (-0.00%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2026-04 | 31,012,653 | since revised by NHS England to 31,026,394 (+0.04%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
-| gpad | appointments | 2026-05 | 29,059,856 | since revised by NHS England to 29,064,385 (+0.02%) in gpad-national-overview-2026-08.csv; practice-level figures aren't republished |
+| gpad | appointments | 2024-04 | 30,379,221 | since revised by NHS England to 30,100,521 (-0.92%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2024-05 | 30,411,525 | since revised by NHS England to 30,081,749 (-1.08%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2024-06 | 28,127,143 | since revised by NHS England to 28,129,584 (+0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2024-07 | 31,198,495 | since revised by NHS England to 31,195,117 (-0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2024-08 | 27,514,687 | since revised by NHS England to 27,512,710 (-0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2024-09 | 29,871,287 | since revised by NHS England to 29,868,302 (-0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2024-10 | 38,464,604 | since revised by NHS England to 38,518,889 (+0.14%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2024-11 | 31,445,575 | since revised by NHS England to 31,460,325 (+0.05%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2024-12 | 28,269,487 | since revised by NHS England to 28,269,033 (-0.00%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2025-01 | 32,985,794 | since revised by NHS England to 32,984,069 (-0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2025-02 | 29,629,300 | since revised by NHS England to 29,627,607 (-0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2025-03 | 31,344,909 | since revised by NHS England to 31,343,177 (-0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2025-04 | 29,197,130 | since revised by NHS England to 29,246,036 (+0.17%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2025-05 | 29,120,733 | since revised by NHS England to 29,129,740 (+0.03%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2025-06 | 30,501,985 | since revised by NHS England to 30,503,772 (+0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2025-07 | 32,523,286 | since revised by NHS England to 32,524,956 (+0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2025-08 | 27,187,188 | since revised by NHS England to 27,189,005 (+0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2025-09 | 32,099,245 | since revised by NHS England to 32,101,430 (+0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2025-10 | 39,345,659 | since revised by NHS England to 39,343,847 (-0.00%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2025-11 | 31,142,817 | since revised by NHS England to 31,147,910 (+0.02%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2025-12 | 30,866,967 | since revised by NHS England to 30,870,403 (+0.01%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2026-01 | 32,748,006 | since revised by NHS England to 32,767,727 (+0.06%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2026-02 | 30,867,685 | since revised by NHS England to 30,866,993 (-0.00%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2026-03 | 33,999,953 | since revised by NHS England to 33,999,075 (-0.00%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2026-04 | 31,012,653 | since revised by NHS England to 31,031,051 (+0.06%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2026-05 | 29,059,856 | since revised by NHS England to 29,066,449 (+0.02%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
+| gpad | appointments | 2026-06 | 33,846,245 | since revised by NHS England to 33,846,799 (+0.00%) in gpad-national-overview-2026-09.csv; practice-level figures aren't republished |
 
 ## Explained gaps
 

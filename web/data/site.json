@@ -1,0 +1,15 @@
+{
+  "name": "The Waiting Times",
+  "strapline": "What the numbers reveal about access to care.",
+  "links": {
+    "linkedin": "https://www.linkedin.com/company/the-waiting-times/posts/?viewAsMember=true",
+    "substack": "https://substack.com/@thewaitingtimes",
+    "substack_subscribe": "https://substack.com/@thewaitingtimes",
+    "github": "https://github.com/paulconnor88/wait-watcher",
+    "corrections": "https://github.com/paulconnor88/wait-watcher/blob/main/docs/CORRECTIONS.md",
+    "macarena_deep_dive": "https://thewaitingtimes.substack.com",
+    "patient_tool": null
+  },
+  "_check": "linkedin and substack confirmed by Paul, 5 November 2026. macarena_deep_dive points to the Substack home until Friday's post has a URL. patient_tool is the Wait Watcher patient tool's public URL: not anywhere in the project, so the data tool's patient links point to a placeholder until it's set. base_url is the canonical address used in sharing tags; it isn't live until the domain is set up (launch hygiene).",
+  "base_url": "https://thewaitingtimes.co.uk"
+}

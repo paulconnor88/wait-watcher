@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The postcode lottery: full findings, August 2026 | The Waiting Times</title>
+<meta name="description" content="How long you wait for the same kind of hospital treatment in each of England's 36 local NHS areas, August 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+/* The Waiting Times house style: paper, ink, one green (better), one clay (worse), grey for no figure. */
+:root {
+  --paper: #F7F1E6; --card: #FBF8F2; --ink: #1F2A26; --ink2: #5F5E5A; --ink3: #888780; --line: #D3D1C7;
+  --green: #2F6B4F; --clay: #D85A30; --grey: #B4B2A9; --neutral: #EDE6D8;
+  --sans: "Figtree", system-ui, sans-serif; --serif: "Fraunces", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--sans); font-variant-numeric: tabular-nums; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--ink); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* Masthead */
+.masthead { text-align: center; padding: 26px 0 12px; }
+.masthead .name { font: 600 clamp(34px, 8vw, 52px)/1.05 var(--serif); letter-spacing: -0.01em; margin: 0; }
+.masthead .rule { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); height: 4px; margin: 14px auto 8px; max-width: 640px; }
+.masthead .tag { font-size: 14px; color: var(--ink2); margin: 0 auto; max-width: none; }
+.draft { display: inline-block; margin-top: 10px; font: 700 12px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--clay); border: 1px solid var(--clay); border-radius: 3px; padding: 5px 8px; }
+
+h1 { font: 700 clamp(26px, 5.5vw, 38px)/1.15 var(--sans); margin: 28px 0 12px; letter-spacing: -0.01em; }
+h2 { font: 700 22px/1.25 var(--sans); margin: 34px 0 10px; }
+h3 { font: 700 17px/1.3 var(--sans); margin: 20px 0 6px; }
+p { margin: 0 0 12px; max-width: 68ch; }
+.lede { font-size: 19px; color: var(--ink); }
+.small { font-size: 14px; color: var(--ink2); }
+section { border-top: 1px solid var(--line); margin-top: 26px; }
+
+/* Controls */
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0 6px;
+  padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+label { display: block; font-size: 13px; font-weight: 700; color: var(--ink2); margin-bottom: 4px; letter-spacing: .02em; }
+select { width: 100%; font: 400 16px var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--ink3);
+  border-radius: 6px; padding: 9px 10px; min-height: 44px; }
+
+/* Notes */
+.notes { margin: 14px 0 0; }
+.note { border-left: 3px solid var(--clay); background: var(--card); padding: 10px 14px; margin: 0 0 10px; font-size: 15px; border-radius: 0 6px 6px 0; }
+.note.neutral { border-left-color: var(--ink3); }
+.note strong { font-weight: 700; }
+
+/* Table */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--card); margin: 12px 0 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 560px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { font-size: 13px; font-weight: 700; color: var(--ink2); line-height: 1.3; background: var(--card); position: sticky; top: 0; }
+th.num, td.num { text-align: right; white-space: nowrap; }
+th button { all: unset; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+th button[aria-pressed="true"] { color: var(--ink); text-decoration-color: var(--ink); }
+td.rank { color: var(--ink3); width: 2.5em; }
+tr.england td { background: #F1EBDF; font-weight: 700; border-bottom: 2px solid var(--ink3); }
+tr.selected td { background: #E9F0EB; font-weight: 700; }
+tr.neighbour td:first-child + td::after { content: "next door"; margin-left: 8px; font: 700 11px/1 var(--sans); letter-spacing: .04em;
+  text-transform: uppercase; color: var(--green); border: 1px solid var(--green); border-radius: 3px; padding: 2px 5px; vertical-align: 2px; }
+.few { color: var(--ink3); font-size: 13px; }
+.dagger { color: var(--clay); font-weight: 700; }
+.best { color: var(--green); font-weight: 700; } .worst { color: var(--clay); font-weight: 700; }
+
+/* Map */
+.map-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@media (min-width: 760px) { .map-row { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; } }
+.map svg { width: 100%; height: auto; display: block; }
+.map path { stroke: var(--paper); stroke-width: .8; stroke-linejoin: round; }
+.map path.sel { stroke: var(--ink); stroke-width: 2.2; }
+.map path.nb { stroke: var(--green); stroke-width: 1.6; }
+.map text { font: 700 11px var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+.map line { stroke: var(--ink); stroke-width: .8; }
+.legend { font-size: 13px; color: var(--ink2); }
+.legend .bar { height: 12px; border-radius: 2px; margin: 6px 0 4px; }
+.legend .ends { display: flex; justify-content: space-between; }
+.legend .sw { display: inline-block; width: 12px; height: 12px; background: var(--grey); vertical-align: -1px; margin-right: 6px; border-radius: 2px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.button { font: 700 15px var(--sans); color: var(--paper); background: var(--ink); border: 2px solid var(--ink); border-radius: 6px;
+  padding: 10px 14px; min-height: 44px; cursor: pointer; }
+.button.secondary { background: transparent; color: var(--ink); }
+
+dl.defs dt { font-weight: 700; margin-top: 12px; }
+dl.defs dd { margin: 2px 0 0; max-width: 68ch; }
+ul { padding-left: 1.2em; } li { margin-bottom: 6px; max-width: 68ch; }
+footer { margin: 40px 0 0; padding: 18px 0 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink2); }
+footer .wm { font: 700 18px var(--sans); color: var(--ink); }
+footer .wm span { color: var(--clay); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="name">The Waiting Times</p>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="tag">NHS data, made clear for everyone</p>
+    <span class="draft">Draft: not for sharing</span>
+  </header>
+
+  <main>
+    <h1>The postcode lottery: full findings, August 2026</h1>
+    <p class="lede">How long you wait for the same kind of hospital treatment depends on where in England you live. This page sets out every figure behind our postcode lottery series, for each of England's 36 local NHS areas, counted by where patients live rather than where they're treated.</p>
+
+    <section aria-labelledby="find">
+      <h2 id="find">Find your area</h2>
+      <div class="controls">
+        <div><label for="dept">Hospital department</label><select id="dept"></select></div>
+        <div><label for="measure">Rank and map by</label><select id="measure">
+          <option value="a_now">Waits under 18 weeks, August 2026</option>
+          <option value="b_now">Typical wait for people treated, June to August 2026</option>
+          <option value="c_now">Waits over a year, August 2026</option>
+        </select></div>
+        <div><label for="area">Your area</label><select id="area"><option value="">Choose an area</option></select></div>
+      </div>
+      <div class="notes" id="notes" aria-live="polite"></div>
+      <div class="table-wrap"><table id="table"></table></div>
+      <p class="small">Best first on the chosen measure. Areas with too few waits or treatments, or with hospital figures missing, are shown as "too few to report" and aren't ranked.</p>
+    </section>
+
+    <section aria-labelledby="maph">
+      <h2 id="maph">Map</h2>
+      <div class="map-row">
+        <div class="map" id="map"></div>
+        <div>
+          <p id="map-caption" class="small"></p>
+          <div class="legend" id="legend"></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="dl">
+      <h2 id="dl">Download</h2>
+      <div class="actions">
+        <button class="button" id="csv-dept">This department (CSV)</button>
+        <button class="button secondary" id="csv-all">Every department (CSV)</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="how">
+      <h2 id="how">How we did it</h2>
+      <dl class="defs">
+        <dt>Where you live</dt>
+        <dd>Each wait is counted in the local NHS area (integrated care board) that pays for the patient's care, mapped to today's 36 areas. Patients whose care isn't paid for by an area in England, and waits with no area recorded, are left out.</dd>
+        <dt>Waits under 18 weeks</dt>
+        <dd>Waits still on the list at the end of August 2026 (and August 2025) that had lasted 18 weeks or less, as a share of all waits. The NHS aims for 92%.</dd>
+        <dt>Typical wait for people treated</dt>
+        <dd>For people treated with an operation or procedure in June, July and August 2026 combined: half had waited this long or less. It's in whole weeks, because NHS England publishes waits in weekly bands.</dd>
+        <dt>Waits over a year</dt>
+        <dd>Waits still on the list at the end of August 2026 that had lasted more than 52 weeks, as a share of all waits.</dd>
+        <dt>Waits, not people</dt>
+        <dd>One person can be waiting for more than one treatment, so these figures count waits.</dd>
+        <dt>Too few to report</dt>
+        <dd>An area needs at least <span data-k="min_waits"></span> waits for the waiting-list measures, and at least <span data-k="min_treated"></span> people treated over the three months for the typical wait. An area is also left out where hospitals that sent no figures held more than <span data-k="gap_limit_pct"></span>% of its waits. The three areas that took in the former Frimley area are left out before April 2026, so the year-ago figures compare like with like.</dd>
+        <dt>Few people treated</dt>
+        <dd>Where an area treated fewer than half as many people, for the size of its waiting list, as the middle area for that department, its typical wait is marked. In those areas the typical wait says as much about who was treated as about how long the list is.</dd>
+        <dt>Departments</dt>
+        <dd>NHS England's treatment functions, with plain names. Its "other" groups, which mix many treatments, are left out.</dd>
+      </dl>
+      <h3>Checks</h3>
+      <ul>
+        <li>Our England totals match NHS England's own: 2,864 checks across our sources, all exact. Patients not paid for by an area in England (31,049 waits in August 2026) are the only difference from the provider files, and NHS England leaves them out too.</li>
+        <li>Every area figure on this page was recounted from the raw files by two separate routes, and two were recounted by hand.</li>
+        <li>The figures show where the gaps are, not why. Areas treat different mixes of simple and complex cases, and the data can't tell us about staffing, theatres or how lists are run.</li>
+      </ul>
+      <h3>Sources</h3>
+      <ul>
+        <li>NHS England, Referral to Treatment waiting times, 2025-26 and 2026-27 (Open Government Licence v3.0): <a href="https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/">england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times</a></li>
+        <li>Office for National Statistics, Integrated Care Boards (April 2026) Boundaries EN BSC: <a href="https://geoportal.statistics.gov.uk/datasets/f056a39bd34e4313a090138a7877fad6">geoportal.statistics.gov.uk</a>. Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2026.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p class="wm">The Waiting Times<span>.</span></p>
+    <p>Independent. Not affiliated with or endorsed by the NHS.</p>
+    <p>Contains public sector information licensed under the Open Government Licence v3.0, from NHS England and the Office for National Statistics.</p>
+  </footer>
+</div>
+
+<script>
+const D = /*DATA*/null;
+const MEASURES = {
+  a_now:  { label: "Waits under 18 weeks", short: "Under 18 weeks, Aug 2026", unit: "%", better: "high", dp: 1 },
+  a_then: { label: "Waits under 18 weeks a year earlier", short: "Under 18 weeks, Aug 2025", unit: "%", better: "high", dp: 1 },
+  b_now:  { label: "Typical wait for people treated", short: "Typical wait for people treated, Jun to Aug 2026", unit: " weeks", better: "low", dp: 0 },
+  c_now:  { label: "Waits over a year", short: "Over a year, Aug 2026", unit: "%", better: "low", dp: 1 },
+};
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const SHORT = { "Leicester, Leicestershire and Rutland": "Leicestershire", "Bristol, North Somerset and South Gloucestershire": "Bristol",
+  "Bath and North East Somerset, Swindon and Wiltshire": "Bath and Wiltshire", "Staffordshire and Stoke-on-Trent": "Staffordshire",
+  "Herefordshire and Worcestershire": "Herefordshire and Worcs", "Cornwall and the Isles of Scilly": "Cornwall",
+  "Shropshire, Telford and Wrekin": "Shropshire", "North East and North Cumbria": "North East", "Lancashire and South Cumbria": "Lancashire",
+  "Nottingham and Nottinghamshire": "Nottinghamshire", "Derby and Derbyshire": "Derbyshire", "Humber and North Yorkshire": "Humber and N Yorks",
+  "Coventry and Warwickshire": "Coventry", "Hampshire and Isle of Wight": "Hampshire", "Birmingham and Solihull": "Birmingham" };
+const short = (a) => SHORT[a] || a;
+const fmt = (v, m) => v == null ? null : (m.unit === "%" && v > 0 && v < 0.05) ? "under 0.1%" : (m.dp ? Number(v).toFixed(m.dp) : String(Math.round(v))) + m.unit;
+const monthName = (m) => new Date(+m.slice(0, 4), +m.slice(5) - 1, 1).toLocaleString("en-GB", { month: "long", year: "numeric" });
+
+document.querySelectorAll("[data-k]").forEach((el) => { el.textContent = D[el.dataset.k].toLocaleString("en-GB"); });
+
+// Controls, from the address so a view can be shared
+let params = new URLSearchParams(location.hash.slice(1));
+const deptCodes = Object.keys(D.departments).sort((a, b) => D.departments[a].plain.localeCompare(D.departments[b].plain));
+$("#dept").innerHTML = deptCodes.map((c) => `<option value="${c}">${esc(D.departments[c].plain)}${D.departments[c].nhs !== D.departments[c].plain ? ` (${esc(D.departments[c].nhs)})` : ""}</option>`).join("");
+$("#area").innerHTML += D.areas.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
+$("#dept").value = D.departments[params.get("d")] ? params.get("d") : "C_140";
+$("#measure").value = MEASURES[params.get("m")] ? params.get("m") : "a_now";
+$("#area").value = D.areas.includes(params.get("a")) ? params.get("a") : "";
+["#dept", "#measure", "#area"].forEach((s) => $(s).addEventListener("change", render));
+window.addEventListener("hashchange", () => {        // a shared link opened on this page
+  params = new URLSearchParams(location.hash.slice(1));
+  if (D.departments[params.get("d")]) $("#dept").value = params.get("d");
+  if (MEASURES[params.get("m")]) $("#measure").value = params.get("m");
+  $("#area").value = D.areas.includes(params.get("a")) ? params.get("a") : "";
+  render();
+});
+
+const neighboursOf = (a) => new Set(D.neighbours.filter((p) => p.includes(a)).map((p) => (p[0] === a ? p[1] : p[0])));
+const lowTreatment = (dept) => (D.low_treatment[dept] || { areas: {} }).areas;
+
+function ranked(dept, m) {
+  const meas = MEASURES[m], v = D.values[m][dept] || {};
+  const have = D.areas.filter((a) => v[a] != null).sort((x, y) => meas.better === "high" ? v[y] - v[x] : v[x] - v[y]);
+  return { have, few: D.areas.filter((a) => v[a] == null).sort() };
+}
+
+function render() {
+  const dept = $("#dept").value, m = $("#measure").value, area = $("#area").value;
+  history.replaceState(null, "", `#${new URLSearchParams({ d: dept, m, ...(area ? { a: area } : {}) })}`);
+  const name = D.departments[dept].plain, meas = MEASURES[m], nb = area ? neighboursOf(area) : new Set();
+  const { have, few } = ranked(dept, m);
+  const low = lowTreatment(dept);
+  const cols = ["a_now", "a_then", "b_now", "c_now"];
+
+  // Notes, only where they apply
+  const notes = [];
+  const lowNames = Object.keys(low).filter((a) => D.values.b_now[dept]?.[a] != null);
+  if (lowNames.length) notes.push(`<div class="note"><strong>Few people treated.</strong> ${lowNames.map(esc).join("; ")} treated fewer than half as many people with an operation or procedure, for the size of ${lowNames.length > 1 ? "their" : "its"} waiting list, as the middle area for ${esc(name.toLowerCase())}. ${lowNames.length > 1 ? "Their" : "Its"} typical wait for people treated (marked <span class="dagger">†</span>) says as much about who was treated as about how long the list is.</div>`);
+  if (area && have.length) {
+    const nbList = [...nb].sort();
+    notes.push(`<div class="note neutral"><strong>${esc(area)}</strong> is highlighted, with the ${nbList.length} areas next door: ${nbList.map(esc).join("; ")}.</div>`);
+  }
+  notes.push(`<div class="note neutral">The figures show where the gaps are, not why.</div>`);
+  $("#notes").innerHTML = notes.join("");
+
+  // Table: England pinned, then ranked areas, then too few to report
+  const head = `<thead><tr><th>#</th><th>Area</th>${cols.map((c) => `<th class="num"><button data-m="${c === "a_then" ? "a_now" : c}" aria-pressed="${c === m}">${esc(MEASURES[c].short)}</button></th>`).join("")}</tr></thead>`;
+  const cell = (a, c) => {
+    const v = D.values[c][dept]?.[a];
+    if (v == null) return `<td class="num few">too few to report</td>`;
+    const mark = c === "b_now" && low[a] != null ? ` <span class="dagger" title="Few people treated">†</span>` : "";
+    return `<td class="num">${esc(fmt(v, MEASURES[c]))}${mark}</td>`;
+  };
+  const e = D.england[dept];
+  let rows = `<tr class="england"><td class="rank"></td><td>England</td>${cols.map((c) => `<td class="num">${esc(fmt(e[c], MEASURES[c]))}</td>`).join("")}</tr>`;
+  rows += have.map((a, i) => `<tr class="${a === area ? "selected" : nb.has(a) ? "neighbour" : ""}"><td class="rank">${i + 1}</td><td>${esc(a)}</td>${cols.map((c) => cell(a, c)).join("")}</tr>`).join("");
+  rows += few.map((a) => `<tr class="${a === area ? "selected" : nb.has(a) ? "neighbour" : ""}"><td class="rank">–</td><td>${esc(a)}</td>${cols.map((c) => cell(a, c)).join("")}</tr>`).join("");
+  $("#table").innerHTML = head + `<tbody>${rows}</tbody>`;
+  document.querySelectorAll("#table th button").forEach((b) => b.addEventListener("click", () => { $("#measure").value = b.dataset.m; render(); }));
+
+  drawMap(dept, m, area, nb, have);
+}
+
+// Light (better) to clay (worse); grey for no figure
+function shade(t) {
+  const a = [0xED, 0xE6, 0xD8], b = [0xD8, 0x5A, 0x30];
+  return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(",")})`;
+}
+
+function drawMap(dept, m, area, nb, have) {
+  const meas = MEASURES[m], v = D.values[m][dept] || {};
+  const vs = have.map((a) => v[a]);
+  const lo = Math.min(...vs), hi = Math.max(...vs);
+  const t = (x) => hi === lo ? 0.5 : meas.better === "high" ? (hi - x) / (hi - lo) : (x - lo) / (hi - lo);
+  let paths = "", outline = "";
+  for (const a of D.areas) {
+    const s = D.shapes[a];
+    const fill = v[a] == null ? "var(--grey)" : shade(t(v[a]));
+    const title = `${a}: ${v[a] == null ? "too few to report" : fmt(v[a], meas)}`;
+    const cls = a === area ? "sel" : nb.has(a) ? "nb" : "";
+    const p = `<path d="${s.d}" fill="${fill}" class="${cls}"><title>${esc(title)}</title></path>`;
+    if (cls) outline += p; else paths += p;
+  }
+  // Labels placed by code: the best, the worst and your area, nudged apart so they never overlap
+  const want = [];
+  if (have.length) { want.push([have[0], "best"]); want.push([have.at(-1), "worst"]); }
+  if (area && !want.some(([a]) => a === area)) want.push([area, "sel"]);
+  const placed = [];
+  let labels = "";
+  for (const [a, kind] of want) {
+    const [cx, cy] = D.shapes[a].c;
+    const text = `${short(a)} ${v[a] == null ? "(too few)" : fmt(v[a], meas)}`;
+    const w = text.length * 6.2 + 6, h = 14;
+    const right = cx < 200;
+    let lx = right ? cx + 26 : cx - 26 - w, ly = cy;
+    for (let k = 0; k < 40 && placed.some((p) => !(lx + w < p.x || p.x + p.w < lx || ly + h / 2 < p.y - p.h / 2 || p.y + p.h / 2 < ly - h / 2)); k++) ly += (k % 2 ? -1 : 1) * 16 * (k + 1);
+    lx = Math.max(2, Math.min(398 - w, lx));
+    placed.push({ x: lx, y: ly, w, h });
+    labels += `<line x1="${cx}" y1="${cy}" x2="${right ? lx - 2 : lx + w + 2}" y2="${ly}"/><circle cx="${cx}" cy="${cy}" r="2.2" fill="var(--ink)"/>`;
+    labels += `<text x="${lx}" y="${ly + 4}" style="fill:${kind === "best" ? "var(--green)" : kind === "worst" ? "var(--clay)" : "var(--ink)"}">${esc(text)}</text>`;
+  }
+  $("#map").innerHTML = `<svg viewBox="-4 -4 408 528" role="img" aria-label="Map of England's 36 local NHS areas shaded by ${esc(meas.label.toLowerCase())} for ${esc(D.departments[dept].plain.toLowerCase())}">${paths}${outline}${labels}</svg>`;
+  const when = m === "b_now" ? "June to August 2026" : m === "a_then" ? "August 2025" : "August 2026";
+  $("#map-caption").textContent = `${D.departments[dept].plain}: ${meas.label.toLowerCase()}, ${when}, by where patients live. ${have.length} areas have a figure; ${36 - have.length} are grey.`;
+  $("#legend").innerHTML = have.length ? `<div class="bar" style="background:linear-gradient(90deg, ${shade(0)}, ${shade(1)})"></div>
+    <div class="ends"><span>${esc(fmt(meas.better === "high" ? hi : lo, meas))} (better)</span><span>${esc(fmt(meas.better === "high" ? lo : hi, meas))} (worse)</span></div>
+    <p style="margin-top:8px"><span class="sw"></span>Too few to report, or figures incomplete</p>` : "";
+}
+
+// Downloads
+function csv(rows, name) {
+  const q = (v) => v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
+  const lines = ["# The Waiting Times, postcode lottery, August 2026. Source: NHS England Referral to Treatment waiting times (OGL v3.0). Blank = too few to report.",
+                 Object.keys(rows[0]).join(","), ...rows.map((r) => Object.values(r).map(q).join(","))];
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" }));
+  a.download = `${name}.csv`; document.body.append(a); a.click(); a.remove();
+}
+const rowsFor = (dept) => [{ area: "England", ...Object.fromEntries(["a_now", "a_then", "b_now", "c_now"].map((c) => [c, D.england[dept][c]])) },
+  ...D.areas.map((a) => ({ area: a, ...Object.fromEntries(["a_now", "a_then", "b_now", "c_now"].map((c) => [c, D.values[c][dept]?.[a] ?? null])),
+    few_treated: lowTreatment(dept)[a] != null ? "yes" : "" }))]
+  .map((r) => ({ department: D.departments[dept].plain, nhs_name: D.departments[dept].nhs, area: r.area,
+    pct_waits_under_18_weeks_2026_08: r.a_now, pct_waits_under_18_weeks_2025_08: r.a_then,
+    typical_treated_wait_weeks_2026_06_08: r.b_now, pct_waits_over_52_weeks_2026_08: r.c_now, few_treated_flag: r.few_treated || "" }));
+$("#csv-dept").addEventListener("click", () => csv(rowsFor($("#dept").value), `postcode-lottery-${D.departments[$("#dept").value].plain.toLowerCase().replace(/\W+/g, "-")}-2026-08`));
+$("#csv-all").addEventListener("click", () => csv(deptCodes.flatMap(rowsFor), "postcode-lottery-all-departments-2026-08"));
+
+render();
+</script>
+</body>
+</html>

@@ -29,7 +29,7 @@ Cancer answers are sensitive: write them gently. Figures from Scotland, Wales an
 ### How long might I wait for a GP appointment at my practice?
 - Source: GP appointments (gpad) + practice list (gp_practices)
 - Grain: practice, monthly
-- Example: In Waltham Forest (39 practices, August 2026): 47% of appointments were the same day as booking and 1.3% more than 28 days later.
+- Example: In Waltham Forest (39 practices, September 2026): 46% of appointments were the same day as booking and 1.4% more than 28 days later.
 
 ### How busy is A&E at my hospital?
 - Source: A&E (ae)
@@ -81,12 +81,12 @@ Cancer answers are sensitive: write them gently. Figures from Scotland, Wales an
 ### How does my practice's booking-to-appointment time compare with my ICB?
 - Source: GP appointments (gpad)
 - Grain: practice and ICB, monthly
-- Example: North East London ICB, August 2026: 46.9% same day, 90.0% within 14 days, 2.0% over 28 days.
+- Example: North East London ICB, September 2026: 46.4% same day, 89.7% within 14 days, 2.2% over 28 days.
 
 ### What's my practice's did-not-attend rate?
 - Source: GP appointments (gpad)
 - Grain: practice, monthly
-- Example: North East London ICB, August 2026: 6.8% of appointments with a known outcome were missed.
+- Example: North East London ICB, September 2026: 6.7% of appointments with a known outcome were missed.
 
 ### Which trusts are meeting the cancer standards?
 - Source: Cancer waiting times (cancer) - sensitive
@@ -138,7 +138,7 @@ Cancer answers are sensitive: write them gently. Figures from Scotland, Wales an
 ### Do trusts with more sickness absence have longer waits?
 - Source: Sickness absence (workforce) + RTT (rtt)
 - Grain: trust, monthly
-- Example: Across 122 large acute trusts, correlation 0.06 - a picture, not a cause.
+- Example: Across 122 large acute trusts, correlation 0.05 - a picture, not a cause.
 
 ### What are vacancy rates in my region?
 - Source: NHS vacancy statistics (workforce)
@@ -148,7 +148,7 @@ Cancer answers are sensitive: write them gently. Figures from Scotland, Wales an
 ### Which figures should I check before using?
 - Source: every source's check_before_using.json
 - Grain: provider / practice
-- Example: 66 RTT providers and 713 flags across the new sources moved 15+ points in a month (50+ for ASI rates) or are listed by NHS England with data issues.
+- Example: 66 RTT providers and 704 flags across the new sources moved 15+ points in a month (50+ for ASI rates) or are listed by NHS England with data issues.
 
 ## Journalists
 
@@ -165,7 +165,7 @@ Cancer answers are sensitive: write them gently. Figures from Scotland, Wales an
 ### Where is it hardest to get a GP appointment soon?
 - Source: GP appointments (gpad)
 - Grain: practice / ICB / local authority, monthly
-- Example: Gloucestershire: 11.1% of appointments more than 28 days after booking (August 2026).
+- Example: Gloucestershire: 12.4% of appointments more than 28 days after booking (September 2026).
 
 ### Which A&Es are furthest from the four-hour standard?
 - Source: A&E (ae)
@@ -180,7 +180,7 @@ Cancer answers are sensitive: write them gently. Figures from Scotland, Wales an
 ### How do Scotland, Wales and Northern Ireland compare?
 - Source: Devolved headline waits (uk_nations)
 - Grain: nation
-- Example: They don't compare directly (different standards and counting). Wales, July 2026: 709,687 pathways waiting, 65.7% within 26 weeks.
+- Example: They don't compare directly (different standards and counting). Wales, August 2026: 714,218 pathways waiting, 64.2% within 26 weeks.
 
 ### How many adults are seeing an NHS dentist?
 - Source: NHS dental activity (dental)
@@ -190,7 +190,7 @@ Cancer answers are sensitive: write them gently. Figures from Scotland, Wales an
 ### Are waits longer in more deprived areas?
 - Source: Fingertips (fingertips) + RTT areas (rtt)
 - Grain: ICB
-- Example: Across the 30 ICBs whose boundaries didn't change in 2026, the correlation between deprivation (IMD 2025) and % within 18 weeks is 0.13 - a picture, not a cause.
+- Example: Across the 25 ICBs whose boundaries didn't change in 2026, the correlation between deprivation (IMD 2025) and % within 18 weeks is 0.10 - a picture, not a cause.
 
 ### Are ambulances meeting their targets?
 - Source: Ambulance response times (ambulance)
@@ -217,12 +217,12 @@ Cancer answers are sensitive: write them gently. Figures from Scotland, Wales an
 ### Which trusts run the most research?
 - Source: Trials (trials)
 - Grain: trust
-- Example: Manchester University NHS Foundation Trust: 389 studies recruiting now. By participants: not available (NIHR doesn't openly publish it by trust).
+- Example: Manchester University NHS Foundation Trust: 381 studies recruiting now. By participants: not available (NIHR doesn't openly publish it by trust).
 
 ### Where in England is research most within reach?
 - Source: Trials (trials) + ONS population (population)
 - Grain: local authority
-- Example: Camden: 317.1 recruiting studies per 100,000 people (England 5.4). A study counts everywhere it has a site.
+- Example: Camden: 313.4 recruiting studies per 100,000 people (England 5.3). A study counts everywhere it has a site.
 
 ### Do departments with long waits have much research?
 - Source: Trials (trials) + RTT (rtt)
@@ -242,4 +242,4 @@ Cancer answers are sensitive: write them gently. Figures from Scotland, Wales an
 ### Is a study on both registries?
 - Source: Trials (trials)
 - Grain: study
-- Example: 1,284 of 42,795 UK studies are on both ClinicalTrials.gov and ISRCTN (linked by ISRCTN, IRAS or NCT number).
+- Example: 1,284 of 42,822 UK studies are on both ClinicalTrials.gov and ISRCTN (linked by ISRCTN, IRAS or NCT number).

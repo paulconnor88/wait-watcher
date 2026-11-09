@@ -94,18 +94,14 @@ People waiting, by the ICB that commissions their care. There were 42 ICBs a yea
 | North East London | 249,427 | 62.8 | 68.0 | +5.2 | 12.8 | 11.4 | 2.3 | 1.1 |
 | Lancashire and South Cumbria | 231,851 | 60.7 | 65.8 | +5.1 | 13.3 | 11.7 | 3.0 | 1.2 |
 | Black Country | 172,245 | 60.4 | 64.8 | +4.4 | 13.8 | 12.5 | 1.4 | 0.7 |
-| Northamptonshire | 56,358 | 62.3 | 66.4 | +4.0 | 13.3 | 12.2 | 1.7 | 0.7 |
 | Central East | 410,252 | 59.5 | 63.4 | +3.9 | 14.1 | 12.8 | 2.5 | 1.3 |
 | South West London | 215,557 | 64.3 | 67.9 | +3.7 | 12.5 | 11.7 | 1.8 | 1.0 |
 | West Yorkshire | 250,052 | 67.2 | 70.5 | +3.3 | 11.3 | 10.5 | 1.2 | 0.7 |
 | Surrey and Sussex | 414,102 | 59.8 | 63.1 | +3.2 | 13.9 | 12.8 | 2.6 | 2.4 |
 | Bristol, North Somerset and South Gloucestershire | 94,894 | 68.0 | 71.2 | +3.1 | 11.4 | 10.5 | 0.7 | 0.5 |
 | Bath and North East Somerset, Swindon and Wiltshire | 115,531 | 62.7 | 65.7 | +2.9 | 12.9 | 12.4 | 1.4 | 1.2 |
-| Cornwall and the Isles of Scilly | 54,352 | 70.5 | 73.4 | +2.9 | 10.1 | 9.6 | 1.3 | 1.0 |
 | Gloucestershire | 73,901 | 67.3 | 70.3 | +2.9 | 10.7 | 10.7 | 0.2 | 0.2 |
-| Derby and Derbyshire | 116,650 | 61.0 | 63.7 | +2.7 | 13.6 | 12.5 | 2.1 | 1.7 |
 | Dorset | 98,174 | 62.7 | 65.3 | +2.6 | 12.9 | 12.5 | 2.4 | 1.1 |
-| South Yorkshire | 110,297 | 65.9 | 68.5 | +2.6 | 11.9 | 11.2 | 1.9 | 1.6 |
 | Herefordshire and Worcestershire | 97,654 | 60.5 | 63.0 | +2.5 | 13.7 | 13.0 | 2.1 | 0.9 |
 | Somerset | 68,105 | 62.9 | 65.4 | +2.5 | 12.8 | 11.8 | 2.7 | 2.5 |
 | Essex | 283,275 | 53.5 | 55.9 | +2.3 | 16.2 | 15.3 | 6.2 | 5.0 |
@@ -115,9 +111,10 @@ People waiting, by the ICB that commissions their care. There were 42 ICBs a yea
 | North East and North Cumbria | 375,486 | 70.2 | 71.7 | +1.5 | 10.8 | 10.6 | 1.4 | 0.9 |
 | Nottingham and Nottinghamshire | 127,125 | 62.7 | 63.9 | +1.3 | 12.9 | 12.5 | 2.0 | 2.3 |
 | Hampshire and Isle of Wight | 212,432 | 62.0 | 63.1 | +1.1 | 12.9 | 12.8 | 3.2 | 2.3 |
-| Devon | 78,994 | 62.1 | 62.8 | +0.6 | 12.5 | 12.7 | 2.9 | 2.2 |
 | Staffordshire and Stoke-On-Trent | 149,128 | 63.2 | 63.6 | +0.4 | 12.5 | 12.4 | 2.0 | 1.9 |
 | Humber and North Yorkshire | 227,338 | 60.6 | 60.5 | -0.1 | 13.4 | 13.7 | 3.0 | 2.7 |
+
+**No data** (trusts holding more than 2% of the area's waits sent no figures, so NHS England estimated them): Cornwall and the Isles of Scilly (2026-08: RK9, 18.4% of waits); Derby and Derbyshire (2025-08: RHQ, 4.8% of waits, 2026-08: RHQ, 4.8% of waits); Devon (2026-08: RK9 RA9, 46.1% of waits); Northamptonshire (2026-08: RNS, 40.9% of waits); South Yorkshire (2025-08: RHQ, 40.4% of waits, 2026-08: RHQ, 42.0% of waits).
 
 ## 4. Year-long waits: where they are
 
@@ -444,6 +441,7 @@ Also left out of the postcode lottery: 142 trust and treatment pairs with a typi
 | Source | Status | Latest period |
 |---|---|---|
 | rtt | ingested | 2026-08 |
+| rtt_new_periods | derived: Part_3 'New RTT Periods - All Patients' rows of the RTT Full CSV extracts already ingested by rtt.py (no separate download) | 2026-08 |
 | ods | ingested | - |
 | cqc | ingested | - |
 | fft | ingested | 2026-08 |
@@ -453,8 +451,8 @@ Also left out of the postcode lottery: 142 trust and treatment pairs with a typi
 | ers | ingested | 2026-09 |
 | wlmds | ingested | 2026-08-30 |
 | cancer (sensitive) | ingested | 2026-08 |
-| gpad | ingested | 2026-08 |
-| gp_practices | ingested | 2026-10-22 |
+| gpad | ingested | 2026-09 |
+| gp_practices | ingested | 2026-11-09 |
 | gpps | not ingested | - |
 | talking_therapies | ingested | 2026-08 |
 | mhsds | ingested | 2026-08 |
@@ -462,18 +460,20 @@ Also left out of the postcode lottery: 142 trust and treatment pairs with a typi
 | ae | ingested | 2026-09 |
 | ambulance | ingested | 2026-09 |
 | uec_sitreps | ingested | 2026-03-29 |
-| workforce | ingested | 2026-06 |
+| workforce | ingested | 2026-07 |
 | fingertips | ingested | 2025 |
 | population | ingested | Mid-2025 |
 | dental | ingested | 2026-07 |
 | phin | not ingested | - |
-| uk_nations | ingested | 2026-08 |
-| clinicaltrials | ingested | 2026-10-22 |
-| isrctn | ingested | 2026-10-22 |
-| trials | built | 2026-10-22 |
+| uk_nations | ingested | 2026-09 |
+| clinicaltrials | not ingested | 2026-10-22 |
+| isrctn | ingested | 2026-11-09 |
+| trials | built | 2026-11-09 |
 | nihr_activity | not ingested | - |
 | hra_summaries | not ingested | - |
 | bepartofresearch | links only | - |
+| icb_boundaries | ingested | 2026-04 |
+| ambulance_areas | ingested | 2026-05 |
 
 ### 10b. Where GPs most often can't book a first appointment
 
@@ -528,23 +528,23 @@ August 2026. These are people waiting to find out if they have cancer, or to sta
 
 ### 10d. GP access by area
 
-August 2026: share of appointments with a known booking time that were more than 28 days after booking (lower is better). Booking-to-appointment time isn't the whole wait - it starts when the appointment is booked. 396 practices flagged "check before using" are left out.
+September 2026: share of appointments with a known booking time that were more than 28 days after booking (lower is better). Booking-to-appointment time isn't the whole wait - it starts when the appointment is booked. 387 practices flagged "check before using" are left out.
 
 | Best ICBs | % >28 days | % same day | Worst ICBs | % >28 days | % same day |
 |---|---|---|---|---|---|
-| North East London | 2.0 | 46.5 | Gloucestershire | 11.1 | 41.6 |
-| West and North London | 2.3 | 48.0 | Dorset | 10.0 | 42.5 |
-| Coventry and Warwickshire | 2.4 | 53.3 | Derby and Derbyshire | 9.8 | 38.8 |
-| South East London | 2.4 | 45.5 | Norfolk and Suffolk | 9.1 | 41.5 |
-| Birmingham and Solihull | 3.0 | 50.7 | Nottingham and Nottinghamshire | 8.5 | 45.7 |
+| North East London | 2.2 | 45.7 | Gloucestershire | 12.4 | 41.4 |
+| West and North London | 2.6 | 47.9 | Dorset | 11.4 | 42.7 |
+| Coventry and Warwickshire | 2.7 | 53.1 | Derby and Derbyshire | 10.9 | 38.5 |
+| South East London | 2.7 | 45.8 | Norfolk and Suffolk | 10.1 | 41.1 |
+| Birmingham and Solihull | 3.6 | 51.0 | Nottingham and Nottinghamshire | 9.4 | 45.6 |
 
 | Best local authorities | % >28 days | Worst local authorities | % >28 days |
 |---|---|---|---|
-| Islington | 0.9 | Broadland | 20.2 |
-| Haringey | 1.1 | Chesterfield | 17.1 |
-| Slough | 1.2 | Isle of Wight | 16.0 |
-| Greenwich | 1.2 | Gloucester | 14.5 |
-| Barnet | 1.2 | South Norfolk | 11.9 |
+| Haringey | 1.0 | Broadland | 19.9 |
+| Islington | 1.0 | Chesterfield | 18.4 |
+| Greenwich | 1.2 | Stevenage | 18.1 |
+| Gosport | 1.4 | Mansfield | 17.7 |
+| Slough | 1.4 | Isle of Wight | 17.4 |
 
 ### 10e. A&E
 
@@ -567,14 +567,14 @@ September 2026. England: 74.4% within 4 hours (major A&Es: 60.6%). Trusts with 3
 
 A picture, not a cause: staffing and waits move together for many reasons (size, case mix, deprivation, estate). Vacancy rates aren't published by trust.
 
-122 acute and specialist trusts with 10,000+ waiting: sickness absence (June 2026) against % within 18 weeks (August 2026). Correlation: 0.06.
+122 acute and specialist trusts with 10,000+ waiting: sickness absence (July 2026) against % within 18 weeks (August 2026). Correlation: 0.05.
 
 | Sickness quarter | Trusts | Sickness absence | Median % within 18 weeks |
 |---|---|---|---|
-| lowest | 31 | 3.1-4.5% | 64.0 |
-| second | 30 | 4.5-5.1% | 66.0 |
-| third | 31 | 5.2-5.6% | 64.3 |
-| highest | 30 | 5.7-7.2% | 65.9 |
+| lowest | 31 | 3.1-4.7% | 63.5 |
+| second | 31 | 4.7-5.3% | 67.2 |
+| third | 29 | 5.4-5.8% | 64.3 |
+| highest | 31 | 5.8-7.6% | 65.4 |
 
 Regions: acute vacancy rate (2026-06) against % within 18 weeks at their acute and specialist trusts.
 
@@ -592,24 +592,24 @@ Regions: acute vacancy rate (2026-06) against % within 18 weeks at their acute a
 
 A picture, not a cause: where studies run depends on hospital size, university links, specialist services and how sites are registered. Counts are studies with at least one site there; one study can count in many places.
 
-42,795 UK studies from ClinicalTrials.gov and ISRCTN (1,284 in both), 4,083 recruiting now. Source: ClinicalTrials.gov (processed weekly; UK sites only, contact details removed); contains information from the ISRCTN registry, licensed CC BY.
+42,822 UK studies from ClinicalTrials.gov and ISRCTN (1,284 in both), 4,054 recruiting now. Source: ClinicalTrials.gov (processed weekly; UK sites only, contact details removed); contains information from the ISRCTN registry, licensed CC BY.
 
 ### 11a. Recruiting studies per 100,000 people, by council area
 
-England: 5.4 per 100,000. Council areas of 50,000+ people; a study counts in every area where it has a site.
+England: 5.3 per 100,000. Council areas of 50,000+ people; a study counts in every area where it has a site.
 
 | Most | Studies | Per 100k | Fewest | Studies | Per 100k |
 |---|---|---|---|---|---|
-| Camden | 687 | 317.1 | Rochford | 0 | 0.0 |
-| Oxford | 469 | 282.6 | Castle Point | 0 | 0.0 |
-| Cambridge | 368 | 245.5 | Horsham | 0 | 0.0 |
-| Kensington and Chelsea | 317 | 217.5 | Brentwood | 0 | 0.0 |
-| Lambeth | 399 | 126.9 | Braintree | 0 | 0.0 |
-| Hammersmith and Fulham | 228 | 119.9 | Hart | 0 | 0.0 |
-| Newcastle upon Tyne | 367 | 114.4 | Adur | 0 | 0.0 |
-| Exeter | 150 | 108.8 | Woking | 0 | 0.0 |
-| Southampton | 268 | 103.4 | Waverley | 0 | 0.0 |
-| Sutton | 218 | 101.9 | Fenland | 0 | 0.0 |
+| Camden | 679 | 313.4 | Rochford | 0 | 0.0 |
+| Oxford | 469 | 282.6 | South Derbyshire | 0 | 0.0 |
+| Cambridge | 370 | 246.9 | Horsham | 0 | 0.0 |
+| Kensington and Chelsea | 317 | 217.5 | Rother | 0 | 0.0 |
+| Lambeth | 394 | 125.4 | Fareham | 0 | 0.0 |
+| Hammersmith and Fulham | 228 | 119.9 | Arun | 0 | 0.0 |
+| Newcastle upon Tyne | 365 | 113.8 | Adur | 0 | 0.0 |
+| Exeter | 146 | 105.9 | Woking | 0 | 0.0 |
+| Southampton | 266 | 102.6 | Waverley | 0 | 0.0 |
+| Westminster | 217 | 102.2 | Gosport | 0 | 0.0 |
 
 ### 11b. Trusts by recruiting studies
 
@@ -617,21 +617,21 @@ Acute and specialist trusts, studies recruiting now with a site matched to the t
 
 | Trust | Recruiting studies | All studies (any status) |
 |---|---|---|
-| Manchester University NHS Foundation Trust | 389 | 2274 |
-| Guy's and St Thomas' NHS Foundation Trust | 385 | 2619 |
-| Oxford University Hospitals NHS Foundation Trust | 368 | 2041 |
-| Cambridge University Hospitals NHS Foundation Trust | 312 | 1696 |
-| University College London Hospitals NHS Foundation Trust | 297 | 1502 |
-| The Christie NHS Foundation Trust | 297 | 1626 |
-| University Hospital Southampton NHS Foundation Trust | 263 | 1893 |
-| Leeds Teaching Hospitals NHS Trust | 245 | 1683 |
-| Sheffield Teaching Hospitals NHS Foundation Trust | 238 | 1483 |
-| Barts Health NHS Trust | 235 | 1075 |
-| University Hospitals Birmingham NHS Foundation Trust | 234 | 1430 |
-| The Royal Marsden NHS Foundation Trust | 226 | 1272 |
-| The Newcastle upon Tyne Hospitals NHS Foundation Trust | 225 | 1448 |
-| Bradford Teaching Hospitals NHS Foundation Trust | 224 | 1455 |
-| Royal Devon University Healthcare NHS Foundation Trust | 198 | 1316 |
+| Manchester University NHS Foundation Trust | 381 | 2276 |
+| Guy's and St Thomas' NHS Foundation Trust | 381 | 2619 |
+| Oxford University Hospitals NHS Foundation Trust | 366 | 2042 |
+| Cambridge University Hospitals NHS Foundation Trust | 316 | 1697 |
+| The Christie NHS Foundation Trust | 295 | 1626 |
+| University College London Hospitals NHS Foundation Trust | 289 | 1499 |
+| University Hospital Southampton NHS Foundation Trust | 260 | 1893 |
+| Leeds Teaching Hospitals NHS Trust | 245 | 1696 |
+| Sheffield Teaching Hospitals NHS Foundation Trust | 242 | 1484 |
+| Barts Health NHS Trust | 235 | 1077 |
+| University Hospitals Birmingham NHS Foundation Trust | 234 | 1431 |
+| The Royal Marsden NHS Foundation Trust | 227 | 1274 |
+| Bradford Teaching Hospitals NHS Foundation Trust | 222 | 1457 |
+| The Newcastle upon Tyne Hospitals NHS Foundation Trust | 220 | 1449 |
+| Royal Devon University Healthcare NHS Foundation Trust | 195 | 1318 |
 
 ### 11c. Departments: longest waits and recruiting studies
 
@@ -641,49 +641,49 @@ Typical wait (England, people still waiting) against UK studies recruiting now w
 |---|---|---|---|---|
 | Oral Surgery | 16.4 | 316,357 | 29 | 0.9 |
 | Ear Nose and Throat | 15.4 | 590,233 | 69 | 1.2 |
-| Gynaecology | 14.2 | 586,582 | 109 | 1.9 |
-| Plastic Surgery | 14.0 | 109,605 | 4 | 0.4 |
+| Gynaecology | 14.2 | 586,582 | 108 | 1.8 |
+| Plastic Surgery | 14.0 | 109,605 | 5 | 0.5 |
 | Trauma and Orthopaedic | 13.9 | 851,183 | 127 | 1.5 |
 | Neurosurgical | 13.4 | 54,748 | 89 | 16.3 |
-| Neurology | 13.2 | 208,030 | 384 | 18.5 |
-| General Surgery | 12.8 | 384,914 | 11 | 0.3 |
-| Urology | 12.2 | 367,027 | 191 | 5.2 |
-| Cardiology | 11.9 | 362,143 | 476 | 13.1 |
-| Other surgical | 11.4 | 474,806 | 118 | 2.5 |
-| Gastroenterology | 11.0 | 358,127 | 343 | 9.6 |
-| Rheumatology | 10.9 | 118,397 | 91 | 7.7 |
+| Neurology | 13.2 | 208,030 | 383 | 18.4 |
+| General Surgery | 12.8 | 384,914 | 12 | 0.3 |
+| Urology | 12.2 | 367,027 | 190 | 5.2 |
+| Cardiology | 11.9 | 362,143 | 477 | 13.2 |
+| Other surgical | 11.4 | 474,806 | 119 | 2.5 |
+| Gastroenterology | 11.0 | 358,127 | 340 | 9.5 |
+| Rheumatology | 10.9 | 118,397 | 90 | 7.6 |
 | Other medical | 10.7 | 622,434 | 436 | 7.0 |
-| Dermatology | 10.5 | 423,217 | 115 | 2.7 |
+| Dermatology | 10.5 | 423,217 | 116 | 2.7 |
 | Ophthalmology | 10.4 | 625,063 | 104 | 1.7 |
-| Respiratory Medicine | 10.4 | 182,914 | 428 | 23.4 |
-| Cardiothoracic Surgery | 9.6 | 8,798 | 26 | 29.6 |
-| Other mental health | 8.4 | 3,361 | 250 | - |
-| Elderly Medicine | 7.6 | 27,431 | 20 | 7.3 |
+| Respiratory Medicine | 10.4 | 182,914 | 422 | 23.1 |
+| Cardiothoracic Surgery | 9.6 | 8,798 | 25 | 28.4 |
+| Other mental health | 8.4 | 3,361 | 242 | - |
+| Elderly Medicine | 7.6 | 27,431 | 21 | 7.7 |
 
 ### 11d. Industry and academic studies, by department
 
 | Department | All studies | % industry | Recruiting | % industry (recruiting) |
 |---|---|---|---|---|
-| Dermatology | 1275 | 65.8 | 115 | 60.0 |
-| Rheumatology | 981 | 60.8 | 91 | 53.8 |
-| Other medical | 4162 | 51.3 | 436 | 54.6 |
-| Ophthalmology | 1091 | 48.2 | 104 | 47.1 |
-| Gastroenterology | 2993 | 46.5 | 343 | 49.9 |
-| Other surgical | 1083 | 46.4 | 118 | 55.1 |
-| Respiratory Medicine | 4380 | 45.7 | 428 | 46.3 |
-| Urology | 1553 | 44.2 | 191 | 50.8 |
-| Neurology | 3178 | 43.3 | 384 | 41.9 |
-| Gynaecology | 800 | 40.1 | 109 | 51.4 |
-| Cardiology | 4277 | 34.9 | 476 | 32.6 |
+| Dermatology | 1276 | 65.8 | 116 | 59.5 |
+| Rheumatology | 981 | 60.8 | 90 | 54.4 |
+| Other medical | 4164 | 51.2 | 436 | 54.6 |
+| Ophthalmology | 1092 | 48.3 | 104 | 46.2 |
+| Gastroenterology | 2993 | 46.5 | 340 | 50.3 |
+| Other surgical | 1083 | 46.4 | 119 | 55.5 |
+| Respiratory Medicine | 4381 | 45.7 | 422 | 46.4 |
+| Urology | 1554 | 44.1 | 190 | 50.5 |
+| Neurology | 3179 | 43.3 | 383 | 42.3 |
+| Gynaecology | 800 | 40.1 | 108 | 51.9 |
+| Cardiology | 4278 | 34.9 | 477 | 32.5 |
 | Ear Nose and Throat | 588 | 34.7 | 69 | 43.5 |
-| Neurosurgical | 547 | 24.7 | 89 | 22.5 |
-| Cardiothoracic Surgery | 179 | 24.6 | 26 | 34.6 |
-| Trauma and Orthopaedic | 1716 | 23.1 | 127 | 33.9 |
-| Plastic Surgery | 129 | 19.4 | 4 | 25.0 |
-| Oral Surgery | 428 | 17.1 | 29 | 24.1 |
-| General Surgery | 145 | 15.2 | 11 | 9.1 |
-| Other mental health | 3081 | 13.3 | 250 | 16.0 |
-| Elderly Medicine | 205 | 4.9 | 20 | 0.0 |
+| Neurosurgical | 548 | 24.6 | 89 | 22.5 |
+| Cardiothoracic Surgery | 179 | 24.6 | 25 | 36.0 |
+| Trauma and Orthopaedic | 1718 | 23.1 | 127 | 33.9 |
+| Plastic Surgery | 129 | 19.4 | 5 | 20.0 |
+| Oral Surgery | 429 | 17.0 | 29 | 20.7 |
+| General Surgery | 145 | 15.2 | 12 | 8.3 |
+| Other mental health | 3084 | 13.3 | 242 | 16.9 |
+| Elderly Medicine | 207 | 4.8 | 21 | 0.0 |
 
 ### 11e. Research and waits, acute trusts: a picture
 
@@ -691,7 +691,7 @@ Typical wait (England, people still waiting) against UK studies recruiting now w
 
 | Studies quarter | Trusts | Recruiting studies | Median % within 18 weeks |
 |---|---|---|---|
-| fewest | 29 | 2-17 | 65.3 |
-| second | 28 | 17-30 | 65.4 |
-| third | 28 | 33-99 | 64.7 |
-| most | 28 | 99-389 | 64.0 |
+| fewest | 29 | 2-16 | 65.8 |
+| second | 28 | 16-31 | 65.0 |
+| third | 28 | 32-98 | 64.8 |
+| most | 28 | 99-381 | 63.9 |

@@ -1,0 +1,1596 @@
+{
+  "month": "2026-08",
+  "aim": 92.0,
+  "england_basis": "commissioner basis: NHS England's reported-only figure (all rows except commissioner code NONC)",
+  "checked_against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+  "2_england_24_months": [
+    {
+      "month": "2024-09",
+      "waiting": 7571549,
+      "within_18": 4429902,
+      "over_52": 249024,
+      "pct_18": 58.51,
+      "pct_18_with_estimates": 58.51,
+      "over_52_with_estimates": 249024
+    },
+    {
+      "month": "2024-10",
+      "waiting": 7541371,
+      "within_18": 4444500,
+      "over_52": 234914,
+      "pct_18": 58.93,
+      "pct_18_with_estimates": 58.93,
+      "over_52_with_estimates": 234914
+    },
+    {
+      "month": "2024-11",
+      "waiting": 7479867,
+      "within_18": 4424701,
+      "over_52": 221567,
+      "pct_18": 59.15,
+      "pct_18_with_estimates": 59.15,
+      "over_52_with_estimates": 221567
+    },
+    {
+      "month": "2024-12",
+      "waiting": 7463085,
+      "within_18": 4398544,
+      "over_52": 200402,
+      "pct_18": 58.94,
+      "pct_18_with_estimates": 58.94,
+      "over_52_with_estimates": 200402
+    },
+    {
+      "month": "2025-01",
+      "waiting": 7427669,
+      "within_18": 4371844,
+      "over_52": 198828,
+      "pct_18": 58.86,
+      "pct_18_with_estimates": 58.86,
+      "over_52_with_estimates": 198828
+    },
+    {
+      "month": "2025-02",
+      "waiting": 7401153,
+      "within_18": 4379951,
+      "over_52": 193525,
+      "pct_18": 59.18,
+      "pct_18_with_estimates": 59.18,
+      "over_52_with_estimates": 193525
+    },
+    {
+      "month": "2025-03",
+      "waiting": 7418598,
+      "within_18": 4434722,
+      "over_52": 180243,
+      "pct_18": 59.78,
+      "pct_18_with_estimates": 59.78,
+      "over_52_with_estimates": 180243
+    },
+    {
+      "month": "2025-04",
+      "waiting": 7389065,
+      "within_18": 4413682,
+      "over_52": 190023,
+      "pct_18": 59.73,
+      "pct_18_with_estimates": 59.73,
+      "over_52_with_estimates": 190023
+    },
+    {
+      "month": "2025-05",
+      "waiting": 7355950,
+      "within_18": 4482076,
+      "over_52": 196839,
+      "pct_18": 60.93,
+      "pct_18_with_estimates": 60.93,
+      "over_52_with_estimates": 196839
+    },
+    {
+      "month": "2025-06",
+      "waiting": 7367836,
+      "within_18": 4533070,
+      "over_52": 191755,
+      "pct_18": 61.53,
+      "pct_18_with_estimates": 61.53,
+      "over_52_with_estimates": 191755
+    },
+    {
+      "month": "2025-07",
+      "waiting": 7299023,
+      "within_18": 4468469,
+      "over_52": 189416,
+      "pct_18": 61.22,
+      "pct_18_with_estimates": 61.28,
+      "over_52_with_estimates": 191213
+    },
+    {
+      "month": "2025-08",
+      "waiting": 7312356,
+      "within_18": 4458454,
+      "over_52": 188702,
+      "pct_18": 60.97,
+      "pct_18_with_estimates": 61.03,
+      "over_52_with_estimates": 190499
+    },
+    {
+      "month": "2025-09",
+      "waiting": 7296893,
+      "within_18": 4505684,
+      "over_52": 178532,
+      "pct_18": 61.75,
+      "pct_18_with_estimates": 61.8,
+      "over_52_with_estimates": 180329
+    },
+    {
+      "month": "2025-10",
+      "waiting": 7304189,
+      "within_18": 4506981,
+      "over_52": 170759,
+      "pct_18": 61.7,
+      "pct_18_with_estimates": 61.76,
+      "over_52_with_estimates": 172556
+    },
+    {
+      "month": "2025-11",
+      "waiting": 7159010,
+      "within_18": 4412862,
+      "over_52": 154121,
+      "pct_18": 61.64,
+      "pct_18_with_estimates": 61.77,
+      "over_52_with_estimates": 156483
+    },
+    {
+      "month": "2025-12",
+      "waiting": 7199624,
+      "within_18": 4424207,
+      "over_52": 138711,
+      "pct_18": 61.45,
+      "pct_18_with_estimates": 61.51,
+      "over_52_with_estimates": 140508
+    },
+    {
+      "month": "2026-01",
+      "waiting": 7155958,
+      "within_18": 4395958,
+      "over_52": 133860,
+      "pct_18": 61.43,
+      "pct_18_with_estimates": 61.49,
+      "over_52_with_estimates": 135657
+    },
+    {
+      "month": "2026-02",
+      "waiting": 7124952,
+      "within_18": 4456261,
+      "over_52": 120871,
+      "pct_18": 62.54,
+      "pct_18_with_estimates": 62.59,
+      "over_52_with_estimates": 122668
+    },
+    {
+      "month": "2026-03",
+      "waiting": 7014835,
+      "within_18": 4580320,
+      "over_52": 92607,
+      "pct_18": 65.29,
+      "pct_18_with_estimates": 65.3,
+      "over_52_with_estimates": 94404
+    },
+    {
+      "month": "2026-04",
+      "waiting": 7093502,
+      "within_18": 4607182,
+      "over_52": 97388,
+      "pct_18": 64.95,
+      "pct_18_with_estimates": 64.97,
+      "over_52_with_estimates": 99781
+    },
+    {
+      "month": "2026-05",
+      "waiting": 7153655,
+      "within_18": 4689601,
+      "over_52": 102341,
+      "pct_18": 65.56,
+      "pct_18_with_estimates": 65.57,
+      "over_52_with_estimates": 104734
+    },
+    {
+      "month": "2026-06",
+      "waiting": 7147562,
+      "within_18": 4704942,
+      "over_52": 103318,
+      "pct_18": 65.83,
+      "pct_18_with_estimates": 65.83,
+      "over_52_with_estimates": 105711
+    },
+    {
+      "month": "2026-07",
+      "waiting": 7131685,
+      "within_18": 4657059,
+      "over_52": 108263,
+      "pct_18": 65.3,
+      "pct_18_with_estimates": 65.4,
+      "over_52_with_estimates": 111379
+    },
+    {
+      "month": "2026-08",
+      "waiting": 7158164,
+      "within_18": 4667554,
+      "over_52": 109936,
+      "pct_18": 65.21,
+      "pct_18_with_estimates": 65.21,
+      "over_52_with_estimates": 113339
+    }
+  ],
+  "2_longer_trend": {
+    "from": "2024-09",
+    "pct_from": 58.51,
+    "to": "2026-08",
+    "pct_to": 65.21,
+    "highest": {
+      "month": "2026-06",
+      "pct": 65.83
+    },
+    "aim": 92.0,
+    "gap_to_aim_now": 26.79
+  },
+  "3_season_over_52": {
+    "2024": [
+      {
+        "month": "2024-01",
+        "over_52": 321394,
+        "over_52_with_estimates": 321394
+      },
+      {
+        "month": "2024-02",
+        "over_52": 304919,
+        "over_52_with_estimates": 304919
+      },
+      {
+        "month": "2024-03",
+        "over_52": 309299,
+        "over_52_with_estimates": 309299
+      },
+      {
+        "month": "2024-04",
+        "over_52": 302589,
+        "over_52_with_estimates": 302589
+      },
+      {
+        "month": "2024-05",
+        "over_52": 307500,
+        "over_52_with_estimates": 307500
+      },
+      {
+        "month": "2024-06",
+        "over_52": 302693,
+        "over_52_with_estimates": 302693
+      },
+      {
+        "month": "2024-07",
+        "over_52": 290326,
+        "over_52_with_estimates": 290326
+      },
+      {
+        "month": "2024-08",
+        "over_52": 282664,
+        "over_52_with_estimates": 282664
+      }
+    ],
+    "2025": [
+      {
+        "month": "2025-01",
+        "over_52": 198828,
+        "over_52_with_estimates": 198828
+      },
+      {
+        "month": "2025-02",
+        "over_52": 193525,
+        "over_52_with_estimates": 193525
+      },
+      {
+        "month": "2025-03",
+        "over_52": 180243,
+        "over_52_with_estimates": 180243
+      },
+      {
+        "month": "2025-04",
+        "over_52": 190023,
+        "over_52_with_estimates": 190023
+      },
+      {
+        "month": "2025-05",
+        "over_52": 196839,
+        "over_52_with_estimates": 196839
+      },
+      {
+        "month": "2025-06",
+        "over_52": 191755,
+        "over_52_with_estimates": 191755
+      },
+      {
+        "month": "2025-07",
+        "over_52": 189416,
+        "over_52_with_estimates": 191213
+      },
+      {
+        "month": "2025-08",
+        "over_52": 188702,
+        "over_52_with_estimates": 190499
+      }
+    ],
+    "2026": [
+      {
+        "month": "2026-01",
+        "over_52": 133860,
+        "over_52_with_estimates": 135657
+      },
+      {
+        "month": "2026-02",
+        "over_52": 120871,
+        "over_52_with_estimates": 122668
+      },
+      {
+        "month": "2026-03",
+        "over_52": 92607,
+        "over_52_with_estimates": 94404
+      },
+      {
+        "month": "2026-04",
+        "over_52": 97388,
+        "over_52_with_estimates": 99781
+      },
+      {
+        "month": "2026-05",
+        "over_52": 102341,
+        "over_52_with_estimates": 104734
+      },
+      {
+        "month": "2026-06",
+        "over_52": 103318,
+        "over_52_with_estimates": 105711
+      },
+      {
+        "month": "2026-07",
+        "over_52": 108263,
+        "over_52_with_estimates": 111379
+      },
+      {
+        "month": "2026-08",
+        "over_52": 109936,
+        "over_52_with_estimates": 113339
+      }
+    ]
+  },
+  "3_season_summary": {
+    "2024": {
+      "jan_to_mar": {
+        "from": 321394,
+        "to": 309299,
+        "change": -12095,
+        "change_pct": -3.8
+      },
+      "mar_to_aug": {
+        "from": 309299,
+        "to": 282664,
+        "change": -26635,
+        "change_pct": -8.6
+      },
+      "mar_to_aug_with_estimates": {
+        "from": 309299,
+        "to": 282664,
+        "change": -26635,
+        "change_pct": -8.6
+      },
+      "rose_every_month_mar_to_aug": false
+    },
+    "2025": {
+      "jan_to_mar": {
+        "from": 198828,
+        "to": 180243,
+        "change": -18585,
+        "change_pct": -9.3
+      },
+      "mar_to_aug": {
+        "from": 180243,
+        "to": 188702,
+        "change": 8459,
+        "change_pct": 4.7
+      },
+      "mar_to_aug_with_estimates": {
+        "from": 180243,
+        "to": 190499,
+        "change": 10256,
+        "change_pct": 5.7
+      },
+      "rose_every_month_mar_to_aug": false
+    },
+    "2026": {
+      "jan_to_mar": {
+        "from": 133860,
+        "to": 92607,
+        "change": -41253,
+        "change_pct": -30.8
+      },
+      "mar_to_aug": {
+        "from": 92607,
+        "to": 109936,
+        "change": 17329,
+        "change_pct": 18.7
+      },
+      "mar_to_aug_with_estimates": {
+        "from": 94404,
+        "to": 113339,
+        "change": 18935,
+        "change_pct": 20.1
+      },
+      "rose_every_month_mar_to_aug": true
+    }
+  },
+  "4_areas_ranked_by_now": [
+    {
+      "name": "North East and North Cumbria",
+      "pct_now": 71.74,
+      "pct_year_ago": 70.2,
+      "gap_to_aim": 20.26,
+      "status": "ranked",
+      "rank_now": 1
+    },
+    {
+      "name": "Bristol, North Somerset and South Gloucestershire",
+      "pct_now": 71.15,
+      "pct_year_ago": 68.03,
+      "gap_to_aim": 20.85,
+      "status": "ranked",
+      "rank_now": 2
+    },
+    {
+      "name": "West Yorkshire",
+      "pct_now": 70.49,
+      "pct_year_ago": 67.17,
+      "gap_to_aim": 21.51,
+      "status": "ranked",
+      "rank_now": 3
+    },
+    {
+      "name": "Gloucestershire",
+      "pct_now": 70.26,
+      "pct_year_ago": 67.31,
+      "gap_to_aim": 21.74,
+      "status": "ranked",
+      "rank_now": 4
+    },
+    {
+      "name": "Shropshire, Telford and Wrekin",
+      "pct_now": 69.4,
+      "pct_year_ago": 59.24,
+      "gap_to_aim": 22.6,
+      "status": "ranked",
+      "rank_now": 5
+    },
+    {
+      "name": "North East London",
+      "pct_now": 68.0,
+      "pct_year_ago": 62.83,
+      "gap_to_aim": 24.0,
+      "status": "ranked",
+      "rank_now": 6
+    },
+    {
+      "name": "South West London",
+      "pct_now": 67.93,
+      "pct_year_ago": 64.28,
+      "gap_to_aim": 24.07,
+      "status": "ranked",
+      "rank_now": 7
+    },
+    {
+      "name": "West and North London",
+      "pct_now": 67.92,
+      "pct_year_ago": 60.37,
+      "gap_to_aim": 24.08,
+      "status": "ranked",
+      "rank_now": 8
+    },
+    {
+      "name": "Birmingham and Solihull",
+      "pct_now": 67.27,
+      "pct_year_ago": 58.47,
+      "gap_to_aim": 24.73,
+      "status": "ranked",
+      "rank_now": 9
+    },
+    {
+      "name": "South East London",
+      "pct_now": 66.67,
+      "pct_year_ago": 61.15,
+      "gap_to_aim": 25.33,
+      "status": "ranked",
+      "rank_now": 10
+    },
+    {
+      "name": "Cheshire and Merseyside",
+      "pct_now": 65.95,
+      "pct_year_ago": 58.35,
+      "gap_to_aim": 26.05,
+      "status": "ranked",
+      "rank_now": 11
+    },
+    {
+      "name": "Thames Valley",
+      "pct_now": 65.89,
+      "pct_year_ago": null,
+      "gap_to_aim": 26.11,
+      "status": "now only",
+      "reason": "took in part of the former Frimley area in April 2026, so a year ago isn't comparable",
+      "rank_now": 12
+    },
+    {
+      "name": "Lancashire and South Cumbria",
+      "pct_now": 65.79,
+      "pct_year_ago": 60.7,
+      "gap_to_aim": 26.21,
+      "status": "ranked",
+      "rank_now": 13
+    },
+    {
+      "name": "Bath and North East Somerset, Swindon and Wiltshire",
+      "pct_now": 65.66,
+      "pct_year_ago": 62.72,
+      "gap_to_aim": 26.34,
+      "status": "ranked",
+      "rank_now": 14
+    },
+    {
+      "name": "Somerset",
+      "pct_now": 65.39,
+      "pct_year_ago": 62.88,
+      "gap_to_aim": 26.61,
+      "status": "ranked",
+      "rank_now": 15
+    },
+    {
+      "name": "Dorset",
+      "pct_now": 65.29,
+      "pct_year_ago": 62.68,
+      "gap_to_aim": 26.71,
+      "status": "ranked",
+      "rank_now": 16
+    },
+    {
+      "name": "Black Country",
+      "pct_now": 64.84,
+      "pct_year_ago": 60.41,
+      "gap_to_aim": 27.16,
+      "status": "ranked",
+      "rank_now": 17
+    },
+    {
+      "name": "Norfolk and Suffolk",
+      "pct_now": 64.26,
+      "pct_year_ago": 56.6,
+      "gap_to_aim": 27.74,
+      "status": "ranked",
+      "rank_now": 18
+    },
+    {
+      "name": "Nottingham and Nottinghamshire",
+      "pct_now": 63.95,
+      "pct_year_ago": 62.69,
+      "gap_to_aim": 28.05,
+      "status": "ranked",
+      "rank_now": 19
+    },
+    {
+      "name": "Staffordshire and Stoke-on-Trent",
+      "pct_now": 63.63,
+      "pct_year_ago": 63.24,
+      "gap_to_aim": 28.37,
+      "status": "ranked",
+      "rank_now": 20
+    },
+    {
+      "name": "Kent and Medway",
+      "pct_now": 63.38,
+      "pct_year_ago": 61.57,
+      "gap_to_aim": 28.62,
+      "status": "ranked",
+      "rank_now": 21
+    },
+    {
+      "name": "Central East",
+      "pct_now": 63.35,
+      "pct_year_ago": 59.45,
+      "gap_to_aim": 28.65,
+      "status": "ranked",
+      "rank_now": 22
+    },
+    {
+      "name": "Surrey and Sussex",
+      "pct_now": 63.07,
+      "pct_year_ago": null,
+      "gap_to_aim": 28.93,
+      "status": "now only",
+      "reason": "took in part of the former Frimley area in April 2026, so a year ago isn't comparable",
+      "rank_now": 23
+    },
+    {
+      "name": "Coventry and Warwickshire",
+      "pct_now": 63.06,
+      "pct_year_ago": 61.57,
+      "gap_to_aim": 28.94,
+      "status": "ranked",
+      "rank_now": 24
+    },
+    {
+      "name": "Hampshire and Isle of Wight",
+      "pct_now": 63.05,
+      "pct_year_ago": null,
+      "gap_to_aim": 28.95,
+      "status": "now only",
+      "reason": "took in part of the former Frimley area in April 2026, so a year ago isn't comparable",
+      "rank_now": 25
+    },
+    {
+      "name": "Herefordshire and Worcestershire",
+      "pct_now": 63.01,
+      "pct_year_ago": 60.48,
+      "gap_to_aim": 28.99,
+      "status": "ranked",
+      "rank_now": 26
+    },
+    {
+      "name": "Greater Manchester",
+      "pct_now": 62.99,
+      "pct_year_ago": 55.79,
+      "gap_to_aim": 29.01,
+      "status": "ranked",
+      "rank_now": 27
+    },
+    {
+      "name": "Lincolnshire",
+      "pct_now": 62.43,
+      "pct_year_ago": 55.94,
+      "gap_to_aim": 29.57,
+      "status": "ranked",
+      "rank_now": 28
+    },
+    {
+      "name": "Leicester, Leicestershire and Rutland",
+      "pct_now": 61.12,
+      "pct_year_ago": 53.95,
+      "gap_to_aim": 30.88,
+      "status": "ranked",
+      "rank_now": 29
+    },
+    {
+      "name": "Humber and North Yorkshire",
+      "pct_now": 60.47,
+      "pct_year_ago": 60.59,
+      "gap_to_aim": 31.53,
+      "status": "ranked",
+      "rank_now": 30
+    },
+    {
+      "name": "Essex",
+      "pct_now": 55.85,
+      "pct_year_ago": 53.55,
+      "gap_to_aim": 36.15,
+      "status": "ranked",
+      "rank_now": 31
+    }
+  ],
+  "4_areas_count": {
+    "shaded": 31,
+    "no_data": 5
+  },
+  "4_areas_no_data": [
+    {
+      "name": "Derby and Derbyshire",
+      "pct_now": null,
+      "pct_year_ago": null,
+      "gap_to_aim": 28.26,
+      "status": "no data",
+      "reason": "no data this month from RHQ (4.8% of its waits; NHS England estimated it from 2025-06)"
+    },
+    {
+      "name": "South Yorkshire",
+      "pct_now": null,
+      "pct_year_ago": null,
+      "gap_to_aim": 23.53,
+      "status": "no data",
+      "reason": "no data this month from RHQ (42.0% of its waits; NHS England estimated it from 2025-06)"
+    },
+    {
+      "name": "Cornwall and the Isles of Scilly",
+      "pct_now": null,
+      "pct_year_ago": null,
+      "status": "no data",
+      "reason": "no data from RK9 (5.1% of its patients) in one of the two Augusts"
+    },
+    {
+      "name": "Devon",
+      "pct_now": null,
+      "pct_year_ago": null,
+      "status": "no data",
+      "reason": "no data from RA9 (20.2% of its patients), RK9 (28.3% of its patients) in one of the two Augusts"
+    },
+    {
+      "name": "Northamptonshire",
+      "pct_now": null,
+      "pct_year_ago": null,
+      "status": "no data",
+      "reason": "no data from RNS (46.7% of its patients) in one of the two Augusts"
+    }
+  ],
+  "5_departments_ranked_by_now": [
+    {
+      "name": "Care of older people",
+      "pct_now": 84.31,
+      "pct_year_ago": 83.55,
+      "gap_to_aim": 7.69,
+      "waiting_now": 27431,
+      "rank_now": 1
+    },
+    {
+      "name": "Lung conditions",
+      "pct_now": 74.06,
+      "pct_year_ago": 65.63,
+      "gap_to_aim": 17.94,
+      "waiting_now": 182914,
+      "rank_now": 2
+    },
+    {
+      "name": "Heart and lung surgery",
+      "pct_now": 73.62,
+      "pct_year_ago": 69.2,
+      "gap_to_aim": 18.38,
+      "waiting_now": 8798,
+      "rank_now": 3
+    },
+    {
+      "name": "General medicine",
+      "pct_now": 72.28,
+      "pct_year_ago": 67.51,
+      "gap_to_aim": 19.72,
+      "waiting_now": 31589,
+      "rank_now": 4
+    },
+    {
+      "name": "Eyes",
+      "pct_now": 72.24,
+      "pct_year_ago": 69.78,
+      "gap_to_aim": 19.76,
+      "waiting_now": 625063,
+      "rank_now": 5
+    },
+    {
+      "name": "Joints and immune conditions",
+      "pct_now": 70.41,
+      "pct_year_ago": 67.11,
+      "gap_to_aim": 21.59,
+      "waiting_now": 118397,
+      "rank_now": 6
+    },
+    {
+      "name": "Gut",
+      "pct_now": 69.67,
+      "pct_year_ago": 64.01,
+      "gap_to_aim": 22.33,
+      "waiting_now": 358127,
+      "rank_now": 7
+    },
+    {
+      "name": "Skin",
+      "pct_now": 69.04,
+      "pct_year_ago": 64.19,
+      "gap_to_aim": 22.96,
+      "waiting_now": 423217,
+      "rank_now": 8
+    },
+    {
+      "name": "Heart conditions",
+      "pct_now": 67.87,
+      "pct_year_ago": 61.12,
+      "gap_to_aim": 24.13,
+      "waiting_now": 362143,
+      "rank_now": 9
+    },
+    {
+      "name": "Bladder, kidneys and prostate",
+      "pct_now": 64.85,
+      "pct_year_ago": 59.94,
+      "gap_to_aim": 27.15,
+      "waiting_now": 367027,
+      "rank_now": 10
+    },
+    {
+      "name": "General surgery",
+      "pct_now": 63.18,
+      "pct_year_ago": 61.09,
+      "gap_to_aim": 28.82,
+      "waiting_now": 384914,
+      "rank_now": 11
+    },
+    {
+      "name": "Brain and nerves",
+      "pct_now": 62.28,
+      "pct_year_ago": 55.95,
+      "gap_to_aim": 29.72,
+      "waiting_now": 208030,
+      "rank_now": 12
+    },
+    {
+      "name": "Brain and spine surgery",
+      "pct_now": 62.0,
+      "pct_year_ago": 59.51,
+      "gap_to_aim": 30.0,
+      "waiting_now": 54748,
+      "rank_now": 13
+    },
+    {
+      "name": "Bones and joints",
+      "pct_now": 60.86,
+      "pct_year_ago": 58.6,
+      "gap_to_aim": 31.14,
+      "waiting_now": 851183,
+      "rank_now": 14
+    },
+    {
+      "name": "Women's health",
+      "pct_now": 59.59,
+      "pct_year_ago": 56.27,
+      "gap_to_aim": 32.41,
+      "waiting_now": 586582,
+      "rank_now": 15
+    },
+    {
+      "name": "Plastic surgery",
+      "pct_now": 59.4,
+      "pct_year_ago": 57.86,
+      "gap_to_aim": 32.6,
+      "waiting_now": 109605,
+      "rank_now": 16
+    },
+    {
+      "name": "Ear, nose and throat",
+      "pct_now": 56.77,
+      "pct_year_ago": 50.19,
+      "gap_to_aim": 35.23,
+      "waiting_now": 590233,
+      "rank_now": 17
+    },
+    {
+      "name": "Mouth and jaw",
+      "pct_now": 53.81,
+      "pct_year_ago": 50.52,
+      "gap_to_aim": 38.19,
+      "waiting_now": 316357,
+      "rank_now": 18
+    }
+  ],
+  "4_missing_trusts_by_area": {
+    "Bath and North East Somerset, Swindon and Wiltshire": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "Birmingham and Solihull": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "Black Country": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "Bristol, North Somerset and South Gloucestershire": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "Central East": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.1
+      ]
+    ],
+    "Cheshire and Merseyside": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "Cornwall and the Isles of Scilly": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.1
+      ],
+      [
+        "RK9",
+        "2026-06",
+        18.3
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "Coventry and Warwickshire": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.1
+      ]
+    ],
+    "Derby and Derbyshire": [
+      [
+        "RHQ",
+        "2025-06",
+        4.8
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "Devon": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        29.6
+      ],
+      [
+        "RK9",
+        "2026-06",
+        30.2
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "Dorset": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "Essex": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "Gloucestershire": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ]
+    ],
+    "Greater Manchester": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "Hampshire and Isle of Wight": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "Herefordshire and Worcestershire": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "Humber and North Yorkshire": [
+      [
+        "RHQ",
+        "2025-06",
+        0.4
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "Kent and Medway": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "Lancashire and South Cumbria": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "Leicester, Leicestershire and Rutland": [
+      [
+        "RHQ",
+        "2025-06",
+        0.1
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.1
+      ]
+    ],
+    "Lincolnshire": [
+      [
+        "RHQ",
+        "2025-06",
+        0.6
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "Norfolk and Suffolk": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "North East London": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "North East and North Cumbria": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "Northamptonshire": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        40.9
+      ]
+    ],
+    "Nottingham and Nottinghamshire": [
+      [
+        "RHQ",
+        "2025-06",
+        1.5
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "Shropshire, Telford and Wrekin": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "Somerset": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.1
+      ]
+    ],
+    "South East London": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "South West London": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "South Yorkshire": [
+      [
+        "RHQ",
+        "2025-06",
+        42.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "Staffordshire and Stoke-on-Trent": [
+      [
+        "RHQ",
+        "2025-06",
+        0.1
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "Surrey and Sussex": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "Thames Valley": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "West Yorkshire": [
+      [
+        "RHQ",
+        "2025-06",
+        0.4
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ],
+    "West and North London": [
+      [
+        "RHQ",
+        "2025-06",
+        0.0
+      ],
+      [
+        "RA9",
+        "2026-03",
+        0.0
+      ],
+      [
+        "RK9",
+        "2026-06",
+        0.0
+      ],
+      [
+        "RNS",
+        "2026-07",
+        0.0
+      ]
+    ]
+  },
+  "4_trusts_estimated_by_nhs_england": {
+    "RNS": "2026-07",
+    "RA9": "2026-03",
+    "RHQ": "2025-06",
+    "RK9": "2026-06"
+  }
+}

@@ -1,0 +1,573 @@
+{
+  "month": "2026-08",
+  "year_ago": "2025-08",
+  "gap_limit_pct": 2.0,
+  "england": {
+    "2026-08": {
+      "waits": 7158164,
+      "within_18": 4667554,
+      "pct": 65.21
+    },
+    "2025-08": {
+      "waits": 7312356,
+      "within_18": 4458454,
+      "pct": 60.97
+    }
+  },
+  "areas_count": 36,
+  "areas_shaded": 31,
+  "areas_no_data": 5,
+  "ranked": [
+    {
+      "icb": "NHS NORTH EAST AND NORTH CUMBRIA INTEGRATED CARE BOARD",
+      "name": "North East and North Cumbria",
+      "waits": 375486,
+      "within_18": 269371,
+      "pct": 71.74,
+      "pct_missing_now": 0.0,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 70.2,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS BRISTOL, NORTH SOMERSET AND SOUTH GLOUCESTERSHIRE INTEGRATED CARE BOARD",
+      "name": "Bristol, North Somerset and South Gloucestershire",
+      "waits": 94894,
+      "within_18": 67520,
+      "pct": 71.15,
+      "pct_missing_now": 0.0,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 68.03,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS WEST YORKSHIRE INTEGRATED CARE BOARD",
+      "name": "West Yorkshire",
+      "waits": 250052,
+      "within_18": 176252,
+      "pct": 70.49,
+      "pct_missing_now": 0.4,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 67.17,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS GLOUCESTERSHIRE INTEGRATED CARE BOARD",
+      "name": "Gloucestershire",
+      "waits": 73901,
+      "within_18": 51924,
+      "pct": 70.26,
+      "pct_missing_now": 0.0,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 67.31,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS SHROPSHIRE, TELFORD AND WREKIN INTEGRATED CARE BOARD",
+      "name": "Shropshire, Telford and Wrekin",
+      "waits": 68115,
+      "within_18": 47270,
+      "pct": 69.4,
+      "pct_missing_now": 0.0,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 59.24,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS NORTH EAST LONDON INTEGRATED CARE BOARD",
+      "name": "North East London",
+      "waits": 249427,
+      "within_18": 169603,
+      "pct": 68.0,
+      "pct_missing_now": 0.0,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 62.83,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS SOUTH WEST LONDON INTEGRATED CARE BOARD",
+      "name": "South West London",
+      "waits": 215557,
+      "within_18": 146435,
+      "pct": 67.93,
+      "pct_missing_now": 0.0,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 64.28,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS WEST AND NORTH LONDON INTEGRATED CARE BOARD",
+      "name": "West and North London",
+      "waits": 490660,
+      "within_18": 333234,
+      "pct": 67.92,
+      "pct_missing_now": 0.0,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 60.37,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS BIRMINGHAM AND SOLIHULL INTEGRATED CARE BOARD",
+      "name": "Birmingham and Solihull",
+      "waits": 161173,
+      "within_18": 108423,
+      "pct": 67.27,
+      "pct_missing_now": 0.1,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 58.47,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS SOUTH EAST LONDON INTEGRATED CARE BOARD",
+      "name": "South East London",
+      "waits": 223705,
+      "within_18": 149135,
+      "pct": 66.67,
+      "pct_missing_now": 0.0,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 61.15,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS CHESHIRE AND MERSEYSIDE INTEGRATED CARE BOARD",
+      "name": "Cheshire and Merseyside",
+      "waits": 340941,
+      "within_18": 224835,
+      "pct": 65.95,
+      "pct_missing_now": 0.0,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 58.35,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS THAMES VALLEY INTEGRATED CARE BOARD",
+      "name": "Thames Valley",
+      "waits": 226010,
+      "within_18": 148909,
+      "pct": 65.89,
+      "pct_missing_now": 0.0,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 63.95,
+      "year_ago_comparable": false,
+      "year_ago_note": "took in part of Frimley"
+    },
+    {
+      "icb": "NHS LANCASHIRE AND SOUTH CUMBRIA INTEGRATED CARE BOARD",
+      "name": "Lancashire and South Cumbria",
+      "waits": 231851,
+      "within_18": 152533,
+      "pct": 65.79,
+      "pct_missing_now": 0.0,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 60.7,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS BATH AND NORTH EAST SOMERSET, SWINDON AND WILTSHIRE INTEGRATED CARE BOARD",
+      "name": "Bath and North East Somerset, Swindon and Wiltshire",
+      "waits": 115531,
+      "within_18": 75852,
+      "pct": 65.66,
+      "pct_missing_now": 0.0,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 62.72,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS SOMERSET INTEGRATED CARE BOARD",
+      "name": "Somerset",
+      "waits": 68105,
+      "within_18": 44537,
+      "pct": 65.39,
+      "pct_missing_now": 0.1,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 62.88,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS DORSET INTEGRATED CARE BOARD",
+      "name": "Dorset",
+      "waits": 98174,
+      "within_18": 64098,
+      "pct": 65.29,
+      "pct_missing_now": 0.0,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 62.68,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS BLACK COUNTRY INTEGRATED CARE BOARD",
+      "name": "Black Country",
+      "waits": 172245,
+      "within_18": 111677,
+      "pct": 64.84,
+      "pct_missing_now": 0.0,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 60.41,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS NORFOLK AND SUFFOLK INTEGRATED CARE BOARD",
+      "name": "Norfolk and Suffolk",
+      "waits": 212871,
+      "within_18": 136791,
+      "pct": 64.26,
+      "pct_missing_now": 0.0,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 56.6,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS NOTTINGHAM AND NOTTINGHAMSHIRE INTEGRATED CARE BOARD",
+      "name": "Nottingham and Nottinghamshire",
+      "waits": 127125,
+      "within_18": 81291,
+      "pct": 63.95,
+      "pct_missing_now": 1.5,
+      "missing_trusts_now": "RHQ",
+      "status": "ok",
+      "pct_year_ago": 62.69,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS STAFFORDSHIRE AND STOKE-ON-TRENT INTEGRATED CARE BOARD",
+      "name": "Staffordshire and Stoke-on-Trent",
+      "waits": 149128,
+      "within_18": 94894,
+      "pct": 63.63,
+      "pct_missing_now": 0.1,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 63.24,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS KENT AND MEDWAY INTEGRATED CARE BOARD",
+      "name": "Kent and Medway",
+      "waits": 247693,
+      "within_18": 156990,
+      "pct": 63.38,
+      "pct_missing_now": 0.0,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 61.57,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS CENTRAL EAST INTEGRATED CARE BOARD",
+      "name": "Central East",
+      "waits": 410252,
+      "within_18": 259911,
+      "pct": 63.35,
+      "pct_missing_now": 0.1,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 59.45,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS SURREY AND SUSSEX INTEGRATED CARE BOARD",
+      "name": "Surrey and Sussex",
+      "waits": 414102,
+      "within_18": 261155,
+      "pct": 63.07,
+      "pct_missing_now": 0.0,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 59.83,
+      "year_ago_comparable": false,
+      "year_ago_note": "took in part of Frimley"
+    },
+    {
+      "icb": "NHS COVENTRY AND WARWICKSHIRE INTEGRATED CARE BOARD",
+      "name": "Coventry and Warwickshire",
+      "waits": 120555,
+      "within_18": 76016,
+      "pct": 63.06,
+      "pct_missing_now": 0.1,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 61.57,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS HAMPSHIRE AND ISLE OF WIGHT INTEGRATED CARE BOARD",
+      "name": "Hampshire and Isle of Wight",
+      "waits": 212432,
+      "within_18": 133947,
+      "pct": 63.05,
+      "pct_missing_now": 0.0,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 61.97,
+      "year_ago_comparable": false,
+      "year_ago_note": "took in part of Frimley"
+    },
+    {
+      "icb": "NHS HEREFORDSHIRE AND WORCESTERSHIRE INTEGRATED CARE BOARD",
+      "name": "Herefordshire and Worcestershire",
+      "waits": 97654,
+      "within_18": 61536,
+      "pct": 63.01,
+      "pct_missing_now": 0.0,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 60.48,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS GREATER MANCHESTER INTEGRATED CARE BOARD",
+      "name": "Greater Manchester",
+      "waits": 411464,
+      "within_18": 259170,
+      "pct": 62.99,
+      "pct_missing_now": 0.0,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 55.79,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS LINCOLNSHIRE INTEGRATED CARE BOARD",
+      "name": "Lincolnshire",
+      "waits": 109727,
+      "within_18": 68506,
+      "pct": 62.43,
+      "pct_missing_now": 0.6,
+      "missing_trusts_now": "RHQ",
+      "status": "ok",
+      "pct_year_ago": 55.94,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS LEICESTER, LEICESTERSHIRE AND RUTLAND INTEGRATED CARE BOARD",
+      "name": "Leicester, Leicestershire and Rutland",
+      "waits": 131898,
+      "within_18": 80613,
+      "pct": 61.12,
+      "pct_missing_now": 0.2,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 53.95,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS HUMBER AND NORTH YORKSHIRE INTEGRATED CARE BOARD",
+      "name": "Humber and North Yorkshire",
+      "waits": 227338,
+      "within_18": 137482,
+      "pct": 60.47,
+      "pct_missing_now": 0.4,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 60.59,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS ESSEX INTEGRATED CARE BOARD",
+      "name": "Essex",
+      "waits": 283275,
+      "within_18": 158220,
+      "pct": 55.85,
+      "pct_missing_now": 0.0,
+      "missing_trusts_now": "",
+      "status": "ok",
+      "pct_year_ago": 53.55,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    }
+  ],
+  "no_data": [
+    {
+      "icb": "NHS DEVON INTEGRATED CARE BOARD",
+      "name": "Devon",
+      "waits": 78994,
+      "within_18": 49602,
+      "pct": 62.79,
+      "pct_missing_now": 46.1,
+      "missing_trusts_now": "RK9 RA9",
+      "status": "no data",
+      "pct_year_ago": 62.14,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS SOUTH YORKSHIRE INTEGRATED CARE BOARD",
+      "name": "South Yorkshire",
+      "waits": 110297,
+      "within_18": 75523,
+      "pct": 68.47,
+      "pct_missing_now": 42.0,
+      "missing_trusts_now": "RHQ",
+      "status": "no data",
+      "pct_year_ago": 65.87,
+      "year_ago_comparable": false,
+      "year_ago_note": "40.4% of waits at hospitals with no figures a year ago"
+    },
+    {
+      "icb": "NHS NORTHAMPTONSHIRE INTEGRATED CARE BOARD",
+      "name": "Northamptonshire",
+      "waits": 56358,
+      "within_18": 37400,
+      "pct": 66.36,
+      "pct_missing_now": 40.9,
+      "missing_trusts_now": "RNS",
+      "status": "no data",
+      "pct_year_ago": 62.34,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS CORNWALL AND THE ISLES OF SCILLY INTEGRATED CARE BOARD",
+      "name": "Cornwall and the Isles of Scilly",
+      "waits": 54352,
+      "within_18": 39891,
+      "pct": 73.39,
+      "pct_missing_now": 18.4,
+      "missing_trusts_now": "RK9",
+      "status": "no data",
+      "pct_year_ago": 70.51,
+      "year_ago_comparable": true,
+      "year_ago_note": ""
+    },
+    {
+      "icb": "NHS DERBY AND DERBYSHIRE INTEGRATED CARE BOARD",
+      "name": "Derby and Derbyshire",
+      "waits": 116650,
+      "within_18": 74350,
+      "pct": 63.74,
+      "pct_missing_now": 4.8,
+      "missing_trusts_now": "RHQ",
+      "status": "no data",
+      "pct_year_ago": 60.99,
+      "year_ago_comparable": false,
+      "year_ago_note": "4.8% of waits at hospitals with no figures a year ago"
+    }
+  ],
+  "best_three": [
+    "North East and North Cumbria",
+    "Bristol, North Somerset and South Gloucestershire",
+    "West Yorkshire"
+  ],
+  "worst_three": [
+    "Leicester, Leicestershire and Rutland",
+    "Humber and North Yorkshire",
+    "Essex"
+  ],
+  "unknown_area_waits": 161221,
+  "all_rows_waits": 7189213,
+  "split_icbs_year_ago": [
+    "NHS FRIMLEY INTEGRATED CARE BOARD"
+  ],
+  "areas_that_took_in_split": [
+    "Hampshire and Isle of Wight",
+    "Surrey and Sussex",
+    "Thames Valley"
+  ],
+  "missing_trusts_now": {
+    "_about": "Trusts NHS England estimated each month because they sent no waiting-list figures (its 'Missing data adjustments' file): {month: {trust: month the estimate is based on}}. Areas with more than 2.0% of their waits at these trusts show as no data.",
+    "source": "Missing-data-adjustments-to-Aug26-XLSX-109K-vjgRdG.xlsx",
+    "months": {
+      "2023-09": {
+        "RBS": "2023-08"
+      },
+      "2025-07": {
+        "RHQ": "2025-06"
+      },
+      "2025-08": {
+        "RHQ": "2025-06"
+      },
+      "2025-09": {
+        "RHQ": "2025-06"
+      },
+      "2025-10": {
+        "RHQ": "2025-06"
+      },
+      "2025-11": {
+        "RF4": "2025-10",
+        "RHQ": "2025-06"
+      },
+      "2025-12": {
+        "RHQ": "2025-06"
+      },
+      "2026-01": {
+        "RHQ": "2025-06"
+      },
+      "2026-02": {
+        "RHQ": "2025-06"
+      },
+      "2026-03": {
+        "RHQ": "2025-06"
+      },
+      "2026-04": {
+        "RA9": "2026-03",
+        "RHQ": "2025-06"
+      },
+      "2026-05": {
+        "RA9": "2026-03",
+        "RHQ": "2025-06"
+      },
+      "2026-06": {
+        "RA9": "2026-03",
+        "RHQ": "2025-06"
+      },
+      "2026-07": {
+        "NMG": "2026-06",
+        "RA9": "2026-03",
+        "RHQ": "2025-06",
+        "RK9": "2026-06"
+      },
+      "2026-08": {
+        "RNS": "2026-07",
+        "RA9": "2026-03",
+        "RHQ": "2025-06",
+        "RK9": "2026-06"
+      }
+    }
+  }
+}

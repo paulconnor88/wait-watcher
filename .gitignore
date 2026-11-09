@@ -27,3 +27,13 @@ __pycache__/
 # Design-round screenshots (not code, data or docs)
 /restyle-screenshots/
 /v3-screenshots/
+
+# Build outputs, rebuilt by web/build.py and web/tool/cuts.py
+/web/dist/
+/web/tool/out/
+
+# Big rebuildable analysis data (over 5 MB each), rebuilt by each analysis's compute.py
+/out/flow-view/data/flow_long.csv
+/out/flow-view/data/provider.csv
+/out/postcode-lottery-v2/data/provider_area_waits.csv
+/out/postcode-lottery/data/admitted_area.csv

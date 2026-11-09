@@ -32,7 +32,7 @@
   "question": "How long might I wait for a GP appointment at my practice?",
   "source": "GP appointments (gpad) + practice list (gp_practices)",
   "grain": "practice, monthly",
-  "example": "In Waltham Forest (39 practices, August 2026): 47% of appointments were the same day as booking and 1.3% more than 28 days later."
+  "example": "In Waltham Forest (39 practices, September 2026): 46% of appointments were the same day as booking and 1.4% more than 28 days later."
  },
  {
   "audience": "patient",
@@ -102,14 +102,14 @@
   "question": "How does my practice's booking-to-appointment time compare with my ICB?",
   "source": "GP appointments (gpad)",
   "grain": "practice and ICB, monthly",
-  "example": "North East London ICB, August 2026: 46.9% same day, 90.0% within 14 days, 2.0% over 28 days."
+  "example": "North East London ICB, September 2026: 46.4% same day, 89.7% within 14 days, 2.2% over 28 days."
  },
  {
   "audience": "GP",
   "question": "What's my practice's did-not-attend rate?",
   "source": "GP appointments (gpad)",
   "grain": "practice, monthly",
-  "example": "North East London ICB, August 2026: 6.8% of appointments with a known outcome were missed."
+  "example": "North East London ICB, September 2026: 6.7% of appointments with a known outcome were missed."
  },
  {
   "audience": "GP",
@@ -179,7 +179,7 @@
   "question": "Do trusts with more sickness absence have longer waits?",
   "source": "Sickness absence (workforce) + RTT (rtt)",
   "grain": "trust, monthly",
-  "example": "Across 122 large acute trusts, correlation 0.06 - a picture, not a cause."
+  "example": "Across 122 large acute trusts, correlation 0.05 - a picture, not a cause."
  },
  {
   "audience": "NHS insider",
@@ -193,7 +193,7 @@
   "question": "Which figures should I check before using?",
   "source": "every source's check_before_using.json",
   "grain": "provider / practice",
-  "example": "66 RTT providers and 713 flags across the new sources moved 15+ points in a month (50+ for ASI rates) or are listed by NHS England with data issues."
+  "example": "66 RTT providers and 704 flags across the new sources moved 15+ points in a month (50+ for ASI rates) or are listed by NHS England with data issues."
  },
  {
   "audience": "journalist",
@@ -214,7 +214,7 @@
   "question": "Where is it hardest to get a GP appointment soon?",
   "source": "GP appointments (gpad)",
   "grain": "practice / ICB / local authority, monthly",
-  "example": "Gloucestershire: 11.1% of appointments more than 28 days after booking (August 2026)."
+  "example": "Gloucestershire: 12.4% of appointments more than 28 days after booking (September 2026)."
  },
  {
   "audience": "journalist",
@@ -235,7 +235,7 @@
   "question": "How do Scotland, Wales and Northern Ireland compare?",
   "source": "Devolved headline waits (uk_nations)",
   "grain": "nation",
-  "example": "They don't compare directly (different standards and counting). Wales, July 2026: 709,687 pathways waiting, 65.7% within 26 weeks."
+  "example": "They don't compare directly (different standards and counting). Wales, August 2026: 714,218 pathways waiting, 64.2% within 26 weeks."
  },
  {
   "audience": "journalist",
@@ -249,7 +249,7 @@
   "question": "Are waits longer in more deprived areas?",
   "source": "Fingertips (fingertips) + RTT areas (rtt)",
   "grain": "ICB",
-  "example": "Across the 30 ICBs whose boundaries didn't change in 2026, the correlation between deprivation (IMD 2025) and % within 18 weeks is 0.13 - a picture, not a cause."
+  "example": "Across the 25 ICBs whose boundaries didn't change in 2026, the correlation between deprivation (IMD 2025) and % within 18 weeks is 0.10 - a picture, not a cause."
  },
  {
   "audience": "journalist",
@@ -284,14 +284,14 @@
   "question": "Which trusts run the most research?",
   "source": "Trials (trials)",
   "grain": "trust",
-  "example": "Manchester University NHS Foundation Trust: 389 studies recruiting now. By participants: not available (NIHR doesn't openly publish it by trust)."
+  "example": "Manchester University NHS Foundation Trust: 381 studies recruiting now. By participants: not available (NIHR doesn't openly publish it by trust)."
  },
  {
   "audience": "research",
   "question": "Where in England is research most within reach?",
   "source": "Trials (trials) + ONS population (population)",
   "grain": "local authority",
-  "example": "Camden: 317.1 recruiting studies per 100,000 people (England 5.4). A study counts everywhere it has a site."
+  "example": "Camden: 313.4 recruiting studies per 100,000 people (England 5.3). A study counts everywhere it has a site."
  },
  {
   "audience": "research",
@@ -319,6 +319,6 @@
   "question": "Is a study on both registries?",
   "source": "Trials (trials)",
   "grain": "study",
-  "example": "1,284 of 42,795 UK studies are on both ClinicalTrials.gov and ISRCTN (linked by ISRCTN, IRAS or NCT number)."
+  "example": "1,284 of 42,822 UK studies are on both ClinicalTrials.gov and ISRCTN (linked by ISRCTN, IRAS or NCT number)."
  }
 ]

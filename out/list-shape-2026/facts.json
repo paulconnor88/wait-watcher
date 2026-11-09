@@ -1,0 +1,929 @@
+{
+ "window": [
+  "2024-04",
+  "2026-08"
+ ],
+ "months": 29,
+ "1_england": {
+  "2024-04": {
+   "waits": 7570371,
+   "up_to_18": 4408948,
+   "w18_52": 2858834,
+   "over_52": 302589,
+   "new_waits": 1757363,
+   "completed": 1481924
+  },
+  "2024-05": {
+   "waits": 7601650,
+   "up_to_18": 4491807,
+   "w18_52": 2802343,
+   "over_52": 307500,
+   "new_waits": 1784578,
+   "completed": 1516579
+  },
+  "2024-06": {
+   "waits": 7621297,
+   "up_to_18": 4487082,
+   "w18_52": 2831522,
+   "over_52": 302693,
+   "new_waits": 1687024,
+   "completed": 1454572
+  },
+  "2024-07": {
+   "waits": 7623081,
+   "up_to_18": 4484009,
+   "w18_52": 2848746,
+   "over_52": 290326,
+   "new_waits": 1855532,
+   "completed": 1598491
+  },
+  "2024-08": {
+   "waits": 7641774,
+   "up_to_18": 4452245,
+   "w18_52": 2906865,
+   "over_52": 282664,
+   "new_waits": 1646244,
+   "completed": 1404465
+  },
+  "2024-09": {
+   "waits": 7571549,
+   "up_to_18": 4429902,
+   "w18_52": 2892623,
+   "over_52": 249024,
+   "new_waits": 1707356,
+   "completed": 1516823
+  },
+  "2024-10": {
+   "waits": 7541371,
+   "up_to_18": 4444500,
+   "w18_52": 2861957,
+   "over_52": 234914,
+   "new_waits": 1899054,
+   "completed": 1660478
+  },
+  "2024-11": {
+   "waits": 7479867,
+   "up_to_18": 4424701,
+   "w18_52": 2833599,
+   "over_52": 221567,
+   "new_waits": 1743388,
+   "completed": 1557283
+  },
+  "2024-12": {
+   "waits": 7463085,
+   "up_to_18": 4398544,
+   "w18_52": 2864139,
+   "over_52": 200402,
+   "new_waits": 1549302,
+   "completed": 1335075
+  },
+  "2025-01": {
+   "waits": 7427669,
+   "up_to_18": 4371844,
+   "w18_52": 2856997,
+   "over_52": 198828,
+   "new_waits": 1822647,
+   "completed": 1591510
+  },
+  "2025-02": {
+   "waits": 7401153,
+   "up_to_18": 4379951,
+   "w18_52": 2827677,
+   "over_52": 193525,
+   "new_waits": 1688412,
+   "completed": 1458339
+  },
+  "2025-03": {
+   "waits": 7418598,
+   "up_to_18": 4434722,
+   "w18_52": 2803633,
+   "over_52": 180243,
+   "new_waits": 1798871,
+   "completed": 1535984
+  },
+  "2025-04": {
+   "waits": 7389065,
+   "up_to_18": 4413682,
+   "w18_52": 2785360,
+   "over_52": 190023,
+   "new_waits": 1707444,
+   "completed": 1450094
+  },
+  "2025-05": {
+   "waits": 7355950,
+   "up_to_18": 4482076,
+   "w18_52": 2677035,
+   "over_52": 196839,
+   "new_waits": 1757217,
+   "completed": 1500695
+  },
+  "2025-06": {
+   "waits": 7367836,
+   "up_to_18": 4533070,
+   "w18_52": 2643011,
+   "over_52": 191755,
+   "new_waits": 1828309,
+   "completed": 1558632
+  },
+  "2025-07": {
+   "waits": 7299023,
+   "up_to_18": 4468469,
+   "w18_52": 2641138,
+   "over_52": 189416,
+   "new_waits": 1913956,
+   "completed": 1626548
+  },
+  "2025-08": {
+   "waits": 7312356,
+   "up_to_18": 4458454,
+   "w18_52": 2665200,
+   "over_52": 188702,
+   "new_waits": 1602010,
+   "completed": 1384613
+  },
+  "2025-09": {
+   "waits": 7296893,
+   "up_to_18": 4505684,
+   "w18_52": 2612677,
+   "over_52": 178532,
+   "new_waits": 1818303,
+   "completed": 1595960
+  },
+  "2025-10": {
+   "waits": 7304189,
+   "up_to_18": 4506981,
+   "w18_52": 2626449,
+   "over_52": 170759,
+   "new_waits": 1901620,
+   "completed": 1655472
+  },
+  "2025-11": {
+   "waits": 7159010,
+   "up_to_18": 4412862,
+   "w18_52": 2592027,
+   "over_52": 154121,
+   "new_waits": 1669006,
+   "completed": 1502727
+  },
+  "2025-12": {
+   "waits": 7199624,
+   "up_to_18": 4424207,
+   "w18_52": 2636706,
+   "over_52": 138711,
+   "new_waits": 1620904,
+   "completed": 1406401
+  },
+  "2026-01": {
+   "waits": 7155958,
+   "up_to_18": 4395958,
+   "w18_52": 2626140,
+   "over_52": 133860,
+   "new_waits": 1767584,
+   "completed": 1548614
+  },
+  "2026-02": {
+   "waits": 7124952,
+   "up_to_18": 4456261,
+   "w18_52": 2547820,
+   "over_52": 120871,
+   "new_waits": 1722325,
+   "completed": 1497156
+  },
+  "2026-03": {
+   "waits": 7014835,
+   "up_to_18": 4580320,
+   "w18_52": 2341908,
+   "over_52": 92607,
+   "new_waits": 1925823,
+   "completed": 1689985
+  },
+  "2026-04": {
+   "waits": 7093502,
+   "up_to_18": 4607182,
+   "w18_52": 2388932,
+   "over_52": 97388,
+   "new_waits": 1763633,
+   "completed": 1447753
+  },
+  "2026-05": {
+   "waits": 7153655,
+   "up_to_18": 4689601,
+   "w18_52": 2361713,
+   "over_52": 102341,
+   "new_waits": 1693449,
+   "completed": 1401402
+  },
+  "2026-06": {
+   "waits": 7147562,
+   "up_to_18": 4704942,
+   "w18_52": 2339302,
+   "over_52": 103318,
+   "new_waits": 1930912,
+   "completed": 1626487
+  },
+  "2026-07": {
+   "waits": 7131685,
+   "up_to_18": 4657059,
+   "w18_52": 2366363,
+   "over_52": 108263,
+   "new_waits": 1918089,
+   "completed": 1592655
+  },
+  "2026-08": {
+   "waits": 7158164,
+   "up_to_18": 4667554,
+   "w18_52": 2380674,
+   "over_52": 109936,
+   "new_waits": 1660673,
+   "completed": 1382153
+  }
+ },
+ "1_change_year": {
+  "waits": -154192,
+  "up_to_18": 209100,
+  "w18_52": -284526,
+  "over_52": -78766,
+  "over_18": -363292
+ },
+ "1_share_up_to_18": {
+  "2025-08": 60.97,
+  "2026-08": 65.21
+ },
+ "1_biggest_monthly_moves": {
+  "up_to_18": {
+   "month": "2026-03",
+   "change": 124059
+  },
+  "w18_52": {
+   "month": "2026-03",
+   "change": -205912
+  },
+  "over_52": {
+   "month": "2024-09",
+   "change": -33640
+  }
+ },
+ "1_like_for_like": {
+  "2025-08": {
+   "waits": 7219832,
+   "up_to_18": 4395969,
+   "over_18": 2823863,
+   "over_52": 188821,
+   "share_up_to_18": 60.89
+  },
+  "2026-08": {
+   "waits": 7189213,
+   "up_to_18": 4684589,
+   "over_18": 2504624,
+   "over_52": 112958,
+   "share_up_to_18": 65.16
+  },
+  "note": "all rows, excluding the four trusts with missing months in both Augusts",
+  "missing_trusts_aug25": {
+   "RA9": {
+    "waits": 32123,
+    "over_18": 9796,
+    "over_52": 614
+   },
+   "RK9": {
+    "waits": 49961,
+    "over_18": 20052,
+    "over_52": 1814
+   },
+   "RNS": {
+    "waits": 43628,
+    "over_18": 16267,
+    "over_52": 775
+   }
+  }
+ },
+ "2_trusts": {
+  "trusts_in_both": 453,
+  "over_18_fall": 311303,
+  "over_52_fall": 72505,
+  "top10_over_18": [
+   {
+    "trust": "MANCHESTER UNIVERSITY NHS FOUNDATION TRUST",
+    "code": "R0A",
+    "fall": 28616,
+    "share_of_fall": 9.19
+   },
+   {
+    "trust": "NORFOLK AND NORWICH UNIVERSITY HOSPITALS NHS FOUNDATION TRUST",
+    "code": "RM1",
+    "fall": 15655,
+    "share_of_fall": 5.03
+   },
+   {
+    "trust": "BARTS HEALTH NHS TRUST",
+    "code": "R1H",
+    "fall": 14795,
+    "share_of_fall": 4.75
+   },
+   {
+    "trust": "UNIVERSITY HOSPITALS BIRMINGHAM NHS FOUNDATION TRUST",
+    "code": "RRK",
+    "fall": 11260,
+    "share_of_fall": 3.62
+   },
+   {
+    "trust": "MID CHESHIRE HOSPITALS NHS FOUNDATION TRUST",
+    "code": "RBT",
+    "fall": 11129,
+    "share_of_fall": 3.57
+   },
+   {
+    "trust": "IMPERIAL COLLEGE HEALTHCARE NHS TRUST",
+    "code": "RYJ",
+    "fall": 10796,
+    "share_of_fall": 3.47
+   },
+   {
+    "trust": "EAST LANCASHIRE HOSPITALS NHS TRUST",
+    "code": "RXR",
+    "fall": 9891,
+    "share_of_fall": 3.18
+   },
+   {
+    "trust": "COUNTESS OF CHESTER HOSPITAL NHS FOUNDATION TRUST",
+    "code": "RJR",
+    "fall": 9381,
+    "share_of_fall": 3.01
+   },
+   {
+    "trust": "LONDON NORTH WEST UNIVERSITY HEALTHCARE NHS TRUST",
+    "code": "R1K",
+    "fall": 9373,
+    "share_of_fall": 3.01
+   },
+   {
+    "trust": "THE ROYAL WOLVERHAMPTON NHS TRUST",
+    "code": "RL4",
+    "fall": 9366,
+    "share_of_fall": 3.01
+   }
+  ],
+  "top10_share_of_fall": 41.84,
+  "trusts_for_half_of_fall": 14,
+  "trusts_over_18_down": 195,
+  "trusts_over_18_up": 250,
+  "trusts_over_52_down": 195,
+  "trusts_over_52_up": 133
+ },
+ "2_departments": [
+  {
+   "dept": "Ear Nose and Throat Service",
+   "over_18_change": -56234,
+   "over_52_change": -14201,
+   "share_then": 50.2,
+   "share_now": 56.8
+  },
+  {
+   "dept": "Cardiology Service",
+   "over_18_change": -34569,
+   "over_52_change": -4189,
+   "share_then": 61.1,
+   "share_now": 67.9
+  },
+  {
+   "dept": "Gastroenterology Service",
+   "over_18_change": -27517,
+   "over_52_change": -3335,
+   "share_then": 64.0,
+   "share_now": 69.7
+  },
+  {
+   "dept": "Dermatology Service",
+   "over_18_change": -26678,
+   "over_52_change": -5264,
+   "share_then": 64.2,
+   "share_now": 69.0
+  },
+  {
+   "dept": "Urology Service",
+   "over_18_change": -26472,
+   "over_52_change": -4634,
+   "share_then": 59.9,
+   "share_now": 64.8
+  },
+  {
+   "dept": "Trauma and Orthopaedic Service",
+   "over_18_change": -24999,
+   "over_52_change": -7133,
+   "share_then": 58.6,
+   "share_now": 60.9
+  },
+  {
+   "dept": "Respiratory Medicine Service",
+   "over_18_change": -20303,
+   "over_52_change": -1970,
+   "share_then": 65.6,
+   "share_now": 74.1
+  },
+  {
+   "dept": "Neurology Service",
+   "over_18_change": -19488,
+   "over_52_change": -4796,
+   "share_then": 55.9,
+   "share_now": 62.3
+  },
+  {
+   "dept": "Gynaecology Service",
+   "over_18_change": -15190,
+   "over_52_change": -5515,
+   "share_then": 56.3,
+   "share_now": 59.6
+  },
+  {
+   "dept": "Oral Surgery Service",
+   "over_18_change": -13070,
+   "over_52_change": -5588,
+   "share_then": 50.5,
+   "share_now": 53.8
+  },
+  {
+   "dept": "General Surgery Service",
+   "over_18_change": -12410,
+   "over_52_change": -3189,
+   "share_then": 61.1,
+   "share_now": 63.2
+  },
+  {
+   "dept": "Rheumatology Service",
+   "over_18_change": -5814,
+   "over_52_change": -340,
+   "share_then": 67.1,
+   "share_now": 70.4
+  },
+  {
+   "dept": "Ophthalmology Service",
+   "over_18_change": -4604,
+   "over_52_change": -3115,
+   "share_then": 69.8,
+   "share_now": 72.2
+  },
+  {
+   "dept": "Neurosurgical Service",
+   "over_18_change": -2861,
+   "over_52_change": -690,
+   "share_then": 59.5,
+   "share_now": 62.0
+  },
+  {
+   "dept": "General Internal Medicine Service",
+   "over_18_change": -2514,
+   "over_52_change": -138,
+   "share_then": 67.5,
+   "share_now": 72.3
+  },
+  {
+   "dept": "Cardiothoracic Surgery Service",
+   "over_18_change": -550,
+   "over_52_change": -54,
+   "share_then": 69.2,
+   "share_now": 73.6
+  },
+  {
+   "dept": "Elderly Medicine Service",
+   "over_18_change": 32,
+   "over_52_change": 53,
+   "share_then": 83.6,
+   "share_now": 84.3
+  },
+  {
+   "dept": "Plastic Surgery Service",
+   "over_18_change": 942,
+   "over_52_change": -684,
+   "share_then": 57.9,
+   "share_now": 59.4
+  }
+ ],
+ "2_areas": [
+  {
+   "area": "West and North London",
+   "over_18_change": -42514,
+   "over_52_change": -6458,
+   "share_then": 60.4,
+   "share_now": 67.9
+  },
+  {
+   "area": "Greater Manchester",
+   "over_18_change": -36325,
+   "over_52_change": -7046,
+   "share_then": 55.8,
+   "share_now": 63.0
+  },
+  {
+   "area": "Cheshire and Merseyside",
+   "over_18_change": -36139,
+   "over_52_change": -10007,
+   "share_then": 58.4,
+   "share_now": 65.9
+  },
+  {
+   "area": "Norfolk and Suffolk",
+   "over_18_change": -27450,
+   "over_52_change": -5401,
+   "share_then": 56.6,
+   "share_now": 64.3
+  },
+  {
+   "area": "Lancashire and South Cumbria",
+   "over_18_change": -18661,
+   "over_52_change": -4871,
+   "share_then": 60.7,
+   "share_now": 65.8
+  },
+  {
+   "area": "North East London",
+   "over_18_change": -15784,
+   "over_52_change": -3146,
+   "share_then": 62.8,
+   "share_now": 68.0
+  },
+  {
+   "area": "Birmingham and Solihull",
+   "over_18_change": -15184,
+   "over_52_change": -4056,
+   "share_then": 58.5,
+   "share_now": 67.3
+  },
+  {
+   "area": "Central East",
+   "over_18_change": -13493,
+   "over_52_change": -4921,
+   "share_then": 59.5,
+   "share_now": 63.4
+  },
+  {
+   "area": "South East London",
+   "over_18_change": -13087,
+   "over_52_change": -3036,
+   "share_then": 61.1,
+   "share_now": 66.7
+  },
+  {
+   "area": "Essex",
+   "over_18_change": -12191,
+   "over_52_change": -4115,
+   "share_then": 53.5,
+   "share_now": 55.9
+  },
+  {
+   "area": "Black Country",
+   "over_18_change": -7629,
+   "over_52_change": -1305,
+   "share_then": 60.4,
+   "share_now": 64.8
+  },
+  {
+   "area": "West Yorkshire",
+   "over_18_change": -7419,
+   "over_52_change": -1090,
+   "share_then": 67.2,
+   "share_now": 70.5
+  },
+  {
+   "area": "Lincolnshire",
+   "over_18_change": -6737,
+   "over_52_change": -1045,
+   "share_then": 55.9,
+   "share_now": 62.4
+  },
+  {
+   "area": "Leicester, Leicestershire and Rutland",
+   "over_18_change": -6547,
+   "over_52_change": -555,
+   "share_then": 54.0,
+   "share_now": 61.1
+  },
+  {
+   "area": "Shropshire, Telford and Wrekin",
+   "over_18_change": -5424,
+   "over_52_change": -1070,
+   "share_then": 59.2,
+   "share_now": 69.4
+  },
+  {
+   "area": "Coventry and Warwickshire",
+   "over_18_change": -4978,
+   "over_52_change": -52,
+   "share_then": 61.6,
+   "share_now": 63.1
+  },
+  {
+   "area": "South West London",
+   "over_18_change": -4945,
+   "over_52_change": -1570,
+   "share_then": 64.3,
+   "share_now": 67.9
+  },
+  {
+   "area": "Bristol, North Somerset and South Gloucestershire",
+   "over_18_change": -1934,
+   "over_52_change": -124,
+   "share_then": 68.0,
+   "share_now": 71.2
+  },
+  {
+   "area": "Somerset",
+   "over_18_change": -1715,
+   "over_52_change": -134,
+   "share_then": 62.9,
+   "share_now": 65.4
+  },
+  {
+   "area": "Herefordshire and Worcestershire",
+   "over_18_change": -1186,
+   "over_52_change": -1111,
+   "share_then": 60.5,
+   "share_now": 63.0
+  },
+  {
+   "area": "Kent and Medway",
+   "over_18_change": -995,
+   "over_52_change": -1138,
+   "share_then": 61.6,
+   "share_now": 63.4
+  },
+  {
+   "area": "Bath and North East Somerset, Swindon and Wiltshire",
+   "over_18_change": -928,
+   "over_52_change": -128,
+   "share_then": 62.7,
+   "share_now": 65.7
+  },
+  {
+   "area": "Nottingham and Nottinghamshire",
+   "over_18_change": -502,
+   "over_52_change": 443,
+   "share_then": 62.7,
+   "share_now": 63.9
+  },
+  {
+   "area": "Dorset",
+   "over_18_change": -440,
+   "over_52_change": -1152,
+   "share_then": 62.7,
+   "share_now": 65.3
+  },
+  {
+   "area": "Gloucestershire",
+   "over_18_change": 115,
+   "over_52_change": 7,
+   "share_then": 67.3,
+   "share_now": 70.3
+  },
+  {
+   "area": "North East and North Cumbria",
+   "over_18_change": 2490,
+   "over_52_change": -1380,
+   "share_then": 70.2,
+   "share_now": 71.7
+  },
+  {
+   "area": "Staffordshire and Stoke-On-Trent",
+   "over_18_change": 3134,
+   "over_52_change": -66,
+   "share_then": 63.2,
+   "share_now": 63.6
+  },
+  {
+   "area": "Humber and North Yorkshire",
+   "over_18_change": 4340,
+   "over_52_change": -478,
+   "share_then": 60.6,
+   "share_now": 60.5
+  }
+ ],
+ "3_inflow": {
+  "new_waits_sep24_aug25": 20411513,
+  "new_waits_sep25_aug26": 21131149,
+  "completed_sep24_aug25": 17672846,
+  "completed_sep25_aug26": 18110136,
+  "new_waits_may_aug25": 6926089,
+  "new_waits_may_aug26": 7172314,
+  "note": "all rows, excluding the four trusts with missing months; new waits = new RTT periods"
+ },
+ "3_other_outflow_by_month": {
+  "2024-05": 228957,
+  "2024-06": 201652,
+  "2024-07": 244494,
+  "2024-08": 213526,
+  "2024-09": 249421,
+  "2024-10": 256238,
+  "2024-11": 237848,
+  "2024-12": 222682,
+  "2025-01": 258337,
+  "2025-02": 247551,
+  "2025-03": 234671,
+  "2025-04": 275099,
+  "2025-05": 278573,
+  "2025-06": 248078,
+  "2025-07": 258686,
+  "2025-08": 203005,
+  "2025-09": 233802,
+  "2025-10": 234470,
+  "2025-11": 306322,
+  "2025-12": 169319,
+  "2026-01": 259538,
+  "2026-02": 252773,
+  "2026-03": 341597,
+  "2026-04": 205188,
+  "2026-05": 232418,
+  "2026-06": 308973,
+  "2026-07": 294557,
+  "2026-08": 212675
+ },
+ "3_other_outflow_year": {
+  "sep24_aug25": 2970189,
+  "sep25_aug26": 3051632
+ },
+ "3_ers": {
+  "bookings_sep24_aug25": 11521607,
+  "bookings_sep25_aug26": 11537736,
+  "slot_issues_sep24_aug25": 4419570,
+  "slot_issues_sep25_aug26": 4421485,
+  "last_month": "2026-09"
+ },
+ "4_sharp_drops": {
+  "rule": "a trust's waits over 18 weeks fell by at least 10% and at least 1,000 in one month (trusts with missing months excluded)",
+  "count_29_months": 80,
+  "waits_29_months": 248116,
+  "count_year": 64,
+  "waits_year": 195762,
+  "like_for_like_over_18_fall_year": 319239,
+  "share_of_year_fall": 61.32,
+  "by_month": {
+   "2024-10": {
+    "trusts": 1,
+    "waits": 1087
+   },
+   "2025-01": {
+    "trusts": 2,
+    "waits": 4657
+   },
+   "2025-03": {
+    "trusts": 1,
+    "waits": 3981
+   },
+   "2025-04": {
+    "trusts": 2,
+    "waits": 5675
+   },
+   "2025-05": {
+    "trusts": 4,
+    "waits": 16629
+   },
+   "2025-06": {
+    "trusts": 3,
+    "waits": 14393
+   },
+   "2025-07": {
+    "trusts": 1,
+    "waits": 1799
+   },
+   "2025-08": {
+    "trusts": 2,
+    "waits": 4133
+   },
+   "2025-09": {
+    "trusts": 3,
+    "waits": 5360
+   },
+   "2025-10": {
+    "trusts": 2,
+    "waits": 2255
+   },
+   "2025-11": {
+    "trusts": 3,
+    "waits": 13612
+   },
+   "2025-12": {
+    "trusts": 1,
+    "waits": 1290
+   },
+   "2026-01": {
+    "trusts": 1,
+    "waits": 5645
+   },
+   "2026-02": {
+    "trusts": 4,
+    "waits": 9363
+   },
+   "2026-03": {
+    "trusts": 46,
+    "waits": 150818
+   },
+   "2026-04": {
+    "trusts": 1,
+    "waits": 1643
+   },
+   "2026-05": {
+    "trusts": 1,
+    "waits": 1364
+   },
+   "2026-06": {
+    "trusts": 2,
+    "waits": 4412
+   }
+  },
+  "largest": [
+   {
+    "trust": "NOTTINGHAM UNIVERSITY HOSPITALS NHS TRUST",
+    "month": "2026-03",
+    "drop": 9831,
+    "from": 40208
+   },
+   {
+    "trust": "BEDFORDSHIRE HOSPITALS NHS FOUNDATION TRUST",
+    "month": "2025-05",
+    "drop": 8194,
+    "from": 47056
+   },
+   {
+    "trust": "ROYAL FREE LONDON NHS FOUNDATION TRUST",
+    "month": "2026-03",
+    "drop": 8041,
+    "from": 54862
+   },
+   {
+    "trust": "MANCHESTER UNIVERSITY NHS FOUNDATION TRUST",
+    "month": "2026-03",
+    "drop": 7319,
+    "from": 68869
+   },
+   {
+    "trust": "BARTS HEALTH NHS TRUST",
+    "month": "2026-03",
+    "drop": 7048,
+    "from": 52717
+   },
+   {
+    "trust": "NORTHERN CARE ALLIANCE NHS FOUNDATION TRUST",
+    "month": "2026-03",
+    "drop": 6755,
+    "from": 59697
+   },
+   {
+    "trust": "COMMUNITAS CLINICS",
+    "month": "2025-11",
+    "drop": 6697,
+    "from": 7856
+   },
+   {
+    "trust": "UNIVERSITY HOSPITALS BIRMINGHAM NHS FOUNDATION TRUST",
+    "month": "2026-03",
+    "drop": 6138,
+    "from": 34253
+   },
+   {
+    "trust": "NORFOLK AND NORWICH UNIVERSITY HOSPITALS NHS FOUNDATION TRUST",
+    "month": "2025-11",
+    "drop": 5707,
+    "from": 40376
+   },
+   {
+    "trust": "UNIVERSITY HOSPITALS OF DERBY AND BURTON NHS FOUNDATION TRUST",
+    "month": "2026-03",
+    "drop": 5676,
+    "from": 41259
+   }
+  ]
+ },
+ "4_march_2026": {
+  "over_18_fall_all_trusts": 231510,
+  "trusts_falling": 280,
+  "trusts_rising": 199,
+  "sharp_share_of_march_fall": 65.15
+ },
+ "5_spread": {
+  "areas_compared": 28,
+  "areas_share_up": 27,
+  "areas_over_52_down": 26,
+  "depts_compared": 18,
+  "depts_share_up": 18,
+  "depts_over_52_down": 17,
+  "trusts_compared": 453,
+  "trusts_share_up": 211,
+  "trusts_share_down": 235
+ },
+ "4_threshold_sensitivity": {
+  "5%/500": 115,
+  "10%/1,000": 61,
+  "15%/1,500": 25,
+  "20%/2,000": 11,
+  "note": "share of the like-for-like year fall in over-18 waits made up of sharp one-month trust drops; depends heavily on the threshold, so not used as a headline"
+ },
+ "4_march_like_for_like": {
+  "over_18_aug25": 2823863,
+  "over_18_feb26": 2637921,
+  "over_18_mar26": 2406441,
+  "over_18_aug26": 2504624,
+  "march_fall": 231480,
+  "year_fall": 319239,
+  "march_share_of_year": 72.5,
+  "sharp_drops_march": 46,
+  "sharp_drops_other_months_avg": 1.2
+ }
+}

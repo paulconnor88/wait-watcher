@@ -1,0 +1,71 @@
+{
+ "_about": "Every post and the live charts behind it: the explorer's from-the-post banner, its 'This chart appears in' and 'We've written about' lines, its Latest writing strip, and the earlier archive. Adding a post is an edit here. id: a theme page in web/content/ (title, date and finding come from it), or give title, date and finding here. platforms: where it went out, with the via tag its links carry. charts: the post's charts as explorer states, in the post's order (label is the button text); web/build.py checks every one against the index and its cut. view: the earlier finding view's cut (kept for /data/view/ and /data/archive/).",
+ "posts": [
+  {
+   "id": "postcode-lottery",
+   "read": "/postcode-lottery/article/",
+   "platforms": [
+    {
+     "name": "LinkedIn",
+     "via": "linkedin-postcode-lottery",
+     "url": null
+    },
+    {
+     "name": "Substack",
+     "via": "substack-postcode-lottery",
+     "url": null
+    }
+   ],
+   "view": {
+    "sp": "mouth-and-jaw-surgery",
+    "by": "icb",
+    "measure": "over52w",
+    "month": "2026-08",
+    "area": "D7T5G"
+   },
+   "charts": [
+    {
+     "label": "Year-long waits by NHS area",
+     "state": {
+      "sp": "mouth-and-jaw-surgery",
+      "by": "icb",
+      "measure": "over52w",
+      "month": "2026-08",
+      "view": "rank",
+      "hl": [
+       "D7T5G"
+      ]
+     }
+    },
+    {
+     "label": "Essex next to North East London",
+     "state": {
+      "sp": "mouth-and-jaw-surgery",
+      "by": "icb",
+      "measure": "over52w",
+      "month": "2026-08",
+      "view": "compare",
+      "hl": [
+       "D7T5G",
+       "QMF"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "where-england-stands",
+   "read": "/where-england-stands/",
+   "platforms": [
+    {
+     "name": "LinkedIn",
+     "via": "linkedin-where-england-stands",
+     "url": null
+    }
+   ],
+   "view": null,
+   "no_view": "Its measure, waits within 18 weeks, isn't in the data tool yet.",
+   "charts": []
+  }
+ ]
+}

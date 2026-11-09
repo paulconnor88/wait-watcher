@@ -1,0 +1,1055 @@
+{
+  "month": "2026-08",
+  "year_ago": "2025-08",
+  "sources": {
+    "raw_files": {
+      "2025-08": "20250831-RTT-August-2025-full-extract-revised.csv",
+      "2025-09": "20250930-RTT-September-2025-full-extract-revised.csv",
+      "2025-10": "20251031-RTT-October-2025-full-extract.csv",
+      "2025-11": "20251130-RTT-November-2025-full-extract.csv",
+      "2025-12": "20251231-RTT-December-2025-full-extract-revised.csv",
+      "2026-01": "20260131-RTT-January-2026-full-extract.csv",
+      "2026-02": "20260228-RTT-February-2026-full-extract.csv",
+      "2026-03": "20260331-RTT-March-2026-full-extract-revised.csv",
+      "2026-04": "20260430-RTT-April-2026-full-extract.csv",
+      "2026-05": "20260531-RTT-May-2026-full-extract.csv",
+      "2026-06": "20260630-RTT-June-2026-full-extract.csv",
+      "2026-07": "20260731-RTT-July-2026-full-extract.csv",
+      "2026-08": "20260831-RTT-August-2026-full-extract.csv"
+    },
+    "published_check": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "publisher": "NHS England, Referral to Treatment (RTT) Waiting Times, Full CSV data files"
+  },
+  "england_basis": "commissioner basis: NHS England's reported-only figure (all rows except commissioner code NONC)",
+  "england_checks": [
+    {
+      "month": "2025-08",
+      "ours": {
+        "waiting": 7312356,
+        "within_18": 4458454,
+        "over_52": 188702
+      },
+      "published": {
+        "waiting": 7312356,
+        "within_18": 4458454,
+        "over_52": 188702
+      },
+      "exact": true
+    },
+    {
+      "month": "2025-09",
+      "ours": {
+        "waiting": 7296893,
+        "within_18": 4505684,
+        "over_52": 178532
+      },
+      "published": {
+        "waiting": 7296893,
+        "within_18": 4505684,
+        "over_52": 178532
+      },
+      "exact": true
+    },
+    {
+      "month": "2025-10",
+      "ours": {
+        "waiting": 7304189,
+        "within_18": 4506981,
+        "over_52": 170759
+      },
+      "published": {
+        "waiting": 7304189,
+        "within_18": 4506981,
+        "over_52": 170759
+      },
+      "exact": true
+    },
+    {
+      "month": "2025-11",
+      "ours": {
+        "waiting": 7159010,
+        "within_18": 4412862,
+        "over_52": 154121
+      },
+      "published": {
+        "waiting": 7159010,
+        "within_18": 4412862,
+        "over_52": 154121
+      },
+      "exact": true
+    },
+    {
+      "month": "2025-12",
+      "ours": {
+        "waiting": 7199624,
+        "within_18": 4424207,
+        "over_52": 138711
+      },
+      "published": {
+        "waiting": 7199624,
+        "within_18": 4424207,
+        "over_52": 138711
+      },
+      "exact": true
+    },
+    {
+      "month": "2026-01",
+      "ours": {
+        "waiting": 7155958,
+        "within_18": 4395958,
+        "over_52": 133860
+      },
+      "published": {
+        "waiting": 7155958,
+        "within_18": 4395958,
+        "over_52": 133860
+      },
+      "exact": true
+    },
+    {
+      "month": "2026-02",
+      "ours": {
+        "waiting": 7124952,
+        "within_18": 4456261,
+        "over_52": 120871
+      },
+      "published": {
+        "waiting": 7124952,
+        "within_18": 4456261,
+        "over_52": 120871
+      },
+      "exact": true
+    },
+    {
+      "month": "2026-03",
+      "ours": {
+        "waiting": 7014835,
+        "within_18": 4580320,
+        "over_52": 92607
+      },
+      "published": {
+        "waiting": 7014835,
+        "within_18": 4580320,
+        "over_52": 92607
+      },
+      "exact": true
+    },
+    {
+      "month": "2026-04",
+      "ours": {
+        "waiting": 7093502,
+        "within_18": 4607182,
+        "over_52": 97388
+      },
+      "published": {
+        "waiting": 7093502,
+        "within_18": 4607182,
+        "over_52": 97388
+      },
+      "exact": true
+    },
+    {
+      "month": "2026-05",
+      "ours": {
+        "waiting": 7153655,
+        "within_18": 4689601,
+        "over_52": 102341
+      },
+      "published": {
+        "waiting": 7153655,
+        "within_18": 4689601,
+        "over_52": 102341
+      },
+      "exact": true
+    },
+    {
+      "month": "2026-06",
+      "ours": {
+        "waiting": 7147562,
+        "within_18": 4704942,
+        "over_52": 103318
+      },
+      "published": {
+        "waiting": 7147562,
+        "within_18": 4704942,
+        "over_52": 103318
+      },
+      "exact": true
+    },
+    {
+      "month": "2026-07",
+      "ours": {
+        "waiting": 7131685,
+        "within_18": 4657059,
+        "over_52": 108263
+      },
+      "published": {
+        "waiting": 7131685,
+        "within_18": 4657059,
+        "over_52": 108263
+      },
+      "exact": true
+    },
+    {
+      "month": "2026-08",
+      "ours": {
+        "waiting": 7158164,
+        "within_18": 4667554,
+        "over_52": 109936
+      },
+      "published": {
+        "waiting": 7158164,
+        "within_18": 4667554,
+        "over_52": 109936
+      },
+      "exact": true
+    }
+  ],
+  "1_year": {
+    "waiting": {
+      "then": 7312356,
+      "now": 7158164,
+      "change": -154192,
+      "change_pct": -2.11
+    },
+    "pct_within_18": {
+      "then": 60.97,
+      "now": 65.21,
+      "change_points": 4.24
+    },
+    "over_52": {
+      "then": 188702,
+      "now": 109936,
+      "change": -78766,
+      "change_pct": -41.74
+    }
+  },
+  "1_year_with_estimates": {
+    "pct_within_18": {
+      "then": 61.03,
+      "now": 65.21
+    },
+    "over_52": {
+      "then": 190499,
+      "now": 113339
+    },
+    "waiting": {
+      "then": 7403612,
+      "now": 7370100
+    }
+  },
+  "2_recent_months_with_estimates": {
+    "2026-03": {
+      "pct_within_18": 65.3,
+      "over_52": 94404,
+      "waiting": 7106091
+    },
+    "2026-04": {
+      "pct_within_18": 64.97,
+      "over_52": 99781,
+      "waiting": 7218231
+    },
+    "2026-05": {
+      "pct_within_18": 65.57,
+      "over_52": 104734,
+      "waiting": 7278384
+    },
+    "2026-06": {
+      "pct_within_18": 65.83,
+      "over_52": 105711,
+      "waiting": 7272291
+    },
+    "2026-07": {
+      "pct_within_18": 65.4,
+      "over_52": 111379,
+      "waiting": 7328252
+    },
+    "2026-08": {
+      "pct_within_18": 65.21,
+      "over_52": 113339,
+      "waiting": 7370100
+    }
+  },
+  "2_recent_months": [
+    {
+      "month": "2026-03",
+      "pct_within_18": 65.29,
+      "over_52": 92607,
+      "waiting": 7014835
+    },
+    {
+      "month": "2026-04",
+      "pct_within_18": 64.95,
+      "over_52": 97388,
+      "waiting": 7093502
+    },
+    {
+      "month": "2026-05",
+      "pct_within_18": 65.56,
+      "over_52": 102341,
+      "waiting": 7153655
+    },
+    {
+      "month": "2026-06",
+      "pct_within_18": 65.83,
+      "over_52": 103318,
+      "waiting": 7147562
+    },
+    {
+      "month": "2026-07",
+      "pct_within_18": 65.3,
+      "over_52": 108263,
+      "waiting": 7131685
+    },
+    {
+      "month": "2026-08",
+      "pct_within_18": 65.21,
+      "over_52": 109936,
+      "waiting": 7158164
+    }
+  ],
+  "3_areas": {
+    "count_ranked": 30,
+    "top_3": [
+      {
+        "name": "Shropshire, Telford and Wrekin",
+        "pct_then": 59.24,
+        "pct_now": 69.4,
+        "change_points": 10.16,
+        "waiting_then": 64454,
+        "waiting_now": 68115,
+        "biggest_monthly_move": 4.72
+      },
+      {
+        "name": "Birmingham and Solihull",
+        "pct_then": 58.47,
+        "pct_now": 67.27,
+        "change_points": 8.8,
+        "waiting_then": 163583,
+        "waiting_now": 161173,
+        "biggest_monthly_move": 5.28
+      },
+      {
+        "name": "Norfolk and Suffolk",
+        "pct_then": 56.6,
+        "pct_now": 64.26,
+        "change_points": 7.66,
+        "waiting_then": 238564,
+        "waiting_now": 212871,
+        "biggest_monthly_move": 2.27
+      }
+    ],
+    "bottom_3": [
+      {
+        "name": "Humber and North Yorkshire",
+        "pct_then": 60.59,
+        "pct_now": 60.47,
+        "change_points": -0.12,
+        "waiting_then": 217003,
+        "waiting_now": 227338,
+        "biggest_monthly_move": 1.77
+      },
+      {
+        "name": "Staffordshire and Stoke-On-Trent",
+        "pct_then": 63.24,
+        "pct_now": 63.63,
+        "change_points": 0.39,
+        "waiting_then": 139016,
+        "waiting_now": 149128,
+        "biggest_monthly_move": 3.15
+      },
+      {
+        "name": "Nottingham and Nottinghamshire",
+        "pct_then": 62.69,
+        "pct_now": 63.95,
+        "change_points": 1.26,
+        "waiting_then": 124194,
+        "waiting_now": 127125,
+        "biggest_monthly_move": 5.2
+      }
+    ],
+    "all_ranked": [
+      {
+        "name": "Shropshire, Telford and Wrekin",
+        "pct_then": 59.24,
+        "pct_now": 69.4,
+        "change_points": 10.16,
+        "waiting_then": 64454,
+        "waiting_now": 68115,
+        "biggest_monthly_move": 4.72
+      },
+      {
+        "name": "Birmingham and Solihull",
+        "pct_then": 58.47,
+        "pct_now": 67.27,
+        "change_points": 8.8,
+        "waiting_then": 163583,
+        "waiting_now": 161173,
+        "biggest_monthly_move": 5.28
+      },
+      {
+        "name": "Norfolk and Suffolk",
+        "pct_then": 56.6,
+        "pct_now": 64.26,
+        "change_points": 7.66,
+        "waiting_then": 238564,
+        "waiting_now": 212871,
+        "biggest_monthly_move": 2.27
+      },
+      {
+        "name": "Cheshire and Merseyside",
+        "pct_then": 58.35,
+        "pct_now": 65.95,
+        "change_points": 7.6,
+        "waiting_then": 365564,
+        "waiting_now": 340941,
+        "biggest_monthly_move": 3.78
+      },
+      {
+        "name": "West and North London",
+        "pct_then": 60.37,
+        "pct_now": 67.92,
+        "change_points": 7.55,
+        "waiting_then": 504488,
+        "waiting_now": 490660,
+        "biggest_monthly_move": 3.22
+      },
+      {
+        "name": "Greater Manchester",
+        "pct_then": 55.79,
+        "pct_now": 62.99,
+        "change_points": 7.2,
+        "waiting_then": 426679,
+        "waiting_now": 411464,
+        "biggest_monthly_move": 3.14
+      },
+      {
+        "name": "Leicester, Leicestershire and Rutland",
+        "pct_then": 53.95,
+        "pct_now": 61.12,
+        "change_points": 7.17,
+        "waiting_then": 125587,
+        "waiting_now": 131898,
+        "biggest_monthly_move": 3.3
+      },
+      {
+        "name": "Lincolnshire",
+        "pct_then": 55.94,
+        "pct_now": 62.43,
+        "change_points": 6.49,
+        "waiting_then": 108844,
+        "waiting_now": 109727,
+        "biggest_monthly_move": 3.63
+      },
+      {
+        "name": "South East London",
+        "pct_then": 61.15,
+        "pct_now": 66.67,
+        "change_points": 5.52,
+        "waiting_then": 225615,
+        "waiting_now": 223705,
+        "biggest_monthly_move": 2.12
+      },
+      {
+        "name": "North East London",
+        "pct_then": 62.83,
+        "pct_now": 68.0,
+        "change_points": 5.17,
+        "waiting_then": 257245,
+        "waiting_now": 249427,
+        "biggest_monthly_move": 2.79
+      },
+      {
+        "name": "Lancashire and South Cumbria",
+        "pct_then": 60.7,
+        "pct_now": 65.79,
+        "change_points": 5.09,
+        "waiting_then": 249324,
+        "waiting_now": 231851,
+        "biggest_monthly_move": 4.01
+      },
+      {
+        "name": "Black Country",
+        "pct_then": 60.41,
+        "pct_now": 64.84,
+        "change_points": 4.43,
+        "waiting_then": 172278,
+        "waiting_now": 172245,
+        "biggest_monthly_move": 3.25
+      },
+      {
+        "name": "Central East",
+        "pct_then": 59.45,
+        "pct_now": 63.35,
+        "change_points": 3.9,
+        "waiting_then": 404075,
+        "waiting_now": 410252,
+        "biggest_monthly_move": 1.89
+      },
+      {
+        "name": "South West London",
+        "pct_then": 64.28,
+        "pct_now": 67.93,
+        "change_points": 3.65,
+        "waiting_then": 207343,
+        "waiting_now": 215557,
+        "biggest_monthly_move": 3.58
+      },
+      {
+        "name": "West Yorkshire",
+        "pct_then": 67.17,
+        "pct_now": 70.49,
+        "change_points": 3.32,
+        "waiting_then": 247414,
+        "waiting_now": 250052,
+        "biggest_monthly_move": 1.46
+      },
+      {
+        "name": "Bristol, North Somerset and South Gloucestershire",
+        "pct_then": 68.03,
+        "pct_now": 71.15,
+        "change_points": 3.12,
+        "waiting_then": 91685,
+        "waiting_now": 94894,
+        "biggest_monthly_move": 1.71
+      },
+      {
+        "name": "Gloucestershire",
+        "pct_then": 67.31,
+        "pct_now": 70.26,
+        "change_points": 2.95,
+        "waiting_then": 66881,
+        "waiting_now": 73901,
+        "biggest_monthly_move": 2.92
+      },
+      {
+        "name": "Bath and North East Somerset, Swindon and Wiltshire",
+        "pct_then": 62.72,
+        "pct_now": 65.66,
+        "change_points": 2.94,
+        "waiting_then": 108918,
+        "waiting_now": 115531,
+        "biggest_monthly_move": 1.56
+      },
+      {
+        "name": "Derby and Derbyshire",
+        "pct_then": 60.99,
+        "pct_now": 63.74,
+        "change_points": 2.75,
+        "waiting_then": 117281,
+        "waiting_now": 116650,
+        "biggest_monthly_move": 4.13
+      },
+      {
+        "name": "Dorset",
+        "pct_then": 62.68,
+        "pct_now": 65.29,
+        "change_points": 2.61,
+        "waiting_then": 92488,
+        "waiting_now": 98174,
+        "biggest_monthly_move": 2.9
+      },
+      {
+        "name": "South Yorkshire",
+        "pct_then": 65.87,
+        "pct_now": 68.47,
+        "change_points": 2.6,
+        "waiting_then": 117753,
+        "waiting_now": 110297,
+        "biggest_monthly_move": 1.77
+      },
+      {
+        "name": "Herefordshire and Worcestershire",
+        "pct_then": 60.48,
+        "pct_now": 63.01,
+        "change_points": 2.53,
+        "waiting_then": 94383,
+        "waiting_now": 97654,
+        "biggest_monthly_move": 3.05
+      },
+      {
+        "name": "Somerset",
+        "pct_then": 62.88,
+        "pct_now": 65.39,
+        "change_points": 2.51,
+        "waiting_then": 68113,
+        "waiting_now": 68105,
+        "biggest_monthly_move": 2.23
+      },
+      {
+        "name": "Essex",
+        "pct_then": 53.55,
+        "pct_now": 55.85,
+        "change_points": 2.3,
+        "waiting_then": 295464,
+        "waiting_now": 283275,
+        "biggest_monthly_move": 1.62
+      },
+      {
+        "name": "Kent and Medway",
+        "pct_then": 61.57,
+        "pct_now": 63.38,
+        "change_points": 1.81,
+        "waiting_then": 238641,
+        "waiting_now": 247693,
+        "biggest_monthly_move": 3.34
+      },
+      {
+        "name": "North East and North Cumbria",
+        "pct_then": 70.2,
+        "pct_now": 71.74,
+        "change_points": 1.54,
+        "waiting_then": 347750,
+        "waiting_now": 375486,
+        "biggest_monthly_move": 2.37
+      },
+      {
+        "name": "Coventry and Warwickshire",
+        "pct_then": 61.57,
+        "pct_now": 63.06,
+        "change_points": 1.49,
+        "waiting_then": 128840,
+        "waiting_now": 120555,
+        "biggest_monthly_move": 1.98
+      },
+      {
+        "name": "Nottingham and Nottinghamshire",
+        "pct_then": 62.69,
+        "pct_now": 63.95,
+        "change_points": 1.26,
+        "waiting_then": 124194,
+        "waiting_now": 127125,
+        "biggest_monthly_move": 5.2
+      },
+      {
+        "name": "Staffordshire and Stoke-On-Trent",
+        "pct_then": 63.24,
+        "pct_now": 63.63,
+        "change_points": 0.39,
+        "waiting_then": 139016,
+        "waiting_now": 149128,
+        "biggest_monthly_move": 3.15
+      },
+      {
+        "name": "Humber and North Yorkshire",
+        "pct_then": 60.59,
+        "pct_now": 60.47,
+        "change_points": -0.12,
+        "waiting_then": 217003,
+        "waiting_now": 227338,
+        "biggest_monthly_move": 1.77
+      }
+    ],
+    "excluded": [
+      {
+        "name": "Cornwall and the Isles of Scilly",
+        "pct_then": 70.51,
+        "pct_now": 73.39,
+        "change_points": 2.88,
+        "waiting_then": 53240,
+        "waiting_now": 54352,
+        "biggest_monthly_move": 1.65,
+        "reason": "no data from RK9 (5.1% of its patients) in one of the two Augusts"
+      },
+      {
+        "name": "Devon",
+        "pct_then": 62.14,
+        "pct_now": 62.79,
+        "change_points": 0.65,
+        "waiting_then": 157604,
+        "waiting_now": 78994,
+        "biggest_monthly_move": -1.75,
+        "reason": "no data from RA9 (20.2% of its patients), RK9 (28.3% of its patients) in one of the two Augusts"
+      },
+      {
+        "name": "Hampshire and Isle of Wight",
+        "pct_then": 61.97,
+        "pct_now": 63.05,
+        "change_points": 1.08,
+        "waiting_then": 193103,
+        "waiting_now": 212432,
+        "biggest_monthly_move": 3.25,
+        "reason": "took in former Frimley ICB patients in April 2026, who aren't in its August 2025 figure"
+      },
+      {
+        "name": "Northamptonshire",
+        "pct_then": 62.34,
+        "pct_now": 66.36,
+        "change_points": 4.02,
+        "waiting_then": 91187,
+        "waiting_now": 56358,
+        "biggest_monthly_move": 2.91,
+        "reason": "no data from RNS (46.7% of its patients) in one of the two Augusts"
+      },
+      {
+        "name": "Surrey and Sussex",
+        "pct_then": 59.83,
+        "pct_now": 63.07,
+        "change_points": 3.24,
+        "waiting_then": 405880,
+        "waiting_now": 414102,
+        "biggest_monthly_move": 2.24,
+        "reason": "took in former Frimley ICB patients in April 2026, who aren't in its August 2025 figure"
+      },
+      {
+        "name": "Thames Valley",
+        "pct_then": 63.95,
+        "pct_now": 65.89,
+        "change_points": 1.94,
+        "waiting_then": 185695,
+        "waiting_now": 226010,
+        "biggest_monthly_move": 2.03,
+        "reason": "took in former Frimley ICB patients in April 2026, who aren't in its August 2025 figure"
+      }
+    ],
+    "frimley": {
+      "frimley_icb_waiting_aug_2025": 75579,
+      "frimley_icb_waiting_mar_2026": 71206,
+      "year_ago_people_not_under_a_todays_icb": {
+        "NHS FRIMLEY INTEGRATED CARE BOARD (D4U1Y)": 75579
+      },
+      "april_2026_rise_in_successor_icbs": {
+        "Hampshire and Isle of Wight": 21002,
+        "Surrey and Sussex": 18530,
+        "Thames Valley": 42316
+      },
+      "trusts_with_no_data_in_one_august": [
+        "A1S9E",
+        "A4Y8X",
+        "A5E1F",
+        "A6U7U",
+        "A8L1O",
+        "A9P5F",
+        "A9T5Y",
+        "ACG39",
+        "AVQ01",
+        "AVQ03",
+        "AW7",
+        "B6Z0N",
+        "D0Y2J",
+        "D2L5T",
+        "D3R0C",
+        "D9E5L",
+        "DXN",
+        "E4K5T",
+        "E6F9I",
+        "F2C9F",
+        "F4B0R",
+        "F7B2B",
+        "G3E7R",
+        "H3W7Q",
+        "H4Y7F",
+        "H7X1I",
+        "I7G8X",
+        "I7Q4A",
+        "K3V9U",
+        "K7J9E",
+        "M2O7D",
+        "N1L8R",
+        "N1M9Z",
+        "N3I9D",
+        "N8Z8E",
+        "NDL01",
+        "NHW",
+        "NID",
+        "NNH",
+        "NNH02",
+        "NNH03",
+        "NNH04",
+        "NNH05",
+        "NNH06",
+        "NNH07",
+        "NP9",
+        "NT219",
+        "NT225",
+        "NVL",
+        "NX5",
+        "NX501",
+        "NX504",
+        "NX505",
+        "NX507",
+        "O1B1P",
+        "O9Q4E",
+        "P1G3N",
+        "P1N3Z",
+        "Q1S8W",
+        "Q4W9A",
+        "Q6V1S",
+        "R6B6E",
+        "R6X7C",
+        "RA9",
+        "RK9",
+        "RNS",
+        "RW4",
+        "S0L9O",
+        "S5E5Y",
+        "S8O6A",
+        "T1I9W",
+        "T1T4S",
+        "U1I3L",
+        "U1P4Z",
+        "U6A5N",
+        "V3J9W",
+        "W7J4C",
+        "X0R3Y",
+        "X1M4L",
+        "X7M7U",
+        "X7Y2H",
+        "Y7W8F",
+        "Z4F8Y"
+      ]
+    }
+  },
+  "4_treatments": {
+    "basis": "all rows (department figures, kitchen/DEFINITIONS.md)",
+    "top_3": [
+      {
+        "code": "C_340",
+        "name": "Lung conditions",
+        "pct_then": 65.63,
+        "pct_now": 74.06,
+        "change_points": 8.43,
+        "waiting_now": 182914,
+        "commissioner_basis_change_points": 8.52,
+        "like_for_like_change_points": 8.78
+      },
+      {
+        "code": "C_320",
+        "name": "Heart conditions",
+        "pct_then": 61.12,
+        "pct_now": 67.87,
+        "change_points": 6.75,
+        "waiting_now": 362143,
+        "commissioner_basis_change_points": 6.77,
+        "like_for_like_change_points": 6.82
+      },
+      {
+        "code": "C_120",
+        "name": "Ear, nose and throat",
+        "pct_then": 50.19,
+        "pct_now": 56.77,
+        "change_points": 6.58,
+        "waiting_now": 590233,
+        "commissioner_basis_change_points": 6.58,
+        "like_for_like_change_points": 6.64
+      }
+    ],
+    "bottom_3": [
+      {
+        "code": "C_430",
+        "name": "Care of older people",
+        "pct_then": 83.55,
+        "pct_now": 84.31,
+        "change_points": 0.76,
+        "waiting_now": 27431,
+        "commissioner_basis_change_points": 0.73,
+        "like_for_like_change_points": 0.46
+      },
+      {
+        "code": "C_160",
+        "name": "Plastic surgery",
+        "pct_then": 57.86,
+        "pct_now": 59.4,
+        "change_points": 1.54,
+        "waiting_now": 109605,
+        "commissioner_basis_change_points": 1.55,
+        "like_for_like_change_points": 1.9
+      },
+      {
+        "code": "C_100",
+        "name": "General surgery",
+        "pct_then": 61.09,
+        "pct_now": 63.18,
+        "change_points": 2.09,
+        "waiting_now": 384914,
+        "commissioner_basis_change_points": 2.09,
+        "like_for_like_change_points": 2.11
+      }
+    ],
+    "all": [
+      {
+        "code": "C_340",
+        "name": "Lung conditions",
+        "pct_then": 65.63,
+        "pct_now": 74.06,
+        "change_points": 8.43,
+        "waiting_now": 182914,
+        "commissioner_basis_change_points": 8.52,
+        "like_for_like_change_points": 8.78
+      },
+      {
+        "code": "C_320",
+        "name": "Heart conditions",
+        "pct_then": 61.12,
+        "pct_now": 67.87,
+        "change_points": 6.75,
+        "waiting_now": 362143,
+        "commissioner_basis_change_points": 6.77,
+        "like_for_like_change_points": 6.82
+      },
+      {
+        "code": "C_120",
+        "name": "Ear, nose and throat",
+        "pct_then": 50.19,
+        "pct_now": 56.77,
+        "change_points": 6.58,
+        "waiting_now": 590233,
+        "commissioner_basis_change_points": 6.58,
+        "like_for_like_change_points": 6.64
+      },
+      {
+        "code": "C_400",
+        "name": "Brain and nerves",
+        "pct_then": 55.95,
+        "pct_now": 62.28,
+        "change_points": 6.33,
+        "waiting_now": 208030,
+        "commissioner_basis_change_points": 6.37,
+        "like_for_like_change_points": 6.27
+      },
+      {
+        "code": "C_301",
+        "name": "Gut",
+        "pct_then": 64.01,
+        "pct_now": 69.67,
+        "change_points": 5.66,
+        "waiting_now": 358127,
+        "commissioner_basis_change_points": 5.65,
+        "like_for_like_change_points": 5.81
+      },
+      {
+        "code": "C_101",
+        "name": "Bladder, kidneys and prostate",
+        "pct_then": 59.94,
+        "pct_now": 64.85,
+        "change_points": 4.91,
+        "waiting_now": 367027,
+        "commissioner_basis_change_points": 4.92,
+        "like_for_like_change_points": 5.04
+      },
+      {
+        "code": "C_330",
+        "name": "Skin",
+        "pct_then": 64.19,
+        "pct_now": 69.04,
+        "change_points": 4.85,
+        "waiting_now": 423217,
+        "commissioner_basis_change_points": 4.84,
+        "like_for_like_change_points": 5.05
+      },
+      {
+        "code": "C_300",
+        "name": "General medicine",
+        "pct_then": 67.51,
+        "pct_now": 72.28,
+        "change_points": 4.77,
+        "waiting_now": 31589,
+        "commissioner_basis_change_points": 6.35,
+        "like_for_like_change_points": 5.09
+      },
+      {
+        "code": "C_170",
+        "name": "Heart and lung surgery",
+        "pct_then": 69.2,
+        "pct_now": 73.62,
+        "change_points": 4.42,
+        "waiting_now": 8798,
+        "commissioner_basis_change_points": 4.55,
+        "like_for_like_change_points": 3.24
+      },
+      {
+        "code": "C_502",
+        "name": "Women's health",
+        "pct_then": 56.27,
+        "pct_now": 59.59,
+        "change_points": 3.32,
+        "waiting_now": 586582,
+        "commissioner_basis_change_points": 3.32,
+        "like_for_like_change_points": 3.23
+      },
+      {
+        "code": "C_410",
+        "name": "Joints and immune conditions",
+        "pct_then": 67.11,
+        "pct_now": 70.41,
+        "change_points": 3.3,
+        "waiting_now": 118397,
+        "commissioner_basis_change_points": 3.22,
+        "like_for_like_change_points": 3.53
+      },
+      {
+        "code": "C_140",
+        "name": "Mouth and jaw",
+        "pct_then": 50.52,
+        "pct_now": 53.81,
+        "change_points": 3.29,
+        "waiting_now": 316357,
+        "commissioner_basis_change_points": 3.29,
+        "like_for_like_change_points": 3.24
+      },
+      {
+        "code": "C_150",
+        "name": "Brain and spine surgery",
+        "pct_then": 59.51,
+        "pct_now": 62.0,
+        "change_points": 2.49,
+        "waiting_now": 54748,
+        "commissioner_basis_change_points": 2.52,
+        "like_for_like_change_points": 2.3
+      },
+      {
+        "code": "C_130",
+        "name": "Eyes",
+        "pct_then": 69.78,
+        "pct_now": 72.24,
+        "change_points": 2.46,
+        "waiting_now": 625063,
+        "commissioner_basis_change_points": 2.43,
+        "like_for_like_change_points": 2.47
+      },
+      {
+        "code": "C_110",
+        "name": "Bones and joints",
+        "pct_then": 58.6,
+        "pct_now": 60.86,
+        "change_points": 2.26,
+        "waiting_now": 851183,
+        "commissioner_basis_change_points": 2.25,
+        "like_for_like_change_points": 2.2
+      },
+      {
+        "code": "C_100",
+        "name": "General surgery",
+        "pct_then": 61.09,
+        "pct_now": 63.18,
+        "change_points": 2.09,
+        "waiting_now": 384914,
+        "commissioner_basis_change_points": 2.09,
+        "like_for_like_change_points": 2.11
+      },
+      {
+        "code": "C_160",
+        "name": "Plastic surgery",
+        "pct_then": 57.86,
+        "pct_now": 59.4,
+        "change_points": 1.54,
+        "waiting_now": 109605,
+        "commissioner_basis_change_points": 1.55,
+        "like_for_like_change_points": 1.9
+      },
+      {
+        "code": "C_430",
+        "name": "Care of older people",
+        "pct_then": 83.55,
+        "pct_now": 84.31,
+        "change_points": 0.76,
+        "waiting_now": 27431,
+        "commissioner_basis_change_points": 0.73,
+        "like_for_like_change_points": 0.46
+      }
+    ],
+    "top_and_bottom_3_same_on_commissioner_basis": true,
+    "top_and_bottom_3_same_like_for_like": true,
+    "not_ranked": "the five 'Other' groups (mixed specialties) and the Total"
+  }
+}

@@ -10,13 +10,31 @@
       "licence": "Open Government Licence v3.0",
       "script": "kitchen/sources/rtt.py",
       "status": "ingested",
-      "last_fetched": "2026-10-22T10:17:13Z",
+      "last_fetched": "2026-11-09T12:58:28Z",
       "latest_month": "2026-08",
       "lag": "about 6 weeks after month end",
       "grain": "trust (provider) and area (ICB)",
       "join_key": "ODS provider code; ICB name",
-      "first_period": "2024-04",
+      "first_period": "2023-04",
       "last_period": "2026-08"
+    },
+    {
+      "name": "rtt_new_periods",
+      "title": "RTT new periods (clock starts): referrals joining the waiting list",
+      "publisher": "NHS England",
+      "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/",
+      "cadence": "monthly (second Thursday, about six weeks after the month ends)",
+      "licence": "Open Government Licence v3.0",
+      "script": "out/flow-view/compute.py",
+      "status": "derived: Part_3 'New RTT Periods - All Patients' rows of the RTT Full CSV extracts already ingested by rtt.py (no separate download)",
+      "last_fetched": "2026-10-23T13:01:46Z",
+      "latest_month": "2026-08",
+      "lag": "about 6 weeks after month end",
+      "grain": "provider x commissioner x treatment function, monthly",
+      "join_key": "ODS provider code; commissioner code (mapped to today's ICB)",
+      "first_period": "2024-03",
+      "last_period": "2026-08",
+      "added": "2026-11-01, for the flow view (level one)"
     },
     {
       "name": "ods",
@@ -27,7 +45,7 @@
       "licence": "Open Government Licence v3.0",
       "script": "kitchen/sources/ods.py",
       "status": "ingested",
-      "last_fetched": "2026-10-22T10:17:27Z",
+      "last_fetched": "2026-11-09T12:58:59Z",
       "lag": "continuous",
       "grain": "trust, site and independent provider",
       "join_key": "ODS code",
@@ -42,10 +60,10 @@
       "licence": "Open Government Licence v3.0 (contains CQC information)",
       "script": "kitchen/sources/cqc.py",
       "status": "ingested",
-      "last_fetched": "2026-10-22T10:19:01Z",
+      "last_fetched": "2026-11-09T13:00:33Z",
       "source_files": [
-        "01_October_2026_HSCA_Active_Locations.ods",
-        "01_October_2026_Latest_ratings.ods"
+        "2_November_2026_HSCA_Active_Locations.ods",
+        "02_November_2026_Latest_ratings.ods"
       ],
       "lag": "monthly snapshot",
       "grain": "trust and site (CQC location)",
@@ -61,7 +79,7 @@
       "licence": "Open Government Licence v3.0",
       "script": "kitchen/sources/fft.py",
       "status": "ingested",
-      "last_fetched": "2026-10-22T10:19:30Z",
+      "last_fetched": "2026-11-09T13:01:09Z",
       "latest_month": "2026-08",
       "lag": "about 6-8 weeks after month end",
       "grain": "trust and site",
@@ -78,7 +96,7 @@
       "licence": "Open Government Licence v3.0",
       "script": "kitchen/sources/staff_survey.py",
       "status": "ingested",
-      "last_fetched": "2026-10-22T10:19:31Z",
+      "last_fetched": "2026-11-09T13:01:11Z",
       "latest_year": 2025,
       "lag": "about 6 months after fieldwork",
       "grain": "trust",
@@ -95,7 +113,7 @@
       "licence": "Open Government Licence v3.0",
       "script": "kitchen/sources/dm01.py",
       "status": "ingested",
-      "last_fetched": "2026-10-22T10:31:51Z",
+      "last_fetched": "2026-11-09T13:01:24Z",
       "latest_month": "2026-08",
       "lag": "about 6 weeks after month end",
       "grain": "provider",
@@ -112,7 +130,7 @@
       "licence": "No open licence found (Copyright NJR; data by request under a Data Sharing Agreement)",
       "script": "kitchen/sources/njr.py",
       "status": "not ingested - no open licence",
-      "last_fetched": "2026-10-22T10:19:44Z",
+      "last_fetched": "2026-11-09T13:01:25Z",
       "reason": "Not ingested: no open re-use licence is published. The hospital profiles are marked 'Copyright NJR', and data beyond the public reports needs an NJR Data Request Form, a signed Data Sharing Agreement and cost recovery.",
       "lag": "annual",
       "grain": "hospital",
@@ -130,7 +148,7 @@
       "licence": "Open Government Licence v3.0",
       "script": "kitchen/sources/ers.py",
       "status": "ingested",
-      "last_fetched": "2026-10-22T10:20:05Z",
+      "last_fetched": "2026-11-09T13:01:43Z",
       "first_period": "2024-04",
       "last_period": "2026-09",
       "note": "Management information. ASI rate = ASIs per directly bookable service booking (can exceed 100%). Referral counts by provider aren't openly published."
@@ -147,7 +165,7 @@
       "licence": "Open Government Licence v3.0",
       "script": "kitchen/sources/wlmds.py",
       "status": "ingested",
-      "last_fetched": "2026-10-22T10:20:08Z",
+      "last_fetched": "2026-11-09T13:01:46Z",
       "first_period": "2021-09-19",
       "last_period": "2026-08-30",
       "note": "Weekly management information from patient-level submissions. Differs from monthly RTT: not quality assured, not every provider submits every week, includes pathways with an unknown start, no adjustment for non-submitters (except one estimate for the latest week). Monthly RTT stays the official count. Provider figures are one snapshot a month (each file's last week); there's no open provider-by-treatment table."
@@ -164,7 +182,7 @@
       "licence": "Open Government Licence v3.0",
       "script": "kitchen/sources/cancer.py",
       "status": "ingested",
-      "last_fetched": "2026-10-22T10:20:11Z",
+      "last_fetched": "2026-11-09T13:01:49Z",
       "first_period": "2024-04",
       "last_period": "2026-08",
       "sensitive": "sensitive: gentle copy required",
@@ -182,9 +200,9 @@
       "licence": "Open Government Licence v3.0",
       "script": "kitchen/sources/gpad.py",
       "status": "ingested",
-      "last_fetched": "2026-10-22T10:21:18Z",
+      "last_fetched": "2026-11-09T13:03:02Z",
       "first_period": "2024-04",
-      "last_period": "2026-08",
+      "last_period": "2026-09",
       "note": "Booking-to-appointment time is not the same as how long a patient waited from first asking: it starts when the appointment is booked. Management information from GP systems; some practices map appointments differently."
     },
     {
@@ -199,9 +217,9 @@
       "licence": "Open Government Licence v3.0",
       "script": "kitchen/sources/gp_practices.py",
       "status": "ingested",
-      "last_fetched": "2026-10-22T10:20:17Z",
+      "last_fetched": "2026-11-09T13:01:58Z",
       "first_period": "current",
-      "last_period": "2026-10-22"
+      "last_period": "2026-11-09"
     },
     {
       "name": "gpps",
@@ -215,7 +233,7 @@
       "licence": "not stated",
       "script": "kitchen/sources/gpps.py",
       "status": "not ingested",
-      "last_fetched": "2026-10-22T10:21:19Z",
+      "last_fetched": "2026-11-09T13:03:04Z",
       "first_period": null,
       "last_period": null,
       "reason": "the GP Patient Survey site (Ipsos, '\u00a9 GP Patient Survey') doesn't state an open licence for the practice data. OGL is likely via NHS England but isn't stated - confirm with GPPatientSurvey@ipsos.com before ingesting."
@@ -232,7 +250,7 @@
       "licence": "Open Government Licence v3.0",
       "script": "kitchen/sources/talking_therapies.py",
       "status": "ingested",
-      "last_fetched": "2026-10-22T10:21:30Z",
+      "last_fetched": "2026-11-09T13:03:16Z",
       "first_period": "2024-04",
       "last_period": "2026-08",
       "note": "6- and 18-week figures are for people who finished a course of treatment that month (the national standard is 75% and 95%). Small numbers are suppressed; sub-national percentages are whole numbers. The second-appointment wait is the latest month only."
@@ -249,7 +267,7 @@
       "licence": "Open Government Licence v3.0",
       "script": "kitchen/sources/mhsds.py",
       "status": "ingested",
-      "last_fetched": "2026-10-22T10:22:14Z",
+      "last_fetched": "2026-11-09T13:03:59Z",
       "first_period": "2024-04",
       "last_period": "2026-08",
       "note": "CYP: referral to first contact. Adults (community mental health, serious mental illness): referral to SECOND contact - adult first-contact waits aren't published by provider. Median and 90th percentile are 3-month rolling. Referral-spell method changed Nov 2024. No referral spells file for 2025-01."
@@ -266,7 +284,7 @@
       "licence": "Open Government Licence v3.0",
       "script": "kitchen/sources/community.py",
       "status": "ingested",
-      "last_fetched": "2026-10-22T10:22:48Z",
+      "last_fetched": "2026-11-09T13:04:38Z",
       "first_period": "2024-04",
       "last_period": "2026-08",
       "note": "Unvalidated management information (community health services SitRep). Only counts by wait band, no medians. A blank is no submission, not zero. Safeguarding and looked-after children lines are national only. Non-submitters each month are in non_submitters.csv."
@@ -283,7 +301,7 @@
       "licence": "Open Government Licence v3.0",
       "script": "kitchen/sources/ae.py",
       "status": "ingested",
-      "last_fetched": "2026-10-22T10:22:50Z",
+      "last_fetched": "2026-11-09T13:04:41Z",
       "first_period": "2024-04",
       "last_period": "2026-09",
       "note": "Four-hour standard 95%, interim aim 78% by March 2026. 12-hour figures here are from decision to admit, not arrival. Months are revised; revised files are re-downloaded."
@@ -300,7 +318,7 @@
       "licence": "Open Government Licence v3.0",
       "script": "kitchen/sources/ambulance.py",
       "status": "ingested",
-      "last_fetched": "2026-10-22T10:22:51Z",
+      "last_fetched": "2026-11-09T13:04:42Z",
       "first_period": "2024-04",
       "last_period": "2026-09",
       "note": "Standards: C1 mean 7 min / 90th 15 min; C2 mean 18 min (interim 30) / 90th 40 min. Earlier months are revised each month. 90th centiles can't be added up across trusts."
@@ -317,7 +335,7 @@
       "licence": "Open Government Licence v3.0",
       "script": "kitchen/sources/uec_sitreps.py",
       "status": "ingested",
-      "last_fetched": "2026-10-22T10:22:55Z",
+      "last_fetched": "2026-11-09T13:04:46Z",
       "first_period": "2024-11-25",
       "last_period": "2026-03-29",
       "note": "Winter only (about December to March), published weekly on Thursdays. Unvalidated management information. 2026-27 not yet published (expected early December 2026)."
@@ -334,9 +352,9 @@
       "licence": "Open Government Licence v3.0",
       "script": "kitchen/sources/workforce.py",
       "status": "ingested",
-      "last_fetched": "2026-10-22T10:23:07Z",
+      "last_fetched": "2026-11-09T13:04:58Z",
       "first_period": "2024-04",
-      "last_period": "2026-06",
+      "last_period": "2026-07",
       "note": "Vacancy rates are only published by region and sector (quarterly, experimental statistics; latest quarter 2026-06). Trust-level vacancies aren't open, so sickness absence by trust (monthly, about 4 months behind) is the trust-level staffing measure."
     },
     {
@@ -351,10 +369,10 @@
       "licence": "Open Government Licence v3.0",
       "script": "kitchen/sources/fingertips.py",
       "status": "ingested",
-      "last_fetched": "2026-10-22T10:23:09Z",
+      "last_fetched": "2026-11-09T13:05:02Z",
       "first_period": "2022 - 24",
       "last_period": "2025",
-      "note": "Latest period per indicator: deprivation_score_imd2025 2025; pct_aged_65_plus 2024; healthy_life_expectancy_birth 2022 - 24; healthy_life_expectancy_65 2022 - 24. ICB geography is the pre-2026 42 ICBs."
+      "note": "Latest period per indicator: deprivation_score_imd2025 2025; pct_aged_65_plus 2025; healthy_life_expectancy_birth 2022 - 24; healthy_life_expectancy_65 2022 - 24. ICB geography is the pre-2026 42 ICBs."
     },
     {
       "name": "population",
@@ -368,7 +386,7 @@
       "licence": "Open Government Licence v3.0",
       "script": "kitchen/sources/population.py",
       "status": "ingested",
-      "last_fetched": "2026-10-22T10:23:10Z",
+      "last_fetched": "2026-11-09T13:05:04Z",
       "first_period": "Mid-2024",
       "last_period": "Mid-2025",
       "note": "Local authorities: Mid-2025. ICBs: Mid-2024 ICB 2024 (April 2024 boundaries, 42 ICBs). Annual; LA and ICB editions don't reconcile exactly (LA figures were revised Oct 2026)."
@@ -385,7 +403,7 @@
       "licence": "Open Government Licence v3.0",
       "script": "kitchen/sources/dental.py",
       "status": "ingested",
-      "last_fetched": "2026-10-22T10:23:14Z",
+      "last_fetched": "2026-11-09T13:05:08Z",
       "first_period": "2024-04",
       "last_period": "2026-07",
       "note": "Contract-level activity, not waits: NHS dentistry has no waiting list. 'Seen' counts are rolling (children 12 months, adults 24 months). Commissioner codes follow the ICB changes of the time."
@@ -402,7 +420,7 @@
       "licence": "PHIN terms (not open)",
       "script": "kitchen/sources/phin.py",
       "status": "not ingested",
-      "last_fetched": "2026-10-22T10:23:21Z",
+      "last_fetched": "2026-11-09T13:05:08Z",
       "first_period": null,
       "last_period": null,
       "reason": "PHIN's terms allow only private, research, study or non-commercial use and forbid making content available on a network without PHIN's prior written consent. Not an open licence; ask PHIN for written consent before ingesting."
@@ -419,9 +437,9 @@
       "licence": "Open Government Licence v3.0",
       "script": "kitchen/sources/uk_nations.py",
       "status": "ingested",
-      "last_fetched": "2026-10-22T10:23:23Z",
+      "last_fetched": "2026-11-09T13:06:18Z",
       "first_period": "2024-04",
-      "last_period": "2026-08",
+      "last_period": "2026-09",
       "note": "NOT COMPARABLE with England: different standards (12 / 26 / 9-13 weeks), stage-of-treatment vs pathway counting, different cadence. Context only."
     },
     {
@@ -434,12 +452,13 @@
       "grain": "study; study x UK site",
       "join_key": "NCT ID; ISRCTN and IRAS numbers; site postcode",
       "script": "kitchen/sources/clinicaltrials.py",
-      "status": "ingested",
+      "status": "not ingested",
       "first_period": "1983",
       "last_period": "2026-10-22",
-      "licence": "ClinicalTrials.gov terms and conditions (free use; attribute ClinicalTrials.gov, keep current, show the processing date, state modifications)",
+      "licence": "not checked",
       "note": "Attribution: 'Source: ClinicalTrials.gov, processed <date>; reshaped by Wait Watcher (UK sites only, contact details removed)'. Contact names, emails and phones are dropped at fetch time. Weekly: updates since the last run; full fetch every 28 days.",
-      "last_fetched": "2026-10-22T10:23:30Z"
+      "last_fetched": "2026-11-09T13:06:20Z",
+      "reason": "ClinicalTrials.gov terms not found or changed - check them by hand"
     },
     {
       "name": "isrctn",
@@ -454,9 +473,9 @@
       "status": "ingested",
       "licence": "CC BY (ISRCTN FAQ: study details usable under a CC-BY licence)",
       "first_period": "1966",
-      "last_period": "2026-10-22",
+      "last_period": "2026-11-09",
       "note": "Attribution: 'Contains information from the ISRCTN registry, licensed CC BY'. Contacts and free-text protocol numbers are never stored. Status is worked out from recruitment dates, as on the ISRCTN site.",
-      "last_fetched": "2026-10-22T10:23:34Z"
+      "last_fetched": "2026-11-09T13:06:26Z"
     },
     {
       "name": "trials",
@@ -471,9 +490,9 @@
       "status": "built",
       "licence": "ClinicalTrials.gov terms; ISRCTN CC BY (see those sources)",
       "first_period": "1966",
-      "last_period": "2026-10-22",
+      "last_period": "2026-11-09",
       "note": "Records linked by shared ISRCTN, IRAS or NCT number. Site matching never guesses: override, exact name+postcode, single-trust postcode, then a close name in the same town.",
-      "last_fetched": "2026-10-22T10:25:34Z"
+      "last_fetched": "2026-11-09T13:08:46Z"
     },
     {
       "name": "nihr_activity",
@@ -488,7 +507,7 @@
       "status": "not ingested",
       "licence": "\u00a9 NIHR (not open)",
       "reason": "no open licence found (NIHR's site shows only '\u00a9 NIHR'; on 21 Oct 2026 nihr.ac.uk couldn't be reached at all); no trust-level file found: the research activity league table hasn't been published since 2018/19; RDN portfolio data is by region and specialty only, and trust-level figures are only in NIHR's interactive Open Data Platform. Ask NIHR (RDN) for trust-level activity under the OGL.",
-      "last_fetched": "2026-10-22T10:25:35Z"
+      "last_fetched": "2026-11-09T13:08:47Z"
     },
     {
       "name": "hra_summaries",
@@ -503,7 +522,7 @@
       "status": "not ingested",
       "licence": "HRA copyright (research or private study)",
       "reason": "HRA copyright: free reproduction only 'for research or private study', not systematically reproduced for commercial gain - not the OGL or equivalent; no API or bulk download (~68,600 pages). Ask the HRA about OGL re-use before ingesting.",
-      "last_fetched": "2026-10-22T10:25:35Z"
+      "last_fetched": "2026-11-09T13:08:48Z"
     },
     {
       "name": "bepartofresearch",
@@ -519,6 +538,38 @@
       "licence": "linking permitted (site terms); no content copied",
       "note": "No public-ID URL for study pages; a search link per study ID is used instead.",
       "last_fetched": "2026-10-22T10:25:40Z"
+    },
+    {
+      "name": "icb_boundaries",
+      "title": "ICB boundaries (April 2026), generalised",
+      "publisher": "Office for National Statistics (Open Geography Portal)",
+      "url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Integrated_Care_Boards_April_2026_Boundaries_EN_BSC",
+      "cadence": "when boundaries change",
+      "licence": "Open Government Licence v3.0",
+      "script": "kitchen/sources/icb_boundaries.py",
+      "status": "ingested",
+      "grain": "ICB (36 local NHS areas)",
+      "join_key": "ICB name (ICB26NM) / ONS code (ICB26CD)",
+      "first_period": "2026-04",
+      "last_period": "2026-04",
+      "note": "April 2026 ICB boundaries, generalised (BSC), British National Grid. Attribution: Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data \u00a9 Crown copyright and database right 2026",
+      "last_fetched": "2026-10-22T11:48:05Z"
+    },
+    {
+      "name": "ambulance_areas",
+      "title": "Ambulance service areas, built from council boundaries",
+      "publisher": "Office for National Statistics (Open Geography Portal)",
+      "url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_May_2026_Boundaries_UK_BUC",
+      "cadence": "when boundaries change",
+      "licence": "Open Government Licence v3.0",
+      "script": "kitchen/sources/ambulance_areas.py",
+      "status": "ingested",
+      "grain": "council area (local authority district) -> ambulance service",
+      "join_key": "LAD26CD; ambulance trust ODS code",
+      "first_period": "2026-05",
+      "last_period": "2026-05",
+      "note": "Council areas (May 2026, ultra-generalised) and LAD25 region lookup, joined to ambulance services in kitchen/ambulance_areas.json. Attribution: Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data \u00a9 Crown copyright and database right 2026",
+      "last_fetched": "2026-10-22T14:23:54Z"
     }
   ]
 }

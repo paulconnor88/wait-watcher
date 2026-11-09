@@ -1,0 +1,14 @@
+{
+ "A_gp_coventry_warwickshire_aug26": {
+  "gp_appointments_known_time": 256642,
+  "same_day": 169299,
+  "pct_same_day": 65.97
+ },
+ "B_rtt_llr_treated_aug26": {
+  "treated": 26056,
+  "band": "Gt 12 To 13 Weeks SUM 1",
+  "people_before_band": 12611,
+  "people_in_band": 449,
+  "typical_weeks": 12.93
+ }
+}

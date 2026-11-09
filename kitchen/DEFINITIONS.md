@@ -80,3 +80,22 @@ The gate checks every test and the total, every month since April 2024 (464 chec
 - **A study in an area or at a trust:** it has at least one UK site there. A study counts in every area where it has a site.
 - **Matching:** about 63% of English study-sites are matched to a trust, so trust-level counts are minimums.
 - **Attribution:** ClinicalTrials.gov with its processing date and our changes stated. "Contains information from the ISRCTN registry, licensed CC BY."
+
+## Areas with missing trusts (added 23 October 2026)
+
+**Missing trusts.** Some trusts send no waiting-list figures for a month. For example, Sheffield Teaching Hospitals has sent none since July 2025, after an electronic patient record go-live. NHS England estimates those trusts for its England headline and lists them in its "Missing data adjustments" file. Its reported figures, and ours, simply don't have their waits.
+
+**England.** Our commissioner-basis totals match NHS England's reported figures, which have the same gap, so they're unaffected. The headline "with estimates" fills the gap.
+
+**Areas (ICBs).** An area with a missing trust has part of its waits missing, so its figures can't be compared fairly.
+- `kitchen/sources/rtt.py` downloads NHS England's newest "Missing data adjustments" file every run.
+- For every area, treatment and month, it adds two columns to `area_history.csv`:
+  - `missing_trusts`: the trusts NHS England estimated
+  - `pct_waits_missing`: their share of the area's waits, counted in the month NHS England based its estimate on
+- **The rule:** over 2% (`AREA_GAP_LIMIT`), the area has no fair figure that month.
+  - The findings leave it out of the area ranking and list it as "no data" with the trust and share.
+  - The Lab leaves it out (no value for that month) and says why under the chart.
+- Merged trusts aren't counted as missing, because NHS England doesn't estimate them; their waits carry on under the new trust. For example, North Bristol is now part of Bristol NHS Foundation Trust.
+- `missing_trusts.json` keeps NHS England's full list for every month.
+
+August 2026: Sheffield, Torbay and South Devon, University Hospitals Plymouth, and Northampton General.

@@ -1,0 +1,60 @@
+{
+  "_about": "Hand-authored words for the data tool's question box, builder and explore threads. web/tool/cuts.py copies the parts for specialties that have checked cuts into index.json; nothing here adds capability on its own. Synonyms are lower case and matched as whole phrases, longest first. A word listed under 'ambiguous' always asks which one.",
+  "specialties": [
+    {"code": "C_999", "slug": "all-treatments", "name": "All treatments", "nhs": "Total", "synonyms": ["all treatments", "all specialties", "all specialities", "all departments", "any treatment", "the whole waiting list", "whole waiting list", "the waiting list", "waiting list overall", "overall"]},
+    {"code": "C_100", "slug": "general-surgery", "name": "General surgery", "nhs": "General Surgery", "synonyms": ["general surgery", "general surgical"]},
+    {"code": "C_101", "slug": "urology", "name": "Urology", "nhs": "Urology", "synonyms": ["urology", "urological", "bladder", "prostate"]},
+    {"code": "C_110", "slug": "bones-and-joints", "name": "Bones and joints", "nhs": "Trauma and Orthopaedic", "synonyms": ["trauma and orthopaedics", "trauma and orthopaedic", "trauma & orthopaedics", "orthopaedics", "orthopaedic", "orthopedics", "orthopedic", "bones and joints", "hip replacement", "knee replacement", "hip replacements", "knee replacements"]},
+    {"code": "C_120", "slug": "ear-nose-and-throat", "name": "Ear, nose and throat", "nhs": "Ear Nose and Throat", "synonyms": ["ear nose and throat", "ear, nose and throat", "ent"]},
+    {"code": "C_130", "slug": "eyes", "name": "Eyes", "nhs": "Ophthalmology", "synonyms": ["ophthalmology", "ophthalmic", "eyes", "eye", "cataract", "cataracts"]},
+    {"code": "C_140", "slug": "mouth-and-jaw-surgery", "name": "Mouth and jaw surgery", "nhs": "Oral Surgery", "synonyms": ["oral surgery", "mouth and jaw surgery", "mouth and jaw", "jaw surgery", "wisdom teeth"]},
+    {"code": "C_150", "slug": "brain-and-spine-surgery", "name": "Brain and spine surgery", "nhs": "Neurosurgical", "synonyms": ["neurosurgery", "neurosurgical", "brain surgery", "spine surgery", "spinal surgery", "brain and spine surgery", "brain and spine"]},
+    {"code": "C_160", "slug": "plastic-surgery", "name": "Plastic surgery", "nhs": "Plastic Surgery", "synonyms": ["plastic surgery", "plastics"]},
+    {"code": "C_170", "slug": "heart-and-lung-surgery", "name": "Heart and lung surgery", "nhs": "Cardiothoracic Surgery", "synonyms": ["cardiothoracic surgery", "cardiothoracic", "heart surgery", "heart and lung surgery", "heart bypass"]},
+    {"code": "C_300", "slug": "general-medicine", "name": "General medicine", "nhs": "General Internal Medicine", "synonyms": ["general internal medicine", "general medicine", "internal medicine"]},
+    {"code": "C_301", "slug": "stomach-and-bowel", "name": "Stomach and bowel", "nhs": "Gastroenterology", "synonyms": ["gastroenterology", "gastro", "stomach and bowel", "stomach", "bowel"]},
+    {"code": "C_320", "slug": "heart", "name": "Heart", "nhs": "Cardiology", "synonyms": ["cardiology", "cardiac"]},
+    {"code": "C_330", "slug": "skin", "name": "Skin", "nhs": "Dermatology", "synonyms": ["dermatology", "skin"]},
+    {"code": "C_340", "slug": "lungs", "name": "Lungs", "nhs": "Respiratory Medicine", "synonyms": ["respiratory medicine", "respiratory", "lungs", "lung"]},
+    {"code": "C_400", "slug": "brain-and-nerves", "name": "Brain and nerves", "nhs": "Neurology", "synonyms": ["neurology", "neurological", "brain and nerves"]},
+    {"code": "C_410", "slug": "joints-and-muscles", "name": "Joints and muscles", "nhs": "Rheumatology", "synonyms": ["rheumatology", "joints and muscles"]},
+    {"code": "C_430", "slug": "care-of-older-people", "name": "Care of older people", "nhs": "Elderly Medicine", "synonyms": ["elderly medicine", "geriatric medicine", "geriatrics", "geriatric", "care of older people", "older people"]},
+    {"code": "C_502", "slug": "gynaecology", "name": "Gynaecology", "nhs": "Gynaecology", "synonyms": ["gynaecology", "gynecology", "gynaecological", "gynae"]}
+  ],
+  "ambiguousSpecialty": {
+    "heart": ["heart", "heart-and-lung-surgery"],
+    "brain": ["brain-and-spine-surgery", "brain-and-nerves"],
+    "joints": ["bones-and-joints", "joints-and-muscles"],
+    "joint": ["bones-and-joints", "joints-and-muscles"],
+    "surgery": ["general-surgery", "mouth-and-jaw-surgery", "brain-and-spine-surgery", "plastic-surgery", "heart-and-lung-surgery"]
+  },
+  "measures": [
+    {"id": "median", "label": "Typical wait", "long": "How long people have been waiting", "builder": "How long people wait", "unit": "weeks",
+     "synonyms": ["how long", "typical wait", "typical waits", "median", "average wait", "average waits", "wait time", "wait times", "waiting time", "waiting times", "how many weeks"]},
+    {"id": "over52w", "label": "Waits over a year", "long": "Waits that had passed a year", "builder": "Waits over a year", "unit": "share",
+     "synonyms": ["passed a year", "had passed a year", "over a year", "more than a year", "longer than a year", "over 52 weeks", "more than 52 weeks", "52 weeks", "52 week", "52-week", "year-long", "year long", "a year or more", "over 12 months", "more than 12 months", "over a year's wait"]},
+    {"id": "trend", "label": "Change over time", "long": "How the share of waits over a year has changed", "builder": "Change over time", "unit": "share", "series": "over52w",
+     "synonyms": ["trend", "trends", "improving", "improved", "getting better", "getting worse", "worsening", "worse", "better", "over time", "changed", "changing", "change", "since april 2024", "since 2024", "since last year"]}
+  ],
+  "groupings": [
+    {"id": "icb", "label": "NHS area", "plural": "NHS areas", "boards": "boards", "about": "Where patients live: the 36 integrated care boards that pay for their care."},
+    {"id": "trust", "label": "Trust", "plural": "trusts", "about": "The NHS trust doing the treatment. Independent providers doing NHS work are in England and area totals, but not listed."}
+  ],
+  "england": ["england", "in england", "across england", "nationally", "national", "the country", "the whole country"],
+  "areaStopwords": ["nhs", "foundation", "trust", "trusts", "university", "universities", "hospitals", "hospital", "teaching", "the", "of", "and", "integrated", "care", "board", "healthcare", "health", "services", "service", "partnership", "group", "royal", "national", "general", "district", "county", "city", "community", "mental", "specialist", "north", "south", "east", "west", "central", "mid", "upon", "st", "st.", "for", "in", "at", "on", "with", "women's", "children's", "orthopaedic", "eye", "heart", "chest", "cancer", "isle", "isles", "acute", "london"],
+  "areaBroad": ["london"],
+  "personal": ["\\bmy\\b", "\\bwhen will i\\b", "\\bwill i\\b", "\\bshould i\\b", "\\bcan i\\b", "\\bam i\\b", "\\bi'm\\b", "\\bi am\\b", "\\bme\\b", "\\bmine\\b", "\\bi've\\b", "\\bi have\\b", "\\bdo i\\b", "\\bget seen\\b", "\\bmy (mum|mother|dad|father|wife|husband|partner|son|daughter|child|gran|nan|grandad|grandma)\\b"],
+  "monthNames": {"jan": 1, "january": 1, "feb": 2, "february": 2, "mar": 3, "march": 3, "apr": 4, "april": 4, "may": 5, "jun": 6, "june": 6, "jul": 7, "july": 7, "aug": 8, "august": 8, "sep": 9, "sept": 9, "september": 9, "oct": 10, "october": 10, "nov": 11, "november": 11, "dec": 12, "december": 12},
+  "suggested": [
+    {"text": "How many mouth and jaw surgery waits had passed a year in Essex?", "query": {"sp": "mouth-and-jaw-surgery", "area": {"type": "icb", "name": "Essex"}, "measure": "over52w"}},
+    {"text": "How long are orthopaedics waits at Leeds Teaching Hospitals?", "query": {"sp": "bones-and-joints", "area": {"type": "trust", "name": "Leeds Teaching Hospitals NHS Trust"}, "measure": "median"}},
+    {"text": "How has the share of eye waits over a year changed in England?", "query": {"sp": "eyes", "area": {"type": "england"}, "measure": "trend"}},
+    {"text": "How long are skin waits in Greater Manchester?", "query": {"sp": "skin", "area": {"type": "icb", "name": "Greater Manchester"}, "measure": "median"}},
+    {"text": "How many gynaecology waits had passed a year in England?", "query": {"sp": "gynaecology", "area": {"type": "england"}, "measure": "over52w"}}
+  ],
+  "explore": [
+    {"id": "over52w", "title": "Waits over a year", "line": "The share of waits that had passed a year, area by area, with England alongside.", "measure": "over52w", "by": "icb"},
+    {"id": "median", "title": "Typical waits", "line": "How long the typical wait had lasted, area by area, with England alongside.", "measure": "median", "by": "icb"},
+    {"id": "trend", "title": "Change since April 2024", "line": "How the share of waits over a year has moved since April 2024, for England and each area.", "measure": "trend", "by": "icb"}
+  ]
+}
