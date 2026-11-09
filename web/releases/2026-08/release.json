@@ -1,0 +1,7784 @@
+{
+ "schema": "release/1",
+ "meta": {
+  "data_month": "2026-08",
+  "data_month_label": "August 2026",
+  "last_month": "2026-07",
+  "last_month_label": "July 2026",
+  "year_ago": "2025-08",
+  "year_ago_label": "August 2025",
+  "publication_date": "2026-10-08",
+  "publication_date_source": "HTTP Last-Modified of NHS England's RTT Full CSV file (data/raw/rtt/_published.json)",
+  "publisher": "NHS England",
+  "licence": "Open Government Licence v3.0",
+  "sources": [
+   {
+    "role": "rtt",
+    "month": "2026-08",
+    "file": "20260831-RTT-August-2026-full-extract.csv",
+    "path": "data/raw/rtt/20260831-RTT-August-2026-full-extract.csv",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/10/Full-CSV-data-file-Aug26-ZIP-3M-vjgRdG.zip",
+    "bytes": 80413237,
+    "sha256": "b0b995723fc1de8b7025a6079c712b0159f0f09199e570dda29f412c62ac5582"
+   },
+   {
+    "role": "rtt",
+    "month": "2026-07",
+    "file": "20260731-RTT-July-2026-full-extract.csv",
+    "path": "data/raw/rtt/20260731-RTT-July-2026-full-extract.csv",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/09/Full-CSV-data-file-Jul26-ZIP-4M-97ylx5.zip",
+    "bytes": 82019204,
+    "sha256": "8983c8d5ee4c125495b3a2689bcee58cd5b95cb06caa2a088888ad8b905338af"
+   },
+   {
+    "role": "rtt",
+    "month": "2025-08",
+    "file": "20250831-RTT-August-2025-full-extract-revised.csv",
+    "path": "data/raw/rtt/20250831-RTT-August-2025-full-extract-revised.csv",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/02/Full-CSV-data-file-Aug25-ZIP-4M-revised-2.zip",
+    "bytes": 82724020,
+    "sha256": "367467ae0fe4d3006b3684e7a8e6b87d85a422becf258322b742b9ecc099af0e"
+   },
+   {
+    "role": "dm01",
+    "month": "2026-08",
+    "file": "DM01-AUGUST-2026-full-extract_FT0CD.zip",
+    "path": "data/raw/dm01/DM01-AUGUST-2026-full-extract_FT0CD.zip",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/10/DM01-AUGUST-2026-full-extract_FT0CD.zip",
+    "bytes": 1267617,
+    "sha256": "5629e058b458ebefd46654f91dcdff74943fcf17638a3734106b1b993ebcef6c"
+   },
+   {
+    "role": "dm01",
+    "month": "2026-07",
+    "file": "DM01-JULY-2026-full-extract_5WSGC.zip",
+    "path": "data/raw/dm01/DM01-JULY-2026-full-extract_5WSGC.zip",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/09/DM01-JULY-2026-full-extract_5WSGC.zip",
+    "bytes": 1304395,
+    "sha256": "72c18e73c4f28793096030404249eb838e8d12ab1db3ecb371acf5dfbd81b73d"
+   },
+   {
+    "role": "dm01",
+    "month": "2025-08",
+    "file": "DM01-AUGUST-2025-full-extract_M0N7G.zip",
+    "path": "data/raw/dm01/DM01-AUGUST-2025-full-extract_M0N7G.zip",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/04/DM01-AUGUST-2025-full-extract_M0N7G.zip",
+    "bytes": 1318070,
+    "sha256": "6a5bbee0e87d2dee90836adbbe3a225c1921291225492031fd11fd641db2220e"
+   },
+   {
+    "role": "missing trusts",
+    "month": "2026-08",
+    "file": "Missing-data-adjustments-to-Aug26-XLSX-109K-vjgRdG.xlsx",
+    "path": "data/raw/rtt/Missing-data-adjustments-to-Aug26-XLSX-109K-vjgRdG.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/10/Missing-data-adjustments-to-Aug26-XLSX-109K-vjgRdG.xlsx",
+    "bytes": 110416,
+    "sha256": "7b3137b67387d56948178d7c6de288e3c942042e2b35ce5d03b07a1e4942bfc3"
+   },
+   {
+    "role": "area boundaries",
+    "month": "2026-04",
+    "file": "icb_2026_bsc.geojson",
+    "path": "data/raw/icb_boundaries/icb_2026_bsc.geojson",
+    "url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Integrated_Care_Boards_April_2026_Boundaries_EN_BSC/FeatureServer/0/query?where=1%3D1&outFields=ICB26CD,ICB26NM&outSR=27700&f=geojson",
+    "bytes": 540555,
+    "sha256": "5fc4fa780526cc45571ab3d27ff841313cca619233070bae27327fbd3abf84b0"
+   }
+  ],
+  "kitchen_commit": "27c9c894cbb42ef15aae692488a75de9b6b8adef",
+  "kitchen_dirty": false,
+  "script": "kitchen/release.py",
+  "generated_at": "2026-11-09T13:26:49+00:00",
+  "basis": "England: NHS England's commissioner basis (all rows less NONC). Areas: the 36 ICBs as of April 2026, by where patients live (the commissioner on each row), NONC left out.",
+  "thresholds": {
+   "min_waits": 1000,
+   "min_treated": 150,
+   "min_rank_count": 150,
+   "gap_limit_pct": 2.0,
+   "sources": {
+    "min_waits": "out/the-whole-wait/method.md (postcode lottery)",
+    "min_treated": "out/the-whole-wait/method.md (postcode lottery)",
+    "min_rank_count": "skills/wait-watcher-data-check/SKILL.md (under 150, don't rank)",
+    "gap_limit_pct": "kitchen/sources/rtt.py AREA_GAP_LIMIT"
+   }
+  }
+ },
+ "measures": {
+  "waits": {
+   "label": "Waiting list size",
+   "unit": "waits",
+   "kind": "count",
+   "about": "Referral to treatment pathways still waiting at the end of the month (waits, not people).",
+   "small_if": "waits under 1,000",
+   "rank_by": "percent change"
+  },
+  "pct_under_18": {
+   "label": "Waiting under 18 weeks",
+   "unit": "%",
+   "kind": "share",
+   "standard": 92,
+   "about": "Share of waits still waiting that had waited 18 weeks or less. The standard is 92%.",
+   "small_if": "waits under 1,000",
+   "rank_by": "percentage-point change"
+  },
+  "over_52": {
+   "label": "Waits over a year",
+   "unit": "waits",
+   "kind": "count",
+   "about": "Waits still waiting that had waited more than 52 weeks.",
+   "small_if": "waits under 1,000, or fewer than 150 waits over 52 weeks",
+   "rank_by": "percent change"
+  },
+  "median_waiting": {
+   "label": "Typical wait, still waiting",
+   "unit": "weeks",
+   "kind": "weeks",
+   "about": "Median wait of waits still waiting at the end of the month (interpolated).",
+   "small_if": "waits under 1,000",
+   "rank_by": "change in weeks"
+  },
+  "median_treated": {
+   "label": "Typical wait, treated",
+   "unit": "weeks",
+   "kind": "weeks",
+   "about": "Median total wait of pathways that ended in treatment that month, with or without an admission (interpolated).",
+   "small_if": "fewer than 150 treated",
+   "rank_by": "change in weeks"
+  },
+  "tests_over_6": {
+   "label": "Tests waiting over six weeks",
+   "unit": "waits",
+   "kind": "count",
+   "about": "Waits for one of 15 key diagnostic tests that had passed six weeks. The standard is under 1% of waits.",
+   "small_if": "tests waiting under 1,000, or fewer than 150 over six weeks",
+   "rank_by": "percent change"
+  }
+ },
+ "england": {
+  "waits": {
+   "now": {
+    "value": 7158164,
+    "counts": {
+     "waits": 7158164
+    },
+    "small": false,
+    "status": "ok",
+    "nhs_england_headline_with_estimates": 7370100,
+    "headline_source": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx: No. within 18 weeks plus No. > 18 weeks, with estimates for missing data"
+   },
+   "last_month": {
+    "value": 7131685,
+    "counts": {
+     "waits": 7131685
+    },
+    "small": false,
+    "status": "ok",
+    "nhs_england_headline_with_estimates": 7328252,
+    "headline_source": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx: No. within 18 weeks plus No. > 18 weeks, with estimates for missing data"
+   },
+   "year_ago": {
+    "value": 7312356,
+    "counts": {
+     "waits": 7312356
+    },
+    "small": false,
+    "status": "ok",
+    "nhs_england_headline_with_estimates": 7403612,
+    "headline_source": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx: No. within 18 weeks plus No. > 18 weeks, with estimates for missing data"
+   }
+  },
+  "pct_under_18": {
+   "now": {
+    "value": 65.206,
+    "counts": {
+     "waits": 7158164,
+     "within_18": 4667554
+    },
+    "small": false,
+    "status": "ok"
+   },
+   "last_month": {
+    "value": 65.301,
+    "counts": {
+     "waits": 7131685,
+     "within_18": 4657059
+    },
+    "small": false,
+    "status": "ok"
+   },
+   "year_ago": {
+    "value": 60.9715,
+    "counts": {
+     "waits": 7312356,
+     "within_18": 4458454
+    },
+    "small": false,
+    "status": "ok"
+   }
+  },
+  "over_52": {
+   "now": {
+    "value": 109936,
+    "share_of_waits": 1.5358,
+    "counts": {
+     "waits": 7158164,
+     "over_52": 109936
+    },
+    "small": false,
+    "status": "ok"
+   },
+   "last_month": {
+    "value": 108263,
+    "share_of_waits": 1.5181,
+    "counts": {
+     "waits": 7131685,
+     "over_52": 108263
+    },
+    "small": false,
+    "status": "ok"
+   },
+   "year_ago": {
+    "value": 188702,
+    "share_of_waits": 2.5806,
+    "counts": {
+     "waits": 7312356,
+     "over_52": 188702
+    },
+    "small": false,
+    "status": "ok"
+   }
+  },
+  "median_waiting": {
+   "now": {
+    "value": 12.2105,
+    "counts": {
+     "waits": 7158164
+    },
+    "small": false,
+    "status": "ok"
+   },
+   "last_month": {
+    "value": 11.9691,
+    "counts": {
+     "waits": 7131685
+    },
+    "small": false,
+    "status": "ok"
+   },
+   "year_ago": {
+    "value": 13.4515,
+    "counts": {
+     "waits": 7312356
+    },
+    "small": false,
+    "status": "ok"
+   }
+  },
+  "median_treated": {
+   "now": {
+    "value": 9.5523,
+    "counts": {
+     "treated": 1381399,
+     "admitted": 282579,
+     "nonadmitted": 1098820
+    },
+    "small": false,
+    "status": "ok"
+   },
+   "last_month": {
+    "value": 9.6367,
+    "counts": {
+     "treated": 1591837,
+     "admitted": 318974,
+     "nonadmitted": 1272863
+    },
+    "small": false,
+    "status": "ok"
+   },
+   "year_ago": {
+    "value": 8.7204,
+    "counts": {
+     "treated": 1384044,
+     "admitted": 287511,
+     "nonadmitted": 1096533
+    },
+    "small": false,
+    "status": "ok"
+   }
+  },
+  "tests_over_6": {
+   "now": {
+    "value": 451008,
+    "share_of_tests": 24.6828,
+    "counts": {
+     "tests_waiting": 1827219,
+     "tests_over_6": 451008
+    },
+    "small": false,
+    "status": "ok"
+   },
+   "last_month": {
+    "value": 443202,
+    "share_of_tests": 23.1403,
+    "counts": {
+     "tests_waiting": 1915281,
+     "tests_over_6": 443202
+    },
+    "small": false,
+    "status": "ok"
+   },
+   "year_ago": {
+    "value": 403339,
+    "share_of_tests": 24.0382,
+    "counts": {
+     "tests_waiting": 1677909,
+     "tests_over_6": 403339
+    },
+    "small": false,
+    "status": "ok"
+   }
+  }
+ },
+ "areas": [
+  {
+   "code": "E54000040",
+   "name": "Bath and North East Somerset, Swindon and Wiltshire",
+   "slug": "bath-and-north-east-somerset-swindon-and-wiltshire",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 115531,
+      "counts": {
+       "waits": 115531
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 113299,
+      "counts": {
+       "waits": 113299
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 108918,
+      "counts": {
+       "waits": 108918
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 65.6551,
+      "counts": {
+       "waits": 115531,
+       "within_18": 75852
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 66.2062,
+      "counts": {
+       "waits": 113299,
+       "within_18": 75011
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 62.7178,
+      "counts": {
+       "waits": 108918,
+       "within_18": 68311
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 1430,
+      "share_of_waits": 1.2378,
+      "counts": {
+       "waits": 115531,
+       "over_52": 1430
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 1500,
+      "share_of_waits": 1.3239,
+      "counts": {
+       "waits": 113299,
+       "over_52": 1500
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 1558,
+      "share_of_waits": 1.4304,
+      "counts": {
+       "waits": 108918,
+       "over_52": 1558
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 12.4076,
+      "counts": {
+       "waits": 115531
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 12.0602,
+      "counts": {
+       "waits": 113299
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 12.875,
+      "counts": {
+       "waits": 108918
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 9.126,
+      "counts": {
+       "treated": 21490,
+       "admitted": 5041,
+       "nonadmitted": 16449
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 9.2483,
+      "counts": {
+       "treated": 26335,
+       "admitted": 5624,
+       "nonadmitted": 20711
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 7.5666,
+      "counts": {
+       "treated": 20619,
+       "admitted": 5140,
+       "nonadmitted": 15479
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 3056,
+      "share_of_tests": 14.2113,
+      "counts": {
+       "tests_waiting": 21504,
+       "tests_over_6": 3056
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 2801,
+      "share_of_tests": 12.3998,
+      "counts": {
+       "tests_waiting": 22589,
+       "tests_over_6": 2801
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 5267,
+      "share_of_tests": 22.9,
+      "counts": {
+       "tests_waiting": 23000,
+       "tests_over_6": 5267
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000055",
+   "name": "Birmingham and Solihull",
+   "slug": "birmingham-and-solihull",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 161173,
+      "counts": {
+       "waits": 161173
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 158885,
+      "counts": {
+       "waits": 158885
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 163583,
+      "counts": {
+       "waits": 163583
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 67.2712,
+      "counts": {
+       "waits": 161173,
+       "within_18": 108423
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 67.3783,
+      "counts": {
+       "waits": 158885,
+       "within_18": 107054
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 58.4712,
+      "counts": {
+       "waits": 163583,
+       "within_18": 95649
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 534,
+      "share_of_waits": 0.3313,
+      "counts": {
+       "waits": 161173,
+       "over_52": 534
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 559,
+      "share_of_waits": 0.3518,
+      "counts": {
+       "waits": 158885,
+       "over_52": 559
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 4590,
+      "share_of_waits": 2.8059,
+      "counts": {
+       "waits": 163583,
+       "over_52": 4590
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 11.7254,
+      "counts": {
+       "waits": 161173
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 11.6026,
+      "counts": {
+       "waits": 158885
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 14.4324,
+      "counts": {
+       "waits": 163583
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 8.4769,
+      "counts": {
+       "treated": 34711,
+       "admitted": 5653,
+       "nonadmitted": 29058
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 8.7242,
+      "counts": {
+       "treated": 39786,
+       "admitted": 6174,
+       "nonadmitted": 33612
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 9.4707,
+      "counts": {
+       "treated": 35284,
+       "admitted": 5361,
+       "nonadmitted": 29923
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 19009,
+      "share_of_tests": 37.9846,
+      "counts": {
+       "tests_waiting": 50044,
+       "tests_over_6": 19009
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 19265,
+      "share_of_tests": 36.4329,
+      "counts": {
+       "tests_waiting": 52878,
+       "tests_over_6": 19265
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 16757,
+      "share_of_tests": 35.7559,
+      "counts": {
+       "tests_waiting": 46865,
+       "tests_over_6": 16757
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000062",
+   "name": "Black Country",
+   "slug": "black-country",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 172245,
+      "counts": {
+       "waits": 172245
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 169139,
+      "counts": {
+       "waits": 169139
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 172278,
+      "counts": {
+       "waits": 172278
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 64.8361,
+      "counts": {
+       "waits": 172245,
+       "within_18": 111677
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 65.1718,
+      "counts": {
+       "waits": 169139,
+       "within_18": 110231
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 60.4146,
+      "counts": {
+       "waits": 172278,
+       "within_18": 104081
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 1151,
+      "share_of_waits": 0.6682,
+      "counts": {
+       "waits": 172245,
+       "over_52": 1151
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 1064,
+      "share_of_waits": 0.6291,
+      "counts": {
+       "waits": 169139,
+       "over_52": 1064
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 2456,
+      "share_of_waits": 1.4256,
+      "counts": {
+       "waits": 172278,
+       "over_52": 2456
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 12.4508,
+      "counts": {
+       "waits": 172245
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 12.1188,
+      "counts": {
+       "waits": 169139
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 13.833,
+      "counts": {
+       "waits": 172278
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 10.1974,
+      "counts": {
+       "treated": 33721,
+       "admitted": 6014,
+       "nonadmitted": 27707
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 10.819,
+      "counts": {
+       "treated": 38645,
+       "admitted": 7145,
+       "nonadmitted": 31500
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 9.3913,
+      "counts": {
+       "treated": 35662,
+       "admitted": 6369,
+       "nonadmitted": 29293
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 9304,
+      "share_of_tests": 21.1267,
+      "counts": {
+       "tests_waiting": 44039,
+       "tests_over_6": 9304
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 9536,
+      "share_of_tests": 20.3774,
+      "counts": {
+       "tests_waiting": 46797,
+       "tests_over_6": 9536
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 8837,
+      "share_of_tests": 21.6535,
+      "counts": {
+       "tests_waiting": 40811,
+       "tests_over_6": 8837
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000039",
+   "name": "Bristol, North Somerset and South Gloucestershire",
+   "slug": "bristol-north-somerset-and-south-gloucestershire",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 94894,
+      "counts": {
+       "waits": 94894
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 94419,
+      "counts": {
+       "waits": 94419
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 91685,
+      "counts": {
+       "waits": 91685
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 71.1531,
+      "counts": {
+       "waits": 94894,
+       "within_18": 67520
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 72.2312,
+      "counts": {
+       "waits": 94419,
+       "within_18": 68200
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 68.034,
+      "counts": {
+       "waits": 91685,
+       "within_18": 62377
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 490,
+      "share_of_waits": 0.5164,
+      "counts": {
+       "waits": 94894,
+       "over_52": 490
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 481,
+      "share_of_waits": 0.5094,
+      "counts": {
+       "waits": 94419,
+       "over_52": 481
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 614,
+      "share_of_waits": 0.6697,
+      "counts": {
+       "waits": 91685,
+       "over_52": 614
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 10.5395,
+      "counts": {
+       "waits": 94894
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 9.9463,
+      "counts": {
+       "waits": 94419
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 11.4399,
+      "counts": {
+       "waits": 91685
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 8.3116,
+      "counts": {
+       "treated": 22401,
+       "admitted": 5005,
+       "nonadmitted": 17396
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 8.7283,
+      "counts": {
+       "treated": 26083,
+       "admitted": 5351,
+       "nonadmitted": 20732
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 7.7817,
+      "counts": {
+       "treated": 20940,
+       "admitted": 4576,
+       "nonadmitted": 16364
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 2331,
+      "share_of_tests": 8.732,
+      "counts": {
+       "tests_waiting": 26695,
+       "tests_over_6": 2331
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 1811,
+      "share_of_tests": 6.3421,
+      "counts": {
+       "tests_waiting": 28555,
+       "tests_over_6": 1811
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 1807,
+      "share_of_tests": 7.8256,
+      "counts": {
+       "tests_waiting": 23091,
+       "tests_over_6": 1807
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000065",
+   "name": "Central East",
+   "slug": "central-east",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 410252,
+      "counts": {
+       "waits": 410252
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 406992,
+      "counts": {
+       "waits": 406992
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 404075,
+      "counts": {
+       "waits": 404075
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 63.354,
+      "counts": {
+       "waits": 410252,
+       "within_18": 259911
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 63.415,
+      "counts": {
+       "waits": 406992,
+       "within_18": 258094
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 59.4546,
+      "counts": {
+       "waits": 404075,
+       "within_18": 240241
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 5178,
+      "share_of_waits": 1.2622,
+      "counts": {
+       "waits": 410252,
+       "over_52": 5178
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 4863,
+      "share_of_waits": 1.1949,
+      "counts": {
+       "waits": 406992,
+       "over_52": 4863
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 10099,
+      "share_of_waits": 2.4993,
+      "counts": {
+       "waits": 404075,
+       "over_52": 10099
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 12.823,
+      "counts": {
+       "waits": 410252
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 12.7565,
+      "counts": {
+       "waits": 406992
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 14.1307,
+      "counts": {
+       "waits": 404075
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 9.2807,
+      "counts": {
+       "treated": 66699,
+       "admitted": 15072,
+       "nonadmitted": 51627
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 9.4822,
+      "counts": {
+       "treated": 77632,
+       "admitted": 17138,
+       "nonadmitted": 60494
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 8.9348,
+      "counts": {
+       "treated": 64048,
+       "admitted": 15365,
+       "nonadmitted": 48683
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 39596,
+      "share_of_tests": 34.4541,
+      "counts": {
+       "tests_waiting": 114924,
+       "tests_over_6": 39596
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 38775,
+      "share_of_tests": 32.7913,
+      "counts": {
+       "tests_waiting": 118248,
+       "tests_over_6": 38775
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 39968,
+      "share_of_tests": 36.7184,
+      "counts": {
+       "tests_waiting": 108850,
+       "tests_over_6": 39968
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000008",
+   "name": "Cheshire and Merseyside",
+   "slug": "cheshire-and-merseyside",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 340941,
+      "counts": {
+       "waits": 340941
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 336865,
+      "counts": {
+       "waits": 336865
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 365564,
+      "counts": {
+       "waits": 365564
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 65.9454,
+      "counts": {
+       "waits": 340941,
+       "within_18": 224835
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 65.7243,
+      "counts": {
+       "waits": 336865,
+       "within_18": 221402
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 58.3534,
+      "counts": {
+       "waits": 365564,
+       "within_18": 213319
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 4266,
+      "share_of_waits": 1.2512,
+      "counts": {
+       "waits": 340941,
+       "over_52": 4266
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 4245,
+      "share_of_waits": 1.2601,
+      "counts": {
+       "waits": 336865,
+       "over_52": 4245
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 14273,
+      "share_of_waits": 3.9044,
+      "counts": {
+       "waits": 365564,
+       "over_52": 14273
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 11.9568,
+      "counts": {
+       "waits": 340941
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 11.9288,
+      "counts": {
+       "waits": 336865
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 14.4156,
+      "counts": {
+       "waits": 365564
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 9.345,
+      "counts": {
+       "treated": 68497,
+       "admitted": 11795,
+       "nonadmitted": 56702
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 9.2269,
+      "counts": {
+       "treated": 76153,
+       "admitted": 13035,
+       "nonadmitted": 63118
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 8.6153,
+      "counts": {
+       "treated": 62986,
+       "admitted": 11657,
+       "nonadmitted": 51329
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 10957,
+      "share_of_tests": 13.837,
+      "counts": {
+       "tests_waiting": 79186,
+       "tests_over_6": 10957
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 10800,
+      "share_of_tests": 13.2366,
+      "counts": {
+       "tests_waiting": 81592,
+       "tests_over_6": 10800
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 10555,
+      "share_of_tests": 14.159,
+      "counts": {
+       "tests_waiting": 74546,
+       "tests_over_6": 10555
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000036",
+   "name": "Cornwall and the Isles of Scilly",
+   "slug": "cornwall-and-the-isles-of-scilly",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": null,
+      "status": "no data: 18.4% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 18.7% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": 53240,
+      "counts": {
+       "waits": 53240
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": null,
+      "status": "no data: 18.4% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 18.7% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": 70.5109,
+      "counts": {
+       "waits": 53240,
+       "within_18": 37540
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": null,
+      "status": "no data: 18.4% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 18.7% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": 679,
+      "share_of_waits": 1.2754,
+      "counts": {
+       "waits": 53240,
+       "over_52": 679
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": null,
+      "status": "no data: 18.4% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 18.7% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": 10.0898,
+      "counts": {
+       "waits": 53240
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": null,
+      "status": "no data: 18.4% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 18.7% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": 6.8095,
+      "counts": {
+       "treated": 12869,
+       "admitted": 3767,
+       "nonadmitted": 9102
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 3009,
+      "share_of_tests": 17.364,
+      "counts": {
+       "tests_waiting": 17329,
+       "tests_over_6": 3009
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 2947,
+      "share_of_tests": 16.2128,
+      "counts": {
+       "tests_waiting": 18177,
+       "tests_over_6": 2947
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 4013,
+      "share_of_tests": 23.135,
+      "counts": {
+       "tests_waiting": 17346,
+       "tests_over_6": 4013
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000018",
+   "name": "Coventry and Warwickshire",
+   "slug": "coventry-and-warwickshire",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 120555,
+      "counts": {
+       "waits": 120555
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 121716,
+      "counts": {
+       "waits": 121716
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 128840,
+      "counts": {
+       "waits": 128840
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 63.055,
+      "counts": {
+       "waits": 120555,
+       "within_18": 76016
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 62.9301,
+      "counts": {
+       "waits": 121716,
+       "within_18": 76596
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 61.5671,
+      "counts": {
+       "waits": 128840,
+       "within_18": 79323
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 2528,
+      "share_of_waits": 2.097,
+      "counts": {
+       "waits": 120555,
+       "over_52": 2528
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 2816,
+      "share_of_waits": 2.3136,
+      "counts": {
+       "waits": 121716,
+       "over_52": 2816
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 2580,
+      "share_of_waits": 2.0025,
+      "counts": {
+       "waits": 128840,
+       "over_52": 2580
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 12.8322,
+      "counts": {
+       "waits": 120555
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 12.7263,
+      "counts": {
+       "waits": 121716
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 13.6767,
+      "counts": {
+       "waits": 128840
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 11.7526,
+      "counts": {
+       "treated": 21660,
+       "admitted": 4611,
+       "nonadmitted": 17049
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 10.8153,
+      "counts": {
+       "treated": 24155,
+       "admitted": 5322,
+       "nonadmitted": 18833
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 10.9747,
+      "counts": {
+       "treated": 18649,
+       "admitted": 4526,
+       "nonadmitted": 14123
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 3725,
+      "share_of_tests": 13.0899,
+      "counts": {
+       "tests_waiting": 28457,
+       "tests_over_6": 3725
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 3155,
+      "share_of_tests": 10.8111,
+      "counts": {
+       "tests_waiting": 29183,
+       "tests_over_6": 3155
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 2281,
+      "share_of_tests": 8.0623,
+      "counts": {
+       "tests_waiting": 28292,
+       "tests_over_6": 2281
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000058",
+   "name": "Derby and Derbyshire",
+   "slug": "derby-and-derbyshire",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": null,
+      "status": "no data: 4.8% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 4.8% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: 4.8% of waits at hospitals that sent no figures",
+      "small": false
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": null,
+      "status": "no data: 4.8% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 4.8% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: 4.8% of waits at hospitals that sent no figures",
+      "small": false
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": null,
+      "status": "no data: 4.8% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 4.8% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: 4.8% of waits at hospitals that sent no figures",
+      "small": false
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": null,
+      "status": "no data: 4.8% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 4.8% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: 4.8% of waits at hospitals that sent no figures",
+      "small": false
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": null,
+      "status": "no data: 4.8% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 4.8% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: 4.8% of waits at hospitals that sent no figures",
+      "small": false
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 11096,
+      "share_of_tests": 32.9894,
+      "counts": {
+       "tests_waiting": 33635,
+       "tests_over_6": 11096
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 9873,
+      "share_of_tests": 27.7698,
+      "counts": {
+       "tests_waiting": 35553,
+       "tests_over_6": 9873
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 8790,
+      "share_of_tests": 29.7754,
+      "counts": {
+       "tests_waiting": 29521,
+       "tests_over_6": 8790
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000037",
+   "name": "Devon",
+   "slug": "devon",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": null,
+      "status": "no data: 46.1% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 45.8% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": 157604,
+      "counts": {
+       "waits": 157604
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": null,
+      "status": "no data: 46.1% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 45.8% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": 62.1437,
+      "counts": {
+       "waits": 157604,
+       "within_18": 97941
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": null,
+      "status": "no data: 46.1% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 45.8% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": 4644,
+      "share_of_waits": 2.9466,
+      "counts": {
+       "waits": 157604,
+       "over_52": 4644
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": null,
+      "status": "no data: 46.1% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 45.8% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": 12.5451,
+      "counts": {
+       "waits": 157604
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": null,
+      "status": "no data: 46.1% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 45.8% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": 6.383,
+      "counts": {
+       "treated": 30339,
+       "admitted": 8490,
+       "nonadmitted": 21849
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 11306,
+      "share_of_tests": 30.5048,
+      "counts": {
+       "tests_waiting": 37063,
+       "tests_over_6": 11306
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 11338,
+      "share_of_tests": 29.2873,
+      "counts": {
+       "tests_waiting": 38713,
+       "tests_over_6": 11338
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 13114,
+      "share_of_tests": 38.6593,
+      "counts": {
+       "tests_waiting": 33922,
+       "tests_over_6": 13114
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000041",
+   "name": "Dorset",
+   "slug": "dorset",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 98174,
+      "counts": {
+       "waits": 98174
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 98495,
+      "counts": {
+       "waits": 98495
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 92488,
+      "counts": {
+       "waits": 92488
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 65.2902,
+      "counts": {
+       "waits": 98174,
+       "within_18": 64098
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 65.9587,
+      "counts": {
+       "waits": 98495,
+       "within_18": 64966
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 62.6806,
+      "counts": {
+       "waits": 92488,
+       "within_18": 57972
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 1113,
+      "share_of_waits": 1.1337,
+      "counts": {
+       "waits": 98174,
+       "over_52": 1113
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 1215,
+      "share_of_waits": 1.2336,
+      "counts": {
+       "waits": 98495,
+       "over_52": 1215
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 2265,
+      "share_of_waits": 2.449,
+      "counts": {
+       "waits": 92488,
+       "over_52": 2265
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 12.5495,
+      "counts": {
+       "waits": 98174
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 12.1605,
+      "counts": {
+       "waits": 98495
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 12.8575,
+      "counts": {
+       "waits": 92488
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 8.3208,
+      "counts": {
+       "treated": 19510,
+       "admitted": 6224,
+       "nonadmitted": 13286
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 8.0498,
+      "counts": {
+       "treated": 22177,
+       "admitted": 7441,
+       "nonadmitted": 14736
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 7.0766,
+      "counts": {
+       "treated": 19818,
+       "admitted": 5843,
+       "nonadmitted": 13975
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 3994,
+      "share_of_tests": 18.4771,
+      "counts": {
+       "tests_waiting": 21616,
+       "tests_over_6": 3994
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 4129,
+      "share_of_tests": 18.6285,
+      "counts": {
+       "tests_waiting": 22165,
+       "tests_over_6": 4129
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 2930,
+      "share_of_tests": 14.7965,
+      "counts": {
+       "tests_waiting": 19802,
+       "tests_over_6": 2930
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000066",
+   "name": "Essex",
+   "slug": "essex",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 283275,
+      "counts": {
+       "waits": 283275
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 280891,
+      "counts": {
+       "waits": 280891
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 295464,
+      "counts": {
+       "waits": 295464
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 55.8539,
+      "counts": {
+       "waits": 283275,
+       "within_18": 158220
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 55.4567,
+      "counts": {
+       "waits": 280891,
+       "within_18": 155773
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 53.549,
+      "counts": {
+       "waits": 295464,
+       "within_18": 158218
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 14297,
+      "share_of_waits": 5.047,
+      "counts": {
+       "waits": 283275,
+       "over_52": 14297
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 14188,
+      "share_of_waits": 5.0511,
+      "counts": {
+       "waits": 280891,
+       "over_52": 14188
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 18412,
+      "share_of_waits": 6.2316,
+      "counts": {
+       "waits": 295464,
+       "over_52": 18412
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 15.3068,
+      "counts": {
+       "waits": 283275
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 15.248,
+      "counts": {
+       "waits": 280891
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 16.2494,
+      "counts": {
+       "waits": 295464
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 12.0648,
+      "counts": {
+       "treated": 43967,
+       "admitted": 9023,
+       "nonadmitted": 34944
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 11.8201,
+      "counts": {
+       "treated": 51326,
+       "admitted": 10020,
+       "nonadmitted": 41306
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 9.4178,
+      "counts": {
+       "treated": 43534,
+       "admitted": 8513,
+       "nonadmitted": 35021
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 20325,
+      "share_of_tests": 31.7073,
+      "counts": {
+       "tests_waiting": 64102,
+       "tests_over_6": 20325
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 19353,
+      "share_of_tests": 29.6108,
+      "counts": {
+       "tests_waiting": 65358,
+       "tests_over_6": 19353
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 12510,
+      "share_of_tests": 24.1017,
+      "counts": {
+       "tests_waiting": 51905,
+       "tests_over_6": 12510
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000043",
+   "name": "Gloucestershire",
+   "slug": "gloucestershire",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 73901,
+      "counts": {
+       "waits": 73901
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 76514,
+      "counts": {
+       "waits": 76514
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 66881,
+      "counts": {
+       "waits": 66881
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 70.2616,
+      "counts": {
+       "waits": 73901,
+       "within_18": 51924
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 72.1711,
+      "counts": {
+       "waits": 76514,
+       "within_18": 55221
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 67.3121,
+      "counts": {
+       "waits": 66881,
+       "within_18": 45019
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 142,
+      "share_of_waits": 0.1921,
+      "counts": {
+       "waits": 73901,
+       "over_52": 142
+      },
+      "small": true,
+      "status": "small"
+     },
+     "last_month": {
+      "value": 146,
+      "share_of_waits": 0.1908,
+      "counts": {
+       "waits": 76514,
+       "over_52": 146
+      },
+      "small": true,
+      "status": "small"
+     },
+     "year_ago": {
+      "value": 135,
+      "share_of_waits": 0.2019,
+      "counts": {
+       "waits": 66881,
+       "over_52": 135
+      },
+      "small": true,
+      "status": "small"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 10.7275,
+      "counts": {
+       "waits": 73901
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 10.6016,
+      "counts": {
+       "waits": 76514
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 10.7015,
+      "counts": {
+       "waits": 66881
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 9.953,
+      "counts": {
+       "treated": 12464,
+       "admitted": 3496,
+       "nonadmitted": 8968
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 10.0709,
+      "counts": {
+       "treated": 13443,
+       "admitted": 3660,
+       "nonadmitted": 9783
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 7.1736,
+      "counts": {
+       "treated": 13123,
+       "admitted": 3463,
+       "nonadmitted": 9660
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 2719,
+      "share_of_tests": 16.1759,
+      "counts": {
+       "tests_waiting": 16809,
+       "tests_over_6": 2719
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 2926,
+      "share_of_tests": 16.0206,
+      "counts": {
+       "tests_waiting": 18264,
+       "tests_over_6": 2926
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 4453,
+      "share_of_tests": 25.3256,
+      "counts": {
+       "tests_waiting": 17583,
+       "tests_over_6": 4453
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000057",
+   "name": "Greater Manchester",
+   "slug": "greater-manchester",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 411464,
+      "counts": {
+       "waits": 411464
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 405139,
+      "counts": {
+       "waits": 405139
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 426679,
+      "counts": {
+       "waits": 426679
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 62.9873,
+      "counts": {
+       "waits": 411464,
+       "within_18": 259170
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 62.8967,
+      "counts": {
+       "waits": 405139,
+       "within_18": 254819
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 55.7937,
+      "counts": {
+       "waits": 426679,
+       "within_18": 238060
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 6361,
+      "share_of_waits": 1.5459,
+      "counts": {
+       "waits": 411464,
+       "over_52": 6361
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 6234,
+      "share_of_waits": 1.5387,
+      "counts": {
+       "waits": 405139,
+       "over_52": 6234
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 13407,
+      "share_of_waits": 3.1422,
+      "counts": {
+       "waits": 426679,
+       "over_52": 13407
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 12.7905,
+      "counts": {
+       "waits": 411464
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 12.6918,
+      "counts": {
+       "waits": 405139
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 15.3261,
+      "counts": {
+       "waits": 426679
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 9.6717,
+      "counts": {
+       "treated": 70922,
+       "admitted": 13376,
+       "nonadmitted": 57546
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 10.1762,
+      "counts": {
+       "treated": 79732,
+       "admitted": 14549,
+       "nonadmitted": 65183
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 8.9835,
+      "counts": {
+       "treated": 69264,
+       "admitted": 13381,
+       "nonadmitted": 55883
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 12546,
+      "share_of_tests": 14.4283,
+      "counts": {
+       "tests_waiting": 86954,
+       "tests_over_6": 12546
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 10832,
+      "share_of_tests": 12.0428,
+      "counts": {
+       "tests_waiting": 89946,
+       "tests_over_6": 10832
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 14844,
+      "share_of_tests": 18.4917,
+      "counts": {
+       "tests_waiting": 80274,
+       "tests_over_6": 14844
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000067",
+   "name": "Hampshire and Isle of Wight",
+   "slug": "hampshire-and-isle-of-wight",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 212432,
+      "counts": {
+       "waits": 212432
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 212842,
+      "counts": {
+       "waits": 212842
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: area boundaries changed (Frimley)",
+      "small": false
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 63.0541,
+      "counts": {
+       "waits": 212432,
+       "within_18": 133947
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 63.7562,
+      "counts": {
+       "waits": 212842,
+       "within_18": 135700
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: area boundaries changed (Frimley)",
+      "small": false
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 4850,
+      "share_of_waits": 2.2831,
+      "counts": {
+       "waits": 212432,
+       "over_52": 4850
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 5038,
+      "share_of_waits": 2.367,
+      "counts": {
+       "waits": 212842,
+       "over_52": 5038
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: area boundaries changed (Frimley)",
+      "small": false
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 12.757,
+      "counts": {
+       "waits": 212432
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 12.2255,
+      "counts": {
+       "waits": 212842
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: area boundaries changed (Frimley)",
+      "small": false
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 7.6694,
+      "counts": {
+       "treated": 48675,
+       "admitted": 10502,
+       "nonadmitted": 38173
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 7.6034,
+      "counts": {
+       "treated": 57955,
+       "admitted": 12192,
+       "nonadmitted": 45763
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: area boundaries changed (Frimley)",
+      "small": false
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 17157,
+      "share_of_tests": 30.2828,
+      "counts": {
+       "tests_waiting": 56656,
+       "tests_over_6": 17157
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 17237,
+      "share_of_tests": 28.9912,
+      "counts": {
+       "tests_waiting": 59456,
+       "tests_over_6": 17237
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: area boundaries changed (Frimley)",
+      "small": false
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000019",
+   "name": "Herefordshire and Worcestershire",
+   "slug": "herefordshire-and-worcestershire",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 97654,
+      "counts": {
+       "waits": 97654
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 97174,
+      "counts": {
+       "waits": 97174
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 94383,
+      "counts": {
+       "waits": 94383
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 63.0143,
+      "counts": {
+       "waits": 97654,
+       "within_18": 61536
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 63.8278,
+      "counts": {
+       "waits": 97174,
+       "within_18": 62024
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 60.4759,
+      "counts": {
+       "waits": 94383,
+       "within_18": 57079
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 878,
+      "share_of_waits": 0.8991,
+      "counts": {
+       "waits": 97654,
+       "over_52": 878
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 823,
+      "share_of_waits": 0.8469,
+      "counts": {
+       "waits": 97174,
+       "over_52": 823
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 1989,
+      "share_of_waits": 2.1074,
+      "counts": {
+       "waits": 94383,
+       "over_52": 1989
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 12.9573,
+      "counts": {
+       "waits": 97654
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 12.709,
+      "counts": {
+       "waits": 97174
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 13.6968,
+      "counts": {
+       "waits": 94383
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 9.4975,
+      "counts": {
+       "treated": 18136,
+       "admitted": 4438,
+       "nonadmitted": 13698
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 9.7885,
+      "counts": {
+       "treated": 21504,
+       "admitted": 4856,
+       "nonadmitted": 16648
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 9.3273,
+      "counts": {
+       "treated": 17125,
+       "admitted": 4256,
+       "nonadmitted": 12869
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 7152,
+      "share_of_tests": 30.4366,
+      "counts": {
+       "tests_waiting": 23498,
+       "tests_over_6": 7152
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 6664,
+      "share_of_tests": 27.6102,
+      "counts": {
+       "tests_waiting": 24136,
+       "tests_over_6": 6664
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 5442,
+      "share_of_tests": 26.5114,
+      "counts": {
+       "tests_waiting": 20527,
+       "tests_over_6": 5442
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000051",
+   "name": "Humber and North Yorkshire",
+   "slug": "humber-and-north-yorkshire",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 227338,
+      "counts": {
+       "waits": 227338
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 223892,
+      "counts": {
+       "waits": 223892
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 217003,
+      "counts": {
+       "waits": 217003
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 60.4747,
+      "counts": {
+       "waits": 227338,
+       "within_18": 137482
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 60.9973,
+      "counts": {
+       "waits": 223892,
+       "within_18": 136568
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 60.5922,
+      "counts": {
+       "waits": 217003,
+       "within_18": 131487
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 6114,
+      "share_of_waits": 2.6894,
+      "counts": {
+       "waits": 227338,
+       "over_52": 6114
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 5701,
+      "share_of_waits": 2.5463,
+      "counts": {
+       "waits": 223892,
+       "over_52": 5701
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 6592,
+      "share_of_waits": 3.0377,
+      "counts": {
+       "waits": 217003,
+       "over_52": 6592
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 13.6851,
+      "counts": {
+       "waits": 227338
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 13.1416,
+      "counts": {
+       "waits": 223892
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 13.4156,
+      "counts": {
+       "waits": 217003
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 8.7287,
+      "counts": {
+       "treated": 45104,
+       "admitted": 9161,
+       "nonadmitted": 35943
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 8.9768,
+      "counts": {
+       "treated": 52289,
+       "admitted": 10879,
+       "nonadmitted": 41410
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 7.3067,
+      "counts": {
+       "treated": 47281,
+       "admitted": 9828,
+       "nonadmitted": 37453
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 18743,
+      "share_of_tests": 31.8207,
+      "counts": {
+       "tests_waiting": 58902,
+       "tests_over_6": 18743
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 18874,
+      "share_of_tests": 31.1884,
+      "counts": {
+       "tests_waiting": 60516,
+       "tests_over_6": 18874
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 21787,
+      "share_of_tests": 36.5149,
+      "counts": {
+       "tests_waiting": 59666,
+       "tests_over_6": 21787
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000032",
+   "name": "Kent and Medway",
+   "slug": "kent-and-medway",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 247693,
+      "counts": {
+       "waits": 247693
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 241453,
+      "counts": {
+       "waits": 241453
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 238641,
+      "counts": {
+       "waits": 238641
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 63.3809,
+      "counts": {
+       "waits": 247693,
+       "within_18": 156990
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 63.7072,
+      "counts": {
+       "waits": 241453,
+       "within_18": 153823
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 61.5749,
+      "counts": {
+       "waits": 238641,
+       "within_18": 146943
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 4707,
+      "share_of_waits": 1.9003,
+      "counts": {
+       "waits": 247693,
+       "over_52": 4707
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 4687,
+      "share_of_waits": 1.9412,
+      "counts": {
+       "waits": 241453,
+       "over_52": 4687
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 5845,
+      "share_of_waits": 2.4493,
+      "counts": {
+       "waits": 238641,
+       "over_52": 5845
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 12.7791,
+      "counts": {
+       "waits": 247693
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 12.6273,
+      "counts": {
+       "waits": 241453
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 13.2569,
+      "counts": {
+       "waits": 238641
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 10.9849,
+      "counts": {
+       "treated": 49590,
+       "admitted": 10969,
+       "nonadmitted": 38621
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 10.2671,
+      "counts": {
+       "treated": 56500,
+       "admitted": 12155,
+       "nonadmitted": 44345
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 9.08,
+      "counts": {
+       "treated": 50878,
+       "admitted": 10721,
+       "nonadmitted": 40157
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 25335,
+      "share_of_tests": 32.1416,
+      "counts": {
+       "tests_waiting": 78823,
+       "tests_over_6": 25335
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 22462,
+      "share_of_tests": 28.1641,
+      "counts": {
+       "tests_waiting": 79754,
+       "tests_over_6": 22462
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 9608,
+      "share_of_tests": 18.1444,
+      "counts": {
+       "tests_waiting": 52953,
+       "tests_over_6": 9608
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000048",
+   "name": "Lancashire and South Cumbria",
+   "slug": "lancashire-and-south-cumbria",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 231851,
+      "counts": {
+       "waits": 231851
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 232778,
+      "counts": {
+       "waits": 232778
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 249324,
+      "counts": {
+       "waits": 249324
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 65.7892,
+      "counts": {
+       "waits": 231851,
+       "within_18": 152533
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 65.4817,
+      "counts": {
+       "waits": 232778,
+       "within_18": 152427
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 60.7021,
+      "counts": {
+       "waits": 249324,
+       "within_18": 151345
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 2694,
+      "share_of_waits": 1.162,
+      "counts": {
+       "waits": 231851,
+       "over_52": 2694
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 2837,
+      "share_of_waits": 1.2188,
+      "counts": {
+       "waits": 232778,
+       "over_52": 2837
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 7565,
+      "share_of_waits": 3.0342,
+      "counts": {
+       "waits": 249324,
+       "over_52": 7565
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 11.7014,
+      "counts": {
+       "waits": 231851
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 11.611,
+      "counts": {
+       "waits": 232778
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 13.3106,
+      "counts": {
+       "waits": 249324
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 10.5166,
+      "counts": {
+       "treated": 44537,
+       "admitted": 9728,
+       "nonadmitted": 34809
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 10.0007,
+      "counts": {
+       "treated": 50764,
+       "admitted": 10866,
+       "nonadmitted": 39898
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 9.2691,
+      "counts": {
+       "treated": 43061,
+       "admitted": 10046,
+       "nonadmitted": 33015
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 8883,
+      "share_of_tests": 17.2198,
+      "counts": {
+       "tests_waiting": 51586,
+       "tests_over_6": 8883
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 8669,
+      "share_of_tests": 16.2459,
+      "counts": {
+       "tests_waiting": 53361,
+       "tests_over_6": 8669
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 10494,
+      "share_of_tests": 22.195,
+      "counts": {
+       "tests_waiting": 47281,
+       "tests_over_6": 10494
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000015",
+   "name": "Leicester, Leicestershire and Rutland",
+   "slug": "leicester-leicestershire-and-rutland",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 131898,
+      "counts": {
+       "waits": 131898
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 132973,
+      "counts": {
+       "waits": 132973
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 125587,
+      "counts": {
+       "waits": 125587
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 61.1177,
+      "counts": {
+       "waits": 131898,
+       "within_18": 80613
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 60.7762,
+      "counts": {
+       "waits": 132973,
+       "within_18": 80816
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 53.9506,
+      "counts": {
+       "waits": 125587,
+       "within_18": 67755
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 2933,
+      "share_of_waits": 2.2237,
+      "counts": {
+       "waits": 131898,
+       "over_52": 2933
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 2763,
+      "share_of_waits": 2.0779,
+      "counts": {
+       "waits": 132973,
+       "over_52": 2763
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 3488,
+      "share_of_waits": 2.7774,
+      "counts": {
+       "waits": 125587,
+       "over_52": 3488
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 13.6242,
+      "counts": {
+       "waits": 131898
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 13.5047,
+      "counts": {
+       "waits": 132973
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 16.456,
+      "counts": {
+       "waits": 125587
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 12.9287,
+      "counts": {
+       "treated": 26056,
+       "admitted": 3914,
+       "nonadmitted": 22142
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 12.6065,
+      "counts": {
+       "treated": 27677,
+       "admitted": 3987,
+       "nonadmitted": 23690
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 11.3178,
+      "counts": {
+       "treated": 25729,
+       "admitted": 3807,
+       "nonadmitted": 21922
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 4771,
+      "share_of_tests": 16.5671,
+      "counts": {
+       "tests_waiting": 28798,
+       "tests_over_6": 4771
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 4615,
+      "share_of_tests": 15.5513,
+      "counts": {
+       "tests_waiting": 29676,
+       "tests_over_6": 4615
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 8162,
+      "share_of_tests": 24.4408,
+      "counts": {
+       "tests_waiting": 33395,
+       "tests_over_6": 8162
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000013",
+   "name": "Lincolnshire",
+   "slug": "lincolnshire",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 109727,
+      "counts": {
+       "waits": 109727
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 109453,
+      "counts": {
+       "waits": 109453
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 108844,
+      "counts": {
+       "waits": 108844
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 62.4331,
+      "counts": {
+       "waits": 109727,
+       "within_18": 68506
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 62.0147,
+      "counts": {
+       "waits": 109453,
+       "within_18": 67877
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 55.9388,
+      "counts": {
+       "waits": 108844,
+       "within_18": 60886
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 1738,
+      "share_of_waits": 1.5839,
+      "counts": {
+       "waits": 109727,
+       "over_52": 1738
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 1652,
+      "share_of_waits": 1.5093,
+      "counts": {
+       "waits": 109453,
+       "over_52": 1652
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 2783,
+      "share_of_waits": 2.5569,
+      "counts": {
+       "waits": 108844,
+       "over_52": 2783
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 13.1564,
+      "counts": {
+       "waits": 109727
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 13.3387,
+      "counts": {
+       "waits": 109453
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 15.4011,
+      "counts": {
+       "waits": 108844
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 11.509,
+      "counts": {
+       "treated": 16085,
+       "admitted": 3112,
+       "nonadmitted": 12973
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 12.4582,
+      "counts": {
+       "treated": 18610,
+       "admitted": 3438,
+       "nonadmitted": 15172
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 11.7971,
+      "counts": {
+       "treated": 17749,
+       "admitted": 3234,
+       "nonadmitted": 14515
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 22731,
+      "share_of_tests": 53.157,
+      "counts": {
+       "tests_waiting": 42762,
+       "tests_over_6": 22731
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 22767,
+      "share_of_tests": 50.5956,
+      "counts": {
+       "tests_waiting": 44998,
+       "tests_over_6": 22767
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 9100,
+      "share_of_tests": 31.9052,
+      "counts": {
+       "tests_waiting": 28522,
+       "tests_over_6": 9100
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000068",
+   "name": "Norfolk and Suffolk",
+   "slug": "norfolk-and-suffolk",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 212871,
+      "counts": {
+       "waits": 212871
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 213883,
+      "counts": {
+       "waits": 213883
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 238564,
+      "counts": {
+       "waits": 238564
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 64.26,
+      "counts": {
+       "waits": 212871,
+       "within_18": 136791
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 63.5689,
+      "counts": {
+       "waits": 213883,
+       "within_18": 135963
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 56.6028,
+      "counts": {
+       "waits": 238564,
+       "within_18": 135034
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 3747,
+      "share_of_waits": 1.7602,
+      "counts": {
+       "waits": 212871,
+       "over_52": 3747
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 3979,
+      "share_of_waits": 1.8604,
+      "counts": {
+       "waits": 213883,
+       "over_52": 3979
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 9148,
+      "share_of_waits": 3.8346,
+      "counts": {
+       "waits": 238564,
+       "over_52": 9148
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 12.5201,
+      "counts": {
+       "waits": 212871
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 12.6365,
+      "counts": {
+       "waits": 213883
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 15.0168,
+      "counts": {
+       "waits": 238564
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 12.6796,
+      "counts": {
+       "treated": 37750,
+       "admitted": 10088,
+       "nonadmitted": 27662
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 12.4613,
+      "counts": {
+       "treated": 42412,
+       "admitted": 10984,
+       "nonadmitted": 31428
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 10.4245,
+      "counts": {
+       "treated": 36279,
+       "admitted": 9517,
+       "nonadmitted": 26762
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 17720,
+      "share_of_tests": 29.9811,
+      "counts": {
+       "tests_waiting": 59104,
+       "tests_over_6": 17720
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 18788,
+      "share_of_tests": 29.921,
+      "counts": {
+       "tests_waiting": 62792,
+       "tests_over_6": 18788
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 17734,
+      "share_of_tests": 32.6761,
+      "counts": {
+       "tests_waiting": 54272,
+       "tests_over_6": 17734
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000050",
+   "name": "North East and North Cumbria",
+   "slug": "north-east-and-north-cumbria",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 375486,
+      "counts": {
+       "waits": 375486
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 373390,
+      "counts": {
+       "waits": 373390
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 347750,
+      "counts": {
+       "waits": 347750
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 71.7393,
+      "counts": {
+       "waits": 375486,
+       "within_18": 269371
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 72.5397,
+      "counts": {
+       "waits": 373390,
+       "within_18": 270856
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 70.2013,
+      "counts": {
+       "waits": 347750,
+       "within_18": 244125
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 3342,
+      "share_of_waits": 0.89,
+      "counts": {
+       "waits": 375486,
+       "over_52": 3342
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 3141,
+      "share_of_waits": 0.8412,
+      "counts": {
+       "waits": 373390,
+       "over_52": 3141
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 4722,
+      "share_of_waits": 1.3579,
+      "counts": {
+       "waits": 347750,
+       "over_52": 4722
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 10.641,
+      "counts": {
+       "waits": 375486
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 10.2167,
+      "counts": {
+       "waits": 373390
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 10.8102,
+      "counts": {
+       "waits": 347750
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 7.1049,
+      "counts": {
+       "treated": 85591,
+       "admitted": 18946,
+       "nonadmitted": 66645
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 7.1705,
+      "counts": {
+       "treated": 97114,
+       "admitted": 20730,
+       "nonadmitted": 76384
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 6.8669,
+      "counts": {
+       "treated": 80164,
+       "admitted": 17904,
+       "nonadmitted": 62260
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 15663,
+      "share_of_tests": 16.6807,
+      "counts": {
+       "tests_waiting": 93899,
+       "tests_over_6": 15663
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 13747,
+      "share_of_tests": 13.9924,
+      "counts": {
+       "tests_waiting": 98246,
+       "tests_over_6": 13747
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 13232,
+      "share_of_tests": 15.9506,
+      "counts": {
+       "tests_waiting": 82956,
+       "tests_over_6": 13232
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000029",
+   "name": "North East London",
+   "slug": "north-east-london",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 249427,
+      "counts": {
+       "waits": 249427
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 251544,
+      "counts": {
+       "waits": 251544
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 257245,
+      "counts": {
+       "waits": 257245
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 67.997,
+      "counts": {
+       "waits": 249427,
+       "within_18": 169603
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 67.9336,
+      "counts": {
+       "waits": 251544,
+       "within_18": 170883
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 62.8339,
+      "counts": {
+       "waits": 257245,
+       "within_18": 161637
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 2773,
+      "share_of_waits": 1.1117,
+      "counts": {
+       "waits": 249427,
+       "over_52": 2773
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 2752,
+      "share_of_waits": 1.094,
+      "counts": {
+       "waits": 251544,
+       "over_52": 2752
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 5919,
+      "share_of_waits": 2.3009,
+      "counts": {
+       "waits": 257245,
+       "over_52": 5919
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 11.4437,
+      "counts": {
+       "waits": 249427
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 11.2189,
+      "counts": {
+       "waits": 251544
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 12.7708,
+      "counts": {
+       "waits": 257245
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 10.0638,
+      "counts": {
+       "treated": 49475,
+       "admitted": 8542,
+       "nonadmitted": 40933
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 10.0306,
+      "counts": {
+       "treated": 56244,
+       "admitted": 9638,
+       "nonadmitted": 46606
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 9.3819,
+      "counts": {
+       "treated": 49802,
+       "admitted": 8578,
+       "nonadmitted": 41224
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 17925,
+      "share_of_tests": 24.4596,
+      "counts": {
+       "tests_waiting": 73284,
+       "tests_over_6": 17925
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 21143,
+      "share_of_tests": 25.9112,
+      "counts": {
+       "tests_waiting": 81598,
+       "tests_over_6": 21143
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 11802,
+      "share_of_tests": 18.6354,
+      "counts": {
+       "tests_waiting": 63331,
+       "tests_over_6": 11802
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000059",
+   "name": "Northamptonshire",
+   "slug": "northamptonshire",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": null,
+      "status": "no data: 40.9% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": 94346,
+      "counts": {
+       "waits": 94346
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 91187,
+      "counts": {
+       "waits": 91187
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": null,
+      "status": "no data: 40.9% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": 63.4547,
+      "counts": {
+       "waits": 94346,
+       "within_18": 59867
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 62.3411,
+      "counts": {
+       "waits": 91187,
+       "within_18": 56847
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": null,
+      "status": "no data: 40.9% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": 679,
+      "share_of_waits": 0.7197,
+      "counts": {
+       "waits": 94346,
+       "over_52": 679
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 1577,
+      "share_of_waits": 1.7294,
+      "counts": {
+       "waits": 91187,
+       "over_52": 1577
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": null,
+      "status": "no data: 40.9% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": 12.9305,
+      "counts": {
+       "waits": 94346
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 13.3371,
+      "counts": {
+       "waits": 91187
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": null,
+      "status": "no data: 40.9% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": 9.7727,
+      "counts": {
+       "treated": 18494,
+       "admitted": 3571,
+       "nonadmitted": 14923
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 9.6125,
+      "counts": {
+       "treated": 15070,
+       "admitted": 3328,
+       "nonadmitted": 11742
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 12236,
+      "share_of_tests": 40.0353,
+      "counts": {
+       "tests_waiting": 30563,
+       "tests_over_6": 12236
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 13536,
+      "share_of_tests": 40.7649,
+      "counts": {
+       "tests_waiting": 33205,
+       "tests_over_6": 13536
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 8645,
+      "share_of_tests": 32.9371,
+      "counts": {
+       "tests_waiting": 26247,
+       "tests_over_6": 8645
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000060",
+   "name": "Nottingham and Nottinghamshire",
+   "slug": "nottingham-and-nottinghamshire",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 127125,
+      "counts": {
+       "waits": 127125
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 2.9% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": 124194,
+      "counts": {
+       "waits": 124194
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 63.9457,
+      "counts": {
+       "waits": 127125,
+       "within_18": 81291
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 2.9% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": 62.6906,
+      "counts": {
+       "waits": 124194,
+       "within_18": 77858
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 2967,
+      "share_of_waits": 2.3339,
+      "counts": {
+       "waits": 127125,
+       "over_52": 2967
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 2.9% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": 2524,
+      "share_of_waits": 2.0323,
+      "counts": {
+       "waits": 124194,
+       "over_52": 2524
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 12.5016,
+      "counts": {
+       "waits": 127125
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 2.9% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": 12.8919,
+      "counts": {
+       "waits": 124194
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 11.9112,
+      "counts": {
+       "treated": 21164,
+       "admitted": 4145,
+       "nonadmitted": 17019
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 2.9% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": 8.3872,
+      "counts": {
+       "treated": 23095,
+       "admitted": 4872,
+       "nonadmitted": 18223
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 12149,
+      "share_of_tests": 31.5534,
+      "counts": {
+       "tests_waiting": 38503,
+       "tests_over_6": 12149
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 11425,
+      "share_of_tests": 28.1779,
+      "counts": {
+       "tests_waiting": 40546,
+       "tests_over_6": 11425
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 6025,
+      "share_of_tests": 21.1805,
+      "counts": {
+       "tests_waiting": 28446,
+       "tests_over_6": 6025
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000011",
+   "name": "Shropshire, Telford and Wrekin",
+   "slug": "shropshire-telford-and-wrekin",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 68115,
+      "counts": {
+       "waits": 68115
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 67219,
+      "counts": {
+       "waits": 67219
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 64454,
+      "counts": {
+       "waits": 64454
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 69.3973,
+      "counts": {
+       "waits": 68115,
+       "within_18": 47270
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 69.8612,
+      "counts": {
+       "waits": 67219,
+       "within_18": 46960
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 59.2438,
+      "counts": {
+       "waits": 64454,
+       "within_18": 38185
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 291,
+      "share_of_waits": 0.4272,
+      "counts": {
+       "waits": 68115,
+       "over_52": 291
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 278,
+      "share_of_waits": 0.4136,
+      "counts": {
+       "waits": 67219,
+       "over_52": 278
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 1361,
+      "share_of_waits": 2.1116,
+      "counts": {
+       "waits": 64454,
+       "over_52": 1361
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 11.8827,
+      "counts": {
+       "waits": 68115
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 11.472,
+      "counts": {
+       "waits": 67219
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 14.464,
+      "counts": {
+       "waits": 64454
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 12.2197,
+      "counts": {
+       "treated": 15347,
+       "admitted": 2980,
+       "nonadmitted": 12367
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 11.9939,
+      "counts": {
+       "treated": 18289,
+       "admitted": 3406,
+       "nonadmitted": 14883
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 15.7586,
+      "counts": {
+       "treated": 18015,
+       "admitted": 3050,
+       "nonadmitted": 14965
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 4416,
+      "share_of_tests": 25.3255,
+      "counts": {
+       "tests_waiting": 17437,
+       "tests_over_6": 4416
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 3606,
+      "share_of_tests": 19.6256,
+      "counts": {
+       "tests_waiting": 18374,
+       "tests_over_6": 3606
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 2374,
+      "share_of_tests": 17.4175,
+      "counts": {
+       "tests_waiting": 13630,
+       "tests_over_6": 2374
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000038",
+   "name": "Somerset",
+   "slug": "somerset",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 68105,
+      "counts": {
+       "waits": 68105
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 67359,
+      "counts": {
+       "waits": 67359
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 68113,
+      "counts": {
+       "waits": 68113
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 65.3946,
+      "counts": {
+       "waits": 68105,
+       "within_18": 44537
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 66.1871,
+      "counts": {
+       "waits": 67359,
+       "within_18": 44583
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 62.8808,
+      "counts": {
+       "waits": 68113,
+       "within_18": 42830
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 1688,
+      "share_of_waits": 2.4785,
+      "counts": {
+       "waits": 68105,
+       "over_52": 1688
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 1490,
+      "share_of_waits": 2.212,
+      "counts": {
+       "waits": 67359,
+       "over_52": 1490
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 1822,
+      "share_of_waits": 2.675,
+      "counts": {
+       "waits": 68113,
+       "over_52": 1822
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 11.7722,
+      "counts": {
+       "waits": 68105
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 11.32,
+      "counts": {
+       "waits": 67359
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 12.8203,
+      "counts": {
+       "waits": 68113
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 8.585,
+      "counts": {
+       "treated": 13081,
+       "admitted": 2958,
+       "nonadmitted": 10123
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 8.6646,
+      "counts": {
+       "treated": 14864,
+       "admitted": 3423,
+       "nonadmitted": 11441
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 8.4415,
+      "counts": {
+       "treated": 13050,
+       "admitted": 3111,
+       "nonadmitted": 9939
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 2770,
+      "share_of_tests": 18.1556,
+      "counts": {
+       "tests_waiting": 15257,
+       "tests_over_6": 2770
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 2335,
+      "share_of_tests": 15.9288,
+      "counts": {
+       "tests_waiting": 14659,
+       "tests_over_6": 2335
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 2938,
+      "share_of_tests": 21.5333,
+      "counts": {
+       "tests_waiting": 13644,
+       "tests_over_6": 2938
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000030",
+   "name": "South East London",
+   "slug": "south-east-london",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 223705,
+      "counts": {
+       "waits": 223705
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 221702,
+      "counts": {
+       "waits": 221702
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 225615,
+      "counts": {
+       "waits": 225615
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 66.6659,
+      "counts": {
+       "waits": 223705,
+       "within_18": 149135
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 67.1415,
+      "counts": {
+       "waits": 221702,
+       "within_18": 148854
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 61.1475,
+      "counts": {
+       "waits": 225615,
+       "within_18": 137958
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 3389,
+      "share_of_waits": 1.5149,
+      "counts": {
+       "waits": 223705,
+       "over_52": 3389
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 3287,
+      "share_of_waits": 1.4826,
+      "counts": {
+       "waits": 221702,
+       "over_52": 3287
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 6425,
+      "share_of_waits": 2.8478,
+      "counts": {
+       "waits": 225615,
+       "over_52": 6425
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 12.0532,
+      "counts": {
+       "waits": 223705
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 11.6747,
+      "counts": {
+       "waits": 221702
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 13.2863,
+      "counts": {
+       "waits": 225615
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 9.289,
+      "counts": {
+       "treated": 44775,
+       "admitted": 8369,
+       "nonadmitted": 36406
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 9.3908,
+      "counts": {
+       "treated": 53064,
+       "admitted": 9376,
+       "nonadmitted": 43688
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 8.3251,
+      "counts": {
+       "treated": 44981,
+       "admitted": 8512,
+       "nonadmitted": 36469
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 14379,
+      "share_of_tests": 23.8355,
+      "counts": {
+       "tests_waiting": 60326,
+       "tests_over_6": 14379
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 13592,
+      "share_of_tests": 21.9594,
+      "counts": {
+       "tests_waiting": 61896,
+       "tests_over_6": 13592
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 21503,
+      "share_of_tests": 33.2226,
+      "counts": {
+       "tests_waiting": 64724,
+       "tests_over_6": 21503
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000031",
+   "name": "South West London",
+   "slug": "south-west-london",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 215557,
+      "counts": {
+       "waits": 215557
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 216677,
+      "counts": {
+       "waits": 216677
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 207343,
+      "counts": {
+       "waits": 207343
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 67.9333,
+      "counts": {
+       "waits": 215557,
+       "within_18": 146435
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 68.1632,
+      "counts": {
+       "waits": 216677,
+       "within_18": 147694
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 64.278,
+      "counts": {
+       "waits": 207343,
+       "within_18": 133276
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 2115,
+      "share_of_waits": 0.9812,
+      "counts": {
+       "waits": 215557,
+       "over_52": 2115
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 2164,
+      "share_of_waits": 0.9987,
+      "counts": {
+       "waits": 216677,
+       "over_52": 2164
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 3685,
+      "share_of_waits": 1.7772,
+      "counts": {
+       "waits": 207343,
+       "over_52": 3685
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 11.7018,
+      "counts": {
+       "waits": 215557
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 11.4235,
+      "counts": {
+       "waits": 216677
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 12.5444,
+      "counts": {
+       "waits": 207343
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 9.0105,
+      "counts": {
+       "treated": 42577,
+       "admitted": 6665,
+       "nonadmitted": 35912
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 9.464,
+      "counts": {
+       "treated": 51194,
+       "admitted": 7716,
+       "nonadmitted": 43478
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 8.8707,
+      "counts": {
+       "treated": 37838,
+       "admitted": 6409,
+       "nonadmitted": 31429
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 9047,
+      "share_of_tests": 17.8847,
+      "counts": {
+       "tests_waiting": 50585,
+       "tests_over_6": 9047
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 7833,
+      "share_of_tests": 15.1418,
+      "counts": {
+       "tests_waiting": 51731,
+       "tests_over_6": 7833
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 11289,
+      "share_of_tests": 22.1492,
+      "counts": {
+       "tests_waiting": 50968,
+       "tests_over_6": 11289
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000061",
+   "name": "South Yorkshire",
+   "slug": "south-yorkshire",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": null,
+      "status": "no data: 42.0% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 42.1% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: 40.4% of waits at hospitals that sent no figures",
+      "small": false
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": null,
+      "status": "no data: 42.0% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 42.1% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: 40.4% of waits at hospitals that sent no figures",
+      "small": false
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": null,
+      "status": "no data: 42.0% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 42.1% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: 40.4% of waits at hospitals that sent no figures",
+      "small": false
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": null,
+      "status": "no data: 42.0% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 42.1% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: 40.4% of waits at hospitals that sent no figures",
+      "small": false
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": null,
+      "status": "no data: 42.0% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 42.1% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: 40.4% of waits at hospitals that sent no figures",
+      "small": false
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 16993,
+      "share_of_tests": 35.6696,
+      "counts": {
+       "tests_waiting": 47640,
+       "tests_over_6": 16993
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 18616,
+      "share_of_tests": 35.2502,
+      "counts": {
+       "tests_waiting": 52811,
+       "tests_over_6": 18616
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 10456,
+      "share_of_tests": 25.6639,
+      "counts": {
+       "tests_waiting": 40742,
+       "tests_over_6": 10456
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000010",
+   "name": "Staffordshire and Stoke-on-Trent",
+   "slug": "staffordshire-and-stoke-on-trent",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 149128,
+      "counts": {
+       "waits": 149128
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 146883,
+      "counts": {
+       "waits": 146883
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 139016,
+      "counts": {
+       "waits": 139016
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 63.6326,
+      "counts": {
+       "waits": 149128,
+       "within_18": 94894
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 64.4465,
+      "counts": {
+       "waits": 146883,
+       "within_18": 94661
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 63.2416,
+      "counts": {
+       "waits": 139016,
+       "within_18": 87916
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 2761,
+      "share_of_waits": 1.8514,
+      "counts": {
+       "waits": 149128,
+       "over_52": 2761
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 2478,
+      "share_of_waits": 1.6871,
+      "counts": {
+       "waits": 146883,
+       "over_52": 2478
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 2827,
+      "share_of_waits": 2.0336,
+      "counts": {
+       "waits": 139016,
+       "over_52": 2827
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 12.3829,
+      "counts": {
+       "waits": 149128
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 11.9363,
+      "counts": {
+       "waits": 146883
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 12.4826,
+      "counts": {
+       "waits": 139016
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 8.8253,
+      "counts": {
+       "treated": 29080,
+       "admitted": 5389,
+       "nonadmitted": 23691
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 9.2261,
+      "counts": {
+       "treated": 33506,
+       "admitted": 6019,
+       "nonadmitted": 27487
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 7.8702,
+      "counts": {
+       "treated": 29354,
+       "admitted": 5578,
+       "nonadmitted": 23776
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 8702,
+      "share_of_tests": 25.8151,
+      "counts": {
+       "tests_waiting": 33709,
+       "tests_over_6": 8702
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 8267,
+      "share_of_tests": 24.1852,
+      "counts": {
+       "tests_waiting": 34182,
+       "tests_over_6": 8267
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 10405,
+      "share_of_tests": 29.4484,
+      "counts": {
+       "tests_waiting": 35333,
+       "tests_over_6": 10405
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000069",
+   "name": "Surrey and Sussex",
+   "slug": "surrey-and-sussex",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 414102,
+      "counts": {
+       "waits": 414102
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 412800,
+      "counts": {
+       "waits": 412800
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: area boundaries changed (Frimley)",
+      "small": false
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 63.0654,
+      "counts": {
+       "waits": 414102,
+       "within_18": 261155
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 63.2779,
+      "counts": {
+       "waits": 412800,
+       "within_18": 261211
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: area boundaries changed (Frimley)",
+      "small": false
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 9732,
+      "share_of_waits": 2.3501,
+      "counts": {
+       "waits": 414102,
+       "over_52": 9732
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 9081,
+      "share_of_waits": 2.1999,
+      "counts": {
+       "waits": 412800,
+       "over_52": 9081
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: area boundaries changed (Frimley)",
+      "small": false
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 12.8124,
+      "counts": {
+       "waits": 414102
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 12.5008,
+      "counts": {
+       "waits": 412800
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: area boundaries changed (Frimley)",
+      "small": false
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 10.8497,
+      "counts": {
+       "treated": 76562,
+       "admitted": 16143,
+       "nonadmitted": 60419
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 10.8488,
+      "counts": {
+       "treated": 87227,
+       "admitted": 18227,
+       "nonadmitted": 69000
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: area boundaries changed (Frimley)",
+      "small": false
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 15308,
+      "share_of_tests": 18.7247,
+      "counts": {
+       "tests_waiting": 81753,
+       "tests_over_6": 15308
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 15368,
+      "share_of_tests": 17.7957,
+      "counts": {
+       "tests_waiting": 86358,
+       "tests_over_6": 15368
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: area boundaries changed (Frimley)",
+      "small": false
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000070",
+   "name": "Thames Valley",
+   "slug": "thames-valley",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 226010,
+      "counts": {
+       "waits": 226010
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 2.7% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: area boundaries changed (Frimley)",
+      "small": false
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 65.886,
+      "counts": {
+       "waits": 226010,
+       "within_18": 148909
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 2.7% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: area boundaries changed (Frimley)",
+      "small": false
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 2363,
+      "share_of_waits": 1.0455,
+      "counts": {
+       "waits": 226010,
+       "over_52": 2363
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 2.7% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: area boundaries changed (Frimley)",
+      "small": false
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 12.3356,
+      "counts": {
+       "waits": 226010
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 2.7% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: area boundaries changed (Frimley)",
+      "small": false
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 8.9602,
+      "counts": {
+       "treated": 41804,
+       "admitted": 9484,
+       "nonadmitted": 32320
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 2.7% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: area boundaries changed (Frimley)",
+      "small": false
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 9865,
+      "share_of_tests": 18.9533,
+      "counts": {
+       "tests_waiting": 52049,
+       "tests_over_6": 9865
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 9370,
+      "share_of_tests": 16.64,
+      "counts": {
+       "tests_waiting": 56310,
+       "tests_over_6": 9370
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": null,
+      "status": "no data: area boundaries changed (Frimley)",
+      "small": false
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000071",
+   "name": "West and North London",
+   "slug": "west-and-north-london",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 490660,
+      "counts": {
+       "waits": 490660
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 486932,
+      "counts": {
+       "waits": 486932
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 504488,
+      "counts": {
+       "waits": 504488
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 67.9155,
+      "counts": {
+       "waits": 490660,
+       "within_18": 333234
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 67.5037,
+      "counts": {
+       "waits": 486932,
+       "within_18": 328697
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 60.3677,
+      "counts": {
+       "waits": 504488,
+       "within_18": 304548
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 3429,
+      "share_of_waits": 0.6989,
+      "counts": {
+       "waits": 490660,
+       "over_52": 3429
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 3581,
+      "share_of_waits": 0.7354,
+      "counts": {
+       "waits": 486932,
+       "over_52": 3581
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 9887,
+      "share_of_waits": 1.9598,
+      "counts": {
+       "waits": 504488,
+       "over_52": 9887
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 11.5956,
+      "counts": {
+       "waits": 490660
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 11.4987,
+      "counts": {
+       "waits": 486932
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 13.8744,
+      "counts": {
+       "waits": 504488
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 10.2925,
+      "counts": {
+       "treated": 89722,
+       "admitted": 11780,
+       "nonadmitted": 77942
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 10.5368,
+      "counts": {
+       "treated": 103568,
+       "admitted": 13882,
+       "nonadmitted": 89686
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 9.398,
+      "counts": {
+       "treated": 82499,
+       "admitted": 12250,
+       "nonadmitted": 70249
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 28833,
+      "share_of_tests": 22.2711,
+      "counts": {
+       "tests_waiting": 129464,
+       "tests_over_6": 28833
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 29789,
+      "share_of_tests": 21.5544,
+      "counts": {
+       "tests_waiting": 138204,
+       "tests_over_6": 29789
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 23574,
+      "share_of_tests": 19.1872,
+      "counts": {
+       "tests_waiting": 122863,
+       "tests_over_6": 23574
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  },
+  {
+   "code": "E54000054",
+   "name": "West Yorkshire",
+   "slug": "west-yorkshire",
+   "measures": {
+    "waits": {
+     "now": {
+      "value": 250052,
+      "counts": {
+       "waits": 250052
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 3.3% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": 247414,
+      "counts": {
+       "waits": 247414
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "pct_under_18": {
+     "now": {
+      "value": 70.4861,
+      "counts": {
+       "waits": 250052,
+       "within_18": 176252
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 3.3% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": 67.1728,
+      "counts": {
+       "waits": 247414,
+       "within_18": 166195
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "over_52": {
+     "now": {
+      "value": 1855,
+      "share_of_waits": 0.7418,
+      "counts": {
+       "waits": 250052,
+       "over_52": 1855
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 3.3% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": 2945,
+      "share_of_waits": 1.1903,
+      "counts": {
+       "waits": 247414,
+       "over_52": 2945
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_waiting": {
+     "now": {
+      "value": 10.5048,
+      "counts": {
+       "waits": 250052
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 3.3% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": 11.2502,
+      "counts": {
+       "waits": 247414
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "median_treated": {
+     "now": {
+      "value": 7.1165,
+      "counts": {
+       "treated": 57081,
+       "admitted": 13122,
+       "nonadmitted": 43959
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": null,
+      "status": "no data: 3.3% of waits at hospitals that sent no figures",
+      "small": false
+     },
+     "year_ago": {
+      "value": 6.97,
+      "counts": {
+       "treated": 61850,
+       "admitted": 13606,
+       "nonadmitted": 48244
+      },
+      "small": false,
+      "status": "ok"
+     }
+    },
+    "tests_over_6": {
+     "now": {
+      "value": 6380,
+      "share_of_tests": 11.5777,
+      "counts": {
+       "tests_waiting": 55106,
+       "tests_over_6": 6380
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "last_month": {
+      "value": 6089,
+      "share_of_tests": 10.3372,
+      "counts": {
+       "tests_waiting": 58904,
+       "tests_over_6": 6089
+      },
+      "small": false,
+      "status": "ok"
+     },
+     "year_ago": {
+      "value": 9622,
+      "share_of_tests": 16.9823,
+      "counts": {
+       "tests_waiting": 56659,
+       "tests_over_6": 9622
+      },
+      "small": false,
+      "status": "ok"
+     }
+    }
+   }
+  }
+ ],
+ "changes": {
+  "waits": {
+   "rank_by": "percent_change",
+   "areas_ranked": 28,
+   "up": [
+    {
+     "code": "E54000032",
+     "name": "Kent and Medway",
+     "now": 247693,
+     "last_month": 241453,
+     "change": 6240,
+     "percent_change": 2.5844,
+     "counts_now": {
+      "waits": 247693
+     },
+     "counts_last_month": {
+      "waits": 241453
+     }
+    },
+    {
+     "code": "E54000040",
+     "name": "Bath and North East Somerset, Swindon and Wiltshire",
+     "now": 115531,
+     "last_month": 113299,
+     "change": 2232,
+     "percent_change": 1.97,
+     "counts_now": {
+      "waits": 115531
+     },
+     "counts_last_month": {
+      "waits": 113299
+     }
+    },
+    {
+     "code": "E54000062",
+     "name": "Black Country",
+     "now": 172245,
+     "last_month": 169139,
+     "change": 3106,
+     "percent_change": 1.8364,
+     "counts_now": {
+      "waits": 172245
+     },
+     "counts_last_month": {
+      "waits": 169139
+     }
+    }
+   ],
+   "down": [
+    {
+     "code": "E54000043",
+     "name": "Gloucestershire",
+     "now": 73901,
+     "last_month": 76514,
+     "change": -2613,
+     "percent_change": -3.4151,
+     "counts_now": {
+      "waits": 73901
+     },
+     "counts_last_month": {
+      "waits": 76514
+     }
+    },
+    {
+     "code": "E54000018",
+     "name": "Coventry and Warwickshire",
+     "now": 120555,
+     "last_month": 121716,
+     "change": -1161,
+     "percent_change": -0.9539,
+     "counts_now": {
+      "waits": 120555
+     },
+     "counts_last_month": {
+      "waits": 121716
+     }
+    },
+    {
+     "code": "E54000029",
+     "name": "North East London",
+     "now": 249427,
+     "last_month": 251544,
+     "change": -2117,
+     "percent_change": -0.8416,
+     "counts_now": {
+      "waits": 249427
+     },
+     "counts_last_month": {
+      "waits": 251544
+     }
+    }
+   ],
+   "left_out": [
+    {
+     "code": "E54000036",
+     "name": "Cornwall and the Isles of Scilly",
+     "why": "no data: 18.4% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000058",
+     "name": "Derby and Derbyshire",
+     "why": "no data: 4.8% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000037",
+     "name": "Devon",
+     "why": "no data: 46.1% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000059",
+     "name": "Northamptonshire",
+     "why": "no data: 40.9% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000060",
+     "name": "Nottingham and Nottinghamshire",
+     "why": "last month: no data: 2.9% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000061",
+     "name": "South Yorkshire",
+     "why": "no data: 42.0% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000070",
+     "name": "Thames Valley",
+     "why": "last month: no data: 2.7% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000054",
+     "name": "West Yorkshire",
+     "why": "last month: no data: 3.3% of waits at hospitals that sent no figures"
+    }
+   ]
+  },
+  "pct_under_18": {
+   "rank_by": "change_points",
+   "areas_ranked": 28,
+   "up": [
+    {
+     "code": "E54000068",
+     "name": "Norfolk and Suffolk",
+     "now": 64.26,
+     "last_month": 63.5689,
+     "change_points": 0.6911,
+     "counts_now": {
+      "waits": 212871,
+      "within_18": 136791
+     },
+     "counts_last_month": {
+      "waits": 213883,
+      "within_18": 135963
+     }
+    },
+    {
+     "code": "E54000013",
+     "name": "Lincolnshire",
+     "now": 62.4331,
+     "last_month": 62.0147,
+     "change_points": 0.4184,
+     "counts_now": {
+      "waits": 109727,
+      "within_18": 68506
+     },
+     "counts_last_month": {
+      "waits": 109453,
+      "within_18": 67877
+     }
+    },
+    {
+     "code": "E54000071",
+     "name": "West and North London",
+     "now": 67.9155,
+     "last_month": 67.5037,
+     "change_points": 0.4118,
+     "counts_now": {
+      "waits": 490660,
+      "within_18": 333234
+     },
+     "counts_last_month": {
+      "waits": 486932,
+      "within_18": 328697
+     }
+    }
+   ],
+   "down": [
+    {
+     "code": "E54000043",
+     "name": "Gloucestershire",
+     "now": 70.2616,
+     "last_month": 72.1711,
+     "change_points": -1.9095,
+     "counts_now": {
+      "waits": 73901,
+      "within_18": 51924
+     },
+     "counts_last_month": {
+      "waits": 76514,
+      "within_18": 55221
+     }
+    },
+    {
+     "code": "E54000039",
+     "name": "Bristol, North Somerset and South Gloucestershire",
+     "now": 71.1531,
+     "last_month": 72.2312,
+     "change_points": -1.0781,
+     "counts_now": {
+      "waits": 94894,
+      "within_18": 67520
+     },
+     "counts_last_month": {
+      "waits": 94419,
+      "within_18": 68200
+     }
+    },
+    {
+     "code": "E54000010",
+     "name": "Staffordshire and Stoke-on-Trent",
+     "now": 63.6326,
+     "last_month": 64.4465,
+     "change_points": -0.8139,
+     "counts_now": {
+      "waits": 149128,
+      "within_18": 94894
+     },
+     "counts_last_month": {
+      "waits": 146883,
+      "within_18": 94661
+     }
+    }
+   ],
+   "left_out": [
+    {
+     "code": "E54000036",
+     "name": "Cornwall and the Isles of Scilly",
+     "why": "no data: 18.4% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000058",
+     "name": "Derby and Derbyshire",
+     "why": "no data: 4.8% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000037",
+     "name": "Devon",
+     "why": "no data: 46.1% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000059",
+     "name": "Northamptonshire",
+     "why": "no data: 40.9% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000060",
+     "name": "Nottingham and Nottinghamshire",
+     "why": "last month: no data: 2.9% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000061",
+     "name": "South Yorkshire",
+     "why": "no data: 42.0% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000070",
+     "name": "Thames Valley",
+     "why": "last month: no data: 2.7% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000054",
+     "name": "West Yorkshire",
+     "why": "last month: no data: 3.3% of waits at hospitals that sent no figures"
+    }
+   ]
+  },
+  "over_52": {
+   "rank_by": "percent_change",
+   "areas_ranked": 27,
+   "up": [
+    {
+     "code": "E54000038",
+     "name": "Somerset",
+     "now": 1688,
+     "last_month": 1490,
+     "change": 198,
+     "percent_change": 13.2886,
+     "counts_now": {
+      "waits": 68105,
+      "over_52": 1688
+     },
+     "counts_last_month": {
+      "waits": 67359,
+      "over_52": 1490
+     }
+    },
+    {
+     "code": "E54000010",
+     "name": "Staffordshire and Stoke-on-Trent",
+     "now": 2761,
+     "last_month": 2478,
+     "change": 283,
+     "percent_change": 11.4205,
+     "counts_now": {
+      "waits": 149128,
+      "over_52": 2761
+     },
+     "counts_last_month": {
+      "waits": 146883,
+      "over_52": 2478
+     }
+    },
+    {
+     "code": "E54000062",
+     "name": "Black Country",
+     "now": 1151,
+     "last_month": 1064,
+     "change": 87,
+     "percent_change": 8.1767,
+     "counts_now": {
+      "waits": 172245,
+      "over_52": 1151
+     },
+     "counts_last_month": {
+      "waits": 169139,
+      "over_52": 1064
+     }
+    }
+   ],
+   "down": [
+    {
+     "code": "E54000018",
+     "name": "Coventry and Warwickshire",
+     "now": 2528,
+     "last_month": 2816,
+     "change": -288,
+     "percent_change": -10.2273,
+     "counts_now": {
+      "waits": 120555,
+      "over_52": 2528
+     },
+     "counts_last_month": {
+      "waits": 121716,
+      "over_52": 2816
+     }
+    },
+    {
+     "code": "E54000041",
+     "name": "Dorset",
+     "now": 1113,
+     "last_month": 1215,
+     "change": -102,
+     "percent_change": -8.3951,
+     "counts_now": {
+      "waits": 98174,
+      "over_52": 1113
+     },
+     "counts_last_month": {
+      "waits": 98495,
+      "over_52": 1215
+     }
+    },
+    {
+     "code": "E54000068",
+     "name": "Norfolk and Suffolk",
+     "now": 3747,
+     "last_month": 3979,
+     "change": -232,
+     "percent_change": -5.8306,
+     "counts_now": {
+      "waits": 212871,
+      "over_52": 3747
+     },
+     "counts_last_month": {
+      "waits": 213883,
+      "over_52": 3979
+     }
+    }
+   ],
+   "left_out": [
+    {
+     "code": "E54000036",
+     "name": "Cornwall and the Isles of Scilly",
+     "why": "no data: 18.4% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000058",
+     "name": "Derby and Derbyshire",
+     "why": "no data: 4.8% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000037",
+     "name": "Devon",
+     "why": "no data: 46.1% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000043",
+     "name": "Gloucestershire",
+     "why": "small"
+    },
+    {
+     "code": "E54000059",
+     "name": "Northamptonshire",
+     "why": "no data: 40.9% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000060",
+     "name": "Nottingham and Nottinghamshire",
+     "why": "last month: no data: 2.9% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000061",
+     "name": "South Yorkshire",
+     "why": "no data: 42.0% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000070",
+     "name": "Thames Valley",
+     "why": "last month: no data: 2.7% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000054",
+     "name": "West Yorkshire",
+     "why": "last month: no data: 3.3% of waits at hospitals that sent no figures"
+    }
+   ]
+  },
+  "median_waiting": {
+   "rank_by": "change_weeks",
+   "areas_ranked": 28,
+   "up": [
+    {
+     "code": "E54000039",
+     "name": "Bristol, North Somerset and South Gloucestershire",
+     "now": 10.5395,
+     "last_month": 9.9463,
+     "change_weeks": 0.5932,
+     "counts_now": {
+      "waits": 94894
+     },
+     "counts_last_month": {
+      "waits": 94419
+     }
+    },
+    {
+     "code": "E54000051",
+     "name": "Humber and North Yorkshire",
+     "now": 13.6851,
+     "last_month": 13.1416,
+     "change_weeks": 0.5435,
+     "counts_now": {
+      "waits": 227338
+     },
+     "counts_last_month": {
+      "waits": 223892
+     }
+    },
+    {
+     "code": "E54000067",
+     "name": "Hampshire and Isle of Wight",
+     "now": 12.757,
+     "last_month": 12.2255,
+     "change_weeks": 0.5315,
+     "counts_now": {
+      "waits": 212432
+     },
+     "counts_last_month": {
+      "waits": 212842
+     }
+    }
+   ],
+   "down": [
+    {
+     "code": "E54000013",
+     "name": "Lincolnshire",
+     "now": 13.1564,
+     "last_month": 13.3387,
+     "change_weeks": -0.1823,
+     "counts_now": {
+      "waits": 109727
+     },
+     "counts_last_month": {
+      "waits": 109453
+     }
+    },
+    {
+     "code": "E54000068",
+     "name": "Norfolk and Suffolk",
+     "now": 12.5201,
+     "last_month": 12.6365,
+     "change_weeks": -0.1164,
+     "counts_now": {
+      "waits": 212871
+     },
+     "counts_last_month": {
+      "waits": 213883
+     }
+    }
+   ],
+   "left_out": [
+    {
+     "code": "E54000036",
+     "name": "Cornwall and the Isles of Scilly",
+     "why": "no data: 18.4% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000058",
+     "name": "Derby and Derbyshire",
+     "why": "no data: 4.8% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000037",
+     "name": "Devon",
+     "why": "no data: 46.1% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000059",
+     "name": "Northamptonshire",
+     "why": "no data: 40.9% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000060",
+     "name": "Nottingham and Nottinghamshire",
+     "why": "last month: no data: 2.9% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000061",
+     "name": "South Yorkshire",
+     "why": "no data: 42.0% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000070",
+     "name": "Thames Valley",
+     "why": "last month: no data: 2.7% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000054",
+     "name": "West Yorkshire",
+     "why": "last month: no data: 3.3% of waits at hospitals that sent no figures"
+    }
+   ]
+  },
+  "median_treated": {
+   "rank_by": "change_weeks",
+   "areas_ranked": 28,
+   "up": [
+    {
+     "code": "E54000018",
+     "name": "Coventry and Warwickshire",
+     "now": 11.7526,
+     "last_month": 10.8153,
+     "change_weeks": 0.9373,
+     "counts_now": {
+      "treated": 21660,
+      "admitted": 4611,
+      "nonadmitted": 17049
+     },
+     "counts_last_month": {
+      "treated": 24155,
+      "admitted": 5322,
+      "nonadmitted": 18833
+     }
+    },
+    {
+     "code": "E54000032",
+     "name": "Kent and Medway",
+     "now": 10.9849,
+     "last_month": 10.2671,
+     "change_weeks": 0.7178,
+     "counts_now": {
+      "treated": 49590,
+      "admitted": 10969,
+      "nonadmitted": 38621
+     },
+     "counts_last_month": {
+      "treated": 56500,
+      "admitted": 12155,
+      "nonadmitted": 44345
+     }
+    },
+    {
+     "code": "E54000048",
+     "name": "Lancashire and South Cumbria",
+     "now": 10.5166,
+     "last_month": 10.0007,
+     "change_weeks": 0.5159,
+     "counts_now": {
+      "treated": 44537,
+      "admitted": 9728,
+      "nonadmitted": 34809
+     },
+     "counts_last_month": {
+      "treated": 50764,
+      "admitted": 10866,
+      "nonadmitted": 39898
+     }
+    }
+   ],
+   "down": [
+    {
+     "code": "E54000013",
+     "name": "Lincolnshire",
+     "now": 11.509,
+     "last_month": 12.4582,
+     "change_weeks": -0.9492,
+     "counts_now": {
+      "treated": 16085,
+      "admitted": 3112,
+      "nonadmitted": 12973
+     },
+     "counts_last_month": {
+      "treated": 18610,
+      "admitted": 3438,
+      "nonadmitted": 15172
+     }
+    },
+    {
+     "code": "E54000062",
+     "name": "Black Country",
+     "now": 10.1974,
+     "last_month": 10.819,
+     "change_weeks": -0.6216,
+     "counts_now": {
+      "treated": 33721,
+      "admitted": 6014,
+      "nonadmitted": 27707
+     },
+     "counts_last_month": {
+      "treated": 38645,
+      "admitted": 7145,
+      "nonadmitted": 31500
+     }
+    },
+    {
+     "code": "E54000057",
+     "name": "Greater Manchester",
+     "now": 9.6717,
+     "last_month": 10.1762,
+     "change_weeks": -0.5045,
+     "counts_now": {
+      "treated": 70922,
+      "admitted": 13376,
+      "nonadmitted": 57546
+     },
+     "counts_last_month": {
+      "treated": 79732,
+      "admitted": 14549,
+      "nonadmitted": 65183
+     }
+    }
+   ],
+   "left_out": [
+    {
+     "code": "E54000036",
+     "name": "Cornwall and the Isles of Scilly",
+     "why": "no data: 18.4% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000058",
+     "name": "Derby and Derbyshire",
+     "why": "no data: 4.8% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000037",
+     "name": "Devon",
+     "why": "no data: 46.1% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000059",
+     "name": "Northamptonshire",
+     "why": "no data: 40.9% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000060",
+     "name": "Nottingham and Nottinghamshire",
+     "why": "last month: no data: 2.9% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000061",
+     "name": "South Yorkshire",
+     "why": "no data: 42.0% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000070",
+     "name": "Thames Valley",
+     "why": "last month: no data: 2.7% of waits at hospitals that sent no figures"
+    },
+    {
+     "code": "E54000054",
+     "name": "West Yorkshire",
+     "why": "last month: no data: 3.3% of waits at hospitals that sent no figures"
+    }
+   ]
+  },
+  "tests_over_6": {
+   "rank_by": "percent_change",
+   "areas_ranked": 36,
+   "up": [
+    {
+     "code": "E54000039",
+     "name": "Bristol, North Somerset and South Gloucestershire",
+     "now": 2331,
+     "last_month": 1811,
+     "change": 520,
+     "percent_change": 28.7134,
+     "counts_now": {
+      "tests_waiting": 26695,
+      "tests_over_6": 2331
+     },
+     "counts_last_month": {
+      "tests_waiting": 28555,
+      "tests_over_6": 1811
+     }
+    },
+    {
+     "code": "E54000011",
+     "name": "Shropshire, Telford and Wrekin",
+     "now": 4416,
+     "last_month": 3606,
+     "change": 810,
+     "percent_change": 22.4626,
+     "counts_now": {
+      "tests_waiting": 17437,
+      "tests_over_6": 4416
+     },
+     "counts_last_month": {
+      "tests_waiting": 18374,
+      "tests_over_6": 3606
+     }
+    },
+    {
+     "code": "E54000038",
+     "name": "Somerset",
+     "now": 2770,
+     "last_month": 2335,
+     "change": 435,
+     "percent_change": 18.6296,
+     "counts_now": {
+      "tests_waiting": 15257,
+      "tests_over_6": 2770
+     },
+     "counts_last_month": {
+      "tests_waiting": 14659,
+      "tests_over_6": 2335
+     }
+    }
+   ],
+   "down": [
+    {
+     "code": "E54000029",
+     "name": "North East London",
+     "now": 17925,
+     "last_month": 21143,
+     "change": -3218,
+     "percent_change": -15.2202,
+     "counts_now": {
+      "tests_waiting": 73284,
+      "tests_over_6": 17925
+     },
+     "counts_last_month": {
+      "tests_waiting": 81598,
+      "tests_over_6": 21143
+     }
+    },
+    {
+     "code": "E54000059",
+     "name": "Northamptonshire",
+     "now": 12236,
+     "last_month": 13536,
+     "change": -1300,
+     "percent_change": -9.604,
+     "counts_now": {
+      "tests_waiting": 30563,
+      "tests_over_6": 12236
+     },
+     "counts_last_month": {
+      "tests_waiting": 33205,
+      "tests_over_6": 13536
+     }
+    },
+    {
+     "code": "E54000061",
+     "name": "South Yorkshire",
+     "now": 16993,
+     "last_month": 18616,
+     "change": -1623,
+     "percent_change": -8.7183,
+     "counts_now": {
+      "tests_waiting": 47640,
+      "tests_over_6": 16993
+     },
+     "counts_last_month": {
+      "tests_waiting": 52811,
+      "tests_over_6": 18616
+     }
+    }
+   ],
+   "left_out": []
+  }
+ },
+ "missing": {
+  "source": "Missing-data-adjustments-to-Aug26-XLSX-109K-vjgRdG.xlsx",
+  "rule": "An area has no hospital figure when hospitals that sent nothing held more than 2% of its waits (in the month NHS England based its estimate on). Hospitals are named against an area where they held at least 0.5% of its waits.",
+  "hospitals": [
+   {
+    "code": "RA9",
+    "name": "TORBAY AND SOUTH DEVON NHS FOUNDATION TRUST",
+    "estimated_by_nhs_england_from": "2026-03",
+    "areas": [
+     "E54000037"
+    ]
+   },
+   {
+    "code": "RHQ",
+    "name": "SHEFFIELD TEACHING HOSPITALS NHS FOUNDATION TRUST",
+    "estimated_by_nhs_england_from": "2025-06",
+    "areas": [
+     "E54000061",
+     "E54000058",
+     "E54000060",
+     "E54000013"
+    ]
+   },
+   {
+    "code": "RK9",
+    "name": "UNIVERSITY HOSPITALS PLYMOUTH NHS TRUST",
+    "estimated_by_nhs_england_from": "2026-06",
+    "areas": [
+     "E54000037",
+     "E54000036"
+    ]
+   },
+   {
+    "code": "RNS",
+    "name": "NORTHAMPTON GENERAL HOSPITAL NHS TRUST",
+    "estimated_by_nhs_england_from": "2026-07",
+    "areas": [
+     "E54000059"
+    ]
+   }
+  ],
+  "areas": [
+   {
+    "code": "E54000037",
+    "name": "Devon",
+    "pct_waits_at_missing_hospitals": 46.1,
+    "hospitals": [
+     "RK9",
+     "RA9"
+    ],
+    "no_hospital_figure": true
+   },
+   {
+    "code": "E54000061",
+    "name": "South Yorkshire",
+    "pct_waits_at_missing_hospitals": 42.0,
+    "hospitals": [
+     "RHQ"
+    ],
+    "no_hospital_figure": true
+   },
+   {
+    "code": "E54000059",
+    "name": "Northamptonshire",
+    "pct_waits_at_missing_hospitals": 40.9,
+    "hospitals": [
+     "RNS"
+    ],
+    "no_hospital_figure": true
+   },
+   {
+    "code": "E54000036",
+    "name": "Cornwall and the Isles of Scilly",
+    "pct_waits_at_missing_hospitals": 18.4,
+    "hospitals": [
+     "RK9"
+    ],
+    "no_hospital_figure": true
+   },
+   {
+    "code": "E54000058",
+    "name": "Derby and Derbyshire",
+    "pct_waits_at_missing_hospitals": 4.8,
+    "hospitals": [
+     "RHQ"
+    ],
+    "no_hospital_figure": true
+   },
+   {
+    "code": "E54000060",
+    "name": "Nottingham and Nottinghamshire",
+    "pct_waits_at_missing_hospitals": 1.5,
+    "hospitals": [
+     "RHQ"
+    ],
+    "no_hospital_figure": false
+   },
+   {
+    "code": "E54000013",
+    "name": "Lincolnshire",
+    "pct_waits_at_missing_hospitals": 0.6,
+    "hospitals": [
+     "RHQ"
+    ],
+    "no_hospital_figure": false
+   }
+  ]
+ },
+ "reconciliation": {
+  "status": "pass",
+  "summary": "27 of 27 checks match NHS England",
+  "basis": "England on NHS England's commissioner basis: all rows of the Full CSV extract less patients commissioned outside England (NONC), as kitchen/DEFINITIONS.md sets out.",
+  "not_checked": "The pooled typical wait for treated waits isn't published by NHS England. It is worked out from the same weekly counts as the two treated medians checked here.",
+  "published_files": [
+   {
+    "file": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "path": "data/raw/published/RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "sha256": "33686d41dbd075d7530bcc227a675226f2aac5fdd70c07e843ca33aecfd1f447"
+   },
+   {
+    "file": "Monthly-Diagnostics-Timeseries-August-2026_FT0CD.xls",
+    "path": "data/raw/published/Monthly-Diagnostics-Timeseries-August-2026_FT0CD.xls",
+    "sha256": "0df9be91dd8e8541e933deccc6749872d361d8671006f52880fc32cc675147b3"
+   }
+  ],
+  "gate": "kitchen/reconcile.py passed for this month (data/processed/reconciliation.json)",
+  "checks": [
+   {
+    "measure": "waits",
+    "period": "2026-08",
+    "ours": 7158164,
+    "published": 7158164,
+    "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "match": "exact",
+    "status": "PASS"
+   },
+   {
+    "measure": "waits within 18 weeks",
+    "period": "2026-08",
+    "ours": 4667554,
+    "published": 4667554,
+    "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "match": "exact",
+    "status": "PASS"
+   },
+   {
+    "measure": "share under 18 weeks (%)",
+    "period": "2026-08",
+    "ours": 65.2,
+    "published": 65.2,
+    "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "match": "one decimal place",
+    "status": "PASS"
+   },
+   {
+    "measure": "waits over 52 weeks",
+    "period": "2026-08",
+    "ours": 109936,
+    "published": 109936,
+    "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "match": "exact",
+    "status": "PASS"
+   },
+   {
+    "measure": "typical wait, still waiting (weeks)",
+    "period": "2026-08",
+    "ours": 12.21,
+    "published": 12.21,
+    "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "match": "two decimal places",
+    "status": "PASS"
+   },
+   {
+    "measure": "typical wait, treated with an admission (weeks)",
+    "period": "2026-08",
+    "ours": 12.97,
+    "published": 12.97,
+    "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "match": "two decimal places",
+    "status": "PASS"
+   },
+   {
+    "measure": "typical wait, treated without an admission (weeks)",
+    "period": "2026-08",
+    "ours": 8.79,
+    "published": 8.79,
+    "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "match": "two decimal places",
+    "status": "PASS"
+   },
+   {
+    "measure": "tests waiting",
+    "period": "2026-08",
+    "ours": 1827219,
+    "published": 1827219,
+    "against": "Monthly-Diagnostics-Timeseries-August-2026_FT0CD.xls",
+    "match": "exact",
+    "status": "PASS"
+   },
+   {
+    "measure": "tests waiting over six weeks",
+    "period": "2026-08",
+    "ours": 451008,
+    "published": 451008,
+    "against": "Monthly-Diagnostics-Timeseries-August-2026_FT0CD.xls",
+    "match": "exact",
+    "status": "PASS"
+   },
+   {
+    "measure": "waits",
+    "period": "2026-07",
+    "ours": 7131685,
+    "published": 7131685,
+    "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "match": "exact",
+    "status": "PASS"
+   },
+   {
+    "measure": "waits within 18 weeks",
+    "period": "2026-07",
+    "ours": 4657059,
+    "published": 4657059,
+    "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "match": "exact",
+    "status": "PASS"
+   },
+   {
+    "measure": "share under 18 weeks (%)",
+    "period": "2026-07",
+    "ours": 65.3,
+    "published": 65.3,
+    "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "match": "one decimal place",
+    "status": "PASS"
+   },
+   {
+    "measure": "waits over 52 weeks",
+    "period": "2026-07",
+    "ours": 108263,
+    "published": 108263,
+    "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "match": "exact",
+    "status": "PASS"
+   },
+   {
+    "measure": "typical wait, still waiting (weeks)",
+    "period": "2026-07",
+    "ours": 11.97,
+    "published": 11.97,
+    "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "match": "two decimal places",
+    "status": "PASS"
+   },
+   {
+    "measure": "typical wait, treated with an admission (weeks)",
+    "period": "2026-07",
+    "ours": 13.01,
+    "published": 13.01,
+    "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "match": "two decimal places",
+    "status": "PASS"
+   },
+   {
+    "measure": "typical wait, treated without an admission (weeks)",
+    "period": "2026-07",
+    "ours": 8.83,
+    "published": 8.83,
+    "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "match": "two decimal places",
+    "status": "PASS"
+   },
+   {
+    "measure": "tests waiting",
+    "period": "2026-07",
+    "ours": 1915281,
+    "published": 1915281,
+    "against": "Monthly-Diagnostics-Timeseries-August-2026_FT0CD.xls",
+    "match": "exact",
+    "status": "PASS"
+   },
+   {
+    "measure": "tests waiting over six weeks",
+    "period": "2026-07",
+    "ours": 443202,
+    "published": 443202,
+    "against": "Monthly-Diagnostics-Timeseries-August-2026_FT0CD.xls",
+    "match": "exact",
+    "status": "PASS"
+   },
+   {
+    "measure": "waits",
+    "period": "2025-08",
+    "ours": 7312356,
+    "published": 7312356,
+    "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "match": "exact",
+    "status": "PASS"
+   },
+   {
+    "measure": "waits within 18 weeks",
+    "period": "2025-08",
+    "ours": 4458454,
+    "published": 4458454,
+    "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "match": "exact",
+    "status": "PASS"
+   },
+   {
+    "measure": "share under 18 weeks (%)",
+    "period": "2025-08",
+    "ours": 61.0,
+    "published": 61.0,
+    "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "match": "one decimal place",
+    "status": "PASS"
+   },
+   {
+    "measure": "waits over 52 weeks",
+    "period": "2025-08",
+    "ours": 188702,
+    "published": 188702,
+    "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "match": "exact",
+    "status": "PASS"
+   },
+   {
+    "measure": "typical wait, still waiting (weeks)",
+    "period": "2025-08",
+    "ours": 13.45,
+    "published": 13.45,
+    "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "match": "two decimal places",
+    "status": "PASS"
+   },
+   {
+    "measure": "typical wait, treated with an admission (weeks)",
+    "period": "2025-08",
+    "ours": 10.9,
+    "published": 10.9,
+    "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "match": "two decimal places",
+    "status": "PASS"
+   },
+   {
+    "measure": "typical wait, treated without an admission (weeks)",
+    "period": "2025-08",
+    "ours": 8.16,
+    "published": 8.16,
+    "against": "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Aug26-XLS-139K-vjgRdG.xlsx",
+    "match": "two decimal places",
+    "status": "PASS"
+   },
+   {
+    "measure": "tests waiting",
+    "period": "2025-08",
+    "ours": 1677909,
+    "published": 1677909,
+    "against": "Monthly-Diagnostics-Timeseries-August-2026_FT0CD.xls",
+    "match": "exact",
+    "status": "PASS"
+   },
+   {
+    "measure": "tests waiting over six weeks",
+    "period": "2025-08",
+    "ours": 403339,
+    "published": 403339,
+    "against": "Monthly-Diagnostics-Timeseries-August-2026_FT0CD.xls",
+    "match": "exact",
+    "status": "PASS"
+   }
+  ]
+ }
+}
