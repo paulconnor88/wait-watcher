@@ -1,0 +1,293 @@
+"""Monthly release: one image per headline, 1080x1350, house style.
+
+Usage:  python out/monthly-release/draw.py --month 2026-08
+Reads:  out/monthly-release/<month>/facts.json (from compute.py)
+Writes: out/monthly-release/<month>/images/1-list.png, 2-year-long.png, 3-tests.png and alt-text.md
+
+Every number on an image comes from facts.json. Style: skills/leo-infographic (tokens, Figtree,
+sentence first, number underneath), wordmark and footer as out/the-whole-wait/draw.py.
+"""
+import argparse
+import calendar
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PROJECT = os.path.abspath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, os.path.join(PROJECT, "skills", "leo-infographic", "scripts"))
+from slides import plt, wordmark, R, B, PAPER, INK, INK2, INK3, LINE, CLAY, GREY, GREEN  # noqa: E402
+
+BRAND = "The Waiting Times"
+W, H, M = 1080, 1350, 80
+PROBLEMS = []
+
+
+def mon(m, short=False):
+    y, mo = map(int, m.split("-"))
+    return (calendar.month_abbr[mo] + f" {str(y)[2:]}") if short else calendar.month_name[mo]
+
+
+def millions(n, dp=2):
+    return f"{n / 1e6:.{dp}f} million"
+
+
+def about_thousands(n):
+    return f"{round(n, -3):,.0f}"
+
+
+def hundreds(n):
+    return f"{round(n, -2):,.0f}"
+
+
+class Slide:
+    def __init__(self):
+        self.fig = plt.figure(figsize=(W / 100, H / 100), dpi=100)
+        self.fig.patch.set_facecolor(PAPER)
+        self.ax = self.fig.add_axes([0, 0, 1, 1])
+        self.ax.set_xlim(0, W); self.ax.set_ylim(H, 0); self.ax.axis("off")
+        self.foot_top = H
+
+    def t(self, x, y, s, size, bold=False, color=INK, **kw):
+        return self.ax.text(x, y, s, fontproperties=B if bold else R, fontsize=size, color=color, va="top", **kw)
+
+    def width(self, s, size, bold=False):
+        t = self.ax.text(0, 0, s, fontproperties=B if bold else R, fontsize=size)
+        w = t.get_window_extent(self.fig.canvas.get_renderer()).width
+        t.remove()
+        return w
+
+    def wrap(self, s, size, max_w=W - 2 * M, bold=False):
+        lines, line = [], ""
+        for word in s.split():
+            trial = f"{line} {word}".strip()
+            if line and self.width(trial, size, bold) > max_w:
+                lines.append(line); line = word
+            else:
+                line = trial
+        return "\n".join(lines + [line])
+
+    def block(self, y, s, size, bold=False, color=INK, gap=1.25):
+        s = self.wrap(s, size, bold=bold)
+        self.t(M, y, s, size, bold, color, linespacing=gap)
+        return y + size * gap * 1.39 * (s.count("\n") + 1)
+
+    def footer(self, *paras, size=16):
+        step = size * 1.62
+        lines = [l for p in paras if p for l in self.wrap(p, size).split("\n")]
+        bottom = H - 92
+        top = bottom - step * len(lines)
+        self.ax.plot([M, W - M], [top - 16, top - 16], color=LINE, lw=1)
+        for i, l in enumerate(lines):
+            self.ax.text(M, top + i * step + size * 1.1, l, fontproperties=R, fontsize=size, color=INK3, va="baseline")
+        wordmark(self.ax, BRAND, y=H - 62, size=24)
+        self.foot_top = top - 16
+
+    def check_and_save(self, path, name):
+        self.fig.canvas.draw()
+        r = self.fig.canvas.get_renderer()
+        boxes = []
+        for t in self.ax.texts:
+            if not t.get_text().strip():
+                continue
+            bb = t.get_window_extent(r)
+            x0, y0, x1, y1 = bb.x0, H - bb.y1, bb.x1, H - bb.y0
+            boxes.append((t.get_text(), (x0, y0, x1, y1)))
+            if x0 < M - 2 or x1 > W - M + 2:
+                PROBLEMS.append(f"{name}: '{t.get_text()[:30]}' past the margin")
+            if y0 < self.foot_top < y1:
+                PROBLEMS.append(f"{name}: '{t.get_text()[:30]}' crosses the footer line")
+        for i, (a, (ax0, ay0, ax1, ay1)) in enumerate(boxes):
+            for b, (bx0, by0, bx1, by1) in boxes[i + 1:]:
+                if ax0 < bx1 - 1 and bx0 < ax1 - 1 and ay0 < by1 - 1 and by0 < ay1 - 1 and a != "." and b != ".":
+                    PROBLEMS.append(f"{name}: '{a[:25]}' overlaps '{b[:25]}'")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        self.fig.savefig(path, facecolor=PAPER)
+        plt.close(self.fig)
+
+
+def delta_line(s, y, before, after, change, change_color):
+    """'7.33 million → 7.37 million   +42,000' with the change in colour."""
+    size = 32
+    x = M
+    for part, color in ((before, INK2), ("  →  ", INK3), (after, INK), ("    ", INK), (change, change_color)):
+        s.t(x, y, part, size, bold=part in (after, change), color=color)
+        x += s.width(part, size, bold=part in (after, change))
+    return y + size * 1.8
+
+
+def source_line(F):
+    return f"Source: NHS England, Referral to Treatment waiting times, {F['month_label']}. Open Government Licence v3.0."
+
+
+def missing_line(F):
+    names = {"TORBAY AND SOUTH DEVON NHS FOUNDATION TRUST": "Torbay and South Devon",
+             "SHEFFIELD TEACHING HOSPITALS NHS FOUNDATION TRUST": "Sheffield Teaching Hospitals",
+             "UNIVERSITY HOSPITALS PLYMOUTH NHS TRUST": "University Hospitals Plymouth",
+             "NORTHAMPTON GENERAL HOSPITAL NHS TRUST": "Northampton General"}
+    hs = F["missing_hospitals"]
+    listed = ", ".join(names.get(h["name"], h["name"].title()) for h in hs)
+    return f"Includes NHS England's estimates for {len(hs)} hospitals that sent no figures."
+
+
+# ------------------------------------------------------------------------------------------------ 1. the list
+
+def image_list(F, path):
+    L = F["list"]
+    s = Slide()
+    up = L["change"] > 0
+    y = s.block(100, f"The waiting list {'grew' if up else 'shrank'} by about {about_thousands(abs(L['change']))} in {mon(F['month'])}.", 52, bold=True)
+    y = s.block(y + 16, f"{millions(L['now'])} waits, for about {millions(L['people_est_now'])} people. "
+                        f"Some people wait for more than one thing.", 28, color=INK2)
+    y = delta_line(s, y + 34, f"{mon(F['last_month'])} {L['last'] / 1e6:.2f}m", f"{mon(F['month'])} {L['now'] / 1e6:.2f}m",
+                   f"{'+' if up else '-'}{about_thousands(abs(L['change']))}", CLAY if up else GREEN)
+
+    # Line: the last 13 months. Axis starts at 7 million and says so.
+    series = L["series_13"]
+    months = list(series)
+    vals = list(series.values())
+    step = 250_000 if max(vals) - min(vals) > 300_000 else 100_000
+    lo = (min(vals) // step) * step
+    if min(vals) - lo < step * 0.3:      # keep the lowest point off the bottom line
+        lo -= step
+    hi = lo + step * max(2, -(-(max(vals) - lo) // step))
+    top, bot = y + 80, y + 400
+    x0, x1 = M + 70, W - M - 20
+    sx = lambda i: x0 + i * (x1 - x0) / (len(months) - 1)
+    sy = lambda v: bot - (v - lo) / (hi - lo) * (bot - top)
+    for g in [lo + step * k for k in range(int((hi - lo) / step) + 1)]:
+        s.ax.plot([x0 - 10, x1], [sy(g)] * 2, color=LINE, lw=1, zorder=1)
+        s.t(M, sy(g) - 11, f"{g / 1e6:.2f}".rstrip("0").rstrip(".") + "m", 17, color=INK3)
+    xs = [sx(i) for i in range(len(months))]
+    ys = [sy(series[m]) for m in months]
+    s.ax.plot(xs, ys, color=GREY, lw=3, zorder=2, solid_capstyle="round")
+    s.ax.scatter(xs[:-1], ys[:-1], s=60, color=GREY, zorder=3)
+    s.ax.scatter([xs[-1]], [ys[-1]], s=260, color=CLAY if up else GREEN, zorder=4, edgecolors=PAPER, linewidths=2)
+    s.t(xs[-1], ys[-1] - 64, mon(F["month"]), 22, bold=True, color=CLAY if up else GREEN, ha="right")
+    s.t(xs[-2], ys[-2] + 22, mon(F["last_month"]), 20, color=INK2, ha="center")
+    for i in (0, len(months) // 2, len(months) - 1):
+        s.t(xs[i], bot + 18, mon(months[i], short=True), 18, color=INK3,
+            ha="left" if i == 0 else "right" if i == len(months) - 1 else "center")
+    s.t(M, top - 52, f"Waits, last 13 months (axis starts at {lo / 1e6:g} million)", 18, color=INK3)
+
+    seas = L["same_months_before"]
+    rose = sum(r["rose"] for r in seas)
+    since = seas[0]["year"]
+    y = s.block(bot + 70, (f"The list has grown between {mon(F['last_month'])} and {mon(F['month'])} every year since {since}."
+                           if rose == len(seas) else
+                           f"The list has shrunk between {mon(F['last_month'])} and {mon(F['month'])} every year since {since}."
+                           if rose == 0 else
+                           f"The list grew between {mon(F['last_month'])} and {mon(F['month'])} in {rose} of the "
+                           f"{len(seas)} years since {since}."), 26, color=INK2)
+    s.footer(f"Waits for hospital treatment still open at the end of each month, England. "
+             f"People: NHS England's estimate.",
+             missing_line(F),
+             source_line(F))
+    s.check_and_save(path, "1-list")
+    return (f"Line chart of England's hospital waiting list over the 13 months to {F['month_label']}. It {'rose' if up else 'fell'} from "
+            f"{millions(L['last'])} waits in {mon(F['last_month'])} to {millions(L['now'])} in {mon(F['month'])}, "
+            f"{'up' if up else 'down'} about {about_thousands(abs(L['change']))}. About {millions(L['people_est_now'])} people.")
+
+
+# ------------------------------------------------------------------------------------------------ 2. year-long waits
+
+def image_year_long(F, path):
+    O = F["over_52"]
+    s = Slide()
+    n, up = O["streak"], O["direction"] == "up"
+    words = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
+    verb = "risen" if up else "fallen"
+    y = s.block(100, (f"Waits of over a year have {verb} {words.get(n, n)} months in a row." if n >= 2 else
+                      f"Waits of over a year {'rose' if up else 'fell'} in {mon(F['month'])}."), 52, bold=True)
+    y = s.block(y + 16, "Waits for hospital treatment that had passed 52 weeks, at the end of each month.", 28, color=INK2)
+    first = O["run_started_from"]
+    d = O["now"] - O["series_run"][first]
+    y = delta_line(s, y + 34, f"{mon(first)} {hundreds(O['series_run'][first])}", f"{mon(F['month'])} {hundreds(O['now'])}",
+                   f"{'+' if d > 0 else '-'}{hundreds(abs(d))}", CLAY if d > 0 else GREEN)
+
+    series = O["series_run"]
+    months = list(series)
+    vmax = max(series.values()) * 1.12
+    top, bot = y + 50, y + 360
+    slot = (W - 2 * M) / len(months)
+    bw = slot * 0.62
+    for i, m in enumerate(months):
+        v = series[m]
+        cx = M + slot * (i + 0.5)
+        h = (bot - top) * v / vmax
+        last = m == F["month"]
+        hc = CLAY if up else GREEN
+        s.ax.add_patch(plt.Rectangle((cx - bw / 2, bot - h), bw, h, color=hc if last else GREY, lw=0))
+        s.t(cx, bot - h - 36, hundreds(v), 20 if not last else 22, bold=last, color=hc if last else INK2, ha="center")
+        s.t(cx, bot + 16, calendar.month_abbr[int(m[5:])], 20, bold=last, color=INK if last else INK3, ha="center")
+    s.ax.plot([M, W - M], [bot, bot], color=INK3, lw=1)
+
+    yoy = O["change_vs_year_ago_pct"]
+    y = s.block(bot + 76, f"About {abs(yoy):.0f}% {'fewer' if yoy < 0 else 'more'} than a year ago "
+                          f"({hundreds(O['year_ago'])} in {F['year_ago_label']}).", 26, color=INK2)
+    s.footer(f"Waits for hospital treatment that had lasted more than 52 weeks at the end of each month, England. "
+             f"Rounded to the nearest hundred. Counts waits, not people.",
+             missing_line(F) + (f" From submitted figures alone it went {O['direction_submitted_only']} "
+                                f"{words.get(O['streak_submitted_only'], O['streak_submitted_only'])} months running."
+                                if O["streak_submitted_only"] >= 2 else
+                                f" From submitted figures alone it went {O['direction_submitted_only']} this month."),
+             source_line(F))
+    s.check_and_save(path, "2-year-long")
+    return (f"Bar chart of waits over a year in England, {mon(first)} to {F['month_label']}, from "
+            f"about {hundreds(series[first])} to about {hundreds(O['now'])}. About "
+            f"{abs(yoy):.0f}% {'fewer' if yoy < 0 else 'more'} than a year earlier.")
+
+
+# ------------------------------------------------------------------------------------------------ 3. tests
+
+def image_tests(F, path):
+    T = F["tests"]
+    s = Slide()
+    up = T["pct_now"] > T["pct_last"]
+    y = s.block(100, f"{'More' if up else 'Fewer'} waits for tests passed six weeks in {mon(F['month'])}.", 52, bold=True)
+    y = s.block(y + 16, "Out of every 100 waits for one of 15 key tests, such as MRI scans and endoscopies.", 28, color=INK2)
+
+    y += 50
+    width = W - 2 * M
+    for lab, v, c, bold in ((mon(F["last_month"]), T["pct_last"], GREY, False), (mon(F["month"]), T["pct_now"], CLAY if up else GREEN, True)):
+        s.t(M, y, lab, 28, bold=True, color=INK if bold else INK2)
+        s.ax.add_patch(plt.Rectangle((M, y + 48), width, 56, color=LINE, lw=0))
+        s.ax.add_patch(plt.Rectangle((M, y + 48), width * v / 100, 56, color=c, lw=0))
+        s.t(M + width * v / 100 + 16, y + 54, f"{v:.1f} in every 100", 28, bold=True, color=c if bold else INK2)
+        y += 160
+    s.t(M, y - 40, "0", 17, color=INK3)
+    s.t(W - M, y - 40, "100", 17, color=INK3, ha="right")
+
+    seas = T["same_months_before"]
+    rose = sum(r["rose"] for r in seas)
+    fewer = T["waiting_now"] < T["waiting_last"]
+    y = s.block(y + 40, f"That's about 1 in {round(100 / T['pct_now'])}. {'Fewer' if fewer else 'More'} tests were waiting "
+                        f"overall: {millions(T['waiting_now'])}, {'down' if fewer else 'up'} from {millions(T['waiting_last'])}.",
+                26, color=INK2)
+    y = s.block(y + 18, f"This share went up between {mon(F['last_month'])} and {mon(F['month'])} in {rose} of "
+                        f"the {len(seas)} years since {seas[0]['year']}.", 26, color=INK2)
+    s.footer(f"Waits for one of 15 key diagnostic tests that had lasted six weeks or more at the month end, England "
+             f"({T['over_6_last']:,} of {T['waiting_last']:,}; {T['over_6_now']:,} of {T['waiting_now']:,}). Counts waits, not people.",
+             f"Source: NHS England, Diagnostic waiting times and activity (DM01), {F['month_label']} (Monthly Diagnostics "
+             f"Timeseries). Open Government Licence v3.0.")
+    s.check_and_save(path, "3-tests")
+    return (f"Two bars, out of every 100 waits for a key test: {T['pct_last']:.1f} had passed six weeks in "
+            f"{mon(F['last_month'])}, {T['pct_now']:.1f} in {mon(F['month'])}.")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--month", required=True)
+    month = ap.parse_args().month
+    base = os.path.join(HERE, month)
+    F = json.load(open(os.path.join(base, "facts.json")))
+    out = os.path.join(base, "images")
+    alt = [f"# Alt text, {F['month_label']}", ""]
+    for name, fn in (("1-list", image_list), ("2-year-long", image_year_long), ("3-tests", image_tests)):
+        alt += [f"**{name}.png** {fn(F, os.path.join(out, name + '.png'))}", ""]
+    open(os.path.join(out, "alt-text.md"), "w").write("\n".join(alt))
+    print("\n".join(PROBLEMS) if PROBLEMS else "layout check: no problems")
+
+
+if __name__ == "__main__":
+    main()
