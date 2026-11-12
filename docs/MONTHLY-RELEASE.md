@@ -125,17 +125,12 @@ First comment: "Sources", then one line per publication with its direct link.
 
 ## The images
 
-These follow the `leo-infographic` house style:
-- paper background, Figtree, The Waiting Times wordmark
-- the sentence first, then a delta line ("July 7.33m → August 7.37m +42,000"), then one chart
-- a short context line, then a footer naming what's counted, the missing hospitals and the source
-
-The three August images are the visual reference:
-- **Size of the list:** a line chart of the last 13 months.
-- **Year-long waits:** bars across the streak window, starting from zero.
-- **Tests:** two "in every 100" bars.
-
-Clay marks a worsening and green an improvement. Single post images get no closing slide. If the images go out as a carousel, add `follow_cta()` last.
+Share cards, built for LinkedIn (Paul, 12 November 2026): a title, the one number that matters, and a big chart. There's
+no footer. The wordmark sits bottom left, and an axis caption appears only where a chart's axis doesn't start at zero.
+Sources, coverage notes (missing trusts, estimates) and caveats go in the post's text and its first comment.
+`out/monthly-release/draw.py` draws one card per approved headline, in `words.json` order (`card_list`, `card_pct18`,
+`card_year_long`). Text is never under 22px. Changes are shown at the same precision as the chart's labels, worked out
+from the raw counts. Clay marks a worsening and green an improvement. Single post images get no closing slide.
 
 ## The page
 
