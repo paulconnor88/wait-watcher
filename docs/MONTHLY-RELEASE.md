@@ -97,6 +97,15 @@ Before proposing, check each candidate four ways:
 - **Copy.** No colons, em dashes, exclamation marks, hashtags, emoji or question marks in the LinkedIn copy. No RTT, pathway, median, ICB or trust in the post. No "today" unless it is release day.
 - **The data-check skill and human review** before anything is published.
 
+## Where the report lives, and the links to post
+
+Each month's report is published at `/monthly-report/<month name>/` (September 2026: `/monthly-report/september/`).
+Build it with `web/monthly_release_page.py --month <yyyy-mm> --out <dir> --path monthly-report/<month name>`. The old
+`/monthly-release/` address redirects there (`_redirects`, 301), and the homepage tile links to it. Next year's months
+need the year in the address (for example `/monthly-report/september-2027/`) so this year's links keep working.
+Post the link in the first comment with its tracking tag, so each account's visits are counted apart:
+`?via=linkedin-monthly` from The Waiting Times page, and `?via=linkedin-repost` from Paul's own account.
+
 ## The post
 
 Short, plain, and the human meaning first. No colons, emojis or hashtags. Bullets are allowed for the three changes.
@@ -114,7 +123,7 @@ The latest NHS waiting time figures cover <Month>. Here's what's changed since <
 We've also looked at which areas have changed most and which hospitals have improved or fallen behind.
    (Only once the page exists with that section.)
 
-The detail is in our monthly report at thewaitingtimes.co.uk/monthly-release
+The detail is in our monthly report at thewaitingtimes.co.uk/monthly-report/<month>/
 
 Follow The Waiting Times for the next update.
 

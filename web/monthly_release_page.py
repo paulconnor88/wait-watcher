@@ -1111,7 +1111,7 @@ def checks_block(F, rel):
               f'estimate. {esc(ONE_PERSON)}</li></ul></details>')
 
 
-def page(F, rel, month, draft, words=None, pdf_link=True, for_pdf=False):
+def page(F, rel, month, draft, words=None, pdf_link=True, for_pdf=False, url_path="monthly-release"):
     """words: the approved words for this month (out/monthly-release/<month>/words.json): sections (order), h_list,
     h_pct18, h_long, takeaway. Missing ones fall back to plain wording that follows the data's direction."""
     words = words or {}
@@ -1128,7 +1128,8 @@ def page(F, rel, month, draft, words=None, pdf_link=True, for_pdf=False):
     banner = '<p class="draft"><b>Draft.</b> Built for review on a branch. Not published.</p>' if draft else ""
     if for_pdf:
         share_end = share_bar = script = ""
-        source = f'<p>From thewaitingtimes.co.uk/monthly-release, the report for {esc(label)}. Charts are interactive on the page.</p>'
+        source = (f'<p>From thewaitingtimes.co.uk/{esc(url_path)}/, the report for {esc(label)}. Charts are interactive on '
+                  f'the page.</p>')
     else:
         share_end = (f'<div class="endshare" id="endshare"><p>Pass it on, or keep a copy.</p>'
                      f'{share_buttons(month, label, "end", pdf_link)}</div>')
@@ -1185,7 +1186,9 @@ def page(F, rel, month, draft, words=None, pdf_link=True, for_pdf=False):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--month", required=True)
-    ap.add_argument("--out", required=True, help="site root to write monthly-release/ into")
+    ap.add_argument("--out", required=True, help="site root to write the page into")
+    ap.add_argument("--path", default="monthly-release",
+                    help="the page's address under the site root, e.g. monthly-report/september (default monthly-release)")
     ap.add_argument("--draft", action="store_true")
     ap.add_argument("--no-pdf", action="store_true", help="skip the PDF (and its download button)")
     a = ap.parse_args()
@@ -1193,7 +1196,7 @@ def main():
     rel = json.loads((P / "data" / "releases" / f"{a.month}.json").read_text())
     if rel["reconciliation"]["status"] != "pass" or not all(v["match"] for v in F["self_check"].values()):
         raise SystemExit("Checks didn't pass, so no page.")
-    dest = Path(a.out) / "monthly-release"
+    dest = Path(a.out) / a.path.strip("/")
     dest.mkdir(parents=True, exist_ok=True)
     for old in ("1-list.png", "2-year-long.png", "3-tests.png"):
         (dest / old).unlink(missing_ok=True)
@@ -1202,7 +1205,7 @@ def main():
     (dest / "index.html").write_text(page(F, rel, a.month, a.draft, words, pdf_link=not a.no_pdf))
     print(f"wrote {dest / 'index.html'}")
     if not a.no_pdf:
-        pdf = make_pdf(page(F, rel, a.month, a.draft, words, for_pdf=True), dest / pdf_name(a.month))
+        pdf = make_pdf(page(F, rel, a.month, a.draft, words, for_pdf=True, url_path=a.path.strip("/")), dest / pdf_name(a.month))
         print(f"wrote {pdf} ({pdf.stat().st_size // 1024} KB)")
 
 
