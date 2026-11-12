@@ -72,7 +72,7 @@ class Slide:
         self.t(M, y, s, size, bold, color, linespacing=gap)
         return y + size * gap * 1.39 * (s.count("\n") + 1)
 
-    def footer(self, *paras, size=16):
+    def footer(self, *paras, size=22):          # 22px: Paul's minimum, legible at phone size
         step = size * 1.62
         lines = [l for p in paras if p for l in self.wrap(p, size).split("\n")]
         bottom = H - 92
@@ -119,6 +119,15 @@ def delta_line(s, y, before, after, change, change_color):
     return y + size * 1.8
 
 
+def level_line(s, y, level, change, change_color, size=32, gap="    "):
+    """'September 7.38m    Up about 6,000 since August': the level, then the change in words, in colour."""
+    while size > 22 and s.width(level + gap, size, bold=True) + s.width(change, size, bold=True) > W - 2 * M:
+        size -= 1
+    s.t(M, y, level, size, bold=True, color=INK)
+    s.t(M + s.width(level + gap, size, bold=True), y, change, size, bold=True, color=change_color)
+    return y + size * 1.8
+
+
 def source_line(F):
     return f"Source: NHS England, Referral to Treatment waiting times, {F['month_label']}. Open Government Licence v3.0."
 
@@ -130,7 +139,7 @@ def missing_line(F):
              "NORTHAMPTON GENERAL HOSPITAL NHS TRUST": "Northampton General"}
     hs = F["missing_hospitals"]
     listed = ", ".join(names.get(h["name"], h["name"].title()) for h in hs)
-    return f"Includes NHS England's estimates for {({1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine'}).get(len(hs), len(hs))} hospitals that sent no figures."
+    return f"Includes NHS England's estimates for {({1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine'}).get(len(hs), len(hs))} hospital trusts that sent no figures."
 
 
 # ------------------------------------------------------------------------------------------------ 1. the list
@@ -144,8 +153,9 @@ def image_list(F, path, steady=False):
     y = s.block(100, head, 52, bold=True)
     y = s.block(y + 16, f"{millions(L['now'])} waits, for about {millions(L['people_est_now'])} people. "
                         f"Some people wait for more than one thing.", 28, color=INK2)
-    y = delta_line(s, y + 34, f"{mon(F['last_month'])} {L['last'] / 1e6:.2f}m", f"{mon(F['month'])} {L['now'] / 1e6:.2f}m",
-                   f"{'+' if up else '-'}{about_thousands(abs(L['change']))}", CLAY if up else GREEN)
+    y = level_line(s, y + 34, f"{mon(F['month'])} {L['now'] / 1e6:.2f}m",
+                   f"{'Up' if up else 'Down'} about {about_thousands(abs(L['change']))} since {mon(F['last_month'])}",
+                   CLAY if up else GREEN)
 
     # Line: the last 13 months. Axis starts at 7 million and says so.
     series = L["series_13"]
@@ -191,8 +201,7 @@ def image_list(F, path, steady=False):
                            if rose == 0 else
                            f"The list grew between {mon(F['last_month'])} and {mon(F['month'])} in {rose} of the "
                            f"{len(seas)} years since {since}."), 26, color=INK2)
-    s.footer(f"Waits for hospital treatment still open at the end of each month, England. "
-             f"People: NHS England's estimate.",
+    s.footer("Waits still open at each month end, England. People: NHS England's estimate.",
              missing_line(F),
              source_line(F))
     s.check_and_save(path, "1-list")
@@ -214,13 +223,13 @@ def image_year_long(F, path):
     y = s.block(y + 16, "Waits for hospital treatment that had passed 52 weeks, at the end of each month.", 28, color=INK2)
     first = O["run_started_from"]
     d = O["now"] - O["series_run"][first]
-    y = delta_line(s, y + 34, f"{mon(first)} {hundreds(O['series_run'][first])}", f"{mon(F['month'])} {hundreds(O['now'])}",
-                   f"{'+' if d > 0 else '-'}{hundreds(abs(d))}", CLAY if d > 0 else GREEN)
+    y = level_line(s, y + 34, f"{mon(F['month'])} {hundreds(O['now'])}",
+                   f"About {hundreds(abs(d))} {'more' if d > 0 else 'fewer'} since {mon(first)}", CLAY if d > 0 else GREEN)
 
     series = O["series_run"]
     months = list(series)
     vmax = max(series.values()) * 1.12
-    top, bot = y + 50, y + 360
+    top, bot = y + 50, y + 320
     slot = (W - 2 * M) / len(months)
     bw = slot * 0.62
     for i, m in enumerate(months):
@@ -237,8 +246,8 @@ def image_year_long(F, path):
     yoy = (O["now"] / O["year_ago"] - 1) * 100      # from the counts: the stored figure is already rounded
     y = s.block(bot + 76, f"About {abs(yoy):.0f}% {'fewer' if yoy < 0 else 'more'} than a year ago "
                           f"({hundreds(O['year_ago'])} in {F['year_ago_label']}).", 26, color=INK2)
-    s.footer(f"Waits for hospital treatment that had lasted more than 52 weeks at the end of each month, England. "
-             f"Rounded to the nearest hundred. Counts waits, not people.",
+    s.footer("Waits still open after 52 weeks at each month end, England. Counts waits, not people. Rounded to the "
+             "nearest hundred.",
              missing_line(F) + (f" From submitted figures alone it went {O['direction_submitted_only']} "
                                 f"{words.get(O['streak_submitted_only'], O['streak_submitted_only'])} months running."
                                 if O["streak_submitted_only"] >= 2 else
@@ -294,13 +303,15 @@ def image_pct18(F, path):
     lg = F["series"]["from_2012"]
     s = Slide()
     up = P["change_points"] > 0
-    size_word = "slightly " if abs(P["change_points"]) < 1 else ""
-    y = s.block(100, f"A {size_word}{'bigger' if up else 'smaller'} share of waits were under 18 weeks.", 52, bold=True)
+    y = s.block(100, f"A {'bigger' if up else 'smaller'} share of waits were under 18 weeks.", 52, bold=True)
     hs = P["highest_since"]
-    sub = f"{P['now']:.1f}% of waits still open had lasted 18 weeks or less"
-    sub += (f", the highest share since {calendar.month_name[int(hs[5:])]} {hs[:4]}." if up and hs and hs < F["year_ago"] else ".")
+    if up and hs and hs < F["year_ago"]:
+        sub = f"The highest share of waits still open under 18 weeks since {calendar.month_name[int(hs[5:])]} {hs[:4]}."
+    else:
+        sub = "The share of waits still open that had lasted 18 weeks or less."
     y = s.block(y + 16, sub, 28, color=INK2)
-    y = delta_line(s, y + 34, f"{mon(F['last_month'])} {P['last']:.1f}%", f"{mon(F['month'])} {P['now']:.1f}%", "", INK)
+    y = level_line(s, y + 34, f"{P['now']:.1f}%,", f"{'up' if up else 'down'} from {P['last']:.1f}% in {mon(F['last_month'])}",
+                   INK2, size=30, gap=" ")
 
     start = hs if (hs and hs in lg["months"]) else lg["months"][-61]
     i0 = lg["months"].index(start)
@@ -332,8 +343,7 @@ def image_pct18(F, path):
     if met:
         y = s.block(bot + 70, f"The NHS last met its 92% standard in {calendar.month_name[int(met[-1][5:])]} {met[-1][:4]}.",
                     26, color=INK2)
-    s.footer("Waits for hospital treatment still open at the end of each month that had lasted 18 weeks or less, as a share "
-             "of all waits still open, England. This isn't the share of people treated within 18 weeks.",
+    s.footer("This isn't the share of people treated within 18 weeks.",
              f"Standard: NHS England, RTT statistics user guidance. {source_line(F)}")
     s.check_and_save(path, "2-pct18")
     return (f"Line chart of the share of waits under 18 weeks in England, {calendar.month_name[int(months[0][5:])]} "
