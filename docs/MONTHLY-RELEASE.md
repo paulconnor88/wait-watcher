@@ -141,14 +141,15 @@ Clay marks a worsening and green an improvement. Single post images get no closi
 
 A chart-led article, in the style of a BBC or Guardian in-depth piece. **No LinkedIn images on the page.** Keep the commentary short: one or two sentences before each chart, with method in "About this chart" notes.
 
-From top to bottom:
-1. Kicker, headline and standfirst.
-2. A byline with the publication date.
-3. A strip of three key numbers.
-4. One section per headline, with two charts each where they help. The second chart shows the seasonal or historical context.
-5. "Where patients live": change by area, with a dot for every compared area, a shaded band for a usual month, and buttons for four measures.
-6. "Who treats patients": a beeswarm of every compared trust with a table of those outside the band, and arrows for the biggest year-long moves.
-7. How we checked, then sources.
+Rebuilt to Paul's brief of 12 November 2026 (target: readable top to bottom by a non-analyst, with the rigour underneath). From top to bottom:
+1. A neutral title ("September 2026 waiting times") and a dateline with NHS England's publication date. No headline.
+2. A short data note: what the page is based on and how many trusts sent no figures, with names and handling in an expandable.
+3. "At a glance": three cards, each a big number, one line and the last 13 months as a small line; one Copy link for the summary.
+4. One section per measure, in the approved order (`sections` in `words.json`): what we're seeing, then a trend since April 2012 (when the 92% standard began), then "Where patients live" (every compared area, the usual-month band) and "Who treats patients" (every compared trust). Caveats that change how a number reads sit visibly beside it.
+5. A takeaway: what the month adds up to, and what to watch next month.
+6. How we checked, who isn't compared, sources and definitions, footer.
+
+Rules the page keeps: the usual-month band is taught once in plain words, with its exact rule (window, population, 75th percentile) in "About this chart", worded as a description of the past year, never a prediction. Areas a trust's recording change affects get an open circle and *, and the lead says so. Year-on-year percentages are worked out from counts, never from a rounded figure. The 18-week share is always "of waits still open", never people treated, with the standard quoted word for word from NHS England's RTT statistics user guidance. Every chart has an anchor and its own Copy link; the share bar and end row carry Copy link and Download PDF; copies and downloads are tracked (`event-log.mjs`, `monthly-release` family). Test waits aren't in the monthly report; their figures and chart code stay for future use.
 
 Every chart is drawn by code twice: 680 wide for desktop and 340 wide for phones. Every mark has a hover or focus label. When green and clay sit together, the colours are dark green `#1F4A36` and clay `#D85A30`. That pair passes the colour-blind check; the house green with clay doesn't.
 

@@ -1,11 +1,21 @@
-// Tracking for the holding page, the postcode lottery and the release pages: one JSON event per thing a visitor does, through the
+// Tracking for the holding page, the postcode lottery, the release pages and the monthly report: one JSON event per thing a visitor does, through the
 // event-log function to the event-log form. No identifiers, no cookies, never the postcode.
 //
 // arrival, worked out once per visit: "shared-link" when the visitor came in on a copied link (?via=share), "post" when
 // ?via= is one of the posts' tags (listed in the page by the build, from posts.json), otherwise "direct". A direct
 // visitor is never given a tag. Shared-link arrivals per hundred visitors is the measure of whether a page gets passed on.
+//
+// Leaving yourself out: open any page with ?me=1 and this browser sends nothing from then on (a flag in this browser's
+// localStorage, never sent anywhere); ?me=0 turns it off. Nothing about it reaches the event log.
 (function () {
   "use strict";
+  const me = new URLSearchParams(location.search).get("me");
+  try {
+    if (me === "1") localStorage.setItem("twt.me", "1");
+    else if (me === "0") localStorage.removeItem("twt.me");
+  } catch (e) {}
+  let quiet = false;
+  try { quiet = localStorage.getItem("twt.me") === "1"; } catch (e) {}
   const body = document.body;
   const page = body.dataset.page, area = body.dataset.area || "none";
   const postTags = (body.dataset.postTags || "").split(",").filter(Boolean);
@@ -23,6 +33,7 @@
   }
 
   function emit(type, extra = {}) {
+    if (quiet) return;
     const ev = { type, page, area, via: visit.via, arrival: visit.arrival, ts: new Date().toISOString(), ...extra };
     if (body.dataset.release) ev.release = body.dataset.release;   // the release pages say which month
     fetch("/.netlify/functions/event-log", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(ev), keepalive: true }).catch(() => {});

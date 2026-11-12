@@ -66,12 +66,29 @@ const RELEASE = {
     "follow-click": { channel: ONE_OF("linkedin", "substack") },
   },
 };
-const FAMILY = { "postcode-lottery": LOTTERY, home: LOTTERY, explore: EXPLORE, release: RELEASE };
+// The monthly report, /monthly-release/ (web/monthly_release_page.py): page views, the areas chart's measure tabs, which
+// notes ("About this chart" and the like) get opened, follow clicks, and Copy link / Download PDF. Nothing typed, nothing about the reader.
+const MONTHLY = {
+  common: { page: ONE_OF("monthly-release"), area: (v) => v === "none", release: (v) => typeof v === "string" && /^\d{4}-\d{2}$/.test(v),
+            via: VIA, arrival: ONE_OF("direct", "post", "shared-link"), ts: TS },
+  types: {
+    "page-view": { "first?": (v) => v === true },
+    "switch": { control: ONE_OF("area-measure"), value: ONE_OF("waits", "over_52", "pct_under_18", "tests_pct_over_6") },
+    "notes-open": { section: (v) => SLUG.test(v) },
+    "follow-click": { channel: ONE_OF("linkedin", "substack") },
+    // Copy link and Download PDF, from the bar that docks at the bottom or the row at the end of the report; a chart's
+    // own Copy link (which chart, by its anchor) and the summary's
+    "copy": { action: ONE_OF("link", "chart-link", "summary-link"), from: ONE_OF("bar", "end", "chart", "summary"),
+              "chart?": (v) => SLUG.test(v) },
+    "download": { action: ONE_OF("pdf"), from: ONE_OF("bar", "end") },
+  },
+};
+const FAMILY = { "postcode-lottery": LOTTERY, home: LOTTERY, explore: EXPLORE, release: RELEASE, "monthly-release": MONTHLY };
 
 // The form's fields: everything any event can carry. web/tool_pages.py's static copy of the form must list exactly
 // these (the build checks), so Netlify stores every one.
 export const FIELDS = ["type", "page", "view", "area", "via", "arrival", "ts", "first", "result", "how", "to", "channel", "control", "value",
-  "on", "picker", "question", "action", "expected", "comment", "purpose", "post", "chart", "from", "release"];
+  "on", "picker", "question", "action", "expected", "comment", "purpose", "post", "chart", "from", "release", "section"];
 
 export function validate(ev) {
   if (!ev || typeof ev !== "object" || Array.isArray(ev)) return "not an object";

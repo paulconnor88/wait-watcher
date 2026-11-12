@@ -203,14 +203,14 @@ def build_tool(themes, page, masthead, long_date, links, dist):
 
     (dist / "privacy").mkdir()
     (dist / "privacy/index.html").write_text(page("What we keep | The Waiting Times", f"""{masthead(small=True)}<main id="main">
-<section class="block"><h1>What the explorer keeps</h1>
+<section class="block"><h1>What we keep</h1>
 <ul class="sources">
-<li>The explorer counts what people do with it: which charts they open, what they change, what they copy or download, whether a chart looked right, which post they came from. Each of those is sent on its own, with no name, email, code or cookie attached, so nothing ties one visit to the next.</li>
+<li>Our pages count what people do on them: which page a visit starts on, which charts and tabs they open, what they change, what they copy or download, whether a chart looked right, and which post or shared link they came from. Each of those is sent on its own, with no name, email, code or cookie attached, so nothing ties one visit to the next.</li>
 <li>If you tell us what you couldn't find, or that something looks off, we keep what you typed, with any email address, phone number or postcode taken out.</li>
 <li>If you leave feedback, we keep your message (with email addresses, phone numbers and postcodes taken out) and the chart you were on. An email is optional: leave one only if you'd like a reply.</li>
 <li>If you leave an email to talk to us for 15 minutes, it goes to a form of its own with the one thing you chose ("a news story" or "NHS work"). We use it to set up the call and nothing else.</li>
 <li>No accounts, no passwords, no third-party analytics and no cookies. Forms are handled by Netlify, our host.</li>
 <li>To have your email removed, reply to any of our Substack emails or message us on <a href="{esc(links['linkedin'])}">LinkedIn</a>.</li>
 </ul></section>
-</main>""", "", "What The Waiting Times' explorer keeps, and why."))
+</main>""", "", "What The Waiting Times keeps, and why."))
     print(f"  explorer: {sum(len(t['months']) for t in rtt['things'])} cuts, data to {rtt['months'][-1]['label']}")

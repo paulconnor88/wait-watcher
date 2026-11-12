@@ -170,6 +170,7 @@ def run_of_rises(series, month):
 
 
 RTT_RAW = os.path.join(PROJECT, "data", "raw", "rtt")
+SERIES_FROM = "2012-04"   # the long charts start when the 92% standard was introduced (NHS England's RTT user guidance)
 MIN_WAITS = 10_000        # hospitals ranked: NHS acute or specialist trusts with 10,000+ waits in both months
 MIN_RANK_COUNT = 150      # data check: under 150, don't rank (year-long waits)
 
@@ -210,6 +211,8 @@ def usual_wobble(month, measure):
         ok = (h[("total_patients", a)] >= MIN_WAITS) & (h[("total_patients", b)] >= MIN_WAITS)
         if measure == "pct":
             d = (h[("pct_within_18_weeks", b)] - h[("pct_within_18_weeks", a)])[ok]
+        elif measure == "waits":
+            d = ((h[("total_patients", b)] / h[("total_patients", a)] - 1) * 100)[ok]
         else:
             ok &= (h[("over_52_weeks", a)].clip(lower=0) + 0 >= MIN_RANK_COUNT) | (h[("over_52_weeks", b)] >= MIN_RANK_COUNT)
             d = ((h[("over_52_weeks", b)] / h[("over_52_weeks", a)] - 1) * 100)[ok]
@@ -300,6 +303,7 @@ def hospitals(month, last, missing_codes):
     both_total = {"now_all_rows": int(now["total"].sum()), "last_all_rows": int(prev["total"].sum())}
     w_pct, n_pct = usual_wobble(month, "pct")
     w_52, n_52 = usual_wobble(month, "52")
+    w_w, n_w = usual_wobble(month, "waits")
     for r in rows:
         r["pct18_bigger_than_usual"] = abs(r["pct18_change"]) > w_pct
         r["over52_rankable"] = max(r["over52_now"], r["over52_last"]) >= MIN_RANK_COUNT
@@ -308,11 +312,16 @@ def hospitals(month, last, missing_codes):
     # Check flag: a share moving 10+ points in a month is more often a recording change than a real one.
     for r in rows:
         r["check_first"] = abs(r["pct18_change"]) >= 10 or abs(r["waits_change_pct"]) >= 15
+        r["waits_bigger_than_usual"] = abs(r["waits_change_pct"]) > w_w
     rank = [r for r in rows if not r["check_first"]]
     by_pct = sorted([r for r in rank if r["pct18_bigger_than_usual"]], key=lambda r: r["pct18_change"])
     rank52 = sorted([r for r in rank if r["over52_bigger_than_usual"]], key=lambda r: r["over52_change"])
     return {
-        "wobble_pct_points": w_pct, "wobble_over52_pct": w_52,
+        "wobble_pct_points": w_pct, "wobble_over52_pct": w_52, "wobble_waits_pct": w_w,
+        "wobble_rule": {"window": "the 12 month-on-month changes before this month", "percentile": 75,
+                        "population": f"every provider in the kitchen's history (NHS and independent) with at least {MIN_WAITS:,} waits "
+                                      "in both months of a pair; year-long waits also need 150+ in either month",
+                        "counts": {"pct": n_pct, "over52": n_52, "waits": n_w}},
         "basis": "Who treats patients: each NHS acute or specialist trust's own waits (all rows of the RTT Full CSV for that provider, any commissioner).",
         "files": [os.path.basename(p_now), os.path.basename(p_last)],
         "rule": {
@@ -327,6 +336,10 @@ def hospitals(month, last, missing_codes):
         "under_18_down": [r for r in by_pct[:5] if r["pct18_change"] < 0],
         "over_52_down": [r for r in rank52[:5] if r["over52_change"] < 0],
         "over_52_up": [r for r in reversed(rank52[-5:]) if r["over52_change"] > 0],
+        "waits_up": sorted([r for r in rank if r["waits_bigger_than_usual"] and r["waits_change_pct"] > 0],
+                           key=lambda r: -r["waits_change_pct"])[:5],
+        "waits_down": sorted([r for r in rank if r["waits_bigger_than_usual"] and r["waits_change_pct"] < 0],
+                             key=lambda r: r["waits_change_pct"])[:5],
         "check_first": [{k: r[k] for k in ("code", "name", "pct18_change", "waits_change_pct")} for r in rows if r["check_first"]],
         "left_out": left_out,
         "all": rows,
@@ -443,6 +456,11 @@ def main():
         "waits_est": [int(rtt.loc[m, "waits_est"]) for m in long_m],
         "over_52_est": [int(rtt.loc[m, "over_52_est"]) for m in long_m],
         "pct18": [round(float(rtt.loc[m, "pct_18"]), 2) for m in long_m],
+        # From April 2012, when the 92% standard began (NHS England's series starts in August 2007).
+        "from_2012": {"months": [m for m in rtt.index if SERIES_FROM <= m <= month],
+                      "waits_est": [int(rtt.loc[m, "waits_est"]) for m in rtt.index if SERIES_FROM <= m <= month],
+                      "over_52_est": [int(rtt.loc[m, "over_52_est"]) for m in rtt.index if SERIES_FROM <= m <= month],
+                      "pct18": [round(float(rtt.loc[m, "pct_18"]), 2) for m in rtt.index if SERIES_FROM <= m <= month]},
         "tests_pct_by_year": {str(y): {m: round(float(dm.loc[m, "pct_over_6"]), 2) for m in dm.index if m.startswith(str(y))}
                               for y in range(int(month[:4]) - 2, int(month[:4]) + 1)},
     }

@@ -31,7 +31,17 @@
   // Free text (a "can't find it" request, a pulse comment) loses anything that could identify someone before it's sent
   const scrub = (t) => String(t).replace(/[^\s@]+@[^\s@]+/g, "[removed]").replace(/\+?\d[\d\s-]{8,}\d/g, "[removed]")
     .replace(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/gi, "[removed]");
+  // ?me=1 leaves this browser out (the same localStorage flag as assets/track.js; nothing is sent); ?me=0 undoes it
+  const quiet = (() => {
+    const me = new URLSearchParams(location.search).get("me");
+    try {
+      if (me === "1") localStorage.setItem("twt.me", "1");
+      else if (me === "0") localStorage.removeItem("twt.me");
+      return localStorage.getItem("twt.me") === "1";
+    } catch (e) { return false; }
+  })();
   function emit(type, extra = {}) {
+    if (quiet) return;
     for (const k of ["question", "comment"]) if (extra[k]) extra[k] = scrub(extra[k]);
     const ev = { type, page: "explore", view: BASE + EXP.toQuery({ ...st, via: null }), via: arrival.via, arrival: arrival.arrival, ts: new Date().toISOString(), ...extra };
     fetch("/.netlify/functions/event-log", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(ev), keepalive: true }).catch(() => {});
