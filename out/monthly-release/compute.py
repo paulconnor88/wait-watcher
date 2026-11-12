@@ -137,6 +137,29 @@ def shift_year(m, k):
     return f"{int(m[:4]) - k}{m[4:]}"
 
 
+def pct18_block(rtt, month, last, year_ago, eng):
+    """The share of waits within 18 weeks: NHS England's figure from submitted data (what the gate and the release
+    file check), with its with-estimates figure beside it, the last month it was this high, and the same two
+    months in earlier years."""
+    s = rtt["pct_18"]
+    now = float(s[month])
+    ours = eng["pct_under_18"]["now"]["value"]
+    if abs(ours - now) >= 0.005:
+        raise SystemExit(f"18-week share: published {now:.3f} but release file {ours:.3f}")
+    earlier = s[(s.index < month) & (s >= now)].dropna()
+    return {
+        "basis": "Waits still open at the month end that had waited 18 weeks or less, as a share of all open waits; "
+                 "NHS England's figure from submitted data. The standard is 92%.",
+        "now": round(now, 2), "last": round(float(s[last]), 2), "year_ago": round(float(s[year_ago]), 2),
+        "now_est": round(float(rtt.loc[month, "pct_18_est"]), 2), "last_est": round(float(rtt.loc[last, "pct_18_est"]), 2),
+        "change_points": round(now - float(s[last]), 2),
+        "highest_since": earlier.index[-1] if len(earlier) else None,
+        "highest_since_value": round(float(earlier.iloc[-1]), 2) if len(earlier) else None,
+        "same_months_before": [dict(r, **{"from": round(r["from"], 2), "to": round(r["to"], 2)})
+                               for r in same_pair_history(s, month, 2016)],
+    }
+
+
 def run_of_rises(series, month):
     """How many months in a row, up to and including `month`, the measure rose."""
     n, m = 0, month
@@ -351,6 +374,7 @@ def main():
                                            for m2 in window if shift_year(m2, k) in rtt.index}
                 for k in (2, 1)},
         },
+        "pct18": pct18_block(rtt, month, last, year_ago, eng),
         "tests": {
             "basis": "Waits for one of 15 key tests (DM01) at the month end; someone waiting for two tests counts twice. Standard: under 1% waiting over six weeks.",
             "pct_now": round(float(dm.loc[month, "pct_over_6"]), 2), "pct_last": round(float(dm.loc[last, "pct_over_6"]), 2),
@@ -369,6 +393,7 @@ def main():
         "footnoted_months": rtt.attrs.get("footnoted", []),
         "waits_est": [int(rtt.loc[m, "waits_est"]) for m in long_m],
         "over_52_est": [int(rtt.loc[m, "over_52_est"]) for m in long_m],
+        "pct18": [round(float(rtt.loc[m, "pct_18"]), 2) for m in long_m],
         "tests_pct_by_year": {str(y): {m: round(float(dm.loc[m, "pct_over_6"]), 2) for m in dm.index if m.startswith(str(y))}
                               for y in range(int(month[:4]) - 2, int(month[:4]) + 1)},
     }

@@ -187,6 +187,8 @@ def line_chart(months, values, lo, hi, fmt_axis, fmt_tip, ticks, notes_at, label
         out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{5 if last else 4}" fill="{c}" stroke="#FFFDF8" stroke-width="2"/>')
         anchor = "end" if x > W - (90 if N else 140) else "start" if x < (80 if N else 120) else "middle"
         lines = txt.split("\n")
+        if N and i == 0:      # phones: no room for a start label beside a steep line; the hover still gives it
+            continue
         for k, line in enumerate(lines):
             yy = (y - 14 - 15 * (len(lines) - 1 - k)) if above else (y + 22 + 15 * k)
             out.append(T(x, yy, line, 13, CLAY if last else INK, anchor, 700 if k == 0 else 400))
@@ -234,8 +236,9 @@ def diverging_rows(rows, fmt, label, highlight=None):
         out.append(T(L - 12, y + 19, lab, 14, INK if hi_ else MU, "end", 700 if hi_ else 400))
         out.append(f'<rect x="{x0:.1f}" y="{y + 6}" width="{max(x1 - x0, 1):.1f}" height="20" rx="3" '
                    f'fill="{CLAY if hi_ else GREY}" data-tip="{esc(lab)}: {esc(fmt(v))}" tabindex="0"/>')
-        tx = sx(v) + (8 if v >= 0 else -8)
-        out.append(T(tx, y + 20, fmt(v), 13, CLAY if hi_ else MU, "start" if v >= 0 else "end", 700 if hi_ else 400))
+        narrow_neg = W < 500 and v < 0      # phones: no room left of a negative bar, so label it right of zero
+        tx = cx + 8 if narrow_neg else sx(v) + (8 if v >= 0 else -8)
+        out.append(T(tx, y + 20, fmt(v), 13, CLAY if hi_ else MU, "start" if (v >= 0 or narrow_neg) else "end", 700 if hi_ else 400))
     return svg(h, "".join(out), label)
 
 
@@ -457,8 +460,8 @@ def hospitals_section(F):
          f'{H["compared"] - len(moved)} moved no more than in a usual month.</p>')
     if down:
         t += (f'<p class="t">{esc(strip_t(down[0]["name"]))} had the biggest drop in the share of waits under 18 weeks, from '
-              f'{down[0]["pct18_last"]:.0f}% to {down[0]["pct18_now"]:.0f}%.'
-              + (f' {esc(strip_t(up[0]["name"]))} had the biggest rise, from {up[0]["pct18_last"]:.0f}% to {up[0]["pct18_now"]:.0f}%.' if up else "")
+              f'{down[0]["pct18_last"]:.1f}% to {down[0]["pct18_now"]:.1f}%.'
+              + (f' {esc(strip_t(up[0]["name"]))} had the biggest rise, from {up[0]["pct18_last"]:.1f}% to {up[0]["pct18_now"]:.1f}%.' if up else "")
               + "</p>")
     t += figure("Every hospital trust: change in the share of waits under 18 weeks",
                 f"{last} to {ml}, percentage points. Each dot is one trust. Coloured: moved more than in a usual month.",
@@ -574,11 +577,17 @@ def page(F, rel, month, draft, words=None):
 
     run_txt = (f"{'up' if up52 else 'down'} {WORDS.get(streak, streak)} months running" if streak >= 2
                else f"{'up' if up52 else 'down'} since {last}")
-    tiles = (f'<div class="tiles">'
-             f'<div class="tile"><p class="l">Waiting list</p><p class="v">{L["now"] / 1e6:.2f}m</p><p class="d"><b>{sgn(L["change"], 0)}</b> since {last}</p></div>'
-             f'<div class="tile"><p class="l">Waits over a year</p><p class="v">{about(O["now"], -2)}</p><p class="d"><b>{sgn(O["change"], 0)}</b>, {run_txt}</p></div>'
-             f'<div class="tile"><p class="l">Test waits over six weeks</p><p class="v">{Tt["pct_now"]:.1f}%</p><p class="d">{"up" if tests_up else "down"} from {Tt["pct_last"]:.1f}% in {last}</p></div>'
-             '</div>')
+    order = words.get("sections") or ["list", "long", "tests"]     # the three approved headlines, in order
+    P18 = F.get("pct18")
+    tile = {
+        "list": f'<div class="tile"><p class="l">Waiting list</p><p class="v">{L["now"] / 1e6:.2f}m</p><p class="d"><b>{sgn(L["change"], 0)}</b> since {last}</p></div>',
+        "long": f'<div class="tile"><p class="l">Waits over a year</p><p class="v">{about(O["now"], -2)}</p><p class="d"><b>{sgn(O["change"], 0)}</b>, {run_txt}</p></div>',
+        "tests": f'<div class="tile"><p class="l">Test waits over six weeks</p><p class="v">{Tt["pct_now"]:.1f}%</p><p class="d">{"up" if tests_up else "down"} from {Tt["pct_last"]:.1f}% in {last}</p></div>',
+    }
+    if P18:
+        tile["pct18"] = (f'<div class="tile"><p class="l">Waits under 18 weeks</p><p class="v">{P18["now"]:.1f}%</p>'
+                         f'<p class="d">{"up" if P18["change_points"] > 0 else "down"} from {P18["last"]:.1f}% in {last}</p></div>')
+    tiles = '<div class="tiles">' + "".join(tile[k] for k in order) + '</div>'
 
     subs = F["submission_changes"]
     sub_txt = "; ".join([f"{nice_name(x['name'])} sent figures for {last} but not {ml}" for x in subs["stopped"]]
@@ -592,14 +601,16 @@ def page(F, rel, month, draft, words=None):
     else:
         seas_txt = f"The list grew between {last} and {ml} in {rose_n} of the {len(earlier)} years since {earlier[0]['year']}."
     bigger = [r["year"] for r in earlier if r["to"] - r["from"] > change]
-    smaller_recent = [str(r["year"]) for r in earlier[-2:] if r["to"] - r["from"] < change]
+    smaller_recent = [str(r["year"]) for r in earlier[-2:] if 0 < r["to"] - r["from"] < change]
+    fell_recent = [str(r["year"]) for r in earlier[-2:] if r["to"] - r["from"] < 0]
     if not bigger:
         cmp_txt = f"This year's change was the biggest rise of the {len(earlier) + 1} years."
-    elif not smaller_recent:
-        cmp_txt = f"{len(bigger)} of the previous {len(earlier)} years saw a bigger rise."
     else:
-        cmp_txt = (f"This year's was bigger than in {' and '.join(smaller_recent)}, but {len(bigger)} of the earlier years "
-                   f"saw bigger rises ({', '.join(map(str, bigger))}).")
+        cmp_txt = f"{len(bigger)} of the previous {len(earlier)} years saw a bigger rise."
+        if smaller_recent:
+            cmp_txt += f" It was bigger than in {' and '.join(smaller_recent)}."
+        if fell_recent:
+            cmp_txt += f" In {' and '.join(fell_recent)} the list fell."
     where_txt = []
     if L["now"] < wv[peak_i] and peak_i != len(wv) - 1:
         where_txt.append(f"The list is still below its peak in {mabbr(months[peak_i])}")
@@ -672,6 +683,47 @@ def page(F, rel, month, draft, words=None):
                    f"Someone waiting for two tests counts twice. Source: NHS England, Diagnostic waiting times and activity "
                    f"(DM01), {F['month_label']}."))
 
+    S18 = ""
+    if P18:
+        p_up = P18["change_points"] > 0
+        hs = P18["highest_since"]
+        since_txt = ""
+        if p_up and hs and hs < F["year_ago"]:
+            since_txt = f" That's the highest share since {mon(hs)} {hs[:4]}."
+        elif p_up and not hs:
+            since_txt = " That's the highest share in NHS England's series."
+        p18 = S["pct18"]
+        f_lo, f_hi, f_ticks = nice_range(p18, n=4)
+        notes_f = {months[0]: (f"{p18[0]:.1f}%\n{mabbr(months[0])}", False), months[-1]: (f"{p18[-1]:.1f}%", True)}
+        lo_i = min(range(len(p18)), key=lambda i: p18[i])
+        if lo_i not in (0, len(p18) - 1):
+            notes_f[months[lo_i]] = (f"{p18[lo_i]:.1f}%\n{mabbr(months[lo_i])}", False)
+        chartF = both(lambda: line_chart(months, p18, f_lo, f_hi, lambda v: f"{v:g}%", lambda v: f"{v:.1f}% under 18 weeks",
+                                         f_ticks, notes_f, f"Share of waits under 18 weeks, {mabbr(months[0])} to {mabbr(months[-1])}"))
+        seas18 = P18["same_months_before"]
+        rows18 = [(str(r_["year"]), r_["to"] - r_["from"]) for r_ in seas18] + [(month[:4], P18["change_points"])]
+        chartG = both(lambda: year_bars(rows18, lambda v: sgn(v, 1, " pts"),
+                                        f"Change in the share under 18 weeks between {last} and {ml}, each year"))
+        fell = sum(not r_["rose"] for r_ in seas18)
+        recent = seas18[-2:]
+        recent_txt = (" It rose in each of the last two years too." if all(r_["rose"] for r_ in recent) and p_up else
+                      " It fell in each of the last two years too." if not any(r_["rose"] for r_ in recent) and not p_up else "")
+        S18 = (f'<h2>{esc(words.get("h_pct18") or ("More waits were under 18 weeks" if p_up else "Fewer waits were under 18 weeks"))}</h2>'
+               f'<p class="t">{P18["now"]:.1f}% of waits had lasted 18 weeks or less at the end of {ml}, '
+               f'{"up" if p_up else "down"} from {P18["last"]:.1f}% in {last}.{since_txt}</p>'
+               f'<p class="t">A year ago it was {P18["year_ago"]:.1f}%. The NHS standard is 92%.</p>'
+               + figure("Waits under 18 weeks", f"Share of waits for hospital treatment that had lasted 18 weeks or less, England, "
+                        f"{mabbr(months[0])} to {mabbr(months[-1])}. The axis starts at {f_lo:g}%.", chartF,
+                        f"NHS England's figure from the waits hospitals reported. Source: NHS England, Referral to Treatment "
+                        f"waiting times, {F['month_label']}.",
+                        [f"Including NHS England's estimates for hospitals that sent no figures, it was {P18['now_est']:.2f}%, "
+                         f"against {P18['last_est']:.2f}% in {last}."])
+               + f'<p class="t">This share fell between {last} and {ml} in {fell} of the {len(seas18)} years since '
+                 f'{seas18[0]["year"]}.{recent_txt}</p>'
+               + figure(f"The share under 18 weeks between {last} and {ml}, every year since {seas18[0]['year']}",
+                        f"Change from {last} to {ml}, each year, percentage points", chartG,
+                        "Source: NHS England, Referral to Treatment waiting times."))
+
     r = rel["reconciliation"]
     sc = F["self_check"]
     checks = (f'<div class="split"><p class="kick">How we checked</p></div>'
@@ -711,9 +763,7 @@ def page(F, rel, month, draft, words=None):
   {banner}
   <main id="main"><article>
     {tiles}
-    {S1}
-    {S2}
-    {S3}
+    {"".join({"list": S1, "long": S2, "tests": S3, "pct18": S18}[k] for k in order)}
     {areas_section(F, rel)}
     {hospitals_section(F)}
     {checks}

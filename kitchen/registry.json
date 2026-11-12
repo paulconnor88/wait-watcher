@@ -10,13 +10,13 @@
       "licence": "Open Government Licence v3.0",
       "script": "kitchen/sources/rtt.py",
       "status": "ingested",
-      "last_fetched": "2026-11-09T12:58:28Z",
-      "latest_month": "2026-08",
+      "last_fetched": "2026-11-12T11:21:40Z",
+      "latest_month": "2026-09",
       "lag": "about 6 weeks after month end",
       "grain": "trust (provider) and area (ICB)",
       "join_key": "ODS provider code; ICB name",
       "first_period": "2023-04",
-      "last_period": "2026-08"
+      "last_period": "2026-09"
     },
     {
       "name": "rtt_new_periods",
@@ -318,9 +318,9 @@
       "licence": "Open Government Licence v3.0",
       "script": "kitchen/sources/ambulance.py",
       "status": "ingested",
-      "last_fetched": "2026-11-09T13:04:42Z",
+      "last_fetched": "2026-11-12T11:21:42Z",
       "first_period": "2024-04",
-      "last_period": "2026-09",
+      "last_period": "2026-10",
       "note": "Standards: C1 mean 7 min / 90th 15 min; C2 mean 18 min (interim 30) / 90th 40 min. Earlier months are revised each month. 90th centiles can't be added up across trusts."
     },
     {

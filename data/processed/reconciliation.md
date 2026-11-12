@@ -1,32 +1,32 @@
 # Reconciliation
 
-2,865 checks: 2,865 exact, 0 failed.
+2,916 checks: 2,916 exact, 0 failed.
 
 | Source | Measure | Periods | Exact | Latest | Ours | Published | Explained gap | Residual |
 |---|---|---|---|---|---|---|---|---|
-| rtt | people waiting | 41 | 41 | 2026-08 | 7,189,213 | 7,158,164 | +31,049 | +0 |
-| rtt | waiting over 52 weeks | 41 | 41 | 2026-08 | 112,958 | 109,936 | +3,022 | +0 |
-| rtt | waiting within 18 weeks | 41 | 41 | 2026-08 | 4,684,589 | 4,667,554 | +17,035 | +0 |
-| dm01 | people waiting (each test and the total) | 464 | 464 | 2026-08 | 1,833,070 | 1,827,219 | +5,851 | +0 |
-| dm01 | waiting 6+ weeks (each test and the total) | 464 | 464 | 2026-08 | 452,306 | 451,008 | +1,298 | +0 |
-| cancer | 31D patients | 29 | 29 | 2026-08 | 55,049 | 55,049 | +0 | +0 |
-| cancer | 31D within standard | 29 | 29 | 2026-08 | 50,701 | 50,701 | +0 | +0 |
-| cancer | 62D patients | 29 | 29 | 2026-08 | 27,909 | 27,909 | +0 | +0 |
-| cancer | 62D within standard | 29 | 29 | 2026-08 | 20,066 | 20,066 | +0 | +0 |
-| cancer | FDS patients | 29 | 29 | 2026-08 | 273,664 | 273,664 | +0 | +0 |
-| cancer | FDS within standard | 29 | 29 | 2026-08 | 214,991 | 214,991 | +0 | +0 |
-| ae | attendances | 30 | 30 | 2026-09 | 2,444,743 | 2,444,743 | +0 | +0 |
-| ae | over 4 hours | 30 | 30 | 2026-09 | 626,751 | 626,751 | +0 | +0 |
-| ae | 12+ hours from decision to admit | 30 | 30 | 2026-09 | 50,582 | 50,582 | +0 | +0 |
+| rtt | people waiting | 42 | 42 | 2026-09 | 7,104,965 | 7,074,324 | +30,641 | +0 |
+| rtt | waiting over 52 weeks | 42 | 42 | 2026-09 | 113,490 | 110,546 | +2,944 | +0 |
+| rtt | waiting within 18 weeks | 42 | 42 | 2026-09 | 4,678,830 | 4,661,896 | +16,934 | +0 |
+| dm01 | people waiting (each test and the total) | 480 | 480 | 2026-09 | 1,880,788 | 1,874,878 | +5,910 | +0 |
+| dm01 | waiting 6+ weeks (each test and the total) | 480 | 480 | 2026-09 | 424,181 | 422,997 | +1,184 | +0 |
+| cancer | 31D patients | 30 | 30 | 2026-09 | 60,544 | 60,544 | +0 | +0 |
+| cancer | 31D within standard | 30 | 30 | 2026-09 | 55,404 | 55,404 | +0 | +0 |
+| cancer | 62D patients | 30 | 30 | 2026-09 | 30,522 | 30,522 | +0 | +0 |
+| cancer | 62D within standard | 30 | 30 | 2026-09 | 21,565 | 21,565 | +0 | +0 |
+| cancer | FDS patients | 30 | 30 | 2026-09 | 300,367 | 300,367 | +0 | +0 |
+| cancer | FDS within standard | 30 | 30 | 2026-09 | 228,835 | 228,835 | +0 | +0 |
+| ae | attendances | 31 | 31 | 2026-10 | 2,500,999 | 2,500,999 | +0 | +0 |
+| ae | over 4 hours | 31 | 31 | 2026-10 | 651,134 | 651,134 | +0 | +0 |
+| ae | 12+ hours from decision to admit | 31 | 31 | 2026-10 | 57,840 | 57,840 | +0 | +0 |
 | ers | slot issues | 30 | 30 | 2026-09 | 366,174 | 366,174 | +0 | +0 |
 | ers | bookings | 30 | 30 | 2026-09 | 1,000,214 | 1,000,214 | +0 | +0 |
-| ambulance | category 1 incidents | 30 | 30 | 2026-09 | 78,493 | 78,493 | +0 | +0 |
-| ambulance | category 2 incidents | 30 | 30 | 2026-09 | 399,842 | 399,842 | +0 | +0 |
-| ambulance | category 2 total response seconds | 30 | 30 | 2026-09 | 751,050,247 | 751,050,247 | +0 | +0 |
-| ambulance | category 2 mean | 30 | 30 | 2026-09 | 1,878 | 1,878 | +0 | +0 |
-| wlmds | people waiting | 29 | 29 | 2026-08-30 | 7,122,072 | 7,122,072 | +0 | +0 |
-| wlmds | waiting over 52 weeks | 29 | 29 | 2026-08-30 | 116,365 | 116,365 | +0 | +0 |
-| community | people waiting, all services | 29 | 29 | 2026-08 | 1,249,906 | 1,251,534 | -1,628 | +0 |
+| ambulance | category 1 incidents | 31 | 31 | 2026-10 | 85,267 | 85,267 | +0 | +0 |
+| ambulance | category 2 incidents | 31 | 31 | 2026-10 | 418,942 | 418,942 | +0 | +0 |
+| ambulance | category 2 total response seconds | 31 | 31 | 2026-10 | 823,075,686 | 823,075,686 | +0 | +0 |
+| ambulance | category 2 mean | 31 | 31 | 2026-10 | 1,965 | 1,965 | +0 | +0 |
+| wlmds | people waiting | 30 | 30 | 2026-09-27 | 7,091,826 | 7,091,826 | +0 | +0 |
+| wlmds | waiting over 52 weeks | 30 | 30 | 2026-09-27 | 121,719 | 121,719 | +0 | +0 |
+| community | people waiting, all services | 30 | 30 | 2026-09 | 1,257,374 | 1,259,103 | -1,729 | +0 |
 | gpad | appointments | 30 | 30 | 2026-09 | 34,134,084 | 34,134,084 | +0 | +0 |
 | uec_sitreps | G&A beds open | 250 | 250 | 2026-03-28 | 100,461 | 100,461 | +0 | +0 |
 | uec_sitreps | G&A beds occupied | 250 | 250 | 2026-03-28 | 92,951 | 92,951 | +0 | +0 |
