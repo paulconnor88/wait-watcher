@@ -1,7 +1,11 @@
 {
  "_about": "Words for September 2026: section order and headings from the headlines proposed on 12 Nov 2026 (list, 18-week share, year-long waits). Words only: the page fills every number from facts.json. The page title is neutral and built from the month.",
- "sections": ["list", "pct18", "long"],
+ "sections": [
+  "list",
+  "pct18",
+  "long"
+ ],
  "h_list": "The list held steady",
- "h_pct18": "A bigger share of waits were under 18 weeks",
+ "h_pct18": "A slightly bigger share of waits were under 18 weeks",
  "h_long": "Year-long waits kept rising"
 }

@@ -36,22 +36,26 @@ SEPT = mrp.page(F, REL, "2026-09", True, WORDS)
 def test_structure_and_neutral_title():
     t = text(SEPT)
     assert "<h1>September 2026 waiting times</h1>" in SEPT
-    assert "NHS England figures for September 2026, published 12 November 2026. Compared with August." in t
+    assert "These figures, for September 2026, were released on 12 November 2026." in t
     order = [SEPT.index(f'id="{i}"') for i in ("summary", "list", "pct18", "long", "takeaway", "checks")]
     assert order == sorted(order)
     for sec in ("list", "pct18", "long"):   # each metric carries its own areas and trusts
         part = SEPT.split(f'id="{sec}"')[1].split('<section')[0]
-        assert "Where patients live" in part and "Who treats patients" in part
+        assert "By area" in part and "By hospital" in part
+        assert part.index("<figure") < part.index('<p class="t">')         # the chart leads
     assert "tests-over-six" not in SEPT and "Tests over six weeks" not in SEPT
 
 
 def test_accuracy_rules():
     p = prose(SEPT)
-    assert "rather than rising by 5,766" in p and "fell by 83,840" in p
-    assert "89,606 difference" in p and "Nottingham University Hospitals" in p
+    t = text(SEPT)                     # the missing-trusts detail sits in its dropdown, under the chart
+    assert "rather than rising by 5,766" in t and "fell by 83,840" in t
+    assert "89,606 difference" in t and "Nottingham University Hospitals" in t
+    assert t.index('What the missing trusts do to this number') < t.index("Since 2012")
     assert "highest share since September 2021" in p
+    assert ";" not in prose(SEPT) and ";" not in text(SEPT.split('class="dnote"')[1].split("</div>")[0])
     assert "35% lower than a year ago" in p and "36%" not in p          # 116,353 / 180,329 - 1 = -35.5%
-    assert mrp.STANDARD_QUOTE in text(SEPT)
+    assert mrp.STANDARD_QUOTE[1:] in text(SEPT)          # quoted mid-sentence, so lower-case "the"
     assert "isn't the share of people treated within 18 weeks" in p
     for banned in ("most improved", "best performing", "worst", "because of", "due to", "we don't know why"):
         assert banned not in p.lower(), banned
@@ -63,7 +67,8 @@ def test_accuracy_rules():
 
 def test_recording_change_marked_in_chart_and_lead():
     lead = prose(SEPT.split('id="list"')[1].split('id="trusts-waits"')[0])
-    assert "partly paperwork, not patients" in lead and "St George's" in lead
+    assert "aren't patients moving" in lead and "St George's" in lead and "paperwork" not in SEPT
+    assert "were recorded under South West London in August and under other areas in September" in lead
     assert "South West London *" in SEPT and 'fill="#FFFDF8" stroke=' in SEPT
 
 
@@ -87,7 +92,8 @@ def test_default_words_follow_direction():
     t = prose(mrp.page(f, REL, "2026-09", True, {"sections": ["list", "pct18", "long"]}))
     h = mrp.page(f, REL, "2026-09", True, {})
     assert "The list got shorter" in h and "A smaller share of waits were under 18 weeks" in h and "Year-long waits fell" in h
-    assert "about 20,000 fewer than in August" in t and "rather than falling by 20,000" in t
+    assert "green because it is better than August" in h
+    assert "about 20,000 fewer than in August" in t and "rather than falling by 20,000" in text(h)
     assert "month in a row" not in t and "paperwork" not in t
 
 

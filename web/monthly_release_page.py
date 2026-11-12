@@ -106,7 +106,7 @@ table.mv th{text-align:left;font-weight:600;color:var(--mu);font-size:13px;paddi
 table.mv td{padding:7px 8px 7px 0;border-bottom:1px solid var(--bd);vertical-align:top}
 table.mv td.n,table.mv th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 details.notes{margin:6px 0 0}details.notes summary{font-size:15px;min-height:40px}
-details.notes p,details.notes li{font-size:15px;color:var(--mu);line-height:1.6}
+details.notes p,details.notes li{font-size:15px;color:var(--mu);line-height:1.6}details.notes a,details.notes code{overflow-wrap:anywhere}
 .quiet{padding:10px 14px;border-radius:10px;background:var(--np);font-size:15px;line-height:1.55;margin:6px 0 12px}
 .take{background:var(--cd);border:1.5px solid var(--bd);border-radius:12px;padding:18px 20px;margin:52px 0 0}
 .take h2{font-size:22px;margin:0 0 8px}.take p{font-size:18px;line-height:1.6;margin:0 0 8px}
@@ -266,46 +266,125 @@ def figure(title, sub, chart, caption, notes=None, fid=None):
 
 # ---------------------------------------------------------------- charts
 
-def line_chart(months, values, lo, hi, fmt_axis, fmt_tip, ticks, notes_at, label, h=300, color=INK, ref=None):
-    """One series over time. notes_at: {month: (text, above_bool)} direct labels. Hover per month."""
+HALO = ' stroke="#F7F1E6" stroke-width="4" stroke-linejoin="round" paint-order="stroke"'
+
+
+def line_chart(months, values, lo, hi, fmt_axis, fmt_tip, ticks, notes_at, label, h=300, color=INK, ref=None,
+               end_color=CLAY, extra=()):
+    """One series over time. notes_at: {month: (text, prefer_above)} direct labels, each placed on whichever side of
+    the line keeps it clear of the line, with a paper halo. extra: [(month, value, text)] plain notes in the plot.
+    Months label the x axis for a year or so of data, years for longer runs. Hover per month."""
     N = W < 500
-    L, R, Tp, B = (40 if N else 54), (10 if N else 16), 16, 34
+    L, R, Tp, B = (40 if N else 54), (10 if N else 16), 18, 34
     sx = lambda i: L + i * (W - L - R) / (len(months) - 1)
     sy = lambda v: Tp + (hi - v) / (hi - lo) * (h - Tp - B)
     out = []
     for t in ticks:
         out.append(f'<line x1="{L}" x2="{W - R}" y1="{sy(t):.1f}" y2="{sy(t):.1f}" stroke="{GRID}" stroke-width="1"/>')
         out.append(T(L - 8, sy(t) + 4, fmt_axis(t), 12, FAINT, "end"))
-    years = [i for i, m in enumerate(months) if m.endswith("-01")]
-    gap = (W - L - R) / max(len(months) - 1, 1) * 12          # pixels per year
-    every = max(1, math.ceil(44 / gap))                         # keep year labels at least 44px apart
-    for i in years:
-        if int(months[i][:4]) % every == 0:
-            out.append(T(sx(i), h - 10, months[i][:4] if gap * every > 34 else "'" + months[i][2:4], 12, FAINT, "middle"))
+    per = (W - L - R) / max(len(months) - 1, 1)
+    if len(months) <= 25:                                       # a year or so: label months
+        every = max(1, math.ceil(46 / per))
+        for i, m in enumerate(months):
+            if (len(months) - 1 - i) % every == 0:
+                out.append(T(sx(i), h - 10, f"{calendar.month_abbr[int(m[5:])]} {m[2:4]}", 12, FAINT, "middle"))
+    else:
+        every = max(1, math.ceil(44 / (per * 12)))
+        for i, m in enumerate(months):
+            if m.endswith("-01") and int(m[:4]) % every == 0:
+                out.append(T(sx(i), h - 10, m[:4] if per * 12 * every > 34 else "'" + m[2:4], 12, FAINT, "middle"))
     if ref is not None:
         out.append(f'<line x1="{L}" x2="{W - R}" y1="{sy(ref[0]):.1f}" y2="{sy(ref[0]):.1f}" stroke="{CLAY}" '
                    f'stroke-width="1.5" stroke-dasharray="5 4"/>')
-        out.append(T(W - R, sy(ref[0]) - 6, ref[1], 12, CLAY, "end", 700))
-    pts = " ".join(f"{sx(i):.1f},{sy(v):.1f}" for i, v in enumerate(values))
-    out.append(f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="2.25" stroke-linejoin="round"/>')
-    for m, (txt, above) in notes_at.items():
+        out.append(T(W - R, sy(ref[0]) - 6, ref[1], 12, CLAY, "end", 700, HALO))
+    pts = [(sx(i), sy(v)) for i, v in enumerate(values)]
+    out.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="none" stroke="{color}" '
+               f'stroke-width="2.25" stroke-linejoin="round"/>')
+    for m, v, txt in extra:
         i = months.index(m)
-        x, y = sx(i), sy(values[i])
+        out.append(T(sx(i), sy(v), txt, 12, MU, "middle", 400, HALO))
+    dense = []                                                  # the line, sampled finely, to keep labels off it
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        for k in range(6):
+            dense.append((x0 + (x1 - x0) * k / 6, y0 + (y1 - y0) * k / 6))
+    dense.append(pts[-1])
+    placed = []                                                 # boxes of labels already drawn
+    order = sorted(notes_at.items(), key=lambda kv: months.index(kv[0]) != len(months) - 1)   # this month first
+    for m, (txt, above) in order:
+        i = months.index(m)
+        x, y = pts[i]
         last = i == len(months) - 1
-        c = CLAY if last else INK
+        c = end_color if last else INK
         out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{5 if last else 4}" fill="{c}" stroke="#FFFDF8" stroke-width="2"/>')
-        anchor = "end" if x > W - (90 if N else 140) else "start" if x < (80 if N else 120) else "middle"
-        lines = txt.split("\n")
         if N and i == 0:      # phones: no room for a start label beside a steep line; the hover still gives it
             continue
+        lines = txt.split("\n")
+        wd = max(len(t_) for t_ in lines) * 7.2 + 6
+        ht = 15 * len(lines) + 2
+        centre = "end" if x > W - (90 if N else 140) else "start" if x < (80 if N else 120) else "middle"
+
+        def cand(kind):
+            """(anchor, text x, box left, box top) for a label above, below, left or right of the point."""
+            if kind in ("above", "below"):
+                left = x - wd if centre == "end" else x if centre == "start" else x - wd / 2
+                top = (y - 12 - 15 * len(lines)) if kind == "above" else (y + 9)
+                return centre, x, left, top
+            top = y - ht / 2
+            return ("end", x - 9, x - 9 - wd, top) if kind == "left" else ("start", x + 9, x + 9, top)
+
+        def score(kind):
+            _, _, bl, bt = cand(kind)
+            off = 0 if (Tp - 14 <= bt and bt + ht <= h - B + 4 and L - 4 <= bl and bl + wd <= W - R + 6) else 99
+            line = sum(1 for px, py in dense if bl - 2 <= px <= bl + wd + 2 and bt - 2 <= py <= bt + ht + 2)
+            clash = sum(1 for ql, qt, qw, qh in placed if bl < ql + qw and ql < bl + wd and bt < qt + qh and qt < bt + ht)
+            return off + line + 50 * clash
+
+        kinds = ["above", "below", "left", "right"] if above else ["below", "above", "right", "left"]
+        best = min(kinds, key=lambda k_: (score(k_), kinds.index(k_)))
+        anchor, tx, bl, bt = cand(best)
+        placed.append((bl, bt, wd, ht))
         for k, line in enumerate(lines):
-            yy = (y - 14 - 15 * (len(lines) - 1 - k)) if above else (y + 22 + 15 * k)
-            out.append(T(x, yy, line, 13, CLAY if last else INK, anchor, 700 if k == 0 else 400))
+            out.append(T(tx, bt + 12 + 15 * k, line, 13, c, anchor, 700 if k == 0 else 400, HALO))
     step = (W - L - R) / (len(months) - 1)
     for i, (m, v) in enumerate(zip(months, values)):
         out.append(f'<rect x="{sx(i) - step / 2:.1f}" y="{Tp}" width="{step:.1f}" height="{h - Tp - B}" fill="transparent" '
                    f'data-tip="{esc(mabbr(m))}: {esc(fmt_tip(v))}"/>')
     return svg(h, "".join(out), label)
+
+
+def trust_bars(items, label, band=None, fmt=lambda v: sgn(v, 1), good_up=False):
+    """The biggest movers each way, as bars either side of no change. items: [(name, change, tip)], rises first.
+    Names sit left of the bars on desktop and above them on phones. The shaded band, if given, is a usual month."""
+    N = W < 500
+    L, R, rh = (12, 12, 44) if N else (250, 64, 30)
+    gap_after = sum(1 for _, v, _ in items if v > 0)
+    h = rh * len(items) + (10 if gap_after and gap_after < len(items) else 0) + 30
+    ext = max([abs(v) for _, v, _ in items] + [(band or 0) * 1.3]) * (1.35 if N else 1.12)
+    cx = L + (W - L - R) / 2
+    sx = lambda v: cx + v / ext * (W - L - R) / 2
+    out = []
+    if band:
+        out.append(f'<rect x="{sx(-band):.1f}" y="0" width="{sx(band) - sx(-band):.1f}" height="{h - 22}" fill="{BAND}"/>')
+    out.append(f'<line x1="{cx:.1f}" x2="{cx:.1f}" y1="0" y2="{h - 22}" stroke="{FAINT}"/>')
+    out.append(T(cx, h - 6, "no change", 11, FAINT, "middle"))
+    y = 4
+    for k, (name, v, tip) in enumerate(items):
+        if k == gap_after and 0 < k:
+            y += 10
+        c = GOOD if (v > 0) == good_up else CLAY
+        bar_y = y + (20 if N else 7)
+        if N:
+            out.append(T(L, y + 13, name, 12.5, INK, "start"))
+        else:
+            out.append(T(L - 12, y + 19, name, 12.5, INK, "end"))
+        x0, x1 = sorted((cx, sx(v)))
+        out.append(f'<rect x="{x0:.1f}" y="{bar_y}" width="{max(x1 - x0, 1):.1f}" height="16" rx="3" fill="{c}"/>')
+        lx, anchor = (sx(v) + 6, "start") if v > 0 else (sx(v) - 6, "end")
+        out.append(T(lx, bar_y + 13, fmt(v), 12.5, c, anchor, 700, HALO))
+        out.append(f'<rect x="0" y="{y}" width="{W}" height="{rh}" fill="transparent" tabindex="0" data-tip="{esc(tip)}"/>')
+        y += rh
+    return svg(h, "".join(out), label)
+
 
 
 def year_bars(rows, fmt, label, h=230, highlight_last=True):
@@ -579,12 +658,12 @@ def recoding(F):
 # ---------------------------------------------------------------- the page's parts
 
 def summary(F, order):
-    """The month's three measures, charts first: a big number, one line, and the last 13 months as a small line."""
+    """The month's three measures, charts first: a big number, one line, and the last 13 months as a small line. The
+    last dot is green when the month is better than the one before and red when it's worse, and the key says so."""
     L, O, P18, S = F["list"], F["over_52"], F["pct18"], F["series"]
-    last = mon(F["last_month"])
-    months = S["months"][-13:]
+    last, ml = mon(F["last_month"]), mon(F["month"])
 
-    def mini(vals, label):
+    def mini(vals, label, better):
         w, h, pad = 220, 64, 6
         lo, hi = min(vals), max(vals)
         sx = lambda i: pad + i * (w - 2 * pad) / (len(vals) - 1)
@@ -593,27 +672,33 @@ def summary(F, order):
         return (f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{esc(label)}"><polyline points="{pts}" fill="none" '
                 f'stroke="{INK}" stroke-width="2" stroke-linejoin="round"/><circle cx="{sx(len(vals) - 2):.1f}" '
                 f'cy="{sy(vals[-2]):.1f}" r="3.5" fill="{GREY}"/><circle cx="{sx(len(vals) - 1):.1f}" cy="{sy(vals[-1]):.1f}" '
-                f'r="5" fill="{CLAY}" stroke="#FFFDF8" stroke-width="2"/></svg>')
+                f'r="5" fill="{GOOD if better else CLAY}" stroke="#FFFDF8" stroke-width="2"/></svg>')
 
     streak, up52 = O["streak"], O["direction"] == "up"
+    p_up = P18["change_points"] > 0
     cards = {
-        "list": ("Waiting list", f"{L['now'] / 1e6:.2f}m", "waits",
-                 f'<b>{"Up" if L["change"] > 0 else "Down"} about {about(abs(L["change"]))}</b> on {last}',
-                 mini(S["waits_est"][-13:], f"Waiting list over the 13 months to {F['month_label']}")),
-        "pct18": ("Under 18 weeks", f"{P18['now']:.1f}%", "of waits still open",
-                  f'<b class="{"good" if P18["change_points"] > 0 else ""}">{"Up" if P18["change_points"] > 0 else "Down"}</b> '
-                  f'from {P18["last"]:.1f}% in {last}',
-                  mini(S["pct18"][-13:], f"Share of waits under 18 weeks over the 13 months to {F['month_label']}")),
-        "long": ("Over a year", about(O["now"], -2), "waits",
-                 (f'<b>{"Up" if up52 else "Down"} {WORDS.get(streak, streak)} months running</b>' if streak >= 2 else
-                  f'<b>{"Up" if up52 else "Down"}</b> on {last}'),
-                 mini(S["over_52_est"][-13:], f"Waits over a year over the 13 months to {F['month_label']}")),
+        "list": ("Waiting list", f"{L['now'] / 1e6:.2f}m", L["change"] < 0,
+                 f'{"Up" if L["change"] > 0 else "Down"} about {about(abs(L["change"]))} on {last}',
+                 S["waits_est"][-13:], f"Waiting list over the 13 months to {F['month_label']}"),
+        "pct18": ("Under 18 weeks", f"{P18['now']:.1f}%", p_up,
+                  f'{"Up" if p_up else "Down"} from {P18["last"]:.1f}% in {last}',
+                  S["pct18"][-13:], f"Share of waits under 18 weeks over the 13 months to {F['month_label']}"),
+        "long": ("Over a year", about(O["now"], -2), not up52,
+                 (f'{"Up" if up52 else "Down"} {WORDS.get(streak, streak)} months running' if streak >= 2 else
+                  f'{"Up" if up52 else "Down"} on {last}'),
+                 S["over_52_est"][-13:], f"Waits over a year over the 13 months to {F['month_label']}"),
     }
     html_ = "".join(f'<a class="card3" href="#{k}"><p class="l">{esc(c[0])}</p><p class="v">{esc(c[1])}</p>'
-                    f'<p class="d">{c[3]}</p>{c[4]}</a>' for k in order if k in cards for c in [cards[k]])
+                    f'<p class="d"><b class="{"good" if c[2] else ""}">{esc(c[3])}</b></p>{mini(c[4], c[5], c[2])}</a>'
+                    for k in order if k in cards for c in [cards[k]])
+    key = (f'<div class="key" style="margin-top:10px"><span><i style="background:{GREY}"></i>{esc(last)}</span>'
+           f'<span><i style="background:{GOOD}"></i>{esc(ml)}, better than {esc(last)}</span>'
+           f'<span><i style="background:{CLAY}"></i>{esc(ml)}, worse than {esc(last)}</span></div>'
+           f'<p class="small muted" style="margin:0">Better means a shorter list, a bigger share under 18 weeks, or fewer '
+           f'waits over a year. Each line is the last 13 months.</p>')
     return (f'<section class="sum" id="summary" aria-labelledby="sumH"><h2 id="sumH">{esc(F["month_label"])} at a glance</h2>'
-            f'<div class="cards">{html_}</div><div class="sumrow"><span>Each line is the last 13 months; the dot is '
-            f'{esc(F["month_label"])}. Tap a card for the detail.</span>{copy_button("summary", "this summary")}</div></section>')
+            f'<div class="cards">{html_}</div>{key}<div class="sumrow"><span>Tap a card for the detail.</span>'
+            f'{copy_button("summary", "this summary")}</div></section>')
 
 
 def usual_month_definition(rel, k, kind, H=None):
@@ -621,153 +706,185 @@ def usual_month_definition(rel, k, kind, H=None):
     if H is None:
         w = rel["measures"][k]["usual_monthly_change_in_an_area"]
         unit = "%" if kind == "count" else " points"
-        return (f"How the band is worked out: we took every area's change from one month to the next over the 12 months "
+        return (f"How the band is worked out. We took every area's change from one month to the next over the 12 months "
                 f"before this one ({w['pairs'][0].replace('..', ' to ')} through {w['pairs'][-1].replace('..', ' to ')}), "
-                f"counting only areas with a fair figure in both months: {w['changes_looked_at']:,} changes. Ignoring whether "
-                f"each went up or down, 3 in 4 of them were {w['value']:.1f}{unit} or smaller. The band runs that far either "
-                f"side of no change. It describes the past year, not how much any area should move.")
+                f"counting only areas with a fair figure in both months. That's {w['changes_looked_at']:,} changes. Ignoring "
+                f"whether each went up or down, 3 in 4 of them were {w['value']:.1f}{unit} or smaller. The band runs that far "
+                f"either side of no change. It describes the past year, not how much any area should move.")
     rule = H["wobble_rule"]
-    return (f"How the band is worked out: we took the change from one month to the next for {rule['population']}, over "
-            f"{rule['window']}. Ignoring whether each went up or down, 3 in 4 of them were no bigger than the band's edge. "
-            "It describes the past year, not how much any trust should move.")
+    c = rule["counts"]
+    return ("How the band is worked out. We took the change from one month to the next at every provider in our data, NHS "
+            "or independent, with at least 10,000 waits in both months, over the 12 monthly changes before this month. "
+            f"That's {c['waits']:,} changes for list size and {c['pct']:,} for the share under 18 weeks. For year-long waits a "
+            f"provider also needs at least 150 such waits in either month ({c['over52']:,} changes). Ignoring whether each "
+            "went up or down, 3 in 4 of them were no bigger than the band's edge. It describes the past year, not how much "
+            "any trust should move.")
 
 
 def area_block(F, rel, k, kind, bad_up, fmt, measure_words, first=False):
-    """Where patients live, for one measure: the lead, every compared area as a dot, and who isn't shown."""
+    """By area, for one measure: one line on what the count is, the chart, then what moved and who isn't shown."""
     A = F["areas"]["changes"][k]
     last, ml = mon(F["last_month"]), mon(F["month"])
     rows = area_rows(rel, k, kind)
     band = A["threshold"]
-    marked, notes = recoding(F)
+    marked = set()
+    recode = F["areas"].get("recoding", [])
+    for h in recode:
+        marked.update(m["area"] for m in h["moves"] if abs(m["change"]) >= 2000)
     marked_here = [r[0] for r in rows if r[0] in marked]
     moved = A["areas_above_threshold"]
     lead = []
     if first:
-        lead.append("Each of England's 36 local NHS areas counts the waits of the people who live there, wherever they're "
-                    "treated. Every area moves up and down a little each month. The shaded band shows a usual month: over "
-                    "the past year, 3 in 4 monthly changes were smaller than its edge. Dots outside it moved more than usual.")
+        lead.append("Every area moves up and down a little each month. The shaded band shows a usual month. Over the past "
+                    "year, 3 in 4 monthly changes were smaller than its edge. Dots outside it moved more than usual.")
     of = f"the {len(rows)} areas we could compare"
     if moved:
         s_ = f"In {ml}, {num(moved)} of {of} moved more than usual on {measure_words}."
         clean = sorted([r for r in rows if abs(r[1]) > band and r[0] not in marked], key=lambda r: -abs(r[1]))
         if clean:
-            s_ += f" The biggest move that isn't a recording change was in {clean[0][0]}: {fmt(clean[0][1])}."
+            s_ += f" The biggest move that isn't a recording change was in {clean[0][0]} ({fmt(clean[0][1])})."
         lead.append(s_)
     else:
         lead.append(f"In {ml}, none of {of} moved more than usual on {measure_words}.")
-    big_marked = [m for m in marked_here if any(r[0] == m and abs(r[1]) > band for r in rows)]
-    if big_marked:
-        lead.append(f"Some of those moves are partly paperwork, not patients. {' '.join(notes)} The areas affected are "
-                    f"marked * with an open circle.")
-    elif marked_here and first:
-        lead.append(f"{' '.join(notes)} The areas affected are marked * with an open circle.")
-    left = "; ".join(f"{x['name']} ({why(x['why'], last)})" for x in A["left_out"])
+    if marked_here:
+        for h in recode:
+            lost = [m for m in h["moves"] if m["change"] < 0]
+            if first:
+                lead.append(f"About {about(-sum(m['change'] for m in lost), -2)} of {possessive(strip_t(h['name']))} waits "
+                            f"were recorded under {' and '.join(m['area'] for m in lost)} in {last} and under other areas "
+                            f"in {ml}, while its own list barely changed ({n0(h['total_last'])} to {n0(h['total_now'])} waits). "
+                            f"So those area moves aren't patients moving. The areas affected are marked * with an open circle.")
+            else:
+                lead.append(f"Areas marked * with an open circle are affected by {possessive(strip_t(h['name']))} recording "
+                            f"change, explained under the waiting list.")
     key = ('<div class="key"><span><i style="background:#D85A30"></i>Worse than usual</span>'
            '<span><i style="background:#1F4A36"></i>Better than usual</span><span><i class="band"></i>A usual month</span>'
-           + ('<span><i class="ring"></i>* Recording change (see above)</span>' if marked_here else "") + '</div>')
+           + ('<span><i class="ring"></i>* Recording change, not patients moving</span>' if marked_here else "")
+           + '<span><i style="background:#B4B2A9"></i>Within a usual month</span></div>')
     fid = f"areas-{k.replace('_', '-')}"
     chart = key + both(lambda: ranked_dots(rows, band, fmt, f"Change by area, {last} to {ml}", bad_up, set(marked_here)))
-    notes_ = [usual_month_definition(rel, k, kind)]
-    return ('<h3>Where patients live</h3>' + "".join(f'<p class="t">{esc(p)}</p>' for p in lead)
-            + figure(f"Change by area, {last} to {ml}", f"{len(rows)} areas. The shaded band is a usual month: "
+    left = A["left_out"]
+    left_html = ""
+    if left:
+        left_html = (f'<details class="notes" data-n="{fid}-not-shown"><summary>Areas not shown, and why</summary><ul>'
+                     + "".join(f"<li>{esc(x['name'])}: {esc(why(x['why'], last))}</li>" for x in left) + "</ul></details>")
+    return ('<h3>By area</h3><p class="t">Areas count the waits of the people who live there, wherever they\'re treated.</p>'
+            + figure(f"Change by area, {last} to {ml}", f"{len(rows)} areas. The shaded band is a usual month, "
                      f"{fmt(band).lstrip('+')} either way.", chart,
-                     (f"Not shown: {left}. " if left else "") + f"{CAVEAT} Areas are integrated care boards (April 2026 "
-                     f"boundaries). Source: NHS England, Referral to Treatment waiting times, {F['month_label']}.",
-                     notes_, fid))
+                     f"{CAVEAT} Areas are integrated care boards (April 2026 boundaries). Source: NHS England, Referral to "
+                     f"Treatment waiting times, {F['month_label']}.", [usual_month_definition(rel, k, kind)], fid)
+            + left_html + "".join(f'<p class="t">{esc(p)}</p>' for p in lead))
 
 
 def trust_table(lst, cols):
-    return ('<table class="mv"><thead><tr><th>Trust</th>' + "".join(f'<th class="n">{esc(c)}</th>' for c, _, _ in cols)
+    return ('<table class="mv"><thead><tr><th>Hospital trust</th>' + "".join(f'<th class="n">{esc(c)}</th>' for c, _ in cols)
             + "</tr></thead><tbody>" + "".join(
-                f'<tr><td>{esc(strip_t(r["name"]))}</td>' + "".join(f'<td class="n">{f(r)}</td>' for _, f, _ in cols) + "</tr>"
+                f'<tr><td>{esc(strip_t(r["name"]))}</td>' + "".join(f'<td class="n">{f(r)}</td>' for _, f in cols) + "</tr>"
                 for r in lst) + "</tbody></table>")
 
 
-def trust_intro(H, first):
-    s = ("This counts each hospital trust's own list, whoever the patients are and wherever they live. It's a different "
-         "count from the areas above, so the two are never added together.")
-    if first:
-        s += (f" The shaded band works the same way, using trusts' own changes over the past year. {H['compared']} NHS "
-              "acute and specialist trusts are compared: those with at least 10,000 waits that sent figures in both months.")
-    return s
+HOSP_LINE = ("Hospitals count their own lists, whoever the patients are and wherever they live. The two counts are never "
+             "added together.")
 
 
-def trust_block_list(F):
+def trust_figure(F, fid, title, sub, items, band, fmt, good_up, table, caption, H, key_words):
+    better, worse = key_words
+    key = (f'<div class="key"><span><i style="background:#1F4A36"></i>{esc(better)}</span>'
+           f'<span><i style="background:#D85A30"></i>{esc(worse)}</span>'
+           + ('<span><i class="band"></i>A usual month</span>' if band else "") + '</div>')
+    return figure(title, sub, key + both(lambda: trust_bars(items, title, band, fmt, good_up)) + table, caption,
+                  [usual_month_definition(None, None, None, H)], fid)
+
+
+def trust_block_list(F, first):
     H = F["hospitals"]
     last, ml = mon(F["last_month"]), mon(F["month"])
     band = H["wobble_waits_pct"]
-    rows = [(r["code"], r["waits_change_pct"], f"{nice_name(r['name'])}: {n0(r['waits_last'])} to {n0(r['waits_now'])} waits "
-             f"({sgn(r['waits_change_pct'])}%)") for r in H["all"] if not r["check_first"]]
+    ok = [r for r in H["all"] if not r["check_first"]]
     up, down = H.get("waits_up", []), H.get("waits_down", [])
-    n_out = sum(1 for _, v, _ in rows if abs(v) > band)
-    named = {r["code"] for r in H["all"] if not r["check_first"] and abs(r["waits_change_pct"]) > band}
-    lead = trust_intro(H, True) + f" {n_out} of {len(rows)} trusts' lists moved more than usual in {ml}."
-    if up and down:
-        lead += (f" {possessive(strip_t(up[0]['name']))} grew most ({sgn(up[0]['waits_change_pct'])}%); "
-                 f"{possessive(strip_t(down[0]['name']))} fell most ({sgn(down[0]['waits_change_pct'])}%).")
-    cols = [(last, lambda r: n0(r["waits_last"]), None), (ml, lambda r: n0(r["waits_now"]), None),
-            ("Change", lambda r: f'<b style="color:{CLAY if r["waits_change_pct"] > 0 else GOOD}">{sgn(r["waits_change_pct"])}%</b>', None)]
-    key = ('<div class="key"><span><i style="background:#D85A30"></i>List grew more than usual</span>'
-           '<span><i style="background:#1F4A36"></i>List fell more than usual</span><span><i class="band"></i>A usual month</span></div>')
-    return ('<h3>Who treats patients</h3>' + f'<p class="t">{esc(lead)}</p>'
-            + figure(f"Every trust: change in its waiting list, {last} to {ml}",
-                     f"Each dot is one trust, by % change in its waits. The shaded band is a usual month: {sgn(-band)}% to {sgn(band)}%.",
-                     key + both(lambda: swarm(rows, band, lambda v: sgn(v, 1), f"Change in waits at {len(rows)} trusts", named, good_up=False))
-                     + (f'<p class="cs" style="margin-top:10px">Biggest moves each way</p>' + trust_table(up + down, cols) if up or down else ""),
-                     f"Trusts' own lists, all patients. A list can fall because people are treated, or because it's checked and "
-                     f"people who no longer need to wait are removed. Source: NHS England, Referral to Treatment waiting times, "
-                     f"{F['month_label']}.", [usual_month_definition(None, None, None, H)], "trusts-waits"))
+    n_out = sum(1 for r in ok if abs(r["waits_change_pct"]) > band)
+    items = [(strip_t(r["name"]), r["waits_change_pct"], f"{nice_name(r['name'])}: {n0(r['waits_last'])} to "
+              f"{n0(r['waits_now'])} waits ({sgn(r['waits_change_pct'])}%)") for r in up + down]
+    lead = f"{num(n_out).capitalize()} of the {len(ok)} trusts we compared saw their list move more than usual in {ml}."
+    if first:
+        lead += (" We compare NHS acute and specialist trusts with at least 10,000 waits that sent figures in both months. "
+                 "The shaded band works the same way as for areas, using trusts' own changes over the past year.")
+    cols = [(last, lambda r: n0(r["waits_last"])), (ml, lambda r: n0(r["waits_now"])),
+            ("Change", lambda r: f'<b style="color:{CLAY if r["waits_change_pct"] > 0 else GOOD}">{sgn(r["waits_change_pct"])}%</b>')]
+    fig = trust_figure(F, "trusts-waits", f"The biggest changes in trusts' lists, {last} to {ml}",
+                       f"Up to five each way, by % change in waits. The shaded band is a usual month, "
+                       f"{band:.1f}% either way.", items, band, lambda v: sgn(v, 1, "%"), False, trust_table(up + down, cols),
+                       f"A list can fall because people are treated, or because it's checked and people who no longer need "
+                       f"to wait are removed. Source: NHS England, Referral to Treatment waiting times, {F['month_label']}.",
+                       H, ("List shrank", "List grew"))
+    return '<h3>By hospital</h3>' + f'<p class="t">{esc(HOSP_LINE)}</p>' + fig + f'<p class="t">{esc(lead)}</p>'
 
 
-def trust_block_pct18(F):
+def trust_block_pct18(F, first):
     H = F["hospitals"]
     last, ml = mon(F["last_month"]), mon(F["month"])
     band = H["wobble_pct_points"]
     moved = [r for r in H["all"] if not r["check_first"] and abs(r["pct18_change"]) > band]
-    rows = [(r["code"], r["pct18_change"], f"{nice_name(r['name'])}: {r['pct18_last']:.1f}% to {r['pct18_now']:.1f}% "
-             f"({sgn(r['pct18_change'])} points)") for r in H["all"] if not r["check_first"]]
-    up = sorted([r for r in moved if r["pct18_change"] > 0], key=lambda r: -r["pct18_change"])
-    down = sorted([r for r in moved if r["pct18_change"] < 0], key=lambda r: r["pct18_change"])
-    lead = trust_intro(H, False) + f" {len(moved)} of {len(rows)} trusts moved more than usual on this measure."
-    if up:
-        lead += f" {possessive(strip_t(up[0]['name']))} share rose most, from {up[0]['pct18_last']:.1f}% to {up[0]['pct18_now']:.1f}%."
-    if down:
-        lead += f" {possessive(strip_t(down[0]['name']))} fell most, from {down[0]['pct18_last']:.1f}% to {down[0]['pct18_now']:.1f}%."
-    cols = [(last, lambda r: f"{r['pct18_last']:.1f}%", None), (ml, lambda r: f"{r['pct18_now']:.1f}%", None),
-            ("Change", lambda r: f'<b style="color:{GOOD if r["pct18_change"] > 0 else CLAY}">{sgn(r["pct18_change"])}</b>', None)]
-    key = ('<div class="key"><span><i style="background:#1F4A36"></i>Share rose more than usual</span>'
-           '<span><i style="background:#D85A30"></i>Share fell more than usual</span><span><i class="band"></i>A usual month</span></div>')
-    return ('<h3>Who treats patients</h3>' + f'<p class="t">{esc(lead)}</p>'
-            + figure(f"Every trust: change in its share under 18 weeks, {last} to {ml}",
-                     f"Each dot is one trust, in percentage points. The shaded band is a usual month: {sgn(-band)} to {sgn(band)} points.",
-                     key + both(lambda: swarm(rows, band, lambda v: sgn(v, 1), f"Change in share under 18 weeks at {len(rows)} trusts",
-                                              {r["code"] for r in moved}))
-                     + (f'<p class="cs" style="margin-top:10px">Trusts that moved more than usual</p>' + trust_table(up + down, cols) if moved else ""),
-                     f"Trusts' own lists, all patients. Source: NHS England, Referral to Treatment waiting times, {F['month_label']}.",
-                     [usual_month_definition(None, None, None, H)], "trusts-pct-under-18"))
+    up = sorted([r for r in moved if r["pct18_change"] > 0], key=lambda r: -r["pct18_change"])[:5]
+    down = sorted([r for r in moved if r["pct18_change"] < 0], key=lambda r: r["pct18_change"])[:5]
+    ok = [r for r in H["all"] if not r["check_first"]]
+    items = [(strip_t(r["name"]), r["pct18_change"], f"{nice_name(r['name'])}: {r['pct18_last']:.1f}% to "
+              f"{r['pct18_now']:.1f}% ({sgn(r['pct18_change'])} points)") for r in up + down]
+    lead = f"{num(len(moved)).capitalize()} of the {len(ok)} trusts we compared moved more than usual on this measure."
+    if len(moved) > len(items):
+        lead += " The chart shows the biggest five each way."
+    cols = [(last, lambda r: f"{r['pct18_last']:.1f}%"), (ml, lambda r: f"{r['pct18_now']:.1f}%"),
+            ("Change", lambda r: f'<b style="color:{GOOD if r["pct18_change"] > 0 else CLAY}">{sgn(r["pct18_change"])}</b>')]
+    if not items:
+        return ('<h3>By hospital</h3>' + f'<p class="t">{esc(HOSP_LINE)} No trust moved more than usual on this measure.</p>')
+    fig = trust_figure(F, "trusts-pct-under-18", f"The biggest changes in trusts' share under 18 weeks, {last} to {ml}",
+                       f"Percentage points, up to five each way. The shaded band is a usual month, {band:.1f} points either way.",
+                       items, band, lambda v: sgn(v, 1), True, trust_table(up + down, cols),
+                       f"Trusts' own lists, all patients. Source: NHS England, Referral to Treatment waiting times, "
+                       f"{F['month_label']}.", H, ("Share rose", "Share fell"))
+    return '<h3>By hospital</h3>' + f'<p class="t">{esc(HOSP_LINE)}</p>' + fig + f'<p class="t">{esc(lead)}</p>'
 
 
-def trust_block_long(F):
+def trust_block_long(F, first):
     H = F["hospitals"]
     last, ml = mon(F["last_month"]), mon(F["month"])
-    o = H["over_52_up"] + H["over_52_down"]
-    lead = trust_intro(H, False)
-    if not o:
-        return '<h3>Who treats patients</h3>' + f'<p class="t">{esc(lead)} No trust\'s year-long waits moved more than usual.</p>'
-    big = max(o, key=lambda r: abs(r["over52_change"]))
-    lead += (f" The biggest move was at {strip_t(big['name'])}: {n0(big['over52_last'])} to {n0(big['over52_now'])} "
-             f"year-long waits.")
-    rows = [(strip_t(r["name"]), r["over52_last"], r["over52_now"],
-             f"{nice_name(r['name'])}: {n0(r['over52_last'])} in {last}, {n0(r['over52_now'])} in {ml}") for r in o]
+    up, down = H["over_52_up"], H["over_52_down"]
+    if not up and not down:
+        return '<h3>By hospital</h3>' + f'<p class="t">{esc(HOSP_LINE)} No trust\'s year-long waits moved more than usual.</p>'
     n_more = sum(r["over52_bigger_than_usual"] for r in H["all"])
-    return ('<h3>Who treats patients</h3>' + f'<p class="t">{esc(lead)}</p>'
-            + figure(f"Year-long waits: the biggest moves by trust, {last} to {ml}",
-                     "Grey dot: last month. Arrow: this month.",
-                     both(lambda: arrows(rows, "Year-long waits at the trusts that moved most")),
-                     f"Up to five biggest rises and falls among the {n_more} trusts with at least 150 year-long waits in either "
-                     f"month whose change was bigger than usual ({H['wobble_over52_pct']:.0f}%). {CAVEAT} A fall can also come "
-                     f"from checking the list and removing people who no longer need to wait. Source: NHS England, Referral to "
-                     f"Treatment waiting times, {F['month_label']}.", [usual_month_definition(None, None, None, H)], "trusts-over-52"))
+    items = [(strip_t(r["name"]), r["over52_change"], f"{nice_name(r['name'])}: {n0(r['over52_last'])} in {last}, "
+              f"{n0(r['over52_now'])} in {ml}") for r in up + down]
+    cols = [(last, lambda r: n0(r["over52_last"])), (ml, lambda r: n0(r["over52_now"])),
+            ("Change", lambda r: f'<b style="color:{CLAY if r["over52_change"] > 0 else GOOD}">{sgn(r["over52_change"], 0)}</b>')]
+    lead = (f"{num(n_more).capitalize()} trusts with at least 150 year-long waits moved more than usual "
+            f"(a change of more than {H['wobble_over52_pct']:.0f}%). The chart shows the biggest five each way, in waits.")
+    fig = trust_figure(F, "trusts-over-52", f"The biggest changes in trusts' year-long waits, {last} to {ml}",
+                       "Change in the number of waits over 52 weeks, up to five each way.", items, None,
+                       lambda v: sgn(v, 0), False, trust_table(up + down, cols),
+                       f"{CAVEAT} A fall can also come from checking the list and removing people who no longer need to wait. "
+                       f"Source: NHS England, Referral to Treatment waiting times, {F['month_label']}.", H,
+                       ("Fewer year-long waits", "More year-long waits"))
+    return '<h3>By hospital</h3>' + f'<p class="t">{esc(HOSP_LINE)}</p>' + fig + f'<p class="t">{esc(lead)}</p>'
+
+
+def recent(F, key, fmt_axis, fmt_tip, better, title, sub_measure, zero=False, ref=None):
+    """The last year: this month last year to now, month by month."""
+    S = F["series"]
+    months, vals = S["months"][-13:], S[key][-13:]
+    lo, hi, ticks = nice_range(vals, n=4, zero=zero)
+    ml, last = mon(F["month"]), mon(F["last_month"])
+    notes_at = {months[0]: (fmt_tip(vals[0]), True), months[-1]: (fmt_tip(vals[-1]), True)}
+    # The one genuine turning point, if there is one: the month furthest from a straight line between the year's ends.
+    n_ = len(vals) - 1
+    dev = [abs(v - (vals[0] + (vals[-1] - vals[0]) * i / n_)) for i, v in enumerate(vals)]
+    k = max(range(1, n_), key=lambda i: dev[i])
+    if dev[k] > 0.25 * (max(vals) - min(vals)):
+        notes_at[months[k]] = (f"{fmt_tip(vals[k])}\n{mabbr(months[k])}", vals[k] >= max(vals[0], vals[-1]))
+    chart = both(lambda: line_chart(months, vals, lo, hi, fmt_axis, fmt_tip, ticks, notes_at, title, h=240,
+                                    end_color=GOOD if better else CLAY, ref=ref))
+    axis = "" if zero else f" The axis starts at {fmt_axis(lo)}."
+    return (chart, f"{sub_measure}, {mabbr(months[0])} to {mabbr(months[-1])}.{axis} The last dot is {ml}, "
+                   f"{'green because it is better' if better else 'red because it is worse'} than {last}.")
 
 
 def section_list(F, rel, words, first):
@@ -785,40 +902,48 @@ def section_list(F, rel, words, first):
     if low_i not in (peak_i, len(wv) - 1):
         p2 += (f" It then fell to {millions(wv[low_i])} in {mlong(months[low_i])}, and has risen in {num(rises)} of the "
                f"{num(len(wv) - 1 - low_i)} months since.")
-    subs = F["submission_changes"]
-    stopped = subs["stopped"]
+    stopped = sorted(F["submission_changes"]["stopped"], key=lambda x: -(x["waits_in_last_month"] or 0))
     diff = L["change"] - L["submitted_only_change"]
     gap = sum(x["waits_in_last_month"] or 0 for x in stopped)
     so = L["submitted_only_change"]
-    cav = (f"These figures include NHS England's estimates for the {num(len(F['missing_hospitals']))} trusts that sent no figures. "
-           f"Counting only the figures trusts sent, the list {'fell' if so < 0 else 'rose'} by {n0(abs(so))} rather than "
-           f"{'rising' if L['change'] > 0 else 'falling'} by {n0(abs(L['change']))}.")
+    n_miss = num(len(F["missing_hospitals"]))
+    detail = (f"Counting only the figures trusts sent, the list {'fell' if so < 0 else 'rose'} by {n0(abs(so))} rather "
+              f"than {'rising' if L['change'] > 0 else 'falling'} by {n0(abs(L['change']))}.")
     if stopped and gap and abs(diff - gap) <= 0.02 * gap:
-        stopped = sorted(stopped, key=lambda x: -(x["waits_in_last_month"] or 0))
         named = [(f"the {strip_t(x['name'])} trust" if " and " in strip_t(x["name"]) else strip_t(x["name"]))
                  + f" ({n0(x['waits_in_last_month'])} waits in {last})" for x in stopped]
         names = named[0] if len(named) == 1 else ", ".join(named[:-1]) + " and " + named[-1]
-        cav += (f" The {n0(abs(diff))} difference is the waits at the trust{'s' if len(stopped) > 1 else ''} that stopped "
-                f"sending figures this month: {names}.")
+        detail += (f" The {n0(abs(diff))} difference is the waits at the trust{'s' if len(stopped) > 1 else ''} that "
+                   f"stopped sending figures this month, {names}.")
+    detail_html = (f'<details class="notes" data-n="list-missing-trusts"><summary>What the missing trusts do to this '
+                   f'number</summary><p>{esc(detail)}</p><p>NHS England estimates each missing trust from the last figures '
+                   f'it sent, and adds those estimates to England\'s totals.</p></details>')
+    ch_r, sub_r = recent(F, "waits_est", lambda v: f"{v / 1e6:.2f}m", lambda v: f"{v / 1e6:.2f}m", not up,
+                         "Waiting list, the last year", "Waits for hospital treatment in England")
     notes_at = {months[0]: (f"{m2(wv[0])}\n{mabbr(months[0])}", False), months[peak_i]: (f"Peak {m2(wv[peak_i])}\n{mabbr(months[peak_i])}", True)}
     if low_i not in (peak_i, len(wv) - 1):
         notes_at[months[low_i]] = (f"{m2(wv[low_i])}\n{mabbr(months[low_i])}", False)
     notes_at[months[-1]] = (m2(wv[-1]), True)
     lo, hi, ticks = nice_range(wv, zero=True)
-    chart = both(lambda: line_chart(months, wv, lo, hi, lambda v: f"{v / 1e6:.0f}m", lambda v: f"{n0(v)} waits", ticks, notes_at,
-                                    f"Waiting list, {mabbr(months[0])} to {mabbr(months[-1])}"))
-    body = (f'<p class="t">{esc(p1)}</p><p class="t">{esc(p2)}</p><p class="caveat">{esc(cav)}</p>'
-            + figure("The waiting list since 2012", f"Waits for hospital treatment in England, {mabbr(months[0])} to "
-                     f"{mabbr(months[-1])}, with NHS England's estimates for trusts that sent no figures.", chart,
-                     f"Source: NHS England, Referral to Treatment waiting times, {F['month_label']} (RTT Overview Timeseries).",
-                     [f"A wait is one person waiting for one treatment. The number of people is NHS England's estimate.",
-                      f"The chart starts in April 2012, when the 92% standard was introduced. NHS England's series goes back to "
-                      f"August 2007."]
-                     + ([f"NHS England marks {', '.join(mabbr(m) for m in F['series']['footnoted_months'])} with an asterisk in "
-                         f"its series; the file gives no note for it."] if F["series"].get("footnoted_months") else []),
+    ch_l = both(lambda: line_chart(months, wv, lo, hi, lambda v: f"{v / 1e6:.0f}m", lambda v: f"{n0(v)} waits", ticks,
+                                   notes_at, f"Waiting list, {mabbr(months[0])} to {mabbr(months[-1])}",
+                                   end_color=GOOD if not up else CLAY))
+    visible = f"Includes NHS England's estimates for the {n_miss} trusts that sent no figures."
+    body = (figure("The last year", sub_r, ch_r, f"{visible} Source: NHS England, Referral to Treatment waiting times, "
+                   f"{F['month_label']}.", None, "recent-waits")
+            + detail_html
+            + figure("Since 2012", f"Waits for hospital treatment in England, {mabbr(months[0])} to {mabbr(months[-1])}.",
+                     ch_l, f"{visible} Source: NHS England, Referral to Treatment waiting times, {F['month_label']} (RTT "
+                     f"Overview Timeseries).",
+                     ["A wait is one person waiting for one treatment. The number of people is NHS England's estimate.",
+                      "The chart starts in April 2012, when the 92% standard was introduced. NHS England's series goes back "
+                      "to August 2007."]
+                     + ([f"NHS England marks {', '.join(mabbr(m) for m in F['series']['footnoted_months'])} with an asterisk "
+                         f"in its series. The file gives no note for it."] if F["series"].get("footnoted_months") else []),
                      "trend-waits")
+            + f'<p class="t">{esc(p1)}</p><p class="t">{esc(p2)}</p>'
             + area_block(F, rel, "waits", "count", True, lambda v: sgn(v, 1, "%"), "the size of their waiting list", first)
-            + trust_block_list(F))
+            + trust_block_list(F, first))
     return (f'<section class="metric" id="list"><p class="kick">The waiting list</p>'
             f'<h2>{esc(words.get("h_list") or ("The list grew" if up else "The list got shorter"))}</h2>{body}</section>')
 
@@ -833,12 +958,14 @@ def section_pct18(F, rel, words, first):
           f"{'up' if p_up else 'down'} from {P18['last']:.1f}% in {last}.")
     if p_up and hs and hs < F["year_ago"]:
         p1 += f" That's the highest share since {mon(hs)} {hs[:4]}."
+    p1 += f" A year ago it was {P18['year_ago']:.1f}%."
     cav = ("This counts waits that haven't finished yet. It isn't the share of people treated within 18 weeks, and a "
            "higher share doesn't on its own mean that waits got shorter.")
     met = [m for m, v in zip(months, pv) if v >= 92]
-    p2 = f"A year ago it was {P18['year_ago']:.1f}%."
-    std = (f"The standard, in NHS England's words: “{STANDARD_QUOTE}”"
+    std = (f"The standard, in NHS England's words, is that “{STANDARD_QUOTE[0].lower() + STANDARD_QUOTE[1:]}”"
            + (f" It was last met in {mon(met[-1])} {met[-1][:4]}." if met else ""))
+    ch_r, sub_r = recent(F, "pct18", lambda v: f"{v:g}%", lambda v: f"{v:.1f}%", p_up,
+                         "Share under 18 weeks, the last year", "Waits still open that had lasted 18 weeks or less, England")
     notes_at = {months[0]: (f"{pv[0]:.1f}%\n{mabbr(months[0])}", True)}
     if met:
         notes_at[met[-1]] = (f"Last at 92%+\n{mabbr(met[-1])}", True)
@@ -847,19 +974,21 @@ def section_pct18(F, rel, words, first):
     if hs and hs in months:
         notes_at[hs] = (f"{P18['highest_since_value']:.1f}%\n{mabbr(hs)}", True)
     notes_at[months[-1]] = (f"{pv[-1]:.1f}%", True)
-    chart = both(lambda: line_chart(months, pv, 40, 100, lambda v: f"{v:g}%", lambda v: f"{v:.1f}% under 18 weeks",
-                                    [40, 60, 80, 100], notes_at, f"Share of waits under 18 weeks, {mabbr(months[0])} to "
-                                    f"{mabbr(months[-1])}", ref=(92, "Standard: 92%")))
-    body = (f'<p class="t">{esc(p1)}</p><p class="caveat">{esc(cav)}</p><p class="t">{esc(p2)} {esc(std)}</p>'
-            + figure("The share of waits under 18 weeks since 2012", f"Waits still open that had lasted 18 weeks or less, "
-                     f"England, {mabbr(months[0])} to {mabbr(months[-1])}. The dashed line is the 92% standard. The axis "
-                     f"starts at 40%.", chart,
-                     f"NHS England's figure from the waits trusts reported. Source: NHS England, Referral to Treatment waiting "
-                     f"times, {F['month_label']}; the standard: {STANDARD_SOURCE}.",
-                     [f"Including NHS England's estimates for trusts that sent no figures, it was {P18['now_est']:.2f}% in {ml} "
-                      f"and {P18['last_est']:.2f}% in {last}."], "trend-pct-under-18")
+    ch_l = both(lambda: line_chart(months, pv, 40, 100, lambda v: f"{v:g}%", lambda v: f"{v:.1f}% under 18 weeks",
+                                   [40, 60, 80, 100], notes_at, f"Share of waits under 18 weeks, {mabbr(months[0])} to "
+                                   f"{mabbr(months[-1])}", ref=(92, "Standard 92%"), end_color=GOOD if p_up else CLAY))
+    body = (figure("The last year", sub_r, ch_r, f"NHS England's figure from the waits trusts reported. Source: NHS England, "
+                   f"Referral to Treatment waiting times, {F['month_label']}.",
+                   [f"Including NHS England's estimates for trusts that sent no figures, it was {P18['now_est']:.2f}% in {ml} "
+                    f"and {P18['last_est']:.2f}% in {last}."], "recent-pct-under-18")
+            + f'<p class="caveat">{esc(cav)}</p>'
+            + figure("Since 2012", f"Waits still open that had lasted 18 weeks or less, England, {mabbr(months[0])} to "
+                     f"{mabbr(months[-1])}. The dashed red line is the 92% standard. The axis starts at 40%.", ch_l,
+                     f"Source: NHS England, Referral to Treatment waiting times, {F['month_label']}. The standard is from "
+                     f"{STANDARD_SOURCE}.", None, "trend-pct-under-18")
+            + f'<p class="t">{esc(p1)}</p><p class="t">{esc(std)}</p>'
             + area_block(F, rel, "pct_under_18", "share", False, lambda v: sgn(v, 1, " pts"), "the share of waits under 18 weeks", first)
-            + trust_block_pct18(F))
+            + trust_block_pct18(F, first))
     return (f'<section class="metric" id="pct18"><p class="kick">Waits under 18 weeks</p>'
             f'<h2>{esc(words.get("h_pct18") or ("A bigger share of waits were under 18 weeks" if p_up else "A smaller share of waits were under 18 weeks"))}</h2>{body}</section>')
 
@@ -874,35 +1003,47 @@ def section_long(F, rel, words, first):
         p1 += (f" That's {'up' if up52 else 'down'} for the {ORD[min(streak, 10)]} month in a row, from "
                f"{about(O['series_run'][start], -2)} in {mon(start)}.")
     yoy = (O["now"] / O["year_ago"] - 1) * 100       # from the counts: the stored figure is already rounded
-    p2 = ""
     if up52 and yoy < 0 and streak >= 2:
         low = O["series_run"][start]
         frac = (O["now"] - low) / (O["year_ago"] - low) if O["year_ago"] > low else 0
-        p2 = (f"So how can it still be {abs(yoy):.0f}% lower than a year ago? Because it fell a long way first: from "
+        p2 = (f"So how can it still be {abs(yoy):.0f}% lower than a year ago? Because it fell a long way first, from "
               f"{about(O['year_ago'], -2)} in {F['year_ago_label']} to {about(low, -2)} in {mon(start)} {start[:4]}. The "
               f"{WORDS.get(streak, streak)} rises since have added back {fraction_words(frac)} of that fall.")
     else:
         p2 = f"That's {abs(yoy):.0f}% {'lower' if yoy < 0 else 'higher'} than a year ago."
+    ch_r, sub_r = recent(F, "over_52_est", lambda v: f"{v / 1000:.0f}k", lambda v: f"{about(v, -2)}", not up52,
+                         "Waits over a year, the last year", "Waits still open that had lasted more than 52 weeks, England",
+                         zero=True)
     peak_i = max(range(len(ov)), key=lambda i: ov[i])
-    notes_at = {months[peak_i]: (f"Peak {about(ov[peak_i], -2)}\n{mabbr(months[peak_i])}", True)}
-    if F["year_ago"] in months:
-        notes_at[F["year_ago"]] = (f"{about(O['year_ago'], -2)}\n{mabbr(F['year_ago'])}", True)
-    if start in months and start != months[-1]:
-        notes_at[start] = (f"{about(O['series_run'][start], -2)}\n{mabbr(start)}", False)
-    notes_at[months[-1]] = (about(ov[-1], -2), True)
+    # The long view keeps to the peak and this month: the last year's turns are labelled on the chart above.
+    notes_at = {months[peak_i]: (f"Peak {about(ov[peak_i], -2)}\n{mabbr(months[peak_i])}", True),
+                months[-1]: (about(ov[-1], -2), True)}
     lo, hi, ticks = nice_range(ov, zero=True)
-    chart = both(lambda: line_chart(months, ov, lo, hi, lambda v: f"{v / 1000:.0f}k", lambda v: f"{n0(v)} waits over a year",
-                                    ticks, notes_at, f"Waits over a year, {mabbr(months[0])} to {mabbr(months[-1])}"))
-    body = (f'<p class="t">{esc(p1)}</p><p class="t">{esc(p2)}</p>'
-            + figure("Waits over a year since 2012", f"Waits still open that had lasted more than 52 weeks, England, "
-                     f"{mabbr(months[0])} to {mabbr(months[-1])}, with NHS England's estimates for trusts that sent no figures.",
-                     chart, f"Source: NHS England, Referral to Treatment waiting times, {F['month_label']} (RTT Overview Timeseries).",
-                     [f"From the figures trusts sent alone, it went {O['direction_submitted_only']} "
-                      + (f"{WORDS.get(O['streak_submitted_only'], O['streak_submitted_only'])} months running"
-                         if O["streak_submitted_only"] >= 2 else "this month") + f", to {n0(O['submitted_only_now'])}."],
-                     "trend-over-52")
+    big = next((i for i, v in enumerate(ov) if v > 10_000), None)
+    extra, flat_note = [], []
+    if big and big > 24:     # a long run of small numbers: say so on the chart, so the span doesn't look empty
+        small = ov[:big]
+        mid = months[big // 2]
+        extra = [(mid, hi * 0.12, f"{n0(min(small))} to {n0(max(small))} a month")]
+        flat_note = [f"The line is close to zero from {mlong(months[0])} to {mlong(months[big - 1])} because the numbers "
+                     f"were small, between {n0(min(small))} and {n0(max(small))} a month. It first passed 10,000 in "
+                     f"{mlong(months[big])}."]
+    ch_l = both(lambda: line_chart(months, ov, lo, hi, lambda v: f"{v / 1000:.0f}k", lambda v: f"{n0(v)} waits over a year",
+                                   ticks, notes_at, f"Waits over a year, {mabbr(months[0])} to {mabbr(months[-1])}",
+                                   end_color=GOOD if not up52 else CLAY, extra=extra))
+    visible = "Includes NHS England's estimates for trusts that sent no figures."
+    body = (figure("The last year", sub_r, ch_r, f"{visible} Source: NHS England, Referral to Treatment waiting times, "
+                   f"{F['month_label']}.",
+                   [f"From the figures trusts sent alone, it went {O['direction_submitted_only']} "
+                    + (f"{WORDS.get(O['streak_submitted_only'], O['streak_submitted_only'])} months running"
+                       if O["streak_submitted_only"] >= 2 else "this month") + f", to {n0(O['submitted_only_now'])}."],
+                   "recent-over-52")
+            + figure("Since 2012", f"Waits still open that had lasted more than 52 weeks, England, {mabbr(months[0])} to "
+                     f"{mabbr(months[-1])}.", ch_l, f"{visible} Source: NHS England, Referral to Treatment waiting times, "
+                     f"{F['month_label']} (RTT Overview Timeseries).", flat_note or None, "trend-over-52")
+            + f'<p class="t">{esc(p1)}</p><p class="t">{esc(p2)}</p>'
             + area_block(F, rel, "over_52", "count", True, lambda v: sgn(v, 0, "%"), "year-long waits", first)
-            + trust_block_long(F))
+            + trust_block_long(F, first))
     return (f'<section class="metric" id="long"><p class="kick">Waits over a year</p>'
             f'<h2>{esc(words.get("h_long") or ("Year-long waits rose" if up52 else "Year-long waits fell"))}</h2>{body}</section>')
 
@@ -938,15 +1079,14 @@ def data_note(F, rel):
     ml = F["month_label"]
     miss = F["missing_hospitals"]
     no_fig = [a["name"] for a in rel["missing"]["areas"] if a["no_hospital_figure"]]
-    rows = "".join(f"<li>{esc(strip_t(h['name']))}, last sent figures for {esc(mabbr(h['last_sent']))}</li>" for h in miss)
-    return (f'<div class="dnote"><p>Based on NHS England\'s referral to treatment figures: waits for planned hospital care '
-            f'in England. {num(len(miss)).capitalize()} hospital trusts sent no figures for {esc(ml)}, so England\'s totals include NHS '
-            f'England\'s estimates for them.</p>'
+    rows = "".join(f"<li>{esc(strip_t(h['name']))}, which last sent figures for {esc(mlong(h['last_sent']))}</li>" for h in miss)
+    return (f'<div class="dnote"><p>{num(len(miss)).capitalize()} trusts sent no figures for {esc(ml)}, so England\'s totals '
+            f'include NHS England\'s estimates for them.</p>'
             f'<details class="notes" data-n="data-note"><summary>Which trusts, and how that\'s handled</summary>'
             f'<ul>{rows}</ul><p>NHS England estimates each missing trust from the last figures it sent, and adds those '
-            f'estimates to England\'s totals. We use those totals for England. We don\'t compare these trusts, and we don\'t '
-            f'show an area when trusts that sent nothing hold more than 2% of its waits: '
-            f'{esc(", ".join(no_fig))}.</p></details></div>')
+            f'estimates to England\'s totals. We use those totals for England. We don\'t compare these trusts. We also '
+            f'leave out any area where trusts that sent nothing hold more than 2% of its waits. This month that\'s '
+            f'{esc(", ".join(no_fig[:-1]) + " and " + no_fig[-1] if len(no_fig) > 1 else "".join(no_fig))}.</p></details></div>')
 
 
 def checks_block(F, rel):
@@ -981,8 +1121,8 @@ def page(F, rel, month, draft, words=None, pdf_link=True, for_pdf=False):
     y, mo, d = rel["meta"]["publication_date"].split("-")
     label = F["month_label"]
     title = f"{label} waiting times"
-    dateline = (f"NHS England figures for {label}, published {int(d)} {calendar.month_name[int(mo)]} {y}. "
-                f"Compared with {mon(F['last_month'])}.")
+    dateline = (f"The NHS publishes its waiting time figures a couple of months after the month they cover. These figures, "
+                f"for {label}, were released on {int(d)} {calendar.month_name[int(mo)]} {y}.")
     makers = {"list": section_list, "pct18": section_pct18, "long": section_long}
     sections = "".join(makers[k](F, rel, words, i == 0) for i, k in enumerate(order))
     banner = '<p class="draft"><b>Draft.</b> Built for review on a branch. Not published.</p>' if draft else ""
@@ -1028,7 +1168,7 @@ def page(F, rel, month, draft, words=None, pdf_link=True, for_pdf=False):
     {checks_block(F, rel)}
     {share_end}
   </article></main>
-  <footer class="foot" style="margin-top:32px">{source}<p>NHS England's figures, analysis by The Waiting Times. {esc(OGL)}</p><p>Independent. Not affiliated with or endorsed by the NHS.</p></footer>
+  <footer class="foot" style="margin-top:32px">{source}<p>These numbers are based on NHS England's referral to treatment figures, the waits for planned hospital care in England. We compare each month with the month before.</p><p>NHS England's figures, analysis by The Waiting Times. {esc(OGL)}</p><p>Independent. Not affiliated with or endorsed by the NHS.</p></footer>
 </div>
 {share_bar}
 <p class="vh" id="sharest" role="status" aria-live="polite"></p>
