@@ -155,7 +155,8 @@ def test_report_counts_without_free_text():
     assert s["arrival"]["shared_link_per_100_visits"] == 50.0 and s["arrival"]["post_tags"] == {"linkedin-monthly": 1}
     assert s["monthly_release"] == {"page_views": 1, "by_month": {"2026-09": 1}, "tab_switches": {"over_52": 1},
                                     "notes_opens": {"waits-over-a-year": 1}, "copy_link": {"end": 1}, "download_pdf": {"bar": 1},
-                                    "per_100_views": {"copy_link": 100.0, "download_pdf": 100.0}}
+                                    "per_100_views": {"copy_link": 100.0, "download_pdf": 100.0},
+                                    "arrivals": {"linkedin-monthly": 1}, "copies_by_kind": {"link": 1}, "charts_copied": {}}
     assert s["lottery"]["lookup_results"] == {"found": 1} and s["lottery"]["area_views_how"] == {"postcode": 1}
     assert s["explore"]["misses"] == 1 and s["explore"]["pulse_with_comment"] == 1
     import page

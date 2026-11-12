@@ -37,3 +37,6 @@ __pycache__/
 /out/flow-view/data/provider.csv
 /out/postcode-lottery-v2/data/provider_area_waits.csv
 /out/postcode-lottery/data/admitted_area.csv
+
+# The private analytics report (web/analytics/report.py): counts from the event log, never published
+/web/analytics/out/
