@@ -4007,6 +4007,46 @@
     "no_hospital_figure": false
    }
   ],
-  "from": "2026-09.json"
+  "from": "2026-09.json",
+  "recoding": [
+   {
+    "code": "RJ7",
+    "name": "ST GEORGE'S UNIVERSITY HOSPITALS NHS FOUNDATION TRUST",
+    "total_last": 70976,
+    "total_now": 71478,
+    "moves": [
+     {
+      "area": "South West London",
+      "change": -13388,
+      "last": 70531,
+      "now": 57143
+     },
+     {
+      "area": "Hampshire and Isle of Wight",
+      "change": 505,
+      "last": 14,
+      "now": 519
+     },
+     {
+      "area": "West and North London",
+      "change": 1220,
+      "last": 71,
+      "now": 1291
+     },
+     {
+      "area": "South East London",
+      "change": 3641,
+      "last": 50,
+      "now": 3691
+     },
+     {
+      "area": "Surrey and Sussex",
+      "change": 6760,
+      "last": 44,
+      "now": 6804
+     }
+    ]
+   }
+  ]
  }
 }

@@ -217,6 +217,55 @@ def usual_wobble(month, measure):
     return round(float(pd.Series(changes).quantile(0.75)), 2), len(changes)
 
 
+RECODE_MAX_TOTAL_PCT = 3.0   # the hospital's own list moved less than this...
+RECODE_MIN_SHIFT = 2_000     # ...but at least this many of its waits left one area and this many arrived in another
+
+
+def area_recoding(month, last, rel):
+    """Hospitals whose own waiting list barely changed while thousands of their waits moved between areas: a change
+    in which commissioner (area) the patients are recorded under, not in how many are waiting. Areas are matched to
+    the release file's areas by today's ICB (kitchen mapping). Returns one entry per such hospital."""
+    mapping = json.load(open(os.path.join(PROJECT, "data", "processed", "rtt", "icb_mapping.json")))["by_commissioner_code"]
+
+    def norm(n):
+        n = str(n).upper().replace("INTEGRATED CARE BOARD", "").replace("NHS ", "").strip()
+        return " ".join(n.split())
+
+    names = {norm(a["name"]): a["name"] for a in rel["areas"]}
+
+    def table(m):
+        path = provider_month(m)[0]
+        t = pd.read_csv(path, low_memory=False)
+        t = t[(t["RTT Part Description"] == "Incomplete Pathways") & (t["Treatment Function Code"] == "C_999")
+              & (t["Commissioner Org Code"].astype(str) != "NONC")].copy()
+        bands = [c for c in t.columns if c.startswith("Gt ") and c.endswith("SUM 1")]
+        t["w"] = t[bands].fillna(0).sum(axis=1)
+        t["area"] = t["Commissioner Org Code"].map(mapping).map(lambda n: names.get(norm(n)) if isinstance(n, str) else None)
+        return t.groupby(["Provider Org Code", "area"])["w"].sum(), t.groupby("Provider Org Code").agg(
+            name=("Provider Org Name", "first"), total=("w", "sum"))
+
+    by_now, tot_now = table(month)
+    by_last, tot_last = table(last)
+    both = pd.concat([by_last.rename("last"), by_now.rename("now")], axis=1).fillna(0)
+    both["change"] = both["now"] - both["last"]
+    out = []
+    for code in both.index.get_level_values(0).unique():
+        if code not in tot_now.index or code not in tot_last.index:
+            continue
+        t0, t1 = tot_last.loc[code, "total"], tot_now.loc[code, "total"]
+        if not t0 or abs(t1 / t0 - 1) * 100 >= RECODE_MAX_TOTAL_PCT:
+            continue
+        rows = both.loc[code]
+        # A recoding moves waits out of one area and into another: a big loss AND a big gain, at the same hospital.
+        if rows["change"].min() > -RECODE_MIN_SHIFT or rows["change"].max() < RECODE_MIN_SHIFT:
+            continue
+        small = rows[(rows["change"].abs() >= 500)].sort_values("change")
+        out.append({"code": code, "name": tot_now.loc[code, "name"], "total_last": int(t0), "total_now": int(t1),
+                    "moves": [{"area": a, "change": int(r["change"]), "last": int(r["last"]), "now": int(r["now"])}
+                              for a, r in small.iterrows()]})
+    return out
+
+
 def hospitals(month, last, missing_codes):
     import json as _j
     types = _j.load(open(os.path.join(PROJECT, "data", "processed", "rtt", "lookup.json")))["provider_types"]
@@ -414,7 +463,8 @@ def main():
                      for c in sorted(last_m - now_m)],
     }
     facts["areas"] = {"basis": rel["meta"]["basis"], "changes": rel["changes"],
-                      "missing": rel["missing"]["areas"], "from": os.path.basename(rel_path)}
+                      "missing": rel["missing"]["areas"], "from": os.path.basename(rel_path),
+                      "recoding": area_recoding(month, last, rel)}
     out_dir = os.path.join(os.path.dirname(__file__), month)
     os.makedirs(out_dir, exist_ok=True)
     json.dump(facts, open(os.path.join(out_dir, "facts.json"), "w"), indent=1)

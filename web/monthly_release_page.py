@@ -271,7 +271,7 @@ def year_lines(by_year, highlight, lo, hi, ticks, fmt, label, mark_month=None, h
     return svg(h, "".join(out), label)
 
 
-def ranked_dots(rows, band, fmt, label, bad_up=True):
+def ranked_dots(rows, band, fmt, label, bad_up=True, marked=()):
     """Every compared area, sorted by change, around zero, with a usual month shaded.
     rows: [(name, change, tip)]. Outside the band: clay if worse, dark green if better, labelled; inside: grey."""
     rows = sorted(rows, key=lambda r: r[1], reverse=True)
@@ -288,7 +288,7 @@ def ranked_dots(rows, band, fmt, label, bad_up=True):
         out_ = abs(v) > band
         worse = (v > 0) == bad_up
         c = (CLAY if worse else GOOD) if out_ else GREY
-        out.append(T(L - 8, y + 4, short(name), fs, INK if out_ else MU, "end", 600 if out_ else 400))
+        out.append(T(L - 8, y + 4, short(name) + (" *" if name in marked else ""), fs, INK if out_ else MU, "end", 600 if out_ else 400))
         out.append(f'<line x1="{sx(0):.1f}" x2="{sx(v):.1f}" y1="{y:.1f}" y2="{y:.1f}" stroke="{c}" stroke-width="1.5" opacity=".6"/>')
         out.append(f'<circle cx="{sx(v):.1f}" cy="{y:.1f}" r="5.5" fill="{c}" stroke="#FFFDF8" stroke-width="2"/>')
         if out_:
@@ -393,6 +393,21 @@ def areas_section(F, rel):
         w = re.sub(r"no data: ([\d.]+)% of waits at hospitals that sent no figures", r"\1% of waits at hospitals that sent no figures", w)
         return "too few to compare" if w == "small" else w
 
+    # Hospitals whose waits switched areas without their own list changing (compute.py's area_recoding).
+    marked, recode_notes = set(), []
+    for h in F["areas"].get("recoding", []):
+        lost = [m for m in h["moves"] if m["change"] < 0]
+        gained = sorted([m for m in h["moves"] if m["change"] > 0], key=lambda m: -m["change"])
+        big = [m for m in h["moves"] if abs(m["change"]) >= 2000]
+        marked.update(m["area"] for m in big)
+        nm = strip_t(h["name"])
+        poss = nm + ("'" if nm.endswith("s") else "'s")
+        gained_txt = ", ".join("%s (%s)" % (m["area"], sgn(m["change"], 0)) for m in gained[:3])
+        recode_notes.append(
+            f"* {poss} own list barely changed ({n0(h['total_last'])} to {n0(h['total_now'])} waits), "
+            f"but about {about(-sum(m['change'] for m in lost), -2)} of its waits were recorded under "
+            f"{' and '.join(m['area'] for m in lost)} in {last} and under other areas in {ml}, mostly {gained_txt}. "
+            f"So the moves marked * are partly a change in which area patients are recorded under, not in how many are waiting.")
     tabs, panels = [], []
     for i, (k, lab, kind, bad_up, fmt, sub) in enumerate(specs):
         c = A[k]
@@ -406,7 +421,7 @@ def areas_section(F, rel):
             f'<div class="panel" id="ap{i}" role="tabpanel"{"" if i == 0 else " hidden"}>'
             f'<p class="cs">{esc(sub)}, {last} to {ml}. {len(rows)} areas. '
             f'{"No area moved more than in a usual month." if not moved else f"{moved} moved more than in a usual month."}</p>'
-            + both(lambda: ranked_dots(rows, band, fmt, f"{lab}: change by area, {last} to {ml}", bad_up))
+            + both(lambda: ranked_dots(rows, band, fmt, f"{lab}: change by area, {last} to {ml}", bad_up, marked))
             + f'<p class="small muted" style="margin-top:8px">Shaded: a usual month for an area ({fmt(band)} either way, the size of '
               f'3 in 4 monthly changes over the past year).{" Not shown: " + esc(left) + "." if left else ""}</p></div>')
     quiet = "Most areas barely moved. " if A["waits"]["areas_above_threshold"] <= A["waits"]["areas_compared"] / 3 else ""
@@ -428,7 +443,8 @@ def areas_section(F, rel):
             '<div class="key"><span><i style="background:#D85A30"></i>Worse than a usual month</span>'
             '<span><i style="background:#1F4A36"></i>Better than a usual month</span>'
             '<span><i class="band"></i>A usual month</span></div>'
-            f'<div class="tabs" role="tablist" aria-label="Measure">{"".join(tabs)}</div>{"".join(panels)}'
+            + "".join(f'<p class="quiet">{esc(n)}</p>' for n in recode_notes)
+            + f'<div class="tabs" role="tablist" aria-label="Measure">{"".join(tabs)}</div>{"".join(panels)}'
             f'<figcaption>Areas are integrated care boards (April 2026 boundaries). An area isn\'t shown when hospitals that '
             f'sent no figures held more than 2% of its waits. {esc(CAVEAT)} Source: NHS England, Referral to Treatment and '
             f'Diagnostic waiting times, {esc(F["month_label"])}.</figcaption></figure>')

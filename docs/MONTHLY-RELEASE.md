@@ -90,6 +90,7 @@ Before proposing, check each candidate four ways:
 - **Self-check.** `compute.py` stops unless NHS England's published series equal the release file's counts (10 checks).
 - **Hospital totals.** The sum across providers equals the file's England all-rows total. This catches double counting: the CSV has an all-departments total row beside each department.
 - **Missing submissions.** `facts.json` lists hospitals that sent no figures, plus `submission_changes`: which providers stopped or started sending figures between the two months. Both are named on the page.
+- **Area recoding.** `compute.py` flags any hospital whose own list moved under 3% while at least 2,000 of its waits left one area and 2,000 arrived in another (`areas.recoding` in `facts.json`). The page keeps those areas in the ranking, marks them with *, and explains the shift above the chart (agreed with Paul for September 2026: St George's moved about 13,400 waits out of South West London's records).
 - **Footnoted months.** NHS England marks some months with an asterisk (February 2024). The parser keeps them, and the page notes them.
 - **Images.** The layout check in `draw.py` reports no problems, and every image is looked at.
 - **Page.** `tests/test_monthly_release_page.py` passes, and the page has been checked at desktop and phone widths.
