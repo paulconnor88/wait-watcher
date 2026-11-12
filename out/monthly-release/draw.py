@@ -108,9 +108,12 @@ class Slide:
 
 def delta_line(s, y, before, after, change, change_color):
     """'7.33 million → 7.37 million   +42,000' with the change in colour."""
+    parts = ((before, INK2), ("  →  ", INK3), (after, INK), ("    ", INK), (change, change_color))
     size = 32
+    while size > 22 and sum(s.width(p_, size, bold=p_ in (after, change)) for p_, _ in parts) > W - 2 * M:
+        size -= 1                                   # shrink to fit rather than run past the margin
     x = M
-    for part, color in ((before, INK2), ("  →  ", INK3), (after, INK), ("    ", INK), (change, change_color)):
+    for part, color in parts:
         s.t(x, y, part, size, bold=part in (after, change), color=color)
         x += s.width(part, size, bold=part in (after, change))
     return y + size * 1.8
@@ -127,16 +130,18 @@ def missing_line(F):
              "NORTHAMPTON GENERAL HOSPITAL NHS TRUST": "Northampton General"}
     hs = F["missing_hospitals"]
     listed = ", ".join(names.get(h["name"], h["name"].title()) for h in hs)
-    return f"Includes NHS England's estimates for {len(hs)} hospitals that sent no figures."
+    return f"Includes NHS England's estimates for {({1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine'}).get(len(hs), len(hs))} hospitals that sent no figures."
 
 
 # ------------------------------------------------------------------------------------------------ 1. the list
 
-def image_list(F, path):
+def image_list(F, path, steady=False):
     L = F["list"]
     s = Slide()
     up = L["change"] > 0
-    y = s.block(100, f"The waiting list {'grew' if up else 'shrank'} by about {about_thousands(abs(L['change']))} in {mon(F['month'])}.", 52, bold=True)
+    head = (f"The waiting list barely changed in {mon(F['month'])}." if steady else
+            f"The waiting list {'grew' if up else 'shrank'} by about {about_thousands(abs(L['change']))} in {mon(F['month'])}.")
+    y = s.block(100, head, 52, bold=True)
     y = s.block(y + 16, f"{millions(L['now'])} waits, for about {millions(L['people_est_now'])} people. "
                         f"Some people wait for more than one thing.", 28, color=INK2)
     y = delta_line(s, y + 34, f"{mon(F['last_month'])} {L['last'] / 1e6:.2f}m", f"{mon(F['month'])} {L['now'] / 1e6:.2f}m",
@@ -164,7 +169,7 @@ def image_list(F, path):
     s.ax.scatter(xs[:-1], ys[:-1], s=60, color=GREY, zorder=3)
     s.ax.scatter([xs[-1]], [ys[-1]], s=260, color=CLAY if up else GREEN, zorder=4, edgecolors=PAPER, linewidths=2)
     s.t(xs[-1], ys[-1] - 64, mon(F["month"]), 22, bold=True, color=CLAY if up else GREEN, ha="right")
-    s.t(xs[-2], ys[-2] + 22, mon(F["last_month"]), 20, color=INK2, ha="center")
+    s.t(xs[-2], ys[-2] + 34, mon(F["last_month"]), 20, color=INK2, ha="center")
     for i in (0, len(months) // 2, len(months) - 1):
         s.t(xs[i], bot + 18, mon(months[i], short=True), 18, color=INK3,
             ha="left" if i == 0 else "right" if i == len(months) - 1 else "center")
@@ -173,7 +178,14 @@ def image_list(F, path):
     seas = L["same_months_before"]
     rose = sum(r["rose"] for r in seas)
     since = seas[0]["year"]
-    y = s.block(bot + 70, (f"The list has grown between {mon(F['last_month'])} and {mon(F['month'])} every year since {since}."
+    lg = F.get("series", {}).get("from_2012")
+    if steady and lg:
+        pk = max(range(len(lg["waits_est"])), key=lambda i: lg["waits_est"][i])
+        pm = lg["months"][pk]
+        y = s.block(bot + 70, f"It's still below its peak of {lg['waits_est'][pk] / 1e6:.2f} million in "
+                              f"{calendar.month_name[int(pm[5:])]} {pm[:4]}.", 26, color=INK2)
+    else:
+      y = s.block(bot + 70, (f"The list has grown between {mon(F['last_month'])} and {mon(F['month'])} every year since {since}."
                            if rose == len(seas) else
                            f"The list has shrunk between {mon(F['last_month'])} and {mon(F['month'])} every year since {since}."
                            if rose == 0 else
@@ -222,7 +234,7 @@ def image_year_long(F, path):
         s.t(cx, bot + 16, calendar.month_abbr[int(m[5:])], 20, bold=last, color=INK if last else INK3, ha="center")
     s.ax.plot([M, W - M], [bot, bot], color=INK3, lw=1)
 
-    yoy = O["change_vs_year_ago_pct"]
+    yoy = (O["now"] / O["year_ago"] - 1) * 100      # from the counts: the stored figure is already rounded
     y = s.block(bot + 76, f"About {abs(yoy):.0f}% {'fewer' if yoy < 0 else 'more'} than a year ago "
                           f"({hundreds(O['year_ago'])} in {F['year_ago_label']}).", 26, color=INK2)
     s.footer(f"Waits for hospital treatment that had lasted more than 52 weeks at the end of each month, England. "
@@ -275,6 +287,60 @@ def image_tests(F, path):
             f"{mon(F['last_month'])}, {T['pct_now']:.1f} in {mon(F['month'])}.")
 
 
+def image_pct18(F, path):
+    """The share of waits still open that had lasted 18 weeks or less: this month against the last time it was this
+    high, with the 92% standard. Then and now as shares, never a points delta (leo-infographic rule)."""
+    P = F["pct18"]
+    lg = F["series"]["from_2012"]
+    s = Slide()
+    up = P["change_points"] > 0
+    size_word = "slightly " if abs(P["change_points"]) < 1 else ""
+    y = s.block(100, f"A {size_word}{'bigger' if up else 'smaller'} share of waits were under 18 weeks.", 52, bold=True)
+    hs = P["highest_since"]
+    sub = f"{P['now']:.1f}% of waits still open had lasted 18 weeks or less"
+    sub += (f", the highest share since {calendar.month_name[int(hs[5:])]} {hs[:4]}." if up and hs and hs < F["year_ago"] else ".")
+    y = s.block(y + 16, sub, 28, color=INK2)
+    y = delta_line(s, y + 34, f"{mon(F['last_month'])} {P['last']:.1f}%", f"{mon(F['month'])} {P['now']:.1f}%", "", INK)
+
+    start = hs if (hs and hs in lg["months"]) else lg["months"][-61]
+    i0 = lg["months"].index(start)
+    months, vals = lg["months"][i0:], lg["pct18"][i0:]
+    lo, hi = 50, 95
+    top, bot = y + 60, y + 400
+    x0, x1 = M + 56, W - M - 10
+    sx = lambda i: x0 + i * (x1 - x0) / (len(months) - 1)
+    sy = lambda v: bot - (v - lo) / (hi - lo) * (bot - top)
+    for g in (50, 60, 70, 80, 90):
+        s.ax.plot([x0 - 10, x1], [sy(g)] * 2, color=LINE, lw=1, zorder=1)
+        s.t(M, sy(g) - 11, f"{g}%", 17, color=INK3)
+    s.ax.plot([x0 - 10, x1], [sy(92)] * 2, color=CLAY, lw=2, ls=(0, (5, 4)), zorder=1)
+    s.t(x1, sy(92) - 34, "NHS standard: 92%", 19, bold=True, color=CLAY, ha="right")
+    xs = [sx(i) for i in range(len(months))]
+    ys = [sy(v) for v in vals]
+    s.ax.plot(xs, ys, color=GREY, lw=3, zorder=2, solid_capstyle="round")
+    end_c = GREEN if up else CLAY
+    s.ax.scatter([xs[0]], [ys[0]], s=90, color=INK2, zorder=3)
+    s.t(xs[0] + 6, ys[0] - 46, f"{vals[0]:.1f}% in {calendar.month_abbr[int(months[0][5:])]} {months[0][:4]}", 19, color=INK2)
+    s.ax.scatter([xs[-1]], [ys[-1]], s=260, color=end_c, zorder=4, edgecolors=PAPER, linewidths=2)
+    s.t(xs[-1], ys[-1] - 50, f"{vals[-1]:.1f}%", 24, bold=True, color=end_c, ha="right")
+    for i, m in enumerate(months):
+        if m.endswith("-01"):
+            s.t(xs[i], bot + 18, m[:4], 18, color=INK3, ha="center")
+    s.t(M, top - 46, f"Share of waits under 18 weeks, {calendar.month_abbr[int(months[0][5:])]} {months[0][:4]} to "
+                     f"{calendar.month_abbr[int(months[-1][5:])]} {months[-1][:4]} (axis starts at 50%)", 18, color=INK3)
+    met = [m for m, v in zip(lg["months"], lg["pct18"]) if v >= 92]
+    if met:
+        y = s.block(bot + 70, f"The NHS last met its 92% standard in {calendar.month_name[int(met[-1][5:])]} {met[-1][:4]}.",
+                    26, color=INK2)
+    s.footer("Waits for hospital treatment still open at the end of each month that had lasted 18 weeks or less, as a share "
+             "of all waits still open, England. This isn't the share of people treated within 18 weeks.",
+             f"Standard: NHS England, RTT statistics user guidance. {source_line(F)}")
+    s.check_and_save(path, "2-pct18")
+    return (f"Line chart of the share of waits under 18 weeks in England, {calendar.month_name[int(months[0][5:])]} "
+            f"{months[0][:4]} to {F['month_label']}, against the 92% standard. It was {vals[0]:.1f}% at the start and "
+            f"{vals[-1]:.1f}% in {mon(F['month'])}, up from {P['last']:.1f}% in {mon(F['last_month'])}.")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--month", required=True)
@@ -283,7 +349,20 @@ def main():
     F = json.load(open(os.path.join(base, "facts.json")))
     out = os.path.join(base, "images")
     alt = [f"# Alt text, {F['month_label']}", ""]
-    for name, fn in (("1-list", image_list), ("2-year-long", image_year_long), ("3-tests", image_tests)):
+    # The month's three headlines, in their approved order (words.json "sections"), one image each.
+    wpath = os.path.join(base, "words.json")
+    order = (json.load(open(wpath)).get("sections") if os.path.exists(wpath) else None) or ["list", "long", "tests"]
+    rel = json.load(open(os.path.join(PROJECT, "data", "releases", f"{month}.json")))
+    mom = {x["measure"]: x for x in rel["headlines"].get("month_on_month", [])}
+    steady = mom.get("waits_headline", {}).get("times_usual", 2) < 1     # inside England's usual monthly movement
+    makers = {"list": ("list", lambda F_, p_: image_list(F_, p_, steady)), "long": ("year-long", image_year_long),
+              "tests": ("tests", image_tests), "pct18": ("pct18", image_pct18)}
+    for f in os.listdir(out) if os.path.isdir(out) else []:
+        if f.endswith(".png"):
+            os.remove(os.path.join(out, f))
+    for i, k in enumerate(order, 1):
+        slug, fn = makers[k]
+        name = f"{i}-{slug}"
         alt += [f"**{name}.png** {fn(F, os.path.join(out, name + '.png'))}", ""]
     open(os.path.join(out, "alt-text.md"), "w").write("\n".join(alt))
     print("\n".join(PROBLEMS) if PROBLEMS else "layout check: no problems")
