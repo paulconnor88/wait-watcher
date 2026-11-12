@@ -125,7 +125,7 @@ First comment: "Sources", then one line per publication with its direct link.
 
 ## The images
 
-Share cards, built for LinkedIn (Paul, 12 November 2026): a title, the one number that matters, and a big chart. There's
+Share cards, built for LinkedIn (Paul, 12 November 2026), focused on the change since last month: a title, the change in words, and two tall bars from zero (last month in grey, this month in colour, exact values on top, so the change always adds up). A share is drawn out of 100, with its standard as a dashed line. There's
 no footer. The wordmark sits bottom left, and an axis caption appears only where a chart's axis doesn't start at zero.
 Sources, coverage notes (missing trusts, estimates) and caveats go in the post's text and its first comment.
 `out/monthly-release/draw.py` draws one card per approved headline, in `words.json` order (`card_list`, `card_pct18`,

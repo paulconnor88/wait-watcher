@@ -363,6 +363,24 @@ def image_pct18(F, path):
 WORDS_N = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
 
 
+def two_bars_card(s, y, a, b, vmax, fmt, color, ref=None):
+    """Last month against this month as two tall bars from zero (or on 0-100 for a share), exact values on top, so the
+    month's change is the picture. ref: (value, label) for a standard line."""
+    (la, va), (lb, vb) = a, b
+    top, bot = y + 70, H - 180
+    bw = 250
+    centres = (M + (W - 2 * M) * 0.28, M + (W - 2 * M) * 0.72)
+    sy = lambda v: bot - (bot - top) * v / vmax
+    if ref is not None:
+        s.ax.plot([M, W - M], [sy(ref[0])] * 2, color=CLAY, lw=2.5, ls=(0, (6, 5)), zorder=1)
+        s.t(W - M, sy(ref[0]) - 40, ref[1], 24, bold=True, color=CLAY, ha="right")
+    for (lab, v, c, bold), cx in zip(((la, va, GREY, False), (lb, vb, color, True)), centres):
+        s.ax.add_patch(plt.Rectangle((cx - bw / 2, sy(v)), bw, bot - sy(v), color=c, lw=0, zorder=2))
+        s.t(cx, sy(v) - 50, fmt(v), 34 if bold else 30, bold=bold, color=color if bold else INK2, ha="center")
+        s.t(cx, bot + 20, lab, 28, bold=bold, color=INK if bold else INK3, ha="center")
+    s.ax.plot([M, W - M], [bot, bot], color=INK3, lw=1.2, zorder=3)
+
+
 def card_list(F, path, steady=False):
     L = F["list"]
     s = Slide()
@@ -370,118 +388,54 @@ def card_list(F, path, steady=False):
     head = (f"The waiting list barely changed in {mon(F['month'])}." if steady else
             f"The waiting list {'grew' if up else 'shrank'} in {mon(F['month'])}.")
     y = s.block(100, head, 58, bold=True)
-    y = level_line(s, y + 30, f"{mon(F['month'])} {L['now'] / 1e6:.2f}m",
-                   f"{'Up' if up else 'Down'} about {about_thousands(abs(L['change']))} since {mon(F['last_month'])}",
-                   CLAY if up else GREEN, size=34)
-    series = L["series_13"]
-    months, vals = list(series), list(series.values())
-    step = 100_000
-    lo = (min(vals) // step) * step
-    if min(vals) - lo < step * 0.3:
-        lo -= step
-    hi = lo + step * max(2, -(-(max(vals) - lo) // step))
-    top, bot = y + 110, H - 190
-    x0, x1 = M + 78, W - M - 24
-    sx = lambda i: x0 + i * (x1 - x0) / (len(months) - 1)
-    sy = lambda v: bot - (v - lo) / (hi - lo) * (bot - top)
-    s.t(M, top - 62, f"Waits, last 13 months. The axis starts at {lo / 1e6:g} million.", 22, color=INK3)
-    for g in [lo + step * k for k in range(int((hi - lo) / step) + 1)]:
-        s.ax.plot([x0 - 10, x1], [sy(g)] * 2, color=LINE, lw=1.2, zorder=1)
-        s.t(M, sy(g) - 13, f"{g / 1e6:.2f}".rstrip("0").rstrip(".") + "m", 22, color=INK3)
-    xs, ys = [sx(i) for i in range(len(months))], [sy(v) for v in vals]
+    pct = abs(L["change"]) / L["last"] * 100
+    size_txt = "under 0.1%" if pct < 0.1 else f"{pct:.1f}%"
     c = CLAY if up else GREEN
-    s.ax.plot(xs, ys, color=GREY, lw=5, zorder=2, solid_capstyle="round", solid_joinstyle="round")
-    s.ax.scatter(xs[:-1], ys[:-1], s=90, color=GREY, zorder=3)
-    s.ax.scatter([xs[-1]], [ys[-1]], s=420, color=c, zorder=4, edgecolors=PAPER, linewidths=3)
-    lo_i = min(range(len(vals)), key=lambda i: vals[i])
-    if 0 < lo_i < len(vals) - 1:
-        s.t(xs[lo_i], ys[lo_i] + 30, f"{vals[lo_i] / 1e6:.2f}m in {calendar.month_abbr[int(months[lo_i][5:])]}", 24,
-            color=INK2, ha="center")
-    s.t(xs[-1], ys[-1] - 66, f"{vals[-1] / 1e6:.2f}m", 30, bold=True, color=c, ha="right")
-    for i in (0, len(months) // 2, len(months) - 1):
-        s.t(xs[i], bot + 22, mon(months[i], short=True), 22, color=INK3,
-            ha="left" if i == 0 else "right" if i == len(months) - 1 else "center")
+    y = s.block(y + 24, f"{'Up' if up else 'Down'} {abs(L['change']):,} since {mon(F['last_month'])}, {size_txt}.", 38,
+                bold=True, color=c)
+    two_bars_card(s, y, (mon(F["last_month"]), L["last"]), (mon(F["month"]), L["now"]), max(L["last"], L["now"]) * 1.12,
+                  lambda v: f"{v:,.0f}", c)
     s.mark()
     s.check_and_save(path, "card-list")
-    return (f"Line chart of England's hospital waiting list over the 13 months to {F['month_label']}: "
-            f"{millions(L['now'])} waits in {mon(F['month'])}, {'up' if up else 'down'} about "
-            f"{about_thousands(abs(L['change']))} on {mon(F['last_month'])}.")
+    return (f"Two bars: England's hospital waiting list was {L['last']:,} waits in {mon(F['last_month'])} and "
+            f"{L['now']:,} in {mon(F['month'])}, {'up' if up else 'down'} {abs(L['change']):,}.")
 
 
 def card_pct18(F, path):
     P = F["pct18"]
-    lg = F["series"]["from_2012"]
     s = Slide()
     up = P["change_points"] > 0
     y = s.block(100, f"A {'bigger' if up else 'smaller'} share of waits were under 18 weeks.", 58, bold=True)
-    y = level_line(s, y + 30, f"{P['now']:.1f}%,", f"{'up' if up else 'down'} from {P['last']:.1f}% in {mon(F['last_month'])}",
-                   INK2, size=34, gap=" ")
     hs = P["highest_since"]
-    start = hs if (hs and hs in lg["months"]) else lg["months"][-61]
-    i0 = lg["months"].index(start)
-    months, vals = lg["months"][i0:], lg["pct18"][i0:]
-    lo, hi = 50, 95
-    top, bot = y + 110, H - 190
-    x0, x1 = M + 70, W - M - 14
-    sx = lambda i: x0 + i * (x1 - x0) / (len(months) - 1)
-    sy = lambda v: bot - (v - lo) / (hi - lo) * (bot - top)
-    s.t(M, top - 62, "Share of waits still open that had lasted 18 weeks or less", 22, color=INK3)
-    for g in (50, 60, 70, 80, 90):
-        s.ax.plot([x0 - 10, x1], [sy(g)] * 2, color=LINE, lw=1.2, zorder=1)
-        s.t(M, sy(g) - 13, f"{g}%", 22, color=INK3)
-    s.ax.plot([x0 - 10, x1], [sy(92)] * 2, color=CLAY, lw=2.5, ls=(0, (6, 5)), zorder=1)
-    s.t(x1, sy(92) - 40, "NHS standard: 92%", 24, bold=True, color=CLAY, ha="right")
-    xs, ys = [sx(i) for i in range(len(months))], [sy(v) for v in vals]
     c = GREEN if up else CLAY
-    s.ax.plot(xs, ys, color=GREY, lw=5, zorder=2, solid_capstyle="round", solid_joinstyle="round")
-    s.ax.scatter([xs[0]], [ys[0]], s=130, color=INK2, zorder=3)
-    if hs and hs == start:
-        s.t(xs[0] + 8, ys[0] - 58, f"{vals[0]:.1f}% in {calendar.month_abbr[int(months[0][5:])]} {months[0][:4]},", 24, color=INK2)
-        s.t(xs[0] + 8, ys[0] - 28, "the last time it was higher", 24, color=INK2)
-    s.ax.scatter([xs[-1]], [ys[-1]], s=420, color=c, zorder=4, edgecolors=PAPER, linewidths=3)
-    s.t(xs[-1], ys[-1] - 66, f"{vals[-1]:.1f}%", 30, bold=True, color=c, ha="right")
-    for i, m in enumerate(months):
-        if m.endswith("-01"):
-            s.t(xs[i], bot + 22, m[:4], 22, color=INK3, ha="center")
+    line = (f"The highest since {calendar.month_name[int(hs[5:])]} {hs[:4]}." if up and hs and hs < F["year_ago"] else
+            f"{'Up' if up else 'Down'} from {P['last']:.1f}% in {mon(F['last_month'])}.")
+    y = s.block(y + 24, line, 38, bold=True, color=c)
+    y = s.block(y + 4, "Share of waits still open that had lasted 18 weeks or less.", 26, color=INK2)
+    two_bars_card(s, y, (mon(F["last_month"]), P["last"]), (mon(F["month"]), P["now"]), 100, lambda v: f"{v:.1f}%", c,
+                  ref=(92, "NHS standard: 92%"))
     s.mark()
     s.check_and_save(path, "card-pct18")
-    return (f"Line chart of the share of waits under 18 weeks in England, {calendar.month_name[int(months[0][5:])]} "
-            f"{months[0][:4]} to {F['month_label']}, against the 92% standard: {vals[-1]:.1f}% in {mon(F['month'])}, "
-            f"up from {P['last']:.1f}% in {mon(F['last_month'])}, the highest since {calendar.month_name[int(months[0][5:])]} {months[0][:4]}.")
+    return (f"Two bars out of 100: {P['last']:.1f}% of waits still open had lasted 18 weeks or less in "
+            f"{mon(F['last_month'])}, {P['now']:.1f}% in {mon(F['month'])}, against the 92% standard.")
 
 
 def card_year_long(F, path):
     O = F["over_52"]
     s = Slide()
-    n, up = O["streak"], O["direction"] == "up"
-    head = (f"Year-long waits {'rose' if up else 'fell'} {WORDS_N.get(n, n)} months in a row." if n >= 2 else
-            f"Year-long waits {'rose' if up else 'fell'} in {mon(F['month'])}.")
+    up = O["change"] > 0
+    n = O["streak"]
+    head = f"Year-long waits {'rose' if up else 'fell'}{' again' if n >= 2 else ''} in {mon(F['month'])}."
     y = s.block(100, head, 58, bold=True)
-    first = O["run_started_from"]
-    d = O["now"] - O["series_run"][first]
-    y = level_line(s, y + 30, f"{mon(F['month'])} {hundreds(O['now'])}",
-                   f"About {hundreds(abs(d))} {'more' if d > 0 else 'fewer'} since {mon(first)}", CLAY if d > 0 else GREEN,
-                   size=34)
-    series = O["series_run"]
-    months = list(series)
-    vmax = max(series.values()) * 1.1
-    top, bot = y + 90, H - 190
-    slot = (W - 2 * M) / len(months)
-    bw = slot * 0.66
-    hc = CLAY if up else GREEN
-    for i, m in enumerate(months):
-        v = series[m]
-        cx = M + slot * (i + 0.5)
-        h = (bot - top) * v / vmax
-        last = m == F["month"]
-        s.ax.add_patch(plt.Rectangle((cx - bw / 2, bot - h), bw, h, color=hc if last else GREY, lw=0))
-        s.t(cx, bot - h - 40, f"{v / 1000:.1f}k", 24 if not last else 26, bold=last, color=hc if last else INK2, ha="center")
-        s.t(cx, bot + 18, calendar.month_abbr[int(m[5:])], 24, bold=last, color=INK if last else INK3, ha="center")
-    s.ax.plot([M, W - M], [bot, bot], color=INK3, lw=1.2)
+    c = CLAY if up else GREEN
+    run = f", the {['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'][min(n, 10)]} {'rise' if up else 'fall'} in a row" if n >= 2 else ""
+    y = s.block(y + 24, f"{'Up' if up else 'Down'} {abs(O['change']):,} since {mon(F['last_month'])}{run}.", 38, bold=True, color=c)
+    two_bars_card(s, y, (mon(F["last_month"]), O["last"]), (mon(F["month"]), O["now"]), max(O["last"], O["now"]) * 1.12,
+                  lambda v: f"{v:,.0f}", c)
     s.mark()
     s.check_and_save(path, "card-year-long")
-    return (f"Bar chart of waits over a year in England, {mon(first)} to {F['month_label']}, rising each month from about "
-            f"{hundreds(series[first])} to about {hundreds(O['now'])}.")
+    return (f"Two bars: waits over a year in England were {O['last']:,} in {mon(F['last_month'])} and {O['now']:,} in "
+            f"{mon(F['month'])}, {'up' if up else 'down'} {abs(O['change']):,}{run}.")
 
 
 def main():
