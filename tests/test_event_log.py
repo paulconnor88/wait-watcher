@@ -164,6 +164,56 @@ def test_report_counts_without_free_text():
     assert "SECRET" not in html and "<title>" in html
 
 
+SCAN_BASE = {"page": "scan-waits", "area": "none", "via": None, "arrival": "direct", "ts": "2026-11-13T09:30:00.000Z"}
+
+
+def test_scan_waits_events():
+    sv = lambda **kw: {**SCAN_BASE, **kw}
+    good = [sv(type="page-view", first=True), sv(type="page-view", arrival="shared-link", via="share"),
+            sv(type="choice", control="stage", value="results"), sv(type="choice", control="scan", value="mri"),
+            sv(type="lookup", result="found", scan="mri", stage="scan"), sv(type="lookup", result="service-down", scan="mri", stage="none"),
+            sv(type="results", count=9, scan="mri", stage="referral"), sv(type="results", count=0, scan="mri", stage="treatment"),
+            sv(type="gp-seen"), sv(type="feedback", action="yes"), sv(type="feedback", action="tell-us-more"), sv(type="link-copied")]
+    assert validate(good) == [None] * len(good)
+    bad = [sv(type="lookup", result="found", scan="mri", stage="scan", postcode="LN1 3AA"),   # never the postcode
+           sv(type="lookup", result="found", scan="mri", stage="scan", sub="71E"),             # nor the place
+           sv(type="results", count=9, scan="mri", stage="scan", provider="RWD"),             # nor who was listed
+           sv(type="results", count=2.5, scan="mri", stage="scan"), sv(type="results", count=99, scan="mri", stage="scan"),
+           sv(type="lookup", result="found", scan="ct", stage="scan"),                         # one scan at launch
+           sv(type="choice", control="stage", value="ln13aa"), sv(type="feedback", action="LN1 3AA"),
+           sv(type="feedback", action="yes", comment="it was great"),                          # no free text
+           sv(type="area-view", how="postcode")]
+    assert all(validate(bad)), validate(bad)
+    import tool_pages
+    assert {"scan", "stage", "count"} <= set(tool_pages.EVENT_FIELDS)
+
+
+def test_scan_waits_page_sends_no_place():
+    """The page's script never puts the postcode, the lookup's answer or a provider in an event."""
+    import scan_pages
+    for call in re.findall(r'emit\("([a-z-]+)"(?:,(\{[^}]*\}))?\)', scan_pages.JS):
+        assert not re.search(r"raw|place|\.sub|\.lat|\.lon|\.c\b|name", call[1]), call
+    assert "near:true" in scan_pages.JS and "localStorage" not in scan_pages.JS and "sessionStorage" not in scan_pages.JS
+
+
+def test_scan_waits_report():
+    import report, page
+    subs = [{"created_at": "2026-11-13T08:00:00Z", "data": {"type": "page-view", "page": "scan-waits", "arrival": "direct", "first": "true"}},
+            {"created_at": "2026-11-13T08:00:10Z", "data": {"type": "choice", "page": "scan-waits", "control": "stage", "value": "scan"}},
+            {"created_at": "2026-11-13T08:00:20Z", "data": {"type": "lookup", "page": "scan-waits", "result": "found", "scan": "mri", "stage": "scan"}},
+            {"created_at": "2026-11-13T08:00:21Z", "data": {"type": "results", "page": "scan-waits", "count": "9", "scan": "mri", "stage": "scan"}},
+            {"created_at": "2026-11-13T08:00:40Z", "data": {"type": "gp-seen", "page": "scan-waits"}},
+            {"created_at": "2026-11-13T08:01:00Z", "data": {"type": "feedback", "page": "scan-waits", "action": "yes"}},
+            {"created_at": "2026-11-13T08:01:10Z", "data": {"type": "link-copied", "page": "scan-waits"}}]
+    s = report.summarise([report.clean(x) for x in subs])
+    S = s["scan_waits"]
+    assert S["page_views"] == 1 and S["first_page_of_visit"] == 1 and S["stage_chosen"] == {"scan": 1} and S["scan_chosen"] == {"mri": 1}
+    assert S["lookup_results"] == {"found": 1} and S["results_shown"] == 1 and S["providers_listed"] == {"9": 1}
+    assert S["gp_block_seen"] == 1 and S["feedback"] == {"yes": 1} and S["link_copied"] == 1
+    assert s["lottery"]["lookups"] == 0 and s["lottery"]["link_copied"] == 0     # the scan page's aren't the lottery's
+    assert "Scan waits" in page.render(s)
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

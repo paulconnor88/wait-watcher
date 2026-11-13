@@ -47,6 +47,19 @@ Last updated 22 October 2026.
 
 The gate checks every test and the total, every month since April 2024 (464 checks for each measure), all exact. `data/processed/dm01/england_basis.csv` holds the columns. The timeseries is a legacy `.xls` file, read with `xlrd` (approved by Paul, 22 October 2026).
 
+### Scan waits by provider (`/scan-waits/`, `kitchen/scan_waits.py`)
+
+One test (MRI), the newest month, every provider. Written to `data/scan-waits/mri.json`.
+
+- **What the figures are.** How long waits still open at the end of the month had lasted so far. Not how long a new patient will wait, and never worded that way. Waits, not people, as above.
+- **Share that had lasted six weeks or more.** Waits in the bands from "06 < 07 Weeks" to "13+ Weeks", over all waits. NHS England's own provider-level measure. All rows of the file, like every provider figure.
+- **Median.** NHS England publishes the median for England only (the timeseries' "Median" sheet). A provider's median is our calculation from the same one-week bands: the band the middle wait falls in, with a straight line across it. The step stops unless our England median (all rows less NONC) matches the published one to 4 decimal places, so the method is tested every month. If the middle wait is in "13+ Weeks" the page says "more than 13 weeks".
+- **Small numbers.** Under 50 waits: no share or median, the page says "not available". 50 to 149: the figure is shown, marked "small numbers", and not put in order. 150 or more: listed lowest share first.
+- **Provider.** An NHS trust, or one site of an independent provider. Not a hospital: a trust's figure covers all its hospitals. Independent providers' figures count NHS-funded waits only and are not like for like with a general hospital's.
+- **Where most of an area's waits are.** For each sub-ICB commissioner code, the provider holding the most of its waits for the test. NONC and X24 (NHS England's own commissioning) are not places and are left out.
+- **Near.** Straight-line distance from the postcode's location, rounded to two decimal places of latitude and longitude, to the provider's main address (ODS, `data/processed/ods/locations.json`). Worked out in the visitor's browser. The postcode is never stored.
+- **Checks in the step itself** (it writes nothing unless all pass): providers add up to every row, waits and six weeks or more; every provider matches `data/processed/dm01/dm01.csv`; England's waits, six weeks or more and median match the Monthly Diagnostics Timeseries.
+
 ## The other sources the gate checks
 
 | Source | Our England figure | Checked against | Gap allowed |

@@ -58,7 +58,7 @@ code{font-size:13px;background:var(--np);padding:1px 4px;border-radius:4px}
 """
 
 PAGE = {"home": "Home", "postcode-lottery": "Postcode lottery", "release": "Release pages", "monthly-release": "Monthly report",
-        "explore": "Explorer"}
+        "explore": "Explorer", "scan-waits": "Scan waits"}
 NAMES = {
     "direct": "Direct", "post": "From a post", "shared-link": "Shared link",
     "found": "Found", "not-recognised": "Not recognised", "outside-england": "Outside England", "service-down": "Lookup down",
@@ -66,6 +66,8 @@ NAMES = {
     "post-link": "A post's link",
     "waits": "Waiting list", "over_52": "Waits over a year", "pct_under_18": "Under 18 weeks", "tests_pct_over_6": "Tests over six weeks",
     "sentences": "The sentences", "linkedin": "LinkedIn", "substack": "Substack",
+    "mri": "MRI scan", "referral": "Waiting to be referred", "scan": "Waiting for the scan", "results": "Waiting for the results",
+    "treatment": "Waiting for treatment", "none": "No stage chosen", "yes": "Yes", "no": "No", "tell-us-more": "Tell us more",
 }
 
 
@@ -139,6 +141,26 @@ def nested_table(d, cols):
     return f'<table><thead><tr><th></th>{head}</tr></thead><tbody>{rows}</tbody></table>'
 
 
+def scan_section(S):
+    """/scan-waits/: the test page. Counts only."""
+    if not S or not S["page_views"]:
+        return ('<h2>Scan waits</h2>' + card("Nothing yet", '<p class="empty">/scan-waits/ is a test page, deployed but unlinked. '
+                "It records page views, the scan and stage chosen, lookup results, how many providers were listed, whether "
+                '"What to ask your GP" was seen, the feedback answer and Copy link. Never the postcode.</p>'))
+    p = S["per_100_views"]
+    return (f'<h2>Scan waits</h2><p class="sub">/scan-waits/, a test page, deployed but unlinked: {S["page_views"]} page views, '
+            f'{S["first_page_of_visit"]} of them the first page of a visit. Per 100 page views: {n0(p["lookups"])} lookups, '
+            f'{n0(p["gp_block_seen"])} saw "What to ask your GP", {n0(p["feedback"])} feedback answers.</p>'
+            '<div class="grid">' + card("Where you are up to (stage chosen)", bars(S["stage_chosen"]))
+            + card("Scan looked up", bars(S["scan_chosen"])) + "</div>"
+            + '<div class="grid">' + card("Lookup results", bars(S["lookup_results"], hi=("not-recognised", "outside-england", "service-down")))
+            + card("What happened next", bars({"Results shown": S["results_shown"], "Stage with no figures shown": S["no_figures_shown"],
+                                               '"What to ask your GP" seen': S["gp_block_seen"], "Link copied": S["link_copied"]}, label=str)) + "</div>"
+            + '<div class="grid">' + card("Was this useful?", bars(S["feedback"]))
+            + card("Providers listed per result", bars(S["providers_listed"], label=lambda k: f"{k} listed")) + "</div>"
+            + (card("Where first visits came from", bars(S["arrivals"])) if S["arrivals"] else ""))
+
+
 def render(s):
     V, A, L, R, M, Fo, X = s["visits"], s["arrival"], s["lottery"], s["release"], s["monthly_release"], s["follow"], s["explore"]
     w = s["window"]
@@ -206,6 +228,8 @@ def render(s):
         '<div class="grid">' + card("Measure switches", bars(R["switches"]))
         + card("Copies and lookups", bars({**{f"Copied {nm(k).lower()}": v for k, v in R["copies"].items()},
                                            **{f"Lookup {nm(k).lower()}": v for k, v in R["lookups"].items()}}, label=str)) + "</div>",
+
+        scan_section(s.get("scan_waits")),
 
         f'<h2>Follow clicks</h2><p class="sub">{n0(Fo["per_100_visits"])} per 100 visits.</p>'
         + card("By page and channel", nested_table(Fo["by_page_channel"], ["linkedin", "substack"])),

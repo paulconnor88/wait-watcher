@@ -19,8 +19,9 @@ Counts from the site's own event log: no cookies, no third-party analytics, no i
 | `/releases/<month>/` | `assets/track.js` and the page | `RELEASE` |
 | `/monthly-release/` | `assets/track.js` and the page's own script | `MONTHLY`: page-view, area tab `switch`, `notes-open`, follow-click, `copy` (link) and `download` (pdf), each with `from` (bar or end) |
 | `/explore/` | `assets/explorer.js` | `EXPLORE` |
+| `/scan-waits/` | `assets/track.js` and the page's own script (`web/scan_pages.py`) | `SCAN`: page-view, `choice` (scan or stage), `lookup` (result, scan, stage), `results` (how many providers were listed), `gp-seen`, `feedback` (yes, no, tell-us-more), link-copied. Never the postcode, the place or the providers shown |
 
-A new field must go into `FIELDS` in `event-log.mjs`. `web/tool_pages.py` builds the static form from that list, and Netlify only stores fields it detected at deploy.
+A new field must go into `FIELDS` in `event-log.mjs` and into `KEEP` in `report.py`. `web/tool_pages.py` builds the static form from that list, and Netlify only stores fields it detected at deploy.
 
 ## Leaving yourself out
 

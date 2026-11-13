@@ -83,12 +83,29 @@ const MONTHLY = {
     "download": { action: ONE_OF("pdf"), from: ONE_OF("bar", "end") },
   },
 };
-const FAMILY = { "postcode-lottery": LOTTERY, home: LOTTERY, explore: EXPLORE, release: RELEASE, "monthly-release": MONTHLY };
+// The scan waits page, /scan-waits/ (web/scan_pages.py; deployed, unlinked): page views, the scan and stage chosen, the
+// postcode box's result (never the postcode, the place or the providers shown), how many providers were listed, whether
+// the "What to ask your GP" block came into view, the feedback question and Copy link.
+const SCANS = ONE_OF("mri"), STAGES = ONE_OF("none", "referral", "scan", "results", "treatment");
+const SCAN = {
+  common: { page: ONE_OF("scan-waits"), area: (v) => v === "none", via: VIA, arrival: ONE_OF("direct", "post", "shared-link"), ts: TS },
+  types: {
+    "page-view": { "first?": (v) => v === true },
+    "choice": { control: ONE_OF("scan", "stage"), value: ONE_OF("mri", "referral", "scan", "results", "treatment") },
+    "lookup": { result: ONE_OF("found", "not-recognised", "outside-england", "service-down"), scan: SCANS, stage: STAGES },
+    "results": { count: (v) => Number.isInteger(v) && v >= 0 && v <= 20, scan: SCANS, stage: STAGES },
+    "gp-seen": {},
+    "feedback": { action: ONE_OF("yes", "no", "tell-us-more") },
+    "link-copied": {},
+    "follow-click": { channel: ONE_OF("linkedin", "substack") },
+  },
+};
+const FAMILY = { "scan-waits": SCAN, "postcode-lottery": LOTTERY, home: LOTTERY, explore: EXPLORE, release: RELEASE, "monthly-release": MONTHLY };
 
 // The form's fields: everything any event can carry. web/tool_pages.py's static copy of the form must list exactly
 // these (the build checks), so Netlify stores every one.
 export const FIELDS = ["type", "page", "view", "area", "via", "arrival", "ts", "first", "result", "how", "to", "channel", "control", "value",
-  "on", "picker", "question", "action", "expected", "comment", "purpose", "post", "chart", "from", "release", "section"];
+  "on", "picker", "question", "action", "expected", "comment", "purpose", "post", "chart", "from", "release", "section", "scan", "stage", "count"];
 
 export function validate(ev) {
   if (!ev || typeof ev !== "object" || Array.isArray(ev)) return "not an object";

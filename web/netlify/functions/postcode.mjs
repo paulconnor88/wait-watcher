@@ -2,13 +2,16 @@
 // request log); this asks postcodes.io (ONS Postcode Directory, Open Government Licence) for its NHS area and sends
 // back only that area's ONS code. Nothing is stored or logged: there is no console output here, by design.
 // Answers: { result: "found", ons } | { result: "not-recognised" } | { result: "outside-england" } | { result: "service-down" }
+// /scan-waits/ asks with { postcode, near: true } and also gets, for listing nearby providers in the visitor's own
+// browser: sub (the NHS sub-area's code, e.g. "15F") and lat and lon rounded to two decimal places (about half a mile:
+// a neighbourhood, not an address). Still nothing stored or logged.
 
 const FULL = /^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/;          // a whole UK postcode, spaces removed
 const TIMEOUT_MS = 3500;
 const answer = (result, extra = {}) =>
   new Response(JSON.stringify({ result, ...extra }), { status: 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 
-export async function lookup(raw, fetchImpl = fetch) {
+export async function lookup(raw, fetchImpl = fetch, near = false) {
   const pc = String(raw || "").toUpperCase().replace(/\s+/g, "");
   if (!FULL.test(pc)) return { result: "not-recognised" };
   if (/^(GY|JE|IM)/.test(pc)) return { result: "outside-england" };   // the Channel Islands and the Isle of Man
@@ -26,15 +29,19 @@ export async function lookup(raw, fetchImpl = fetch) {
   if (!res) return { result: "not-recognised" };
   if (res.country && res.country !== "England") return { result: "outside-england" };
   const ons = res.codes && res.codes.icb;
-  return /^E54\d{6}$/.test(ons || "") ? { result: "found", ons } : { result: "service-down" };
+  if (!/^E54\d{6}$/.test(ons || "")) return { result: "service-down" };
+  if (!near) return { result: "found", ons };
+  const sub = res.codes.ccg_id, round2 = (v) => Math.round(v * 100) / 100;
+  if (!/^[A-Z0-9]{3,5}$/.test(sub || "") || typeof res.latitude !== "number" || typeof res.longitude !== "number") return { result: "service-down" };
+  return { result: "found", ons, sub, lat: round2(res.latitude), lon: round2(res.longitude) };
 }
 
 export default async (req) => {
   if (req.method !== "POST") return new Response("POST only", { status: 405, headers: { Allow: "POST" } });
   const raw = await req.text();
   if (raw.length > 200) return answer("not-recognised");
-  let pc;
-  try { pc = JSON.parse(raw).postcode; } catch { return answer("not-recognised"); }
-  const { result, ons } = await lookup(pc);
-  return answer(result, ons ? { ons } : {});
+  let pc, near;
+  try { const q = JSON.parse(raw); pc = q.postcode; near = q.near === true; } catch { return answer("not-recognised"); }
+  const { result, ...rest } = await lookup(pc, fetch, near);
+  return answer(result, rest);
 };

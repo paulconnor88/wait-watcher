@@ -3,7 +3,7 @@
 Run from the project folder (standard library only):
     python3 web/build.py
 Pages: / (the holding page) and /postcode-lottery/ with its area pages (web/lottery_pages.py); /explore/ (the
-explorer, unlinked) and /privacy/ (web/tool_pages.py); and one article per theme in web/content/*.md, unlinked. A theme page's figures come from {{placeholders}} filled
+explorer, unlinked) and /privacy/ (web/tool_pages.py); /scan-waits/ (web/scan_pages.py, a test page, unlinked); and one article per theme in web/content/*.md, unlinked. A theme page's figures come from {{placeholders}} filled
 from the theme's checked outputs (for the postcode lottery: out/postcode-lottery/facts.json and rerun.json, plus two
 counts read from the kitchen's area table and checked against facts.json). The build stops if a placeholder is unknown,
 so nothing on a theme page is typed by hand. The explore data file is the findings page's page-data.json, which was
@@ -20,6 +20,7 @@ from pathlib import Path
 from tool_pages import build_tool, post_live_link, EVENT_FORM   # the explorer (web/tool_pages.py)
 from lottery_pages import build_home, build_lottery  # the holding page, the postcode lottery and its area pages
 from release_pages import build_releases  # the monthly release pages and /latest/ (web/release_pages.py)
+from scan_pages import build_scan  # /scan-waits/, a test page (unlinked)
 
 WEB = Path(__file__).resolve().parent
 P = WEB.parent
@@ -305,6 +306,7 @@ def main():
     build_tool(themes, page=page, masthead=masthead, long_date=long_date, links=L, dist=DIST)
     build_lottery(DIST, CSS, FONTS, L, SITE["base_url"], forms=EVENT_FORM)
     build_home(DIST, CSS, FONTS, L, SITE["base_url"])
+    build_scan(DIST, SITE["base_url"], forms=EVENT_FORM)
     newest, release_redirects = build_releases(DIST, CSS, FONTS, L, SITE["base_url"])
     if release_redirects:
         with open(DIST / "_redirects", "a") as f:
@@ -316,7 +318,7 @@ def main():
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{base}{u}</loc></url>\n" for u in launched) + "</urlset>\n")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n")
-    unlinked = "".join(f"{p}\n  X-Robots-Tag: noindex, nofollow\n" for p in ("/explore/*", "/postcode-lottery/article/*", "/where-england-stands/*", "/privacy/*"))
+    unlinked = "".join(f"{p}\n  X-Robots-Tag: noindex, nofollow\n" for p in ("/explore/*", "/postcode-lottery/article/*", "/where-england-stands/*", "/privacy/*", "/scan-waits/*"))
     # Netlify headers: long cache for images, short for CSS/JS/data (names aren't hashed), noindex for the unlinked pages
     (DIST / "_headers").write_text("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n" + unlinked +
                                    "/img/*\n  Cache-Control: public, max-age=604800\n"

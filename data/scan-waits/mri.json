@@ -1,0 +1,5465 @@
+{
+ "meta": {
+  "test": "MRI",
+  "test_name": "MRI scan",
+  "month": "2026-09",
+  "month_label": "September 2026",
+  "source": "NHS England, Monthly Diagnostics Waiting Times and Activity, September 2026",
+  "source_page": "https://www.england.nhs.uk/statistics/statistical-work-areas/diagnostics-waiting-times-and-activity/monthly-diagnostics-waiting-times-and-activity/",
+  "source_file": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/DM01-SEPTEMBER-2026-full-extract_BT5O0T.zip",
+  "published": "12 November 2026",
+  "min_waiting": 50,
+  "generated": "2026-11-13T19:03Z",
+  "definitions": {
+   "waiting": "Waits for the test at the end of the month. Waits, not people: someone waiting for two tests counts twice.",
+   "pct_6_plus": "The share of waits at the end of the month that had lasted six weeks or more.",
+   "median_weeks": "The median: half of the waits at the end of the month had lasted less than this. NHS England publishes it for England only; provider figures are worked out by The Waiting Times from the same weekly counts, the same way."
+  }
+ },
+ "england": {
+  "waiting": 374417,
+  "six_plus": 73355,
+  "pct_6_plus": 19.6,
+  "median_weeks": 2.6,
+  "nonc_waiting": 2000,
+  "basis": "NHS England's England figure: every row of the file less waits not commissioned by an English ICB (NONC)."
+ },
+ "counts": {
+  "providers_with_anyone_waiting": 277,
+  "providers_with_a_figure": 183,
+  "too_few_waiting": 94,
+  "share_of_waits_at_providers_with_a_figure": 99.6,
+  "with_a_figure_but_no_address": [
+   "Alliance Medical MRI Service - Essex",
+   "Beacon Medical Services Group Limited",
+   "Cobalt Health",
+   "Cora Health Diagnostics (Formerly Healthshare Diagnostics)",
+   "Diagnostic Healthcare Ltd",
+   "Inhealth Limited",
+   "Medical Imaging Partnership Ltd",
+   "Mid & South Buckinghamshire Diagnostic NHS Centre",
+   "Omnes Healthcare Ltd",
+   "Pennine Musculoskeletal Partnership (ICATS)",
+   "The Living Care Group"
+  ],
+  "with_a_figure_but_never_listed": [
+   "Beacon Medical Services Group Limited",
+   "Cobalt Health",
+   "The Living Care Group"
+  ],
+  "areas": 106
+ },
+ "checks": [
+  {
+   "check": "providers add up to every row: waits",
+   "ours": 376417,
+   "against": 376417,
+   "status": "PASS"
+  },
+  {
+   "check": "providers add up to every row: six weeks or more",
+   "ours": 73713,
+   "against": 73713,
+   "status": "PASS"
+  },
+  {
+   "check": "providers match data/processed/dm01/dm01.csv (count that match)",
+   "ours": 277,
+   "against": 277,
+   "status": "PASS"
+  },
+  {
+   "check": "England, waits, against Monthly-Diagnostics-Timeseries-September-2026_BT5O0T.xls",
+   "ours": 374417,
+   "against": 374417,
+   "status": "PASS"
+  },
+  {
+   "check": "England, six weeks or more, against Monthly-Diagnostics-Timeseries-September-2026_BT5O0T.xls",
+   "ours": 73355,
+   "against": 73355,
+   "status": "PASS"
+  },
+  {
+   "check": "England, median weeks, against Monthly-Diagnostics-Timeseries-September-2026_BT5O0T.xls (6 decimal places)",
+   "ours": 2.614931,
+   "against": 2.614931,
+   "status": "PASS"
+  },
+  {
+   "check": "England, share six weeks or more (%), against Monthly-Diagnostics-Timeseries-September-2026_BT5O0T.xls (4 decimal places)",
+   "ours": 19.5918,
+   "against": 19.5918,
+   "status": "PASS"
+  }
+ ],
+ "providers": {
+  "A4M8P": {
+   "name": "Buckshaw Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Chorley",
+   "lat": 53.6866,
+   "lon": -2.6726,
+   "waiting": 121,
+   "six_plus": 20,
+   "pct_6_plus": 16.5,
+   "median_weeks": 1.9,
+   "median_13_plus": false
+  },
+  "AC7": {
+   "name": "Cobalt Health",
+   "kind": "independent",
+   "many_sites": true,
+   "town": null,
+   "lat": null,
+   "lon": null,
+   "waiting": 119,
+   "six_plus": 14,
+   "pct_6_plus": 11.8,
+   "median_weeks": 1.0,
+   "median_13_plus": false
+  },
+  "ADP02": {
+   "name": "Kims Hospital (Newnham Court)",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Maidstone",
+   "lat": 51.2865,
+   "lon": 0.5567,
+   "waiting": 39,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "AY1": {
+   "name": "Medefer",
+   "kind": "independent",
+   "many_sites": true,
+   "town": null,
+   "lat": null,
+   "lon": null,
+   "waiting": 20,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "DC8": {
+   "name": "Medical Imaging Partnership Ltd",
+   "kind": "independent",
+   "many_sites": true,
+   "town": null,
+   "lat": null,
+   "lon": null,
+   "waiting": 1758,
+   "six_plus": 458,
+   "pct_6_plus": 26.1,
+   "median_weeks": 3.1,
+   "median_13_plus": false
+  },
+  "DXV": {
+   "name": "Omnes Healthcare Ltd",
+   "kind": "independent",
+   "many_sites": true,
+   "town": null,
+   "lat": null,
+   "lon": null,
+   "waiting": 446,
+   "six_plus": 186,
+   "pct_6_plus": 41.7,
+   "median_weeks": 5.1,
+   "median_13_plus": false
+  },
+  "E6B7Z": {
+   "name": "Practice Plus Group Hospital, Birmingham",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Birmingham",
+   "lat": 52.4578,
+   "lon": -1.9336,
+   "waiting": 22,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "F9Z4V": {
+   "name": "Circle Reading Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Reading",
+   "lat": 51.4293,
+   "lon": -0.9764,
+   "waiting": 16,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "G3Z1Q": {
+   "name": "Sulis Hospital Bath (Foxcote Avenue)",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Bath",
+   "lat": 51.3118,
+   "lon": -2.4135,
+   "waiting": 195,
+   "six_plus": 8,
+   "pct_6_plus": 4.1,
+   "median_weeks": 2.4,
+   "median_13_plus": false
+  },
+  "I9H0R": {
+   "name": "PPG Hospitals - Barlborough",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Chesterfield",
+   "lat": 53.2815,
+   "lon": -1.2822,
+   "waiting": 95,
+   "six_plus": 36,
+   "pct_6_plus": 37.9,
+   "median_weeks": 5.3,
+   "median_13_plus": false
+  },
+  "K1I5A": {
+   "name": "PPG Hospitals - Plymouth",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Plymouth",
+   "lat": 50.4122,
+   "lon": -4.1177,
+   "waiting": 68,
+   "six_plus": 1,
+   "pct_6_plus": 1.5,
+   "median_weeks": 1.6,
+   "median_13_plus": false
+  },
+  "K8I4X": {
+   "name": "Glendon Wood Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Kettering",
+   "lat": 52.4238,
+   "lon": -0.7327,
+   "waiting": 43,
+   "six_plus": 6,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NEM": {
+   "name": "Diagnostic Healthcare Ltd",
+   "kind": "independent",
+   "many_sites": true,
+   "town": null,
+   "lat": null,
+   "lon": null,
+   "waiting": 594,
+   "six_plus": 3,
+   "pct_6_plus": 0.5,
+   "median_weeks": 3.6,
+   "median_13_plus": false
+  },
+  "NHW": {
+   "name": "Standard Health Ltd",
+   "kind": "independent",
+   "many_sites": true,
+   "town": null,
+   "lat": null,
+   "lon": null,
+   "waiting": 11,
+   "six_plus": 5,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NID": {
+   "name": "The Living Care Group",
+   "kind": "independent",
+   "many_sites": true,
+   "town": null,
+   "lat": null,
+   "lon": null,
+   "waiting": 56,
+   "six_plus": 0,
+   "pct_6_plus": 0.0,
+   "median_weeks": 0.5,
+   "median_13_plus": false
+  },
+  "NLF": {
+   "name": "Pennine Musculoskeletal Partnership (ICATS)",
+   "kind": "independent",
+   "many_sites": true,
+   "town": null,
+   "lat": null,
+   "lon": null,
+   "waiting": 324,
+   "six_plus": 22,
+   "pct_6_plus": 6.8,
+   "median_weeks": 4.9,
+   "median_13_plus": false
+  },
+  "NN4": {
+   "name": "Tyneside Surgical Services Ltd",
+   "kind": "independent",
+   "many_sites": true,
+   "town": null,
+   "lat": null,
+   "lon": null,
+   "waiting": 31,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NN5": {
+   "name": "Manchester Surgical Services Ltd",
+   "kind": "independent",
+   "many_sites": true,
+   "town": null,
+   "lat": null,
+   "lon": null,
+   "waiting": 12,
+   "six_plus": 1,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NP9": {
+   "name": "Bespoke Healthcare Ltd",
+   "kind": "independent",
+   "many_sites": true,
+   "town": null,
+   "lat": null,
+   "lon": null,
+   "waiting": 8,
+   "six_plus": 1,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NRP": {
+   "name": "Beacon Medical Services Group Limited",
+   "kind": "independent",
+   "many_sites": true,
+   "town": null,
+   "lat": null,
+   "lon": null,
+   "waiting": 194,
+   "six_plus": 7,
+   "pct_6_plus": 3.6,
+   "median_weeks": 3.3,
+   "median_13_plus": false
+  },
+  "NT204": {
+   "name": "Nuffield Health, Brentwood Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Brentwood",
+   "lat": 51.6233,
+   "lon": 0.3128,
+   "waiting": 39,
+   "six_plus": 1,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT205": {
+   "name": "Nuffield Health, Brighton Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Brighton",
+   "lat": 50.8345,
+   "lon": -0.0819,
+   "waiting": 2,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT206": {
+   "name": "Nuffield Health, Bristol Hospital (Chesterfield)",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Bristol",
+   "lat": 51.4536,
+   "lon": -2.616,
+   "waiting": 30,
+   "six_plus": 3,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT209": {
+   "name": "Nuffield Health, Cambridge Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Cambridge",
+   "lat": 52.19,
+   "lon": 0.124,
+   "waiting": 4,
+   "six_plus": 1,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT210": {
+   "name": "Nuffield Health, the Grosvenor Hospital, Chester",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Chester",
+   "lat": 53.1764,
+   "lon": -2.8953,
+   "waiting": 11,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT212": {
+   "name": "Nuffield Health, Chichester Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Chichester",
+   "lat": 50.848,
+   "lon": -0.78,
+   "waiting": 10,
+   "six_plus": 2,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT213": {
+   "name": "Nuffield Health, Derby Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Derby",
+   "lat": 52.8936,
+   "lon": -1.5302,
+   "waiting": 20,
+   "six_plus": 2,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT214": {
+   "name": "Nuffield Health, Wessex Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Eastleigh",
+   "lat": 50.9945,
+   "lon": -1.363,
+   "waiting": 3,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT218": {
+   "name": "Nuffield Health, Haywards Heath Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Haywards Heath",
+   "lat": 51.0084,
+   "lon": -0.1062,
+   "waiting": 3,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT226": {
+   "name": "Nuffield Health, Leicester Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Leicester",
+   "lat": 52.6443,
+   "lon": -1.0713,
+   "waiting": 51,
+   "six_plus": 3,
+   "pct_6_plus": 5.9,
+   "median_weeks": 0.6,
+   "median_13_plus": false
+  },
+  "NT229": {
+   "name": "Nuffield Health, Newcastle upon Tyne Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Newcastle Upon Tyne",
+   "lat": 54.9866,
+   "lon": -1.6053,
+   "waiting": 3,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT230": {
+   "name": "Nuffield Health, North Staffordshire Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Newcastle Under Lyme",
+   "lat": 52.9874,
+   "lon": -2.2233,
+   "waiting": 16,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT235": {
+   "name": "Nuffield Health, Shrewsbury Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Shrewsbury",
+   "lat": 52.6923,
+   "lon": -2.7715,
+   "waiting": 4,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT237": {
+   "name": "Nuffield Health, Tees Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Stockton-On-Tees",
+   "lat": 54.594,
+   "lon": -1.332,
+   "waiting": 34,
+   "six_plus": 3,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT238": {
+   "name": "Nuffield Health, Taunton Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Taunton",
+   "lat": 51.0297,
+   "lon": -3.1274,
+   "waiting": 1,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT242": {
+   "name": "Nuffield Health, Wolverhampton Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Wolverhampton",
+   "lat": 52.5935,
+   "lon": -2.1715,
+   "waiting": 4,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT245": {
+   "name": "Nuffield Health, York Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "York",
+   "lat": 53.9766,
+   "lon": -1.0774,
+   "waiting": 24,
+   "six_plus": 3,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT301": {
+   "name": "Spire South Bank Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Worcester",
+   "lat": 52.1811,
+   "lon": -2.2162,
+   "waiting": 1,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT302": {
+   "name": "Spire Bristol Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Bristol",
+   "lat": 51.472,
+   "lon": -2.6149,
+   "waiting": 22,
+   "six_plus": 2,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT304": {
+   "name": "Spire Southampton Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Southampton",
+   "lat": 50.9306,
+   "lon": -1.4327,
+   "waiting": 3,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT305": {
+   "name": "Spire Portsmouth Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Havant",
+   "lat": 50.8686,
+   "lon": -0.9551,
+   "waiting": 3,
+   "six_plus": 2,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT308": {
+   "name": "Spire Gatwick Park Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Horley",
+   "lat": 51.1677,
+   "lon": -0.1834,
+   "waiting": 47,
+   "six_plus": 16,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT30A": {
+   "name": "Spire Nottingham Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Nottingham",
+   "lat": 52.9119,
+   "lon": -1.0841,
+   "waiting": 20,
+   "six_plus": 4,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT312": {
+   "name": "Spire Alexandra Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Chatham",
+   "lat": 51.3279,
+   "lon": 0.5266,
+   "waiting": 116,
+   "six_plus": 13,
+   "pct_6_plus": 11.2,
+   "median_weeks": 2.2,
+   "median_13_plus": false
+  },
+  "NT313": {
+   "name": "Spire Wellesley Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Southend-On-Sea",
+   "lat": 51.5544,
+   "lon": 0.7276,
+   "waiting": 46,
+   "six_plus": 1,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT314": {
+   "name": "Spire London East",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Ilford",
+   "lat": 51.5872,
+   "lon": 0.0431,
+   "waiting": 102,
+   "six_plus": 9,
+   "pct_6_plus": 8.8,
+   "median_weeks": 1.5,
+   "median_13_plus": false
+  },
+  "NT315": {
+   "name": "Spire Bushey Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Bushey",
+   "lat": 51.6373,
+   "lon": -0.3317,
+   "waiting": 86,
+   "six_plus": 1,
+   "pct_6_plus": 1.2,
+   "median_weeks": 2.1,
+   "median_13_plus": false
+  },
+  "NT316": {
+   "name": "Spire Harpenden Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Harpenden",
+   "lat": 51.8281,
+   "lon": -0.3604,
+   "waiting": 21,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT317": {
+   "name": "Spire Cambridge Lea Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Cambridge",
+   "lat": 52.2448,
+   "lon": 0.1134,
+   "waiting": 15,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT318": {
+   "name": "Spire Norwich Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Norwich",
+   "lat": 52.6271,
+   "lon": 1.2258,
+   "waiting": 4,
+   "six_plus": 1,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT319": {
+   "name": "Spire Hartswood Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Brentwood",
+   "lat": 51.6004,
+   "lon": 0.2931,
+   "waiting": 8,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT320": {
+   "name": "Spire Parkway Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Solihull",
+   "lat": 52.4216,
+   "lon": -1.7608,
+   "waiting": 38,
+   "six_plus": 6,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT321": {
+   "name": "Spire Little Aston Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Sutton Coldfield",
+   "lat": 52.5996,
+   "lon": -1.8756,
+   "waiting": 17,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT322": {
+   "name": "Spire Leicester Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Leicester",
+   "lat": 52.6147,
+   "lon": -1.0835,
+   "waiting": 33,
+   "six_plus": 14,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT324": {
+   "name": "Spire Cheshire Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Warrington",
+   "lat": 53.3375,
+   "lon": -2.5763,
+   "waiting": 16,
+   "six_plus": 1,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT325": {
+   "name": "Spire Murrayfield Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Wirral",
+   "lat": 53.3493,
+   "lon": -3.0801,
+   "waiting": 3,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT327": {
+   "name": "Spire Manchester Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Manchester",
+   "lat": 53.426,
+   "lon": -2.2533,
+   "waiting": 7,
+   "six_plus": 1,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT332": {
+   "name": "Spire Leeds Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Leeds",
+   "lat": 53.8325,
+   "lon": -1.5139,
+   "waiting": 19,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT333": {
+   "name": "Spire Washington Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Washington",
+   "lat": 54.8794,
+   "lon": -1.5591,
+   "waiting": 29,
+   "six_plus": 1,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT337": {
+   "name": "Spire Liverpool Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Liverpool",
+   "lat": 53.3853,
+   "lon": -2.9241,
+   "waiting": 83,
+   "six_plus": 2,
+   "pct_6_plus": 2.4,
+   "median_weeks": 2.0,
+   "median_13_plus": false
+  },
+  "NT339": {
+   "name": "Spire Regency Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Macclesfield",
+   "lat": 53.2601,
+   "lon": -2.1378,
+   "waiting": 62,
+   "six_plus": 2,
+   "pct_6_plus": 3.2,
+   "median_weeks": 1.9,
+   "median_13_plus": false
+  },
+  "NT343": {
+   "name": "Spire Thames Valley Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Slough",
+   "lat": 51.5428,
+   "lon": -0.5724,
+   "waiting": 5,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT344": {
+   "name": "Spire Dunedin Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Reading",
+   "lat": 51.4502,
+   "lon": -0.9868,
+   "waiting": 2,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT345": {
+   "name": "Spire Clare Park Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Farnham",
+   "lat": 51.2251,
+   "lon": -0.8475,
+   "waiting": 8,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT347": {
+   "name": "Spire Fylde Coast Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Blackpool",
+   "lat": 53.8261,
+   "lon": -3.0196,
+   "waiting": 105,
+   "six_plus": 10,
+   "pct_6_plus": 9.5,
+   "median_weeks": 2.3,
+   "median_13_plus": false
+  },
+  "NT348": {
+   "name": "Spire Elland Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Elland",
+   "lat": 53.6888,
+   "lon": -1.8289,
+   "waiting": 18,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT350": {
+   "name": "Spire Methley Park Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Leeds",
+   "lat": 53.7405,
+   "lon": -1.4233,
+   "waiting": 21,
+   "six_plus": 4,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT351": {
+   "name": "Spire Hull and East Riding Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Hull",
+   "lat": 53.7393,
+   "lon": -0.435,
+   "waiting": 52,
+   "six_plus": 11,
+   "pct_6_plus": 21.2,
+   "median_weeks": 3.0,
+   "median_13_plus": false
+  },
+  "NT364": {
+   "name": "Spire Montefiore Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Hove",
+   "lat": 50.8318,
+   "lon": -0.1549,
+   "waiting": 30,
+   "six_plus": 1,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT3X3": {
+   "name": "Spire St Anthony's Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Sutton",
+   "lat": 51.3799,
+   "lon": -0.2208,
+   "waiting": 74,
+   "six_plus": 11,
+   "pct_6_plus": 14.9,
+   "median_weeks": 1.8,
+   "median_13_plus": false
+  },
+  "NT401": {
+   "name": "Alexandra Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Cheadle",
+   "lat": 53.3973,
+   "lon": -2.2158,
+   "waiting": 1,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT402": {
+   "name": "Bath Clinic",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Bath",
+   "lat": 51.3643,
+   "lon": -2.332,
+   "waiting": 3,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT403": {
+   "name": "Beardwood Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Blackburn",
+   "lat": 53.7551,
+   "lon": -2.5132,
+   "waiting": 45,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT404": {
+   "name": "Beaumont Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Bolton",
+   "lat": 53.5798,
+   "lon": -2.4991,
+   "waiting": 20,
+   "six_plus": 1,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT405": {
+   "name": "Bishops Wood Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Northwood",
+   "lat": 51.6165,
+   "lon": -0.4465,
+   "waiting": 4,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT406": {
+   "name": "Blackheath Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "London",
+   "lat": 51.4635,
+   "lon": 0.0063,
+   "waiting": 9,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT408": {
+   "name": "Chaucer Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Canterbury",
+   "lat": 51.2617,
+   "lon": 1.0875,
+   "waiting": 5,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT409": {
+   "name": "Chelsfield Park Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Orpington",
+   "lat": 51.3585,
+   "lon": 0.1309,
+   "waiting": 11,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT411": {
+   "name": "Clementine Churchill Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Harrow",
+   "lat": 51.565,
+   "lon": -0.3327,
+   "waiting": 14,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT412": {
+   "name": "Droitwich Spa Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Droitwich",
+   "lat": 52.2656,
+   "lon": -2.1509,
+   "waiting": 13,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT416": {
+   "name": "Hendon Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "London",
+   "lat": 51.5937,
+   "lon": -0.2246,
+   "waiting": 3,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT417": {
+   "name": "Goring Hall Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Worthing",
+   "lat": 50.8114,
+   "lon": -0.4318,
+   "waiting": 1,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT419": {
+   "name": "Harbour Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Poole",
+   "lat": 50.722,
+   "lon": -1.9757,
+   "waiting": 1,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT420": {
+   "name": "Highfield Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Rochdale",
+   "lat": 53.6065,
+   "lon": -2.1675,
+   "waiting": 24,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT421": {
+   "name": "Kings Oak Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Enfield",
+   "lat": 51.6679,
+   "lon": -0.1055,
+   "waiting": 7,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT422": {
+   "name": "London Independent Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "London",
+   "lat": 51.5204,
+   "lon": -0.0467,
+   "waiting": 48,
+   "six_plus": 4,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT424": {
+   "name": "Meriden Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Coventry",
+   "lat": 52.4234,
+   "lon": -1.4382,
+   "waiting": 33,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT427": {
+   "name": "Park Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Nottingham",
+   "lat": 53.0501,
+   "lon": -1.1429,
+   "waiting": 8,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT429": {
+   "name": "Priory Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Birmingham",
+   "lat": 52.4564,
+   "lon": -1.9114,
+   "waiting": 4,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT431": {
+   "name": "Runnymede Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Chertsey",
+   "lat": 51.378,
+   "lon": -0.5241,
+   "waiting": 1,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT436": {
+   "name": "Shirley Oaks Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Croydon",
+   "lat": 51.3823,
+   "lon": -0.0563,
+   "waiting": 6,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT437": {
+   "name": "Sloane Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Beckenham",
+   "lat": 51.4083,
+   "lon": -0.0043,
+   "waiting": 2,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT440": {
+   "name": "Thornbury Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Sheffield",
+   "lat": 53.3745,
+   "lon": -1.5173,
+   "waiting": 4,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT441": {
+   "name": "Three Shires Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Northampton",
+   "lat": 52.2362,
+   "lon": -0.8743,
+   "waiting": 62,
+   "six_plus": 1,
+   "pct_6_plus": 1.6,
+   "median_weeks": 2.2,
+   "median_13_plus": false
+  },
+  "NT443": {
+   "name": "Winterbourne Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Dorchester",
+   "lat": 50.701,
+   "lon": -2.4419,
+   "waiting": 1,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT448": {
+   "name": "Huddersfield Private Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Huddersfield",
+   "lat": 53.6584,
+   "lon": -1.7987,
+   "waiting": 2,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT450": {
+   "name": "Lincoln Private Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Lincoln",
+   "lat": 53.2381,
+   "lon": -0.5331,
+   "waiting": 14,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT451": {
+   "name": "Cavell Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Enfield",
+   "lat": 51.6592,
+   "lon": -0.1013,
+   "waiting": 8,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT455": {
+   "name": "Mount Alvernia Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Guildford",
+   "lat": 51.2357,
+   "lon": -0.5642,
+   "waiting": 1,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT457": {
+   "name": "Woodlands Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Darlington",
+   "lat": 54.5204,
+   "lon": -1.5047,
+   "waiting": 9,
+   "six_plus": 1,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NT933": {
+   "name": "Alliance Medical MRI Service - Essex",
+   "kind": "independent",
+   "many_sites": false,
+   "town": null,
+   "lat": null,
+   "lon": null,
+   "waiting": 393,
+   "six_plus": 5,
+   "pct_6_plus": 1.3,
+   "median_weeks": 1.4,
+   "median_13_plus": false
+  },
+  "NTP11": {
+   "name": "Practice Plus Group Hospital - Southampton",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Southampton",
+   "lat": 50.9124,
+   "lon": -1.3971,
+   "waiting": 74,
+   "six_plus": 5,
+   "pct_6_plus": 6.8,
+   "median_weeks": 3.0,
+   "median_13_plus": false
+  },
+  "NTPAA": {
+   "name": "Mid & South Buckinghamshire Diagnostic NHS Centre",
+   "kind": "independent",
+   "many_sites": false,
+   "town": null,
+   "lat": null,
+   "lon": null,
+   "waiting": 1504,
+   "six_plus": 655,
+   "pct_6_plus": 43.6,
+   "median_weeks": 5.2,
+   "median_13_plus": false
+  },
+  "NTPAD": {
+   "name": "Practice Plus Group Surgical Centre - St Marys Portsmouth",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Portsmouth",
+   "lat": 50.8002,
+   "lon": -1.0624,
+   "waiting": 20,
+   "six_plus": 1,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NTPH1": {
+   "name": "Practice Plus Group Hospital - Shepton Mallet",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Shepton Mallet",
+   "lat": 51.1897,
+   "lon": -2.5627,
+   "waiting": 239,
+   "six_plus": 20,
+   "pct_6_plus": 8.4,
+   "median_weeks": 3.1,
+   "median_13_plus": false
+  },
+  "NTPH2": {
+   "name": "Practice Plus Group Hospital - Emersons Green",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Bristol",
+   "lat": 51.5033,
+   "lon": -2.4844,
+   "waiting": 85,
+   "six_plus": 33,
+   "pct_6_plus": 38.8,
+   "median_weeks": 4.9,
+   "median_13_plus": false
+  },
+  "NTPH3": {
+   "name": "Practice Plus Group Surgical Centre - Devizes",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Devizes",
+   "lat": 51.3411,
+   "lon": -1.9809,
+   "waiting": 29,
+   "six_plus": 16,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NV1": {
+   "name": "Inhealth Limited",
+   "kind": "independent",
+   "many_sites": true,
+   "town": null,
+   "lat": null,
+   "lon": null,
+   "waiting": 4183,
+   "six_plus": 32,
+   "pct_6_plus": 0.8,
+   "median_weeks": 1.5,
+   "median_13_plus": false
+  },
+  "NVC01": {
+   "name": "Ashtead Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Ashtead",
+   "lat": 51.3043,
+   "lon": -0.3033,
+   "waiting": 60,
+   "six_plus": 4,
+   "pct_6_plus": 6.7,
+   "median_weeks": 1.8,
+   "median_13_plus": false
+  },
+  "NVC02": {
+   "name": "The Berkshire Independent Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Reading",
+   "lat": 51.4446,
+   "lon": -0.9883,
+   "waiting": 41,
+   "six_plus": 4,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NVC04": {
+   "name": "Duchy Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Truro",
+   "lat": 50.2679,
+   "lon": -5.0936,
+   "waiting": 9,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NVC05": {
+   "name": "Euxton Hall Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Chorley",
+   "lat": 53.661,
+   "lon": -2.6763,
+   "waiting": 160,
+   "six_plus": 42,
+   "pct_6_plus": 26.2,
+   "median_weeks": 2.5,
+   "median_13_plus": false
+  },
+  "NVC06": {
+   "name": "Fitzwilliam Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Peterborough",
+   "lat": 52.5765,
+   "lon": -0.2975,
+   "waiting": 209,
+   "six_plus": 15,
+   "pct_6_plus": 7.2,
+   "median_weeks": 3.1,
+   "median_13_plus": false
+  },
+  "NVC07": {
+   "name": "Fulwood Hall Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Preston",
+   "lat": 53.7863,
+   "lon": -2.684,
+   "waiting": 240,
+   "six_plus": 33,
+   "pct_6_plus": 13.8,
+   "median_weeks": 2.6,
+   "median_13_plus": false
+  },
+  "NVC08": {
+   "name": "Mount Stuart Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Torquay",
+   "lat": 50.4751,
+   "lon": -3.5418,
+   "waiting": 15,
+   "six_plus": 3,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NVC09": {
+   "name": "New Hall Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Salisbury",
+   "lat": 51.0327,
+   "lon": -1.7634,
+   "waiting": 169,
+   "six_plus": 18,
+   "pct_6_plus": 10.7,
+   "median_weeks": 2.1,
+   "median_13_plus": false
+  },
+  "NVC0I": {
+   "name": "Beacon Park Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Stafford",
+   "lat": 52.817,
+   "lon": -2.0742,
+   "waiting": 3,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NVC0R": {
+   "name": "Tees Valley Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Middlesbrough",
+   "lat": 54.5464,
+   "lon": -1.251,
+   "waiting": 50,
+   "six_plus": 9,
+   "pct_6_plus": 18.0,
+   "median_weeks": 1.2,
+   "median_13_plus": false
+  },
+  "NVC11": {
+   "name": "North Downs Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Caterham",
+   "lat": 51.2736,
+   "lon": -0.0791,
+   "waiting": 69,
+   "six_plus": 7,
+   "pct_6_plus": 10.1,
+   "median_weeks": 2.6,
+   "median_13_plus": false
+  },
+  "NVC12": {
+   "name": "Oaklands Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Salford",
+   "lat": 53.4923,
+   "lon": -2.3211,
+   "waiting": 146,
+   "six_plus": 1,
+   "pct_6_plus": 0.7,
+   "median_weeks": 1.6,
+   "median_13_plus": false
+  },
+  "NVC13": {
+   "name": "Oaks Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Colchester",
+   "lat": 51.9063,
+   "lon": 0.895,
+   "waiting": 34,
+   "six_plus": 2,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NVC14": {
+   "name": "Park Hill Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Doncaster",
+   "lat": 53.5304,
+   "lon": -1.1116,
+   "waiting": 51,
+   "six_plus": 32,
+   "pct_6_plus": 62.7,
+   "median_weeks": 7.8,
+   "median_13_plus": false
+  },
+  "NVC15": {
+   "name": "Pinehill Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Hitchin",
+   "lat": 51.9503,
+   "lon": -0.263,
+   "waiting": 103,
+   "six_plus": 7,
+   "pct_6_plus": 6.8,
+   "median_weeks": 2.5,
+   "median_13_plus": false
+  },
+  "NVC16": {
+   "name": "Renacres Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Ormskirk",
+   "lat": 53.6001,
+   "lon": -2.9507,
+   "waiting": 46,
+   "six_plus": 5,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NVC17": {
+   "name": "Rowley Hall Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Stafford",
+   "lat": 52.7948,
+   "lon": -2.1263,
+   "waiting": 37,
+   "six_plus": 2,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NVC18": {
+   "name": "Springfield Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Chelmsford",
+   "lat": 51.7534,
+   "lon": 0.4846,
+   "waiting": 119,
+   "six_plus": 8,
+   "pct_6_plus": 6.7,
+   "median_weeks": 1.9,
+   "median_13_plus": false
+  },
+  "NVC19": {
+   "name": "Rivers Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Sawbridgeworth",
+   "lat": 51.8071,
+   "lon": 0.1305,
+   "waiting": 289,
+   "six_plus": 79,
+   "pct_6_plus": 27.3,
+   "median_weeks": 3.9,
+   "median_13_plus": false
+  },
+  "NVC1H": {
+   "name": "Stourside Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Stourbridge",
+   "lat": 52.4599,
+   "lon": -2.1524,
+   "waiting": 40,
+   "six_plus": 2,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NVC20": {
+   "name": "The Yorkshire Clinic",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Bingley",
+   "lat": 53.8323,
+   "lon": -1.8181,
+   "waiting": 100,
+   "six_plus": 19,
+   "pct_6_plus": 19.0,
+   "median_weeks": 1.8,
+   "median_13_plus": false
+  },
+  "NVC21": {
+   "name": "West Midlands Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Halesowen",
+   "lat": 52.4577,
+   "lon": -2.0767,
+   "waiting": 103,
+   "six_plus": 19,
+   "pct_6_plus": 18.4,
+   "median_weeks": 3.8,
+   "median_13_plus": false
+  },
+  "NVC22": {
+   "name": "Winfield Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Gloucester",
+   "lat": 51.8804,
+   "lon": -2.2424,
+   "waiting": 13,
+   "six_plus": 2,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NVC23": {
+   "name": "Woodland Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Kettering",
+   "lat": 52.4132,
+   "lon": -0.7701,
+   "waiting": 176,
+   "six_plus": 13,
+   "pct_6_plus": 7.4,
+   "median_weeks": 3.0,
+   "median_13_plus": false
+  },
+  "NVC25": {
+   "name": "The Cherwell Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Banbury",
+   "lat": 52.0541,
+   "lon": -1.3346,
+   "waiting": 217,
+   "six_plus": 85,
+   "pct_6_plus": 39.2,
+   "median_weeks": 4.5,
+   "median_13_plus": false
+  },
+  "NVC27": {
+   "name": "Boston West Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Boston",
+   "lat": 52.9759,
+   "lon": -0.0335,
+   "waiting": 90,
+   "six_plus": 6,
+   "pct_6_plus": 6.7,
+   "median_weeks": 3.1,
+   "median_13_plus": false
+  },
+  "NVC28": {
+   "name": "Clifton Park Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "York",
+   "lat": 53.9781,
+   "lon": -1.1147,
+   "waiting": 75,
+   "six_plus": 2,
+   "pct_6_plus": 2.7,
+   "median_weeks": 1.3,
+   "median_13_plus": false
+  },
+  "NVC29": {
+   "name": "Cobalt Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Newcastle Upon Tyne",
+   "lat": 55.0254,
+   "lon": -1.5114,
+   "waiting": 1,
+   "six_plus": 1,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NVC31": {
+   "name": "Blakelands Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Milton Keynes",
+   "lat": 52.0744,
+   "lon": -0.7427,
+   "waiting": 85,
+   "six_plus": 34,
+   "pct_6_plus": 40.0,
+   "median_weeks": 5.1,
+   "median_13_plus": false
+  },
+  "NVC40": {
+   "name": "Woodthorpe Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Nottingham",
+   "lat": 52.9905,
+   "lon": -1.1386,
+   "waiting": 120,
+   "six_plus": 20,
+   "pct_6_plus": 16.7,
+   "median_weeks": 2.2,
+   "median_13_plus": false
+  },
+  "NXM01": {
+   "name": "The Horder Centre - St Johns Road",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Crowborough",
+   "lat": 51.0637,
+   "lon": 0.1428,
+   "waiting": 31,
+   "six_plus": 1,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "NYR": {
+   "name": "Cora Health Diagnostics (Formerly Healthshare Diagnostics)",
+   "kind": "independent",
+   "many_sites": true,
+   "town": null,
+   "lat": null,
+   "lon": null,
+   "waiting": 2502,
+   "six_plus": 77,
+   "pct_6_plus": 3.1,
+   "median_weeks": 0.8,
+   "median_13_plus": false
+  },
+  "R0A": {
+   "name": "Manchester University NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Manchester",
+   "lat": 53.4625,
+   "lon": -2.2277,
+   "waiting": 8832,
+   "six_plus": 1561,
+   "pct_6_plus": 17.7,
+   "median_weeks": 3.0,
+   "median_13_plus": false
+  },
+  "R0B": {
+   "name": "South Tyneside and Sunderland NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Sunderland",
+   "lat": 54.9022,
+   "lon": -1.4103,
+   "waiting": 1150,
+   "six_plus": 157,
+   "pct_6_plus": 13.7,
+   "median_weeks": 2.0,
+   "median_13_plus": false
+  },
+  "R0D": {
+   "name": "University Hospitals Dorset NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Poole",
+   "lat": 50.722,
+   "lon": -1.9731,
+   "waiting": 3062,
+   "six_plus": 158,
+   "pct_6_plus": 5.2,
+   "median_weeks": 2.3,
+   "median_13_plus": false
+  },
+  "R1F": {
+   "name": "Isle of Wight NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Newport",
+   "lat": 50.7108,
+   "lon": -1.3014,
+   "waiting": 376,
+   "six_plus": 3,
+   "pct_6_plus": 0.8,
+   "median_weeks": 1.8,
+   "median_13_plus": false
+  },
+  "R1H": {
+   "name": "Barts Health NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "London",
+   "lat": 51.5172,
+   "lon": -0.056,
+   "waiting": 6278,
+   "six_plus": 1838,
+   "pct_6_plus": 29.3,
+   "median_weeks": 3.2,
+   "median_13_plus": false
+  },
+  "R1K": {
+   "name": "London North West University Healthcare NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Harrow",
+   "lat": 51.5754,
+   "lon": -0.322,
+   "waiting": 3565,
+   "six_plus": 378,
+   "pct_6_plus": 10.6,
+   "median_weeks": 1.7,
+   "median_13_plus": false
+  },
+  "RA2": {
+   "name": "Royal Surrey NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Guildford",
+   "lat": 51.241,
+   "lon": -0.6074,
+   "waiting": 930,
+   "six_plus": 0,
+   "pct_6_plus": 0.0,
+   "median_weeks": 1.2,
+   "median_13_plus": false
+  },
+  "RA7": {
+   "name": "Bristol NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Bristol",
+   "lat": 51.4595,
+   "lon": -2.593,
+   "waiting": 6443,
+   "six_plus": 509,
+   "pct_6_plus": 7.9,
+   "median_weeks": 2.3,
+   "median_13_plus": false
+  },
+  "RA9": {
+   "name": "Torbay and South Devon NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Torquay",
+   "lat": 50.4823,
+   "lon": -3.5538,
+   "waiting": 1299,
+   "six_plus": 190,
+   "pct_6_plus": 14.6,
+   "median_weeks": 2.2,
+   "median_13_plus": false
+  },
+  "RAE": {
+   "name": "Bradford Teaching Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Bradford",
+   "lat": 53.806,
+   "lon": -1.7947,
+   "waiting": 865,
+   "six_plus": 5,
+   "pct_6_plus": 0.6,
+   "median_weeks": 1.0,
+   "median_13_plus": false
+  },
+  "RAJ": {
+   "name": "Mid and South Essex NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Westcliff-On-Sea",
+   "lat": 51.5538,
+   "lon": 0.6886,
+   "waiting": 8691,
+   "six_plus": 2516,
+   "pct_6_plus": 28.9,
+   "median_weeks": 3.3,
+   "median_13_plus": false
+  },
+  "RAL": {
+   "name": "Royal Free London NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "London",
+   "lat": 51.5532,
+   "lon": -0.1653,
+   "waiting": 5212,
+   "six_plus": 705,
+   "pct_6_plus": 13.5,
+   "median_weeks": 2.1,
+   "median_13_plus": false
+  },
+  "RAN": {
+   "name": "Royal National Orthopaedic Hospital NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Stanmore",
+   "lat": 51.6326,
+   "lon": -0.3104,
+   "waiting": 956,
+   "six_plus": 1,
+   "pct_6_plus": 0.1,
+   "median_weeks": 1.6,
+   "median_13_plus": false
+  },
+  "RAS": {
+   "name": "The Hillingdon Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Uxbridge",
+   "lat": 51.5261,
+   "lon": -0.4612,
+   "waiting": 686,
+   "six_plus": 44,
+   "pct_6_plus": 6.4,
+   "median_weeks": 1.8,
+   "median_13_plus": false
+  },
+  "RAX": {
+   "name": "Kingston and Richmond NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Kingston Upon Thames",
+   "lat": 51.4148,
+   "lon": -0.2826,
+   "waiting": 918,
+   "six_plus": 1,
+   "pct_6_plus": 0.1,
+   "median_weeks": 0.9,
+   "median_13_plus": false
+  },
+  "RBD": {
+   "name": "Dorset County Hospital NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Dorchester",
+   "lat": 50.7129,
+   "lon": -2.4469,
+   "waiting": 742,
+   "six_plus": 16,
+   "pct_6_plus": 2.2,
+   "median_weeks": 1.6,
+   "median_13_plus": false
+  },
+  "RBK": {
+   "name": "Walsall Healthcare NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Walsall",
+   "lat": 52.5823,
+   "lon": -1.9989,
+   "waiting": 2627,
+   "six_plus": 482,
+   "pct_6_plus": 18.3,
+   "median_weeks": 2.5,
+   "median_13_plus": false
+  },
+  "RBL": {
+   "name": "Wirral University Teaching Hospital NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Wirral",
+   "lat": 53.3696,
+   "lon": -3.0968,
+   "waiting": 1301,
+   "six_plus": 22,
+   "pct_6_plus": 1.7,
+   "median_weeks": 2.0,
+   "median_13_plus": false
+  },
+  "RBN": {
+   "name": "Mersey and West Lancashire Teaching Hospitals NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Prescot",
+   "lat": 53.4205,
+   "lon": -2.785,
+   "waiting": 2708,
+   "six_plus": 298,
+   "pct_6_plus": 11.0,
+   "median_weeks": 1.9,
+   "median_13_plus": false
+  },
+  "RBQ": {
+   "name": "Liverpool Heart and Chest Hospital NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Liverpool",
+   "lat": 53.4112,
+   "lon": -2.898,
+   "waiting": 1155,
+   "six_plus": 267,
+   "pct_6_plus": 23.1,
+   "median_weeks": 3.1,
+   "median_13_plus": false
+  },
+  "RBS": {
+   "name": "Alder Hey Children's NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Liverpool",
+   "lat": 53.4213,
+   "lon": -2.8978,
+   "waiting": 103,
+   "six_plus": 0,
+   "pct_6_plus": 0.0,
+   "median_weeks": 2.3,
+   "median_13_plus": false
+  },
+  "RBT": {
+   "name": "Mid Cheshire Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Crewe",
+   "lat": 53.1177,
+   "lon": -2.4759,
+   "waiting": 2437,
+   "six_plus": 228,
+   "pct_6_plus": 9.4,
+   "median_weeks": 2.7,
+   "median_13_plus": false
+  },
+  "RBV": {
+   "name": "The Christie NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Manchester",
+   "lat": 53.4298,
+   "lon": -2.2301,
+   "waiting": 356,
+   "six_plus": 2,
+   "pct_6_plus": 0.6,
+   "median_weeks": 0.9,
+   "median_13_plus": false
+  },
+  "RC9": {
+   "name": "Bedfordshire Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Luton",
+   "lat": 51.8943,
+   "lon": -0.4742,
+   "waiting": 3910,
+   "six_plus": 1382,
+   "pct_6_plus": 35.3,
+   "median_weeks": 3.8,
+   "median_13_plus": false
+  },
+  "RCB": {
+   "name": "York and Scarborough Teaching Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "York",
+   "lat": 53.969,
+   "lon": -1.0843,
+   "waiting": 2414,
+   "six_plus": 183,
+   "pct_6_plus": 7.6,
+   "median_weeks": 2.3,
+   "median_13_plus": false
+  },
+  "RCD": {
+   "name": "Harrogate and District NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Harrogate",
+   "lat": 53.9938,
+   "lon": -1.5176,
+   "waiting": 356,
+   "six_plus": 43,
+   "pct_6_plus": 12.1,
+   "median_weeks": 1.3,
+   "median_13_plus": false
+  },
+  "RCF": {
+   "name": "Airedale NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Keighley",
+   "lat": 53.898,
+   "lon": -1.9627,
+   "waiting": 691,
+   "six_plus": 22,
+   "pct_6_plus": 3.2,
+   "median_weeks": 1.7,
+   "median_13_plus": false
+  },
+  "RCU": {
+   "name": "Sheffield Children's NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Sheffield",
+   "lat": 53.3806,
+   "lon": -1.4906,
+   "waiting": 213,
+   "six_plus": 17,
+   "pct_6_plus": 8.0,
+   "median_weeks": 2.2,
+   "median_13_plus": false
+  },
+  "RCX": {
+   "name": "The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "King'S Lynn",
+   "lat": 52.7566,
+   "lon": 0.4467,
+   "waiting": 1281,
+   "six_plus": 48,
+   "pct_6_plus": 3.7,
+   "median_weeks": 2.4,
+   "median_13_plus": false
+  },
+  "RD1": {
+   "name": "Royal United Hospitals Bath NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Bath",
+   "lat": 51.3917,
+   "lon": -2.3912,
+   "waiting": 1161,
+   "six_plus": 71,
+   "pct_6_plus": 6.1,
+   "median_weeks": 1.7,
+   "median_13_plus": false
+  },
+  "RD8": {
+   "name": "Milton Keynes University Hospital NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Milton Keynes",
+   "lat": 52.0264,
+   "lon": -0.7358,
+   "waiting": 892,
+   "six_plus": 36,
+   "pct_6_plus": 4.0,
+   "median_weeks": 1.0,
+   "median_13_plus": false
+  },
+  "RDE": {
+   "name": "East Suffolk and North Essex NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Colchester",
+   "lat": 51.9102,
+   "lon": 0.8992,
+   "waiting": 4450,
+   "six_plus": 1292,
+   "pct_6_plus": 29.0,
+   "median_weeks": 3.1,
+   "median_13_plus": false
+  },
+  "RDR": {
+   "name": "Sussex Community NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Brighton",
+   "lat": 50.8312,
+   "lon": -0.1145,
+   "waiting": 781,
+   "six_plus": 89,
+   "pct_6_plus": 11.4,
+   "median_weeks": 2.3,
+   "median_13_plus": false
+  },
+  "RDU": {
+   "name": "Frimley Health NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Camberley",
+   "lat": 51.3197,
+   "lon": -0.742,
+   "waiting": 1825,
+   "six_plus": 206,
+   "pct_6_plus": 11.3,
+   "median_weeks": 1.3,
+   "median_13_plus": false
+  },
+  "REF": {
+   "name": "Royal Cornwall Hospitals NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Truro",
+   "lat": 50.2667,
+   "lon": -5.0915,
+   "waiting": 2276,
+   "six_plus": 120,
+   "pct_6_plus": 5.3,
+   "median_weeks": 1.9,
+   "median_13_plus": false
+  },
+  "REM": {
+   "name": "Liverpool University Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Liverpool",
+   "lat": 53.4095,
+   "lon": -2.9648,
+   "waiting": 3051,
+   "six_plus": 225,
+   "pct_6_plus": 7.4,
+   "median_weeks": 2.4,
+   "median_13_plus": false
+  },
+  "REN": {
+   "name": "The Clatterbridge Cancer Centre NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Wirral",
+   "lat": 53.3323,
+   "lon": -3.0258,
+   "waiting": 197,
+   "six_plus": 0,
+   "pct_6_plus": 0.0,
+   "median_weeks": 1.5,
+   "median_13_plus": false
+  },
+  "RET": {
+   "name": "The Walton Centre NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Liverpool",
+   "lat": 53.4664,
+   "lon": -2.931,
+   "waiting": 1347,
+   "six_plus": 3,
+   "pct_6_plus": 0.2,
+   "median_weeks": 1.8,
+   "median_13_plus": false
+  },
+  "RF4": {
+   "name": "Barking, Havering and Redbridge University Hospitals NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Romford",
+   "lat": 51.5686,
+   "lon": 0.1791,
+   "waiting": 6181,
+   "six_plus": 2121,
+   "pct_6_plus": 34.3,
+   "median_weeks": 3.7,
+   "median_13_plus": false
+  },
+  "RFF": {
+   "name": "Barnsley Hospital NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Barnsley",
+   "lat": 53.5592,
+   "lon": -1.4995,
+   "waiting": 770,
+   "six_plus": 1,
+   "pct_6_plus": 0.1,
+   "median_weeks": 2.1,
+   "median_13_plus": false
+  },
+  "RFR": {
+   "name": "The Rotherham NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Rotherham",
+   "lat": 53.414,
+   "lon": -1.3429,
+   "waiting": 843,
+   "six_plus": 33,
+   "pct_6_plus": 3.9,
+   "median_weeks": 2.2,
+   "median_13_plus": false
+  },
+  "RFS": {
+   "name": "Chesterfield Royal Hospital NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Chesterfield",
+   "lat": 53.2359,
+   "lon": -1.3942,
+   "waiting": 2237,
+   "six_plus": 648,
+   "pct_6_plus": 29.0,
+   "median_weeks": 3.3,
+   "median_13_plus": false
+  },
+  "RGM": {
+   "name": "Royal Papworth Hospital NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Cambridge",
+   "lat": 52.1735,
+   "lon": 0.136,
+   "waiting": 1095,
+   "six_plus": 840,
+   "pct_6_plus": 76.7,
+   "median_weeks": null,
+   "median_13_plus": true
+  },
+  "RGN": {
+   "name": "North West Anglia NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Peterborough",
+   "lat": 52.5839,
+   "lon": -0.2794,
+   "waiting": 4371,
+   "six_plus": 1662,
+   "pct_6_plus": 38.0,
+   "median_weeks": 4.7,
+   "median_13_plus": false
+  },
+  "RGP": {
+   "name": "James Paget University Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Great Yarmouth",
+   "lat": 52.5617,
+   "lon": 1.718,
+   "waiting": 3305,
+   "six_plus": 1757,
+   "pct_6_plus": 53.2,
+   "median_weeks": 6.6,
+   "median_13_plus": false
+  },
+  "RGR": {
+   "name": "West Suffolk NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Bury St. Edmunds",
+   "lat": 52.2317,
+   "lon": 0.7092,
+   "waiting": 858,
+   "six_plus": 65,
+   "pct_6_plus": 7.6,
+   "median_weeks": 2.1,
+   "median_13_plus": false
+  },
+  "RGT": {
+   "name": "Cambridge University Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Cambridge",
+   "lat": 52.175,
+   "lon": 0.1406,
+   "waiting": 4038,
+   "six_plus": 1071,
+   "pct_6_plus": 26.5,
+   "median_weeks": 3.3,
+   "median_13_plus": false
+  },
+  "RH5": {
+   "name": "Somerset NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Taunton",
+   "lat": 51.0116,
+   "lon": -3.1217,
+   "waiting": 2051,
+   "six_plus": 326,
+   "pct_6_plus": 15.9,
+   "median_weeks": 2.5,
+   "median_13_plus": false
+  },
+  "RH8": {
+   "name": "Royal Devon University Healthcare NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Exeter",
+   "lat": 50.7167,
+   "lon": -3.5067,
+   "waiting": 4493,
+   "six_plus": 1967,
+   "pct_6_plus": 43.8,
+   "median_weeks": 4.9,
+   "median_13_plus": false
+  },
+  "RHM": {
+   "name": "University Hospital Southampton NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Southampton",
+   "lat": 50.933,
+   "lon": -1.4351,
+   "waiting": 1833,
+   "six_plus": 223,
+   "pct_6_plus": 12.2,
+   "median_weeks": 2.3,
+   "median_13_plus": false
+  },
+  "RHQ": {
+   "name": "Sheffield Teaching Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Sheffield",
+   "lat": 53.4098,
+   "lon": -1.456,
+   "waiting": 3635,
+   "six_plus": 476,
+   "pct_6_plus": 13.1,
+   "median_weeks": 2.3,
+   "median_13_plus": false
+  },
+  "RHU": {
+   "name": "Portsmouth Hospitals University NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Portsmouth",
+   "lat": 50.8503,
+   "lon": -1.0699,
+   "waiting": 2758,
+   "six_plus": 1527,
+   "pct_6_plus": 55.4,
+   "median_weeks": 7.6,
+   "median_13_plus": false
+  },
+  "RHW": {
+   "name": "Royal Berkshire NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Reading",
+   "lat": 51.451,
+   "lon": -0.9593,
+   "waiting": 1992,
+   "six_plus": 250,
+   "pct_6_plus": 12.6,
+   "median_weeks": 3.7,
+   "median_13_plus": false
+  },
+  "RJ1": {
+   "name": "Guy's and St Thomas' NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "London",
+   "lat": 51.498,
+   "lon": -0.1189,
+   "waiting": 5129,
+   "six_plus": 974,
+   "pct_6_plus": 19.0,
+   "median_weeks": 2.7,
+   "median_13_plus": false
+  },
+  "RJ2": {
+   "name": "Lewisham and Greenwich NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "London",
+   "lat": 51.453,
+   "lon": -0.0179,
+   "waiting": 1467,
+   "six_plus": 57,
+   "pct_6_plus": 3.9,
+   "median_weeks": 1.0,
+   "median_13_plus": false
+  },
+  "RJ6": {
+   "name": "Croydon Health Services NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Thornton Heath",
+   "lat": 51.3891,
+   "lon": -0.1088,
+   "waiting": 1946,
+   "six_plus": 9,
+   "pct_6_plus": 0.5,
+   "median_weeks": 1.8,
+   "median_13_plus": false
+  },
+  "RJ7": {
+   "name": "St George's University Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "London",
+   "lat": 51.4267,
+   "lon": -0.1757,
+   "waiting": 2843,
+   "six_plus": 7,
+   "pct_6_plus": 0.2,
+   "median_weeks": 2.1,
+   "median_13_plus": false
+  },
+  "RJC": {
+   "name": "South Warwickshire University NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Warwick",
+   "lat": 52.29,
+   "lon": -1.5832,
+   "waiting": 2494,
+   "six_plus": 591,
+   "pct_6_plus": 23.7,
+   "median_weeks": 3.4,
+   "median_13_plus": false
+  },
+  "RJE": {
+   "name": "University Hospitals of North Midlands NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Stoke-On-Trent",
+   "lat": 53.0033,
+   "lon": -2.2118,
+   "waiting": 6917,
+   "six_plus": 2486,
+   "pct_6_plus": 35.9,
+   "median_weeks": 3.8,
+   "median_13_plus": false
+  },
+  "RJL": {
+   "name": "Northern Lincolnshire and Goole NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Grimsby",
+   "lat": 53.5449,
+   "lon": -0.0963,
+   "waiting": 3138,
+   "six_plus": 621,
+   "pct_6_plus": 19.8,
+   "median_weeks": 2.9,
+   "median_13_plus": false
+  },
+  "RJN": {
+   "name": "East Cheshire NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Macclesfield",
+   "lat": 53.2623,
+   "lon": -2.1411,
+   "waiting": 1271,
+   "six_plus": 342,
+   "pct_6_plus": 26.9,
+   "median_weeks": 2.8,
+   "median_13_plus": false
+  },
+  "RJR": {
+   "name": "Countess of Chester Hospital NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Chester",
+   "lat": 53.2088,
+   "lon": -2.8979,
+   "waiting": 1193,
+   "six_plus": 42,
+   "pct_6_plus": 3.5,
+   "median_weeks": 1.8,
+   "median_13_plus": false
+  },
+  "RJZ": {
+   "name": "King's College Hospital NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "London",
+   "lat": 51.4681,
+   "lon": -0.0939,
+   "waiting": 3063,
+   "six_plus": 539,
+   "pct_6_plus": 17.6,
+   "median_weeks": 1.5,
+   "median_13_plus": false
+  },
+  "RK5": {
+   "name": "Sherwood Forest Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Sutton-In-Ashfield",
+   "lat": 53.1346,
+   "lon": -1.2336,
+   "waiting": 2201,
+   "six_plus": 113,
+   "pct_6_plus": 5.1,
+   "median_weeks": 2.1,
+   "median_13_plus": false
+  },
+  "RK9": {
+   "name": "University Hospitals Plymouth NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Plymouth",
+   "lat": 50.4167,
+   "lon": -4.1137,
+   "waiting": 2064,
+   "six_plus": 345,
+   "pct_6_plus": 16.7,
+   "median_weeks": 2.4,
+   "median_13_plus": false
+  },
+  "RKB": {
+   "name": "University Hospitals Coventry and Warwickshire NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Coventry",
+   "lat": 52.4212,
+   "lon": -1.4384,
+   "waiting": 5429,
+   "six_plus": 308,
+   "pct_6_plus": 5.7,
+   "median_weeks": 2.4,
+   "median_13_plus": false
+  },
+  "RKE": {
+   "name": "Whittington Health NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "London",
+   "lat": 51.5665,
+   "lon": -0.1391,
+   "waiting": 1713,
+   "six_plus": 46,
+   "pct_6_plus": 2.7,
+   "median_weeks": 1.9,
+   "median_13_plus": false
+  },
+  "RL1": {
+   "name": "The Robert Jones and Agnes Hunt Orthopaedic Hospital NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Oswestry",
+   "lat": 52.8842,
+   "lon": -3.0327,
+   "waiting": 1584,
+   "six_plus": 243,
+   "pct_6_plus": 15.3,
+   "median_weeks": 3.0,
+   "median_13_plus": false
+  },
+  "RL4": {
+   "name": "The Royal Wolverhampton NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Wolverhampton",
+   "lat": 52.5997,
+   "lon": -2.0955,
+   "waiting": 3860,
+   "six_plus": 99,
+   "pct_6_plus": 2.6,
+   "median_weeks": 2.3,
+   "median_13_plus": false
+  },
+  "RLQ": {
+   "name": "Wye Valley NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Hereford",
+   "lat": 52.0585,
+   "lon": -2.7078,
+   "waiting": 1831,
+   "six_plus": 335,
+   "pct_6_plus": 18.3,
+   "median_weeks": 2.8,
+   "median_13_plus": false
+  },
+  "RLT": {
+   "name": "George Eliot Hospital NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Nuneaton",
+   "lat": 52.5126,
+   "lon": -1.4784,
+   "waiting": 1435,
+   "six_plus": 71,
+   "pct_6_plus": 4.9,
+   "median_weeks": 2.6,
+   "median_13_plus": false
+  },
+  "RM1": {
+   "name": "Norfolk and Norwich University Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Norwich",
+   "lat": 52.6176,
+   "lon": 1.2212,
+   "waiting": 4290,
+   "six_plus": 397,
+   "pct_6_plus": 9.3,
+   "median_weeks": 2.5,
+   "median_13_plus": false
+  },
+  "RM3": {
+   "name": "Northern Care Alliance NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Salford",
+   "lat": 53.4876,
+   "lon": -2.3234,
+   "waiting": 7552,
+   "six_plus": 875,
+   "pct_6_plus": 11.6,
+   "median_weeks": 2.7,
+   "median_13_plus": false
+  },
+  "RMC": {
+   "name": "Bolton NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Bolton",
+   "lat": 53.554,
+   "lon": -2.4299,
+   "waiting": 883,
+   "six_plus": 18,
+   "pct_6_plus": 2.0,
+   "median_weeks": 1.8,
+   "median_13_plus": false
+  },
+  "RMP": {
+   "name": "Tameside and Glossop Integrated Care NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Ashton-Under-Lyne",
+   "lat": 53.4915,
+   "lon": -2.0714,
+   "waiting": 537,
+   "six_plus": 0,
+   "pct_6_plus": 0.0,
+   "median_weeks": 0.9,
+   "median_13_plus": false
+  },
+  "RN3": {
+   "name": "Great Western Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Swindon",
+   "lat": 51.5385,
+   "lon": -1.7272,
+   "waiting": 1477,
+   "six_plus": 10,
+   "pct_6_plus": 0.7,
+   "median_weeks": 1.8,
+   "median_13_plus": false
+  },
+  "RN5": {
+   "name": "Hampshire Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Basingstoke",
+   "lat": 51.2806,
+   "lon": -1.1099,
+   "waiting": 2041,
+   "six_plus": 133,
+   "pct_6_plus": 6.5,
+   "median_weeks": 2.5,
+   "median_13_plus": false
+  },
+  "RN7": {
+   "name": "Dartford and Gravesham NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Dartford",
+   "lat": 51.435,
+   "lon": 0.2587,
+   "waiting": 1086,
+   "six_plus": 1,
+   "pct_6_plus": 0.1,
+   "median_weeks": 1.2,
+   "median_13_plus": false
+  },
+  "RNA": {
+   "name": "The Dudley Group NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Dudley",
+   "lat": 52.5019,
+   "lon": -2.1177,
+   "waiting": 2249,
+   "six_plus": 86,
+   "pct_6_plus": 3.8,
+   "median_weeks": 1.9,
+   "median_13_plus": false
+  },
+  "RNN": {
+   "name": "North Cumbria Integrated Care NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Carlisle",
+   "lat": 54.8965,
+   "lon": -2.9578,
+   "waiting": 1820,
+   "six_plus": 178,
+   "pct_6_plus": 9.8,
+   "median_weeks": 1.9,
+   "median_13_plus": false
+  },
+  "RNQ": {
+   "name": "Kettering General Hospital NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Kettering",
+   "lat": 52.4028,
+   "lon": -0.7413,
+   "waiting": 2331,
+   "six_plus": 481,
+   "pct_6_plus": 20.6,
+   "median_weeks": 2.7,
+   "median_13_plus": false
+  },
+  "RNS": {
+   "name": "Northampton General Hospital NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Northampton",
+   "lat": 52.2361,
+   "lon": -0.8838,
+   "waiting": 5038,
+   "six_plus": 1939,
+   "pct_6_plus": 38.5,
+   "median_weeks": 4.5,
+   "median_13_plus": false
+  },
+  "RNZ": {
+   "name": "Salisbury NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Salisbury",
+   "lat": 51.0439,
+   "lon": -1.7898,
+   "waiting": 516,
+   "six_plus": 83,
+   "pct_6_plus": 16.1,
+   "median_weeks": 1.4,
+   "median_13_plus": false
+  },
+  "RP4": {
+   "name": "Great Ormond Street Hospital for Children NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "London",
+   "lat": 51.5222,
+   "lon": -0.1199,
+   "waiting": 996,
+   "six_plus": 305,
+   "pct_6_plus": 30.6,
+   "median_weeks": 3.0,
+   "median_13_plus": false
+  },
+  "RP5": {
+   "name": "Doncaster and Bassetlaw Teaching Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Doncaster",
+   "lat": 53.5308,
+   "lon": -1.1089,
+   "waiting": 4105,
+   "six_plus": 1848,
+   "pct_6_plus": 45.0,
+   "median_weeks": 5.2,
+   "median_13_plus": false
+  },
+  "RP6": {
+   "name": "Moorfields Eye Hospital NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "London",
+   "lat": 51.5272,
+   "lon": -0.0899,
+   "waiting": 180,
+   "six_plus": 9,
+   "pct_6_plus": 5.0,
+   "median_weeks": 2.0,
+   "median_13_plus": false
+  },
+  "RPA": {
+   "name": "Medway NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Gillingham",
+   "lat": 51.3799,
+   "lon": 0.5421,
+   "waiting": 1893,
+   "six_plus": 27,
+   "pct_6_plus": 1.4,
+   "median_weeks": 2.0,
+   "median_13_plus": false
+  },
+  "RPC": {
+   "name": "Queen Victoria Hospital NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "East Grinstead",
+   "lat": 51.1351,
+   "lon": -0.0029,
+   "waiting": 291,
+   "six_plus": 1,
+   "pct_6_plus": 0.3,
+   "median_weeks": 1.8,
+   "median_13_plus": false
+  },
+  "RPY": {
+   "name": "The Royal Marsden NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "London",
+   "lat": 51.4906,
+   "lon": -0.1725,
+   "waiting": 334,
+   "six_plus": 3,
+   "pct_6_plus": 0.9,
+   "median_weeks": 1.4,
+   "median_13_plus": false
+  },
+  "RQ3": {
+   "name": "Birmingham Women's and Children's NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Birmingham",
+   "lat": 52.4848,
+   "lon": -1.8938,
+   "waiting": 569,
+   "six_plus": 85,
+   "pct_6_plus": 14.9,
+   "median_weeks": 2.2,
+   "median_13_plus": false
+  },
+  "RQM": {
+   "name": "Chelsea and Westminster Hospital NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "London",
+   "lat": 51.4843,
+   "lon": -0.1816,
+   "waiting": 2931,
+   "six_plus": 552,
+   "pct_6_plus": 18.8,
+   "median_weeks": 2.9,
+   "median_13_plus": false
+  },
+  "RQW": {
+   "name": "The Princess Alexandra Hospital NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Harlow",
+   "lat": 51.7713,
+   "lon": 0.0873,
+   "waiting": 1667,
+   "six_plus": 47,
+   "pct_6_plus": 2.8,
+   "median_weeks": 2.0,
+   "median_13_plus": false
+  },
+  "RQX": {
+   "name": "Homerton Healthcare NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "London",
+   "lat": 51.5506,
+   "lon": -0.0461,
+   "waiting": 1594,
+   "six_plus": 0,
+   "pct_6_plus": 0.0,
+   "median_weeks": 1.8,
+   "median_13_plus": false
+  },
+  "RR7": {
+   "name": "Gateshead Health NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Gateshead",
+   "lat": 54.9394,
+   "lon": -1.5808,
+   "waiting": 480,
+   "six_plus": 1,
+   "pct_6_plus": 0.2,
+   "median_weeks": 1.5,
+   "median_13_plus": false
+  },
+  "RR8": {
+   "name": "Leeds Teaching Hospitals NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Leeds",
+   "lat": 53.8069,
+   "lon": -1.5204,
+   "waiting": 3435,
+   "six_plus": 264,
+   "pct_6_plus": 7.7,
+   "median_weeks": 2.3,
+   "median_13_plus": false
+  },
+  "RRF": {
+   "name": "Wrightington, Wigan and Leigh Teaching Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Wigan",
+   "lat": 53.5578,
+   "lon": -2.6291,
+   "waiting": 2543,
+   "six_plus": 256,
+   "pct_6_plus": 10.1,
+   "median_weeks": 2.7,
+   "median_13_plus": false
+  },
+  "RRJ": {
+   "name": "The Royal Orthopaedic Hospital NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Birmingham",
+   "lat": 52.4201,
+   "lon": -1.9612,
+   "waiting": 797,
+   "six_plus": 0,
+   "pct_6_plus": 0.0,
+   "median_weeks": 1.1,
+   "median_13_plus": false
+  },
+  "RRK": {
+   "name": "University Hospitals Birmingham NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Birmingham",
+   "lat": 52.4518,
+   "lon": -1.9426,
+   "waiting": 7715,
+   "six_plus": 1208,
+   "pct_6_plus": 15.7,
+   "median_weeks": 2.5,
+   "median_13_plus": false
+  },
+  "RRV": {
+   "name": "University College London Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "London",
+   "lat": 51.5257,
+   "lon": -0.1374,
+   "waiting": 6442,
+   "six_plus": 1848,
+   "pct_6_plus": 28.7,
+   "median_weeks": 3.5,
+   "median_13_plus": false
+  },
+  "RTD": {
+   "name": "The Newcastle upon Tyne Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Newcastle Upon Tyne",
+   "lat": 55.0028,
+   "lon": -1.5934,
+   "waiting": 3626,
+   "six_plus": 635,
+   "pct_6_plus": 17.5,
+   "median_weeks": 1.9,
+   "median_13_plus": false
+  },
+  "RTE": {
+   "name": "Gloucestershire Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Cheltenham",
+   "lat": 51.8921,
+   "lon": -2.0719,
+   "waiting": 2693,
+   "six_plus": 663,
+   "pct_6_plus": 24.6,
+   "median_weeks": 3.1,
+   "median_13_plus": false
+  },
+  "RTF": {
+   "name": "Northumbria Healthcare NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "North Shields",
+   "lat": 55.0252,
+   "lon": -1.4674,
+   "waiting": 3141,
+   "six_plus": 61,
+   "pct_6_plus": 1.9,
+   "median_weeks": 2.2,
+   "median_13_plus": false
+  },
+  "RTG": {
+   "name": "University Hospitals of Derby and Burton NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Derby",
+   "lat": 52.9104,
+   "lon": -1.5135,
+   "waiting": 7134,
+   "six_plus": 3198,
+   "pct_6_plus": 44.8,
+   "median_weeks": 4.9,
+   "median_13_plus": false
+  },
+  "RTH": {
+   "name": "Oxford University Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Oxford",
+   "lat": 51.7639,
+   "lon": -1.2198,
+   "waiting": 4565,
+   "six_plus": 474,
+   "pct_6_plus": 10.4,
+   "median_weeks": 2.4,
+   "median_13_plus": false
+  },
+  "RTK": {
+   "name": "Ashford and St Peter's Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Chertsey",
+   "lat": 51.3778,
+   "lon": -0.527,
+   "waiting": 1355,
+   "six_plus": 4,
+   "pct_6_plus": 0.3,
+   "median_weeks": 1.1,
+   "median_13_plus": false
+  },
+  "RTP": {
+   "name": "Surrey and Sussex Healthcare NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Redhill",
+   "lat": 51.2192,
+   "lon": -0.162,
+   "waiting": 3035,
+   "six_plus": 979,
+   "pct_6_plus": 32.3,
+   "median_weeks": 3.7,
+   "median_13_plus": false
+  },
+  "RTR": {
+   "name": "South Tees Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Middlesbrough",
+   "lat": 54.5518,
+   "lon": -1.2148,
+   "waiting": 2389,
+   "six_plus": 285,
+   "pct_6_plus": 11.9,
+   "median_weeks": 1.8,
+   "median_13_plus": false
+  },
+  "RTX": {
+   "name": "University Hospitals of Morecambe Bay NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Kendal",
+   "lat": 54.3061,
+   "lon": -2.7316,
+   "waiting": 2087,
+   "six_plus": 82,
+   "pct_6_plus": 3.9,
+   "median_weeks": 2.2,
+   "median_13_plus": false
+  },
+  "RVR": {
+   "name": "Epsom and St Helier University Hospitals NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Carshalton",
+   "lat": 51.3802,
+   "lon": -0.1837,
+   "waiting": 1679,
+   "six_plus": 7,
+   "pct_6_plus": 0.4,
+   "median_weeks": 1.7,
+   "median_13_plus": false
+  },
+  "RVV": {
+   "name": "East Kent Hospitals University NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Canterbury",
+   "lat": 51.2666,
+   "lon": 1.0871,
+   "waiting": 14468,
+   "six_plus": 6404,
+   "pct_6_plus": 44.3,
+   "median_weeks": 5.2,
+   "median_13_plus": false
+  },
+  "RVW": {
+   "name": "North Tees and Hartlepool NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Hartlepool",
+   "lat": 54.7024,
+   "lon": -1.2279,
+   "waiting": 1663,
+   "six_plus": 61,
+   "pct_6_plus": 3.7,
+   "median_weeks": 2.4,
+   "median_13_plus": false
+  },
+  "RW1": {
+   "name": "Hampshire and Isle of Wight Healthcare NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Southampton",
+   "lat": 50.9313,
+   "lon": -1.53,
+   "waiting": 857,
+   "six_plus": 11,
+   "pct_6_plus": 1.3,
+   "median_weeks": 1.8,
+   "median_13_plus": false
+  },
+  "RW5": {
+   "name": "Lancashire & South Cumbria NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Preston",
+   "lat": 53.7194,
+   "lon": -2.6389,
+   "waiting": 129,
+   "six_plus": 11,
+   "pct_6_plus": 8.5,
+   "median_weeks": 3.3,
+   "median_13_plus": false
+  },
+  "RWA": {
+   "name": "Hull University Teaching Hospitals NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Hull",
+   "lat": 53.7441,
+   "lon": -0.3582,
+   "waiting": 4880,
+   "six_plus": 1548,
+   "pct_6_plus": 31.7,
+   "median_weeks": 3.5,
+   "median_13_plus": false
+  },
+  "RWD": {
+   "name": "United Lincolnshire Teaching Hospitals NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Lincoln",
+   "lat": 53.2336,
+   "lon": -0.5196,
+   "waiting": 6236,
+   "six_plus": 2621,
+   "pct_6_plus": 42.0,
+   "median_weeks": 4.4,
+   "median_13_plus": false
+  },
+  "RWE": {
+   "name": "University Hospitals of Leicester NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Leicester",
+   "lat": 52.6268,
+   "lon": -1.136,
+   "waiting": 7415,
+   "six_plus": 668,
+   "pct_6_plus": 9.0,
+   "median_weeks": 2.4,
+   "median_13_plus": false
+  },
+  "RWF": {
+   "name": "Maidstone and Tunbridge Wells NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Maidstone",
+   "lat": 51.2737,
+   "lon": 0.484,
+   "waiting": 1952,
+   "six_plus": 26,
+   "pct_6_plus": 1.3,
+   "median_weeks": 1.2,
+   "median_13_plus": false
+  },
+  "RWG": {
+   "name": "West Hertfordshire Teaching Hospitals NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Watford",
+   "lat": 51.6489,
+   "lon": -0.4042,
+   "waiting": 1720,
+   "six_plus": 19,
+   "pct_6_plus": 1.1,
+   "median_weeks": 1.6,
+   "median_13_plus": false
+  },
+  "RWH": {
+   "name": "East and North Hertfordshire Teaching NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Stevenage",
+   "lat": 51.9242,
+   "lon": -0.2119,
+   "waiting": 2049,
+   "six_plus": 321,
+   "pct_6_plus": 15.7,
+   "median_weeks": 2.6,
+   "median_13_plus": false
+  },
+  "RWJ": {
+   "name": "Stockport NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Stockport",
+   "lat": 53.3838,
+   "lon": -2.132,
+   "waiting": 899,
+   "six_plus": 4,
+   "pct_6_plus": 0.4,
+   "median_weeks": 1.1,
+   "median_13_plus": false
+  },
+  "RWP": {
+   "name": "Worcestershire Acute Hospitals NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Worcester",
+   "lat": 52.1912,
+   "lon": -2.1812,
+   "waiting": 1385,
+   "six_plus": 361,
+   "pct_6_plus": 26.1,
+   "median_weeks": 2.2,
+   "median_13_plus": false
+  },
+  "RWW": {
+   "name": "North Cheshire and Mersey NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Warrington",
+   "lat": 53.394,
+   "lon": -2.6107,
+   "waiting": 1620,
+   "six_plus": 9,
+   "pct_6_plus": 0.6,
+   "median_weeks": 1.7,
+   "median_13_plus": false
+  },
+  "RWY": {
+   "name": "Calderdale and Huddersfield NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Huddersfield",
+   "lat": 53.6555,
+   "lon": -1.8163,
+   "waiting": 2793,
+   "six_plus": 216,
+   "pct_6_plus": 7.7,
+   "median_weeks": 2.3,
+   "median_13_plus": false
+  },
+  "RX1": {
+   "name": "Nottingham University Hospitals NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Nottingham",
+   "lat": 52.9438,
+   "lon": -1.186,
+   "waiting": 5522,
+   "six_plus": 1998,
+   "pct_6_plus": 36.2,
+   "median_weeks": 4.0,
+   "median_13_plus": false
+  },
+  "RXC": {
+   "name": "East Sussex Healthcare NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "St. Leonards-On-Sea",
+   "lat": 50.8877,
+   "lon": 0.562,
+   "waiting": 1967,
+   "six_plus": 71,
+   "pct_6_plus": 3.6,
+   "median_weeks": 1.6,
+   "median_13_plus": false
+  },
+  "RXF": {
+   "name": "Mid Yorkshire Teaching NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Wakefield",
+   "lat": 53.6924,
+   "lon": -1.4886,
+   "waiting": 1004,
+   "six_plus": 236,
+   "pct_6_plus": 23.5,
+   "median_weeks": 2.2,
+   "median_13_plus": false
+  },
+  "RXK": {
+   "name": "Sandwell and West Birmingham Hospitals NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Smethwick",
+   "lat": 52.4913,
+   "lon": -1.9498,
+   "waiting": 8311,
+   "six_plus": 3957,
+   "pct_6_plus": 47.6,
+   "median_weeks": 5.7,
+   "median_13_plus": false
+  },
+  "RXL": {
+   "name": "Blackpool Teaching Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Blackpool",
+   "lat": 53.8207,
+   "lon": -3.0163,
+   "waiting": 1663,
+   "six_plus": 417,
+   "pct_6_plus": 25.1,
+   "median_weeks": 2.8,
+   "median_13_plus": false
+  },
+  "RXN": {
+   "name": "Lancashire Teaching Hospitals NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Preston",
+   "lat": 53.7915,
+   "lon": -2.7068,
+   "waiting": 1682,
+   "six_plus": 14,
+   "pct_6_plus": 0.8,
+   "median_weeks": 1.9,
+   "median_13_plus": false
+  },
+  "RXP": {
+   "name": "County Durham and Darlington NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Darlington",
+   "lat": 54.5304,
+   "lon": -1.5637,
+   "waiting": 3549,
+   "six_plus": 419,
+   "pct_6_plus": 11.8,
+   "median_weeks": 2.8,
+   "median_13_plus": false
+  },
+  "RXQ": {
+   "name": "Buckinghamshire Healthcare NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Amersham",
+   "lat": 51.663,
+   "lon": -0.6214,
+   "waiting": 1331,
+   "six_plus": 178,
+   "pct_6_plus": 13.4,
+   "median_weeks": 2.0,
+   "median_13_plus": false
+  },
+  "RXR": {
+   "name": "East Lancashire Hospitals NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Blackburn",
+   "lat": 53.7356,
+   "lon": -2.4627,
+   "waiting": 2084,
+   "six_plus": 0,
+   "pct_6_plus": 0.0,
+   "median_weeks": 2.1,
+   "median_13_plus": false
+  },
+  "RXW": {
+   "name": "The Shrewsbury and Telford Hospital NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Shrewsbury",
+   "lat": 52.7093,
+   "lon": -2.7937,
+   "waiting": 2265,
+   "six_plus": 340,
+   "pct_6_plus": 15.0,
+   "median_weeks": 2.0,
+   "median_13_plus": false
+  },
+  "RYJ": {
+   "name": "Imperial College Healthcare NHS Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "London",
+   "lat": 51.5175,
+   "lon": -0.1744,
+   "waiting": 5257,
+   "six_plus": 1017,
+   "pct_6_plus": 19.3,
+   "median_weeks": 2.8,
+   "median_13_plus": false
+  },
+  "RYR": {
+   "name": "University Hospitals Sussex NHS Foundation Trust",
+   "kind": "nhs",
+   "many_sites": false,
+   "town": "Worthing",
+   "lat": 50.8167,
+   "lon": -0.3634,
+   "waiting": 2766,
+   "six_plus": 190,
+   "pct_6_plus": 6.9,
+   "median_weeks": 1.8,
+   "median_13_plus": false
+  },
+  "S3H9L": {
+   "name": "The Hamptons Hospital Ltd",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "Peterborough",
+   "lat": 52.5421,
+   "lon": -0.2553,
+   "waiting": 29,
+   "six_plus": 15,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  },
+  "Y9S1N": {
+   "name": "Fairfield Independent Hospital",
+   "kind": "independent",
+   "many_sites": false,
+   "town": "St. Helens",
+   "lat": 53.4846,
+   "lon": -2.7501,
+   "waiting": 9,
+   "six_plus": 0,
+   "pct_6_plus": null,
+   "median_weeks": null,
+   "median_13_plus": false
+  }
+ },
+ "areas": {
+  "00L": {
+   "name": "NHS North East and North Cumbria",
+   "waiting": 2341,
+   "providers": [
+    [
+     "RTF",
+     1758
+    ],
+    [
+     "RTD",
+     559
+    ]
+   ]
+  },
+  "00N": {
+   "name": "NHS North East and North Cumbria",
+   "waiting": 548,
+   "providers": [
+    [
+     "R0B",
+     389
+    ],
+    [
+     "RTD",
+     126
+    ]
+   ]
+  },
+  "00P": {
+   "name": "NHS North East and North Cumbria",
+   "waiting": 796,
+   "providers": [
+    [
+     "R0B",
+     568
+    ],
+    [
+     "RTD",
+     136
+    ],
+    [
+     "RR7",
+     41
+    ]
+   ]
+  },
+  "00Q": {
+   "name": "NHS Lancashire and South Cumbria",
+   "waiting": 834,
+   "providers": [
+    [
+     "RXR",
+     626
+    ],
+    [
+     "RXN",
+     93
+    ]
+   ]
+  },
+  "00R": {
+   "name": "NHS Lancashire and South Cumbria",
+   "waiting": 975,
+   "providers": [
+    [
+     "RXL",
+     731
+    ],
+    [
+     "RXN",
+     136
+    ]
+   ]
+  },
+  "00T": {
+   "name": "NHS Greater Manchester",
+   "waiting": 1393,
+   "providers": [
+    [
+     "RMC",
+     764
+    ],
+    [
+     "RM3",
+     316
+    ],
+    [
+     "R0A",
+     166
+    ]
+   ]
+  },
+  "00V": {
+   "name": "NHS Greater Manchester",
+   "waiting": 1843,
+   "providers": [
+    [
+     "RM3",
+     1440
+    ],
+    [
+     "R0A",
+     325
+    ]
+   ]
+  },
+  "00X": {
+   "name": "NHS Lancashire and South Cumbria",
+   "waiting": 821,
+   "providers": [
+    [
+     "RXN",
+     412
+    ],
+    [
+     "NVC05",
+     89
+    ],
+    [
+     "RRF",
+     66
+    ],
+    [
+     "RXL",
+     58
+    ],
+    [
+     "A4M8P",
+     52
+    ]
+   ]
+  },
+  "00Y": {
+   "name": "NHS Greater Manchester",
+   "waiting": 1953,
+   "providers": [
+    [
+     "RM3",
+     1227
+    ],
+    [
+     "NLF",
+     324
+    ],
+    [
+     "R0A",
+     313
+    ]
+   ]
+  },
+  "01A": {
+   "name": "NHS Lancashire and South Cumbria",
+   "waiting": 1939,
+   "providers": [
+    [
+     "RXR",
+     1426
+    ],
+    [
+     "RXN",
+     137
+    ]
+   ]
+  },
+  "01D": {
+   "name": "NHS Greater Manchester",
+   "waiting": 1452,
+   "providers": [
+    [
+     "RM3",
+     1120
+    ],
+    [
+     "R0A",
+     298
+    ]
+   ]
+  },
+  "01E": {
+   "name": "NHS Lancashire and South Cumbria",
+   "waiting": 1026,
+   "providers": [
+    [
+     "RXN",
+     534
+    ],
+    [
+     "NVC07",
+     114
+    ],
+    [
+     "RW5",
+     108
+    ],
+    [
+     "RXL",
+     80
+    ]
+   ]
+  },
+  "01F": {
+   "name": "NHS Cheshire and Merseyside",
+   "waiting": 351,
+   "providers": [
+    [
+     "RBN",
+     197
+    ],
+    [
+     "RET",
+     55
+    ],
+    [
+     "RBQ",
+     43
+    ],
+    [
+     "REM",
+     29
+    ]
+   ]
+  },
+  "01G": {
+   "name": "NHS Greater Manchester",
+   "waiting": 2058,
+   "providers": [
+    [
+     "RM3",
+     1487
+    ],
+    [
+     "R0A",
+     405
+    ]
+   ]
+  },
+  "01H": {
+   "name": "NHS North East and North Cumbria",
+   "waiting": 2100,
+   "providers": [
+    [
+     "RNN",
+     1791
+    ],
+    [
+     "RTD",
+     209
+    ]
+   ]
+  },
+  "01J": {
+   "name": "NHS Cheshire and Merseyside",
+   "waiting": 1037,
+   "providers": [
+    [
+     "RBN",
+     537
+    ],
+    [
+     "REM",
+     275
+    ],
+    [
+     "RET",
+     99
+    ],
+    [
+     "RBQ",
+     94
+    ]
+   ]
+  },
+  "01K": {
+   "name": "NHS Lancashire and South Cumbria",
+   "waiting": 2328,
+   "providers": [
+    [
+     "RTX",
+     1930
+    ],
+    [
+     "RXN",
+     141
+    ]
+   ]
+  },
+  "01T": {
+   "name": "NHS Cheshire and Merseyside",
+   "waiting": 787,
+   "providers": [
+    [
+     "REM",
+     580
+    ],
+    [
+     "RET",
+     84
+    ]
+   ]
+  },
+  "01V": {
+   "name": "NHS Cheshire and Merseyside",
+   "waiting": 759,
+   "providers": [
+    [
+     "RBN",
+     476
+    ],
+    [
+     "RBQ",
+     87
+    ],
+    [
+     "REM",
+     72
+    ],
+    [
+     "RET",
+     62
+    ]
+   ]
+  },
+  "01W": {
+   "name": "NHS Greater Manchester",
+   "waiting": 1511,
+   "providers": [
+    [
+     "RWJ",
+     695
+    ],
+    [
+     "R0A",
+     473
+    ],
+    [
+     "RM3",
+     208
+    ]
+   ]
+  },
+  "01X": {
+   "name": "NHS Cheshire and Merseyside",
+   "waiting": 1220,
+   "providers": [
+    [
+     "RBN",
+     907
+    ],
+    [
+     "RBQ",
+     114
+    ],
+    [
+     "RET",
+     90
+    ]
+   ]
+  },
+  "01Y": {
+   "name": "NHS Greater Manchester",
+   "waiting": 990,
+   "providers": [
+    [
+     "RMP",
+     406
+    ],
+    [
+     "R0A",
+     326
+    ],
+    [
+     "RM3",
+     197
+    ]
+   ]
+  },
+  "02A": {
+   "name": "NHS Greater Manchester",
+   "waiting": 2053,
+   "providers": [
+    [
+     "R0A",
+     1814
+    ],
+    [
+     "RM3",
+     205
+    ]
+   ]
+  },
+  "02E": {
+   "name": "NHS Cheshire and Merseyside",
+   "waiting": 1895,
+   "providers": [
+    [
+     "RWW",
+     1620
+    ]
+   ]
+  },
+  "02G": {
+   "name": "NHS Lancashire and South Cumbria",
+   "waiting": 720,
+   "providers": [
+    [
+     "RBN",
+     405
+    ],
+    [
+     "RBQ",
+     78
+    ],
+    [
+     "RRF",
+     70
+    ],
+    [
+     "RET",
+     56
+    ],
+    [
+     "REM",
+     46
+    ]
+   ]
+  },
+  "02H": {
+   "name": "NHS Greater Manchester",
+   "waiting": 2452,
+   "providers": [
+    [
+     "RRF",
+     1903
+    ],
+    [
+     "RM3",
+     211
+    ],
+    [
+     "R0A",
+     170
+    ]
+   ]
+  },
+  "02M": {
+   "name": "NHS Lancashire and South Cumbria",
+   "waiting": 1079,
+   "providers": [
+    [
+     "RXL",
+     686
+    ],
+    [
+     "RXN",
+     167
+    ],
+    [
+     "RTX",
+     74
+    ]
+   ]
+  },
+  "02P": {
+   "name": "NHS South Yorkshire",
+   "waiting": 975,
+   "providers": [
+    [
+     "RFF",
+     707
+    ],
+    [
+     "RHQ",
+     114
+    ]
+   ]
+  },
+  "02Q": {
+   "name": "NHS Nottingham and Nottinghamshire",
+   "waiting": 1067,
+   "providers": [
+    [
+     "RP5",
+     992
+    ]
+   ]
+  },
+  "02T": {
+   "name": "NHS West Yorkshire",
+   "waiting": 1296,
+   "providers": [
+    [
+     "RWY",
+     1176
+    ],
+    [
+     "RR8",
+     65
+    ]
+   ]
+  },
+  "02X": {
+   "name": "NHS South Yorkshire",
+   "waiting": 2943,
+   "providers": [
+    [
+     "RP5",
+     2789
+    ]
+   ]
+  },
+  "02Y": {
+   "name": "NHS Humber and North Yorkshire",
+   "waiting": 2556,
+   "providers": [
+    [
+     "RWA",
+     1988
+    ],
+    [
+     "RCB",
+     310
+    ],
+    [
+     "RJL",
+     166
+    ]
+   ]
+  },
+  "03F": {
+   "name": "NHS Humber and North Yorkshire",
+   "waiting": 2276,
+   "providers": [
+    [
+     "RWA",
+     2227
+    ]
+   ]
+  },
+  "03H": {
+   "name": "NHS Humber and North Yorkshire",
+   "waiting": 1486,
+   "providers": [
+    [
+     "RJL",
+     1280
+    ],
+    [
+     "RWA",
+     173
+    ]
+   ]
+  },
+  "03K": {
+   "name": "NHS Humber and North Yorkshire",
+   "waiting": 1661,
+   "providers": [
+    [
+     "RJL",
+     1374
+    ],
+    [
+     "RWA",
+     211
+    ]
+   ]
+  },
+  "03L": {
+   "name": "NHS South Yorkshire",
+   "waiting": 1043,
+   "providers": [
+    [
+     "RFR",
+     771
+    ],
+    [
+     "RHQ",
+     131
+    ],
+    [
+     "RP5",
+     81
+    ]
+   ]
+  },
+  "03N": {
+   "name": "NHS South Yorkshire",
+   "waiting": 3333,
+   "providers": [
+    [
+     "RHQ",
+     3144
+    ]
+   ]
+  },
+  "03Q": {
+   "name": "NHS Humber and North Yorkshire",
+   "waiting": 1495,
+   "providers": [
+    [
+     "RCB",
+     1267
+    ]
+   ]
+  },
+  "03R": {
+   "name": "NHS West Yorkshire",
+   "waiting": 908,
+   "providers": [
+    [
+     "RXF",
+     644
+    ],
+    [
+     "RR8",
+     143
+    ],
+    [
+     "DXV",
+     55
+    ]
+   ]
+  },
+  "03W": {
+   "name": "NHS Leicester, Leicestershire and Rutland",
+   "waiting": 2684,
+   "providers": [
+    [
+     "RWE",
+     2183
+    ]
+   ]
+  },
+  "04C": {
+   "name": "NHS Leicester, Leicestershire and Rutland",
+   "waiting": 2678,
+   "providers": [
+    [
+     "RWE",
+     2583
+    ]
+   ]
+  },
+  "04V": {
+   "name": "NHS Leicester, Leicestershire and Rutland",
+   "waiting": 2863,
+   "providers": [
+    [
+     "RWE",
+     2267
+    ],
+    [
+     "RTG",
+     280
+    ]
+   ]
+  },
+  "04Y": {
+   "name": "NHS Staffordshire and Stoke-on-Trent",
+   "waiting": 1449,
+   "providers": [
+    [
+     "RL4",
+     589
+    ],
+    [
+     "NEM",
+     505
+    ],
+    [
+     "RJE",
+     219
+    ]
+   ]
+  },
+  "05D": {
+   "name": "NHS Staffordshire and Stoke-on-Trent",
+   "waiting": 1180,
+   "providers": [
+    [
+     "RTG",
+     1074
+    ]
+   ]
+  },
+  "05G": {
+   "name": "NHS Staffordshire and Stoke-on-Trent",
+   "waiting": 2248,
+   "providers": [
+    [
+     "RJE",
+     2156
+    ]
+   ]
+  },
+  "05Q": {
+   "name": "NHS Staffordshire and Stoke-on-Trent",
+   "waiting": 1239,
+   "providers": [
+    [
+     "RTG",
+     492
+    ],
+    [
+     "RL4",
+     296
+    ],
+    [
+     "RRK",
+     265
+    ],
+    [
+     "RNA",
+     66
+    ]
+   ]
+  },
+  "05V": {
+   "name": "NHS Staffordshire and Stoke-on-Trent",
+   "waiting": 946,
+   "providers": [
+    [
+     "RJE",
+     746
+    ],
+    [
+     "RL4",
+     124
+    ]
+   ]
+  },
+  "05W": {
+   "name": "NHS Staffordshire and Stoke-on-Trent",
+   "waiting": 2966,
+   "providers": [
+    [
+     "RJE",
+     2867
+    ]
+   ]
+  },
+  "06H": {
+   "name": "NHS Central East",
+   "waiting": 6793,
+   "providers": [
+    [
+     "RGN",
+     3126
+    ],
+    [
+     "RGT",
+     2669
+    ],
+    [
+     "RGM",
+     383
+    ]
+   ]
+  },
+  "06K": {
+   "name": "NHS Central East",
+   "waiting": 3351,
+   "providers": [
+    [
+     "RWH",
+     1742
+    ],
+    [
+     "RQW",
+     432
+    ],
+    [
+     "RAL",
+     246
+    ],
+    [
+     "NVC19",
+     172
+    ]
+   ]
+  },
+  "06L": {
+   "name": "NHS Norfolk and Suffolk",
+   "waiting": 2381,
+   "providers": [
+    [
+     "RDE",
+     2067
+    ]
+   ]
+  },
+  "06N": {
+   "name": "NHS Central East",
+   "waiting": 2861,
+   "providers": [
+    [
+     "RWG",
+     1618
+    ],
+    [
+     "RRV",
+     236
+    ],
+    [
+     "RAL",
+     230
+    ],
+    [
+     "RC9",
+     149
+    ]
+   ]
+  },
+  "06Q": {
+   "name": "NHS Essex",
+   "waiting": 4306,
+   "providers": [
+    [
+     "RAJ",
+     3636
+    ]
+   ]
+  },
+  "06T": {
+   "name": "NHS Essex",
+   "waiting": 2659,
+   "providers": [
+    [
+     "RDE",
+     2011
+    ],
+    [
+     "NT933",
+     393
+    ]
+   ]
+  },
+  "07G": {
+   "name": "NHS Essex",
+   "waiting": 1504,
+   "providers": [
+    [
+     "RAJ",
+     1234
+    ],
+    [
+     "RF4",
+     126
+    ]
+   ]
+  },
+  "07H": {
+   "name": "NHS Essex",
+   "waiting": 2266,
+   "providers": [
+    [
+     "RQW",
+     1192
+    ],
+    [
+     "RGT",
+     230
+    ],
+    [
+     "RAJ",
+     203
+    ],
+    [
+     "RF4",
+     149
+    ],
+    [
+     "R1H",
+     145
+    ]
+   ]
+  },
+  "07K": {
+   "name": "NHS Norfolk and Suffolk",
+   "waiting": 1272,
+   "providers": [
+    [
+     "RGR",
+     671
+    ],
+    [
+     "RGT",
+     354
+    ],
+    [
+     "RGM",
+     130
+    ]
+   ]
+  },
+  "09D": {
+   "name": "NHS Surrey and Sussex",
+   "waiting": 1467,
+   "providers": [
+    [
+     "RYR",
+     803
+    ],
+    [
+     "RDR",
+     538
+    ]
+   ]
+  },
+  "10Q": {
+   "name": "NHS Thames Valley",
+   "waiting": 3609,
+   "providers": [
+    [
+     "RTH",
+     3177
+    ]
+   ]
+  },
+  "10R": {
+   "name": "NHS Hampshire and Isle of Wight",
+   "waiting": 1119,
+   "providers": [
+    [
+     "RHU",
+     942
+    ],
+    [
+     "RW1",
+     98
+    ]
+   ]
+  },
+  "11J": {
+   "name": "NHS Dorset",
+   "waiting": 3939,
+   "providers": [
+    [
+     "R0D",
+     2902
+    ],
+    [
+     "RBD",
+     720
+    ]
+   ]
+  },
+  "11M": {
+   "name": "NHS Gloucestershire",
+   "waiting": 3129,
+   "providers": [
+    [
+     "RTE",
+     2527
+    ],
+    [
+     "RA7",
+     179
+    ]
+   ]
+  },
+  "11N": {
+   "name": "NHS Cornwall and the Isles of Scilly",
+   "waiting": 3339,
+   "providers": [
+    [
+     "REF",
+     2260
+    ],
+    [
+     "RK9",
+     510
+    ],
+    [
+     "NV1",
+     293
+    ]
+   ]
+  },
+  "11X": {
+   "name": "NHS Somerset",
+   "waiting": 2703,
+   "providers": [
+    [
+     "RH5",
+     1980
+    ],
+    [
+     "NTPH1",
+     228
+    ],
+    [
+     "RA7",
+     208
+    ],
+    [
+     "RD1",
+     186
+    ]
+   ]
+  },
+  "12F": {
+   "name": "NHS Cheshire and Merseyside",
+   "waiting": 1657,
+   "providers": [
+    [
+     "RBL",
+     1210
+    ],
+    [
+     "RET",
+     161
+    ],
+    [
+     "RBQ",
+     143
+    ]
+   ]
+  },
+  "13T": {
+   "name": "NHS North East and North Cumbria",
+   "waiting": 2043,
+   "providers": [
+    [
+     "RTD",
+     1596
+    ],
+    [
+     "RR7",
+     390
+    ]
+   ]
+  },
+  "14L": {
+   "name": "NHS Greater Manchester",
+   "waiting": 4658,
+   "providers": [
+    [
+     "R0A",
+     3668
+    ],
+    [
+     "RM3",
+     698
+    ]
+   ]
+  },
+  "14Y": {
+   "name": "NHS Thames Valley",
+   "waiting": 3495,
+   "providers": [
+    [
+     "NTPAA",
+     1480
+    ],
+    [
+     "RXQ",
+     1186
+    ],
+    [
+     "RTH",
+     258
+    ],
+    [
+     "RDU",
+     202
+    ]
+   ]
+  },
+  "15A": {
+   "name": "NHS Thames Valley",
+   "waiting": 2228,
+   "providers": [
+    [
+     "RHW",
+     1777
+    ],
+    [
+     "RTH",
+     162
+    ]
+   ]
+  },
+  "15C": {
+   "name": "NHS Bristol, North Somerset and South Gloucestershire",
+   "waiting": 5884,
+   "providers": [
+    [
+     "RA7",
+     5638
+    ]
+   ]
+  },
+  "15E": {
+   "name": "NHS Birmingham and Solihull",
+   "waiting": 10910,
+   "providers": [
+    [
+     "RRK",
+     5412
+    ],
+    [
+     "RXK",
+     4399
+    ]
+   ]
+  },
+  "15F": {
+   "name": "NHS West Yorkshire",
+   "waiting": 2733,
+   "providers": [
+    [
+     "RR8",
+     2442
+    ]
+   ]
+  },
+  "15M": {
+   "name": "NHS Derby and Derbyshire",
+   "waiting": 8733,
+   "providers": [
+    [
+     "RTG",
+     5074
+    ],
+    [
+     "RFS",
+     2197
+    ]
+   ]
+  },
+  "15N": {
+   "name": "NHS Devon",
+   "waiting": 7336,
+   "providers": [
+    [
+     "RH8",
+     4249
+    ],
+    [
+     "RK9",
+     1539
+    ],
+    [
+     "RA9",
+     1293
+    ]
+   ]
+  },
+  "16C": {
+   "name": "NHS North East and North Cumbria",
+   "waiting": 3722,
+   "providers": [
+    [
+     "RTR",
+     1543
+    ],
+    [
+     "RVW",
+     1493
+    ],
+    [
+     "RXP",
+     473
+    ]
+   ]
+  },
+  "18C": {
+   "name": "NHS Herefordshire and Worcestershire",
+   "waiting": 3783,
+   "providers": [
+    [
+     "RLQ",
+     1463
+    ],
+    [
+     "RWP",
+     1322
+    ],
+    [
+     "RRK",
+     494
+    ]
+   ]
+  },
+  "26A": {
+   "name": "NHS Norfolk and Suffolk",
+   "waiting": 10214,
+   "providers": [
+    [
+     "RM1",
+     4150
+    ],
+    [
+     "RGP",
+     3292
+    ],
+    [
+     "NYR",
+     1257
+    ],
+    [
+     "RCX",
+     1003
+    ]
+   ]
+  },
+  "27D": {
+   "name": "NHS Cheshire and Merseyside",
+   "waiting": 6185,
+   "providers": [
+    [
+     "RBT",
+     2418
+    ],
+    [
+     "RJN",
+     1157
+    ],
+    [
+     "RJR",
+     1056
+    ],
+    [
+     "RJE",
+     505
+    ]
+   ]
+  },
+  "36J": {
+   "name": "NHS West Yorkshire",
+   "waiting": 1893,
+   "providers": [
+    [
+     "RAE",
+     829
+    ],
+    [
+     "RCF",
+     621
+    ],
+    [
+     "RR8",
+     290
+    ]
+   ]
+  },
+  "36L": {
+   "name": "NHS South West London",
+   "waiting": 7723,
+   "providers": [
+    [
+     "RJ7",
+     2383
+    ],
+    [
+     "RJ6",
+     1835
+    ],
+    [
+     "RVR",
+     932
+    ],
+    [
+     "RAX",
+     772
+    ],
+    [
+     "RQM",
+     470
+    ]
+   ]
+  },
+  "42D": {
+   "name": "NHS Humber and North Yorkshire",
+   "waiting": 2088,
+   "providers": [
+    [
+     "RCB",
+     805
+    ],
+    [
+     "RTR",
+     622
+    ],
+    [
+     "RCD",
+     282
+    ],
+    [
+     "RR8",
+     129
+    ],
+    [
+     "RWA",
+     119
+    ]
+   ]
+  },
+  "52R": {
+   "name": "NHS Nottingham and Nottinghamshire",
+   "waiting": 7051,
+   "providers": [
+    [
+     "RX1",
+     4804
+    ],
+    [
+     "RK5",
+     1936
+    ]
+   ]
+  },
+  "70F": {
+   "name": "NHS Surrey and Sussex",
+   "waiting": 3747,
+   "providers": [
+    [
+     "RYR",
+     1537
+    ],
+    [
+     "RTP",
+     1336
+    ],
+    [
+     "RDR",
+     241
+    ]
+   ]
+  },
+  "71E": {
+   "name": "NHS Lincolnshire",
+   "waiting": 8169,
+   "providers": [
+    [
+     "RWD",
+     6078
+    ],
+    [
+     "RGN",
+     918
+    ]
+   ]
+  },
+  "72Q": {
+   "name": "NHS South East London",
+   "waiting": 8124,
+   "providers": [
+    [
+     "RJ1",
+     3199
+    ],
+    [
+     "RJZ",
+     2334
+    ],
+    [
+     "RJ2",
+     1437
+    ]
+   ]
+  },
+  "78H": {
+   "name": "NHS Northamptonshire",
+   "waiting": 8189,
+   "providers": [
+    [
+     "RNS",
+     4846
+    ],
+    [
+     "RNQ",
+     2227
+    ]
+   ]
+  },
+  "84H": {
+   "name": "NHS North East and North Cumbria",
+   "waiting": 3933,
+   "providers": [
+    [
+     "RXP",
+     2988
+    ],
+    [
+     "RTD",
+     357
+    ]
+   ]
+  },
+  "91Q": {
+   "name": "NHS Kent and Medway",
+   "waiting": 21855,
+   "providers": [
+    [
+     "RVV",
+     14410
+    ],
+    [
+     "RPA",
+     1880
+    ],
+    [
+     "RWF",
+     1752
+    ],
+    [
+     "DC8",
+     1662
+    ]
+   ]
+  },
+  "92A": {
+   "name": "NHS Surrey and Sussex",
+   "waiting": 5652,
+   "providers": [
+    [
+     "RTP",
+     1590
+    ],
+    [
+     "RTK",
+     1239
+    ],
+    [
+     "RA2",
+     752
+    ],
+    [
+     "RVR",
+     705
+    ],
+    [
+     "RDU",
+     296
+    ]
+   ]
+  },
+  "92G": {
+   "name": "NHS Bath and North East Somerset, Swindon and Wiltshire",
+   "waiting": 3434,
+   "providers": [
+    [
+     "RN3",
+     1361
+    ],
+    [
+     "RD1",
+     911
+    ],
+    [
+     "RNZ",
+     387
+    ],
+    [
+     "RA7",
+     215
+    ],
+    [
+     "G3Z1Q",
+     180
+    ]
+   ]
+  },
+  "93C": {
+   "name": "NHS West and North London",
+   "waiting": 12067,
+   "providers": [
+    [
+     "RAL",
+     3853
+    ],
+    [
+     "RRV",
+     3017
+    ],
+    [
+     "NV1",
+     2432
+    ],
+    [
+     "RKE",
+     1516
+    ]
+   ]
+  },
+  "97R": {
+   "name": "NHS Surrey and Sussex",
+   "waiting": 2803,
+   "providers": [
+    [
+     "RXC",
+     1928
+    ],
+    [
+     "RYR",
+     368
+    ],
+    [
+     "RWF",
+     163
+    ]
+   ]
+  },
+  "99A": {
+   "name": "NHS Cheshire and Merseyside",
+   "waiting": 2513,
+   "providers": [
+    [
+     "REM",
+     1804
+    ],
+    [
+     "RET",
+     253
+    ],
+    [
+     "RBQ",
+     150
+    ]
+   ]
+  },
+  "99C": {
+   "name": "NHS North East and North Cumbria",
+   "waiting": 1852,
+   "providers": [
+    [
+     "RTF",
+     1383
+    ],
+    [
+     "RTD",
+     457
+    ]
+   ]
+  },
+  "99E": {
+   "name": "NHS Essex",
+   "waiting": 2480,
+   "providers": [
+    [
+     "RAJ",
+     2035
+    ],
+    [
+     "RF4",
+     234
+    ]
+   ]
+  },
+  "99F": {
+   "name": "NHS Essex",
+   "waiting": 858,
+   "providers": [
+    [
+     "RAJ",
+     684
+    ],
+    [
+     "RF4",
+     66
+    ]
+   ]
+  },
+  "99G": {
+   "name": "NHS Essex",
+   "waiting": 913,
+   "providers": [
+    [
+     "RAJ",
+     711
+    ],
+    [
+     "RF4",
+     68
+    ]
+   ]
+  },
+  "A3A8R": {
+   "name": "NHS North East London",
+   "waiting": 15144,
+   "providers": [
+    [
+     "RF4",
+     5209
+    ],
+    [
+     "R1H",
+     5043
+    ],
+    [
+     "RQX",
+     1480
+    ],
+    [
+     "NYR",
+     941
+    ]
+   ]
+  },
+  "B2M3M": {
+   "name": "NHS Coventry and Warwickshire",
+   "waiting": 9214,
+   "providers": [
+    [
+     "RKB",
+     4972
+    ],
+    [
+     "RJC",
+     2394
+    ],
+    [
+     "RLT",
+     1336
+    ]
+   ]
+  },
+  "D2P2L": {
+   "name": "NHS Black Country",
+   "waiting": 12442,
+   "providers": [
+    [
+     "RXK",
+     3787
+    ],
+    [
+     "RBK",
+     2627
+    ],
+    [
+     "RL4",
+     2622
+    ],
+    [
+     "RNA",
+     2100
+    ],
+    [
+     "RRK",
+     880
+    ]
+   ]
+  },
+  "D9Y0V": {
+   "name": "NHS Hampshire and Isle of Wight",
+   "waiting": 7503,
+   "providers": [
+    [
+     "RN5",
+     1891
+    ],
+    [
+     "RHU",
+     1673
+    ],
+    [
+     "RHM",
+     1621
+    ],
+    [
+     "RW1",
+     759
+    ],
+    [
+     "R1F",
+     376
+    ]
+   ]
+  },
+  "M1J4Y": {
+   "name": "NHS Central East",
+   "waiting": 6601,
+   "providers": [
+    [
+     "RC9",
+     3653
+    ],
+    [
+     "RD8",
+     794
+    ],
+    [
+     "NV1",
+     552
+    ]
+   ]
+  },
+  "M2L0M": {
+   "name": "NHS Shropshire, Telford and Wrekin",
+   "waiting": 3496,
+   "providers": [
+    [
+     "RXW",
+     2096
+    ],
+    [
+     "RL1",
+     831
+    ],
+    [
+     "RJE",
+     183
+    ]
+   ]
+  },
+  "U2G6B": {
+   "name": "NHS Thames Valley",
+   "waiting": 1282,
+   "providers": [
+    [
+     "RDU",
+     971
+    ],
+    [
+     "RTH",
+     74
+    ],
+    [
+     "RHW",
+     66
+    ]
+   ]
+  },
+  "W2U3Z": {
+   "name": "NHS West and North London",
+   "waiting": 13337,
+   "providers": [
+    [
+     "RYJ",
+     4290
+    ],
+    [
+     "R1K",
+     3280
+    ],
+    [
+     "RQM",
+     2250
+    ],
+    [
+     "RRV",
+     852
+    ]
+   ]
+  },
+  "X2C4Y": {
+   "name": "NHS West Yorkshire",
+   "waiting": 2088,
+   "providers": [
+    [
+     "RWY",
+     1561
+    ],
+    [
+     "RXF",
+     285
+    ],
+    [
+     "RR8",
+     143
+    ]
+   ]
+  }
+ }
+}

@@ -36,7 +36,8 @@ FREE_TEXT = ("question", "comment")                 # counted, never kept
 SERVER_FIELDS = ("ip", "user_agent", "referrer")    # Netlify's, about the function's request: dropped on read
 TEST_VIA = {"deploy-check"}                         # tags used only for checking a deploy: left out, and counted
 KEEP = ("type", "page", "view", "area", "via", "arrival", "ts", "first", "result", "how", "to", "channel", "control",
-        "value", "on", "picker", "action", "expected", "purpose", "post", "chart", "from", "release", "section")
+        "value", "on", "picker", "action", "expected", "purpose", "post", "chart", "from", "release", "section",
+        "scan", "stage", "count")
 
 
 def api(method, data):
@@ -122,7 +123,13 @@ def summarise(events, since=None):
         views = sum(1 for e in events if e.get("page") == "monthly-release" and e.get("type") == "page-view")
         return per100(sum(1 for e in events if e.get("page") == "monthly-release" and e.get("type") == t), views)
 
-    lookups = by["lookup"]
+    lookups = [e for e in by["lookup"] if e.get("page") != "scan-waits"]   # the scan page's lookups are its own, below
+    sw = on("scan-waits")
+    sw_views = sum(1 for e in sw if e.get("type") == "page-view")
+
+    def sw_count(t, key=None):
+        rows = [e for e in sw if e.get("type") == t]
+        return dict(Counter(str(e.get(key)) for e in rows).most_common()) if key else len(rows)
     area_views = by["area-view"]
     rel = on("release")
     mr = on("monthly-release")
@@ -161,7 +168,26 @@ def summarise(events, since=None):
             "areas_distinct": len({e.get("area") for e in area_views}),
             "areas_top": dict(Counter(e.get("area") for e in area_views).most_common(10)),
             "compare": {"add": len(by["compare-add"]), "remove": len(by["compare-remove"]), "open": len(by["compare-open"])},
-            "link_copied": len(by["link-copied"]),
+            "link_copied": len([e for e in by["link-copied"] if e.get("page") != "scan-waits"]),
+        },
+        # /scan-waits/ (deployed, unlinked): counts only. Never a postcode, a place or which providers were listed.
+        "scan_waits": {
+            "page_views": sw_views,
+            "first_page_of_visit": sum(1 for e in sw if e.get("type") == "page-view" and truthy(e.get("first"))),
+            "arrivals": dict(Counter((e.get("via") if e.get("arrival") == "post" else e.get("arrival")) or "unknown"
+                                     for e in sw if e.get("type") == "page-view" and truthy(e.get("first"))).most_common()),
+            "scan_chosen": dict(Counter(e.get("scan") for e in sw if e.get("type") == "lookup").most_common()),
+            "stage_chosen": dict(Counter(e.get("value") for e in sw if e.get("type") == "choice" and e.get("control") == "stage").most_common()),
+            "lookup_results": sw_count("lookup", "result"),
+            "lookup_stage": sw_count("lookup", "stage"),
+            "results_shown": sum(1 for e in sw if e.get("type") == "results" and int(e.get("count") or 0) > 0),
+            "no_figures_shown": sum(1 for e in sw if e.get("type") == "results" and int(e.get("count") or 0) == 0),
+            "providers_listed": sw_count("results", "count"),
+            "gp_block_seen": sw_count("gp-seen"),
+            "feedback": sw_count("feedback", "action"),
+            "link_copied": sw_count("link-copied"),
+            "per_100_views": {"lookups": per100(sw_count("lookup"), sw_views), "gp_block_seen": per100(sw_count("gp-seen"), sw_views),
+                              "feedback": per100(sw_count("feedback"), sw_views)},
         },
         "release": {
             "page_views": len([e for e in rel if e.get("type") == "page-view"]),
