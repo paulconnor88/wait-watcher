@@ -170,7 +170,7 @@ SCAN_BASE = {"page": "scan-waits", "area": "none", "via": None, "arrival": "dire
 def test_scan_waits_events():
     sv = lambda **kw: {**SCAN_BASE, **kw}
     good = [sv(type="page-view", first=True), sv(type="page-view", arrival="shared-link", via="share"),
-            sv(type="jump"), sv(type="search-seen"), sv(type="choice", control="scan", value="ct"),
+            sv(type="search-seen"), sv(type="choice", control="scan", value="ct"),
             sv(type="lookup", result="found", scan="mri", how="postcode"), sv(type="lookup", result="found", scan="ultrasound", how="trust"),
             sv(type="lookup", result="no-fair-figure", scan="ct", how="postcode"), sv(type="lookup", result="outside-england", scan="mri", how="postcode"),
             sv(type="lookup", result="not-recognised", scan="mri", how="postcode"), sv(type="lookup", result="service-down", scan="mri", how="postcode"),
@@ -201,7 +201,7 @@ def test_scan_waits_page_sends_no_place():
     it sends is one the function accepts, and the only thing it keeps in the browser is the seen-once flag."""
     import scan_pages
     calls = re.findall(r'emit\("([a-z-]+)"(?:,(\{[^}]*\}))?\)', scan_pages.JS)
-    assert len(calls) >= 14, calls
+    assert len(calls) >= 13, calls
     for call in calls:
         assert not re.search(r"raw|place|\.sub|\.lat|\.lon|\.c\b|\.code|country|name|label", call[1]), call
     fn = FN.read_text()
@@ -215,14 +215,14 @@ def test_scan_waits_page_sends_no_place():
 def test_scan_waits_report():
     import report, page
     d = lambda t, **kw: {"created_at": "2026-11-18T08:00:00Z", "data": {"type": t, "page": "scan-waits", **kw}}
-    subs = [d("page-view", arrival="direct", first="true"), d("jump"), d("search-seen"), d("choice", control="scan", value="ct"),
+    subs = [d("page-view", arrival="direct", first="true"), d("search-seen"), d("choice", control="scan", value="ct"),
             d("lookup", result="found", scan="ct", how="postcode"), d("results", count="9", scan="ct"), d("show-more", scan="ct"),
             d("scan-help"), d("summary-copied", scan="ct"), d("notes-open"),
             d("feedback", useful="yes", stage="waiting", private="maybe"), d("tell-us-more"),
             d("feedback", action="yes")]                      # a version 1 answer still in the log: not counted as sent
     s = report.summarise([report.clean(x) for x in subs])
     S = s["scan_waits"]
-    assert S["page_views"] == 1 and S["first_page_of_visit"] == 1 and S["jump_tapped"] == 1 and S["search_card_seen"] == 1
+    assert S["page_views"] == 1 and S["first_page_of_visit"] == 1 and "jump_tapped" not in S and S["search_card_seen"] == 1
     assert S["scan_chosen"] == {"ct": 1} and S["lookup_results"] == {"found": 1} and S["lookup_how"] == {"postcode": 1}
     assert S["results_shown"] == 1 and S["rows_listed"] == {"9": 1} and S["show_more"] == 1 and S["scan_help_opened"] == 1
     assert S["summary_copied"] == 1 and S["notes_opened"] == 1 and S["tell_us_more"] == 1

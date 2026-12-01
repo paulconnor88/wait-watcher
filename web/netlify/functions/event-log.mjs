@@ -83,8 +83,8 @@ const MONTHLY = {
     "download": { action: ONE_OF("pdf"), from: ONE_OF("bar", "end") },
   },
 };
-// The scan waits page, /scan-waits/ (web/scan_pages.py, version 2; deployed, unlinked). Counts only: page views, the
-// jump button, the search card coming into view (once per visit), the scan chosen, the lookup's result (never the
+// The scan waits page, /scan-waits/ (web/scan_pages.py, version 3; deployed, unlinked). Counts only: page views, the
+// search card coming into view (once per visit), the scan chosen, the lookup's result (never the
 // postcode, the place, the trust searched for or the providers shown), how many rows were listed, "show more", the
 // "not sure which scan" panel, the summary copied, the notes opened, the three feedback answers, "tell us more", and
 // the private follow-up (shown, link tapped) when it is switched on.
@@ -93,7 +93,6 @@ const SCAN = {
   common: { page: ONE_OF("scan-waits"), area: (v) => v === "none", via: VIA, arrival: ONE_OF("direct", "post", "shared-link"), ts: TS },
   types: {
     "page-view": { "first?": (v) => v === true },
-    "jump": {},
     "search-seen": {},
     "choice": { control: ONE_OF("scan"), value: SCANS },
     "lookup": { result: ONE_OF("found", "not-recognised", "outside-england", "no-fair-figure", "service-down"), scan: SCANS,

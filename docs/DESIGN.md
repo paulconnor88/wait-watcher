@@ -118,7 +118,7 @@ Use this order for the scan page and any lookup that follows it.
 
 England-wide figures show before a postcode is entered, so the page is never empty.
 
-**One agreed departure, the scan page (`/scan-waits/`, version 2):** the 6-week explainer comes before the input, so the order there is eyebrow, title, a button that jumps to the search, the explainer, then the input. Approved by Paul, 18 November 2026.
+**The scan page (`/scan-waits/`, version 3)** follows this order: eyebrow, title, the search card, then England's 6-week card below it. After a search the answer leads with the visitor's own place compared with England, always visible, and no place is named as a winner. From Paul's design review, 1 December 2026 (`out/scan-waits-v3/CHANGES.md`). It replaces version 2's departure (the 6-week explainer and a jump button before the input), approved 18 November 2026.
 
 ## 9. Chart grammar
 

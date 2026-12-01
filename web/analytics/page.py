@@ -151,10 +151,10 @@ PRIVATE_NAMES = {"yes": "Yes, I'd look at prices", "maybe": "Maybe, if the wait 
 
 
 def scan_section(S):
-    """/scan-waits/, version 2: the test page. Counts only. The search card seen and feedback sent lead."""
+    """/scan-waits/, version 3: the test page. Counts only. The search card seen and feedback sent lead."""
     if not S or not S["page_views"]:
         return ('<h2>Scan waits</h2>' + card("Nothing yet", '<p class="empty">/scan-waits/ is a test page, deployed but unlinked. '
-                "It records page views, the jump button, the search card coming into view, the scan chosen, lookup results, "
+                "It records page views, the search card coming into view, the scan chosen, lookup results, "
                 "how many rows were listed, show more, the scan help and notes opened, the summary copied and the three "
                 "feedback answers. Never the postcode.</p>"))
     p = S["per_100_views"]
@@ -164,7 +164,7 @@ def scan_section(S):
             f'<b>{S["search_card_seen"]}</b> visits where the search card came into view ({n0(p["search_card_seen"])} per 100 page views) and '
             f'<b>{S["feedback_sent"]}</b> feedback sent ({n0(p["feedback_sent"])} per 100 page views). Lookups: {n0(p["lookups"])} per 100 page views.</p>'
             '<div class="grid">' + card("Getting to the search", bars({"Page views": S["page_views"], "Search card came into view (once per visit)": S["search_card_seen"],
-                                                                      "Jump button tapped": S["jump_tapped"], '"Not sure which scan" opened': S["scan_help_opened"]}, label=str))
+                                                                      '"Not sure which scan" opened': S["scan_help_opened"]}, label=str))
             + card("Scan type chosen (changed in the select)", bars(S["scan_chosen"], label=sn)) + "</div>"
             + '<div class="grid">' + card("Lookup results", bars(S["lookup_results"], hi=("not-recognised", "outside-england", "no-fair-figure", "service-down"), label=sn))
             + card("Scan looked up, and how", bars({**{sn(k): v for k, v in S["scan_looked_up"].items()}, **{sn(k): v for k, v in S["lookup_how"].items()}}, label=str)) + "</div>"

@@ -170,14 +170,13 @@ def summarise(events, since=None):
             "compare": {"add": len(by["compare-add"]), "remove": len(by["compare-remove"]), "open": len(by["compare-open"])},
             "link_copied": len([e for e in by["link-copied"] if e.get("page") != "scan-waits"]),
         },
-        # /scan-waits/, version 2 (deployed, unlinked): counts only. Never a postcode, a place or which providers were
+        # /scan-waits/, version 3 (deployed, unlinked): counts only. Never a postcode, a place or which providers were
         # listed. The two that matter most for the first test: search_card_seen and feedback_sent.
         "scan_waits": {
             "page_views": sw_views,
             "first_page_of_visit": sum(1 for e in sw if e.get("type") == "page-view" and truthy(e.get("first"))),
             "arrivals": dict(Counter((e.get("via") if e.get("arrival") == "post" else e.get("arrival")) or "unknown"
                                      for e in sw if e.get("type") == "page-view" and truthy(e.get("first"))).most_common()),
-            "jump_tapped": sw_count("jump"),
             "search_card_seen": sw_count("search-seen"),
             "scan_chosen": dict(Counter(e.get("value") for e in sw if e.get("type") == "choice" and e.get("control") == "scan").most_common()),
             "scan_looked_up": sw_count("lookup", "scan"),
