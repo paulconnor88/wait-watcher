@@ -248,7 +248,7 @@ if(!mine)rows.forEach(function(r){if(r.pct!=null&&r.d!=null&&(!mine||r.d<mine.d)
 var others=mine?rows.filter(function(r){return r.g===0&&r.c!==mine.c&&r.d<=D.near_miles}):[];
 var fewer=others.filter(function(r){return t10(mine.pct)-t10(r.pct)>=D.fewer_gap}).length;
 return{rows:rows,mine:mine,main:main,others:others,fewer:fewer,fair:!!mine}}
-function leadLabel(R){return place.code?"The one you searched for":R.main?"Where most people from your area wait":"The nearest to you"}
+function leadLabel(R){return place.code?"The one you searched for":R.main?"Where people from your area most often wait":"The nearest to you"}
 // The lead place's row is never folded away behind "Show more": the answer points at it
 function row(r,R,E,i){var b=r.b,mine=R.mine&&r.c===R.mine.c,h="<li"+(i>=D.first_rows&&!mine?' class="x" hidden':"")+">";
 if(mine)h+='<p class="lab best">'+leadLabel(R)+"</p>";

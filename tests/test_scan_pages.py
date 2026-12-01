@@ -75,7 +75,7 @@ def test_page_as_built():
     assert 'id="seH">Check the NHS trusts near you</h2>' in h
     assert 'id="jump"' not in h and "Go straight to the postcode search" not in h and '"jump"' not in h
     assert "Fewest long waits" not in h and "How that compares" not in h and "Your nearest" not in h
-    assert "How many in every 100 people waiting for" in h and "Where most people from your area wait" in h
+    assert "How many in every 100 people waiting for" in h and "Where people from your area most often wait" in h
     assert not re.search(r"\[[A-Z][^\]]{2,}\]", text), "a bracketed placeholder is in the page"
     assert "Draft - awaiting clinical review" in h and "Written by" not in h           # a draft never carries a byline
     assert "scan.com" not in h.lower() and "Simplyhealth" not in h                      # the private follow-up is off
@@ -168,7 +168,7 @@ def test_the_answer_for_every_area_and_scan():
                 f'{e["waiting"]:,} across England. End of {m["month_label"]}. Source: NHS England.') in h, where
         assert h.count('class="wf me" role="img" aria-label="') == 1 and h.count('class="wf en" role="img" aria-label="Across England: ') == 1, where
         assert h.count("<i") == 200 and h.count('<i class="on">') == sum(0 if round(p * 10) < 10 else (round(p * 10) + 5) // 10 for p in (pct, e["pct_6_plus"])), where
-        assert h.count('<p class="lab best">Where most people from your area wait</p>') == 1 and h.count('class="bar best"') == 1, where
+        assert h.count('<p class="lab best">Where people from your area most often wait</p>') == 1 and h.count('class="bar best"') == 1, where
         lead_row = h[h.index('<p class="lab best">'):].split("</li>")[0]
         assert name in lead_row and f"<small>{pct:.1f}%</small>" in lead_row and "hidden" not in h[:h.index('<p class="lab best">')].rsplit("<li", 1)[1], where
         assert "Fewest long waits" not in h and "How that compares" not in h and not re.search(r"\bin 10\b", h + g["copy"]), where
