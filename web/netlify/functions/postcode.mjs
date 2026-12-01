@@ -4,17 +4,20 @@
 // Answers: { result: "found", ons } | { result: "not-recognised" } | { result: "outside-england" } | { result: "service-down" }
 // /scan-waits/ asks with { postcode, near: true } and also gets, for listing nearby providers in the visitor's own
 // browser: sub (the NHS sub-area's code, e.g. "15F") and lat and lon rounded to two decimal places (about half a mile:
-// a neighbourhood, not an address). Still nothing stored or logged.
+// a neighbourhood, not an address). For a postcode outside England it also gets country ("Scotland", "Wales",
+// "Northern Ireland", "Channel Islands" or "Isle of Man"), so the page can say where it is. Still nothing stored or logged.
 
 const FULL = /^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/;          // a whole UK postcode, spaces removed
 const TIMEOUT_MS = 3500;
+const COUNTRIES = ["Scotland", "Wales", "Northern Ireland", "Channel Islands", "Isle of Man"];
 const answer = (result, extra = {}) =>
   new Response(JSON.stringify({ result, ...extra }), { status: 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 
 export async function lookup(raw, fetchImpl = fetch, near = false) {
   const pc = String(raw || "").toUpperCase().replace(/\s+/g, "");
   if (!FULL.test(pc)) return { result: "not-recognised" };
-  if (/^(GY|JE|IM)/.test(pc)) return { result: "outside-england" };   // the Channel Islands and the Isle of Man
+  if (/^(GY|JE|IM)/.test(pc))   // the Channel Islands and the Isle of Man
+    return { result: "outside-england", ...(near ? { country: pc.startsWith("IM") ? "Isle of Man" : "Channel Islands" } : {}) };
   let r;
   try {
     r = await fetchImpl(`https://api.postcodes.io/postcodes/${encodeURIComponent(pc)}`, { signal: AbortSignal.timeout(TIMEOUT_MS), headers: { "User-Agent": "the-waiting-times" } });
@@ -27,7 +30,8 @@ export async function lookup(raw, fetchImpl = fetch, near = false) {
   try { body = await r.json(); } catch { return { result: "service-down" }; }
   const res = body && body.result;
   if (!res) return { result: "not-recognised" };
-  if (res.country && res.country !== "England") return { result: "outside-england" };
+  if (res.country && res.country !== "England")
+    return { result: "outside-england", ...(near && COUNTRIES.includes(res.country) ? { country: res.country } : {}) };
   const ons = res.codes && res.codes.icb;
   if (!/^E54\d{6}$/.test(ons || "")) return { result: "service-down" };
   if (!near) return { result: "found", ons };

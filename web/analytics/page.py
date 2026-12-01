@@ -141,24 +141,42 @@ def nested_table(d, cols):
     return f'<table><thead><tr><th></th>{head}</tr></thead><tbody>{rows}</tbody></table>'
 
 
+SCAN_NAMES = {"mri": "MRI scan", "ct": "CT scan", "ultrasound": "Ultrasound", "found": "Found", "not-recognised": "Not recognised",
+              "outside-england": "Outside England", "no-fair-figure": "No fair figure nearby", "service-down": "Lookup down",
+              "postcode": "By postcode", "trust": "By trust name", "yes": "Yes", "no": "No", "none": "No answer",
+              "not-referred": "Not referred yet", "waiting": "Waiting for the scan", "results": "Had the scan, waiting for results",
+              "someone-else": "Looking for someone else"}
+PRIVATE_NAMES = {"yes": "Yes, I'd look at prices", "maybe": "Maybe, if the wait was long", "no": "No, I'd stay with the NHS",
+                 "cannot-afford": "I couldn't afford to", "none": "No answer"}
+
+
 def scan_section(S):
-    """/scan-waits/: the test page. Counts only."""
+    """/scan-waits/, version 2: the test page. Counts only. The search card seen and feedback sent lead."""
     if not S or not S["page_views"]:
         return ('<h2>Scan waits</h2>' + card("Nothing yet", '<p class="empty">/scan-waits/ is a test page, deployed but unlinked. '
-                "It records page views, the scan and stage chosen, lookup results, how many providers were listed, whether "
-                '"What to ask your GP" was seen, the feedback answer and Copy link. Never the postcode.</p>'))
+                "It records page views, the jump button, the search card coming into view, the scan chosen, lookup results, "
+                "how many rows were listed, show more, the scan help and notes opened, the summary copied and the three "
+                "feedback answers. Never the postcode.</p>"))
     p = S["per_100_views"]
+    sn, pn = (lambda k: SCAN_NAMES.get(k, str(k))), (lambda k: PRIVATE_NAMES.get(k, str(k)))
     return (f'<h2>Scan waits</h2><p class="sub">/scan-waits/, a test page, deployed but unlinked: {S["page_views"]} page views, '
-            f'{S["first_page_of_visit"]} of them the first page of a visit. Per 100 page views: {n0(p["lookups"])} lookups, '
-            f'{n0(p["gp_block_seen"])} saw "What to ask your GP", {n0(p["feedback"])} feedback answers.</p>'
-            '<div class="grid">' + card("Where you are up to (stage chosen)", bars(S["stage_chosen"]))
-            + card("Scan looked up", bars(S["scan_chosen"])) + "</div>"
-            + '<div class="grid">' + card("Lookup results", bars(S["lookup_results"], hi=("not-recognised", "outside-england", "service-down")))
-            + card("What happened next", bars({"Results shown": S["results_shown"], "Stage with no figures shown": S["no_figures_shown"],
-                                               '"What to ask your GP" seen': S["gp_block_seen"], "Link copied": S["link_copied"]}, label=str)) + "</div>"
-            + '<div class="grid">' + card("Was this useful?", bars(S["feedback"]))
-            + card("Providers listed per result", bars(S["providers_listed"], label=lambda k: f"{k} listed")) + "</div>"
-            + (card("Where first visits came from", bars(S["arrivals"])) if S["arrivals"] else ""))
+            f'{S["first_page_of_visit"]} of them the first page of a visit. The two that matter most for the first test: '
+            f'<b>{S["search_card_seen"]}</b> visits where the search card came into view ({n0(p["search_card_seen"])} per 100 page views) and '
+            f'<b>{S["feedback_sent"]}</b> feedback sent ({n0(p["feedback_sent"])} per 100 page views). Lookups: {n0(p["lookups"])} per 100 page views.</p>'
+            '<div class="grid">' + card("Getting to the search", bars({"Page views": S["page_views"], "Search card came into view (once per visit)": S["search_card_seen"],
+                                                                      "Jump button tapped": S["jump_tapped"], '"Not sure which scan" opened': S["scan_help_opened"]}, label=str))
+            + card("Scan type chosen (changed in the select)", bars(S["scan_chosen"], label=sn)) + "</div>"
+            + '<div class="grid">' + card("Lookup results", bars(S["lookup_results"], hi=("not-recognised", "outside-england", "no-fair-figure", "service-down"), label=sn))
+            + card("Scan looked up, and how", bars({**{sn(k): v for k, v in S["scan_looked_up"].items()}, **{sn(k): v for k, v in S["lookup_how"].items()}}, label=str)) + "</div>"
+            + '<div class="grid">' + card("After the answer", bars({"Results shown": S["results_shown"], '"Show more" tapped': S["show_more"],
+                                                                 "Summary copied": S["summary_copied"], '"Read all the notes" opened': S["notes_opened"],
+                                                                 '"Tell us more" tapped': S["tell_us_more"]}, label=str))
+            + card("Rows listed per result", bars(S["rows_listed"], label=lambda k: f"{k} listed")) + "</div>"
+            + '<div class="grid">' + card("Feedback: did this help you?", bars(S["feedback_useful"], label=sn))
+            + card("Feedback: where are you up to?", bars(S["feedback_stage"], label=sn)) + "</div>"
+            + '<div class="grid">' + card("Feedback: would you consider paying for a private scan?", bars(S["feedback_private"], label=pn))
+            + card("Private follow-up (only when switched on)", bars({"Shown": S["private_shown"], "Link tapped": S["private_link"]}, label=str)) + "</div>"
+            + card("How visits to it arrived", bars(S["arrivals"])))
 
 
 def render(s):

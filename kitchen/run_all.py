@@ -44,7 +44,7 @@ Order:
   34. make_findings.py             the month's findings, report facts and questions.md
   35. lab_data.py                  Wait Watcher Lab's data files (lab/data/)
   36. release.py                   the month's release file (data/releases/<yyyy-mm>.json) for /releases/<yyyy-mm>/
-  37. scan_waits.py                MRI waits by provider for /scan-waits/ (data/scan-waits/mri.json), with its own checks
+  37. scan_waits.py                MRI, CT and ultrasound waits by provider for /scan-waits/ (data/scan-waits/), with its own checks
 
 Each step runs as its own Python process, exactly as if you ran it by hand. Every
 source's coverage summary is also saved to data/processed/coverage.txt.

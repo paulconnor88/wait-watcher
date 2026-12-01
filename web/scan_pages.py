@@ -1,192 +1,526 @@
-"""/scan-waits/: "Waiting for a scan? See how waits differ near you." A test page: one scan (MRI), deployed unlinked.
+"""/scan-waits/: "Where are scan waits shorter near you?" Version 2 of the test page. Deployed unlinked and noindex.
 
-The visitor picks the scan and where they are up to, and types a postcode. The page lists the providers nearest to them
-that had 50 or more waits, lowest share over six weeks first, with the one that holds most of their area's waits
-labelled. The figures count waits, not people (kitchen/DEFINITIONS.md), and the words say so. Every figure comes from data/scan-waits/mri.json (kitchen/scan_waits.py, which stops unless
-England's totals and median match NHS England's published series); nothing here is typed by hand, and the build stops if
-that file's checks didn't all pass.
+The page explains the 6-week mark first, in terms of people in a queue, then lets the visitor check near them. It shows,
+for each NHS trust or independent provider nearby, how many in every 10 waits for the chosen scan had already lasted
+6 weeks or more, and says plainly what that can and can't tell them. Layout and wording follow the V2 brief
+(18 November 2026) and docs/DESIGN.md; the data work, lookup and event log are V1's.
+
+Where every figure comes from: data/scan-waits/<scan>.json, written by kitchen/scan_waits.py, which stops unless
+England's waits, six-week count, share and median match NHS England's timeseries. Nothing here is typed by hand, and the
+build stops if a file's checks didn't all pass.
+
+The rows are NHS trusts and independent providers, not hospitals: NHS England's figures don't say which hospital does a
+scan, so the page never names one as a place to get a scan (brief, "The list"; Paul, 18 November 2026).
+
+The "in 10" rule (brief): take the percentage as shown (one decimal place), divide by 10 and round to the nearest whole
+number. Below 5%: "fewer than 1 in 10", nothing highlighted. 95% or above: "almost all". The exact percentage is always
+shown close by, and rows are sorted by the exact share, never the rounded figure. in10() here and in10() in the page's
+script are the same rule; tests/test_scan_pages.py holds them together.
 
 "Near" is worked out in the visitor's own browser: the postcode function (netlify/functions/postcode.mjs, near: true)
-returns the NHS sub-area's code and a location rounded to about half a mile, and the page measures straight-line
-distance to each provider's main address (NHS Organisation Data Service, via kitchen/sources/ods.py). The postcode is
-never stored, logged or put in an event.
+returns the NHS sub-area's code and a location rounded to about half a mile, and the page measures straight-line distance
+to each provider's main address. The postcode is never stored, logged or put in an event.
 
-Two things are placeholders until supplied, and the page says so where they are:
-  - "What to ask your GP": Macarena writes it (GP_BLOCK_HTML). No clinical advice is drafted here.
-  - the "Tell us more" form: FEEDBACK_FORM_URL, from Paul.
+Three switches, all off or empty until Paul changes them. launch_blockers() lists what still stops a launch, and the
+build prints it:
+  CLINICAL_COPY_APPROVED  False: the clinical wording is a draft (not Macarena's words), shown with a visible
+                          "Draft - awaiting clinical review" label and no byline. True needs CLINICAL_AUTHOR.
+  SHOW_PRIVATE_PROVIDER   False: the private follow-up (Scan.com) is not in the page at all.
+  FEEDBACK_FORM_URL       "": the "Tell us more in your own words" link is left out.
 """
 import html
 import json
 import re
+from datetime import date, datetime
 from pathlib import Path
 
-from release_pages import CSS as REL_CSS, OGL
+from release_pages import OGL
 
 WEB = Path(__file__).resolve().parent
 P = WEB.parent
-DATA = P / "data" / "scan-waits" / "mri.json"
+DATA_DIR = P / "data" / "scan-waits"
+SCANS = ["mri", "ct", "ultrasound"]          # the order of the select; the first is chosen by default
 esc = html.escape
 
-FEEDBACK_FORM_URL = ""    # Paul supplies this. While it's empty the page shows "form link to come" instead of a link.
-GP_BLOCK_HTML = ""        # Macarena writes this. While it's empty the page shows a marked placeholder.
-RANK_MIN = 150            # the kitchen's small-numbers rule: under 150 waits, show the figure but don't rank on it
-NEAREST = 8               # how many of the nearest providers are listed (plus the area's own, if further away)
-# The standard, as the postcode lottery's "Tests and scans" card words it (web/lottery_pages.py)
-STANDARD = "The national standard is under 1%."
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">')
-STAGES = [("referral", "Waiting to be referred for a scan"), ("scan", "Waiting for the scan"),
-          ("results", "Waiting for the results"), ("treatment", "Waiting for treatment")]
+CLINICAL_COPY_APPROVED = False   # Paul sets this to True after Macarena signs off the clinical wording below
+CLINICAL_AUTHOR = ""             # "Dr Firstname Lastname". Needed before CLINICAL_COPY_APPROVED can be True
+SHOW_PRIVATE_PROVIDER = False    # Paul turns this on once the Scan.com link is cleared with Simplyhealth in writing
+FEEDBACK_FORM_URL = ""           # Paul supplies this. While it's empty the "Tell us more" link is left out
 
+RANK_MIN = 150            # V1's small-numbers rule: under 150 waits, show the figure but don't put it in order
+NEAREST = 8               # at most this many of the nearest providers with a figure are listed (plus the area's own, if further)
+NEAR_MILES = 50           # "near": within this many miles in a straight line. V1 took the nearest 8 however far, which
+NEAR_MIN = 3              # from Truro reached Poole, 140 miles away. Always at least the nearest NEAR_MIN, so no list is empty
+FIRST_ROWS = 5            # rows before "Show more"
+# When NHS England publishes the month after the one in the data. Read from NHS England's Statistics Calendar 2026/27
+# ("12 month plan for 2026-27 (19 October 2026)", linked from
+# https://www.england.nhs.uk/statistics/12-months-statistics-calendar/), checked 18 November 2026: "10/12/2026
+# Diagnostic waiting times and activity for October 2026". Keyed by the data's month. If the month isn't here, or the
+# date has passed when the page is built, the "Next figures due" sentence is left out. Never guess one.
+NEXT_FIGURES_DUE = {"2026-09": "2026-12-10", "2026-10": "2027-01-14"}
+SOURCE_SHORT = "NHS England, Monthly Diagnostics Waiting Times and Activity"
+SELECT_LABEL = {"mri": "MRI scan", "ct": "CT scan", "ultrasound": "Ultrasound (not pregnancy scans)"}
+
+# ---- Clinical wording: DRAFT, drafted by Claude in chat as a stand-in. Not Macarena's words until she approves them.
+CLINICAL_QUESTIONS_INTRO = "You can ask where your scan will be done. Three questions worth asking your GP or the hospital:"
+CLINICAL_QUESTIONS = [
+    "Is there another hospital or scanning centre I could have this scan at, and would it be sooner?",
+    "Is my referral routine or urgent, and who do I contact if my symptoms get worse while I wait?",
+    "After the scan, how will I get the results, and roughly how long do they take?",
+]
+CLINICAL_SCAN_LINES = {
+    "mri": ("MRI scan", "uses strong magnets and radio waves to make detailed pictures of the inside of the body. "
+                        "You lie inside a tube-shaped scanner."),
+    "ct": ("CT scan", "uses X-rays and a computer to make detailed pictures of the inside of the body."),
+    "ultrasound": ("Ultrasound", "uses sound waves to make pictures of the inside of the body. "
+                                 "These figures do not include pregnancy scans."),
+}
+CLINICAL_PRIVATE_CHECKS = [
+    "Whether you need a referral, and who will make it.",
+    "Who reads the scan, and whether your NHS doctor will get the report.",
+    "What the price includes, and what happens if the scan finds something that needs follow-up.",
+]
+DRAFT_LABEL = '<p class="draft">Draft - awaiting clinical review</p>'
+
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Fraunces:wght@600&display=swap" rel="stylesheet">')
+
+# Colours, type and components: docs/DESIGN.md sections 5 to 7. This page has its own stylesheet so that it follows
+# DESIGN.md without changing the shared one the other pages use.
 CSS = """
-.rel h1{font-size:30px}
-.fld{margin:0 0 16px}.fld>label:not(.opt),.fld legend{display:block;font-weight:600;font-size:16px;margin:0 0 6px;padding:0}
-fieldset.fld{border:0;padding:0;min-width:0}
-.fld select{width:100%;min-height:48px;border:1.5px solid var(--in);border-radius:10px;background:#fff;padding:0 12px;
-font-family:inherit;font-size:17px;color:var(--tx)}
-.opt{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;cursor:pointer}
-.opt input{width:20px;height:20px;accent-color:var(--gr);margin:0;flex:none}
-.res h2{margin-bottom:6px}.res .ctx{color:var(--mu);font-size:15px}
-.plist{list-style:none;padding:0;margin:8px 0 0}
-.plist li{padding:16px 0;border-top:1px solid var(--bd)}
-.plist .nm{font-weight:700;font-size:18px;line-height:1.3;margin:0 0 2px}
-.plist .wh{color:var(--mu);font-size:14px;margin:0 0 8px}
-.plist .tag{display:inline-block;margin:0 6px 8px 0;padding:4px 12px;border-radius:999px;background:var(--np);font-size:14px}
-.plist .tag.local{background:var(--gr);color:#fff}
-.plist .say{font-size:16px;margin:0 0 2px}
-.plist .big{font-weight:700;font-size:28px;line-height:1.15;letter-spacing:-.01em;margin:0 0 4px}
-.plist .big.na{font-size:18px;font-weight:600}
-.plist .med{font-size:15px;margin:0 0 6px}
-.src{font-size:13px;color:var(--mu);line-height:1.45;margin:0}
-.notyet{border:1.5px dashed var(--cl);border-radius:12px;padding:14px;background:var(--cltint);font-size:15px;line-height:1.5;margin:0}
-.dont ul,.mean ul{padding-left:20px;margin:0}.dont li,.mean li{margin:0 0 10px;line-height:1.5}
-.fb{display:flex;gap:10px;margin:0 0 4px}.fb .btn{flex:1}
-.msg{font-size:16px;line-height:1.5;margin:0}
+:root{--paper:#F7F1E6;--card:#FBF8F2;--ink:#1F2A26;--ink2:#5F5E5A;--ink3:#6A6963;--line:#D3D1C7;--green:#2F6B4F;
+--green-ink:#F7F1E6;--clay:#D85A30;--grey:#B4B2A9}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;
+font-size:17px;line-height:1.6;margin:0;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+a{color:var(--ink);text-decoration:underline}a:hover{color:var(--green)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:8px;z-index:2}
+.mast{border-bottom:1px solid var(--line)}
+.mast a{display:block;max-width:560px;margin:0 auto;padding:16px 20px;font-family:Fraunces,Georgia,serif;font-weight:600;
+font-size:20px;line-height:1.3;text-decoration:none}
+.wrap{max-width:560px;margin:0 auto;padding:28px 20px 32px}
+.eyebrow{font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:0 0 14px}
+h1{font-size:36px;line-height:1.15;font-weight:700;margin:0 0 14px}
+h2{font-size:20px;line-height:1.3;font-weight:700;margin:0 0 12px}
+h2.big{font-size:24px;line-height:1.25}
+p{margin:0 0 12px}p:last-child{margin-bottom:0}
+.sm{font-size:16px;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;
+font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;border:1px solid var(--green);background:var(--green);
+color:var(--green-ink);text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{color:var(--green-ink)}
+.btn.ghost{background:none;border-color:var(--ink);color:var(--ink)}.btn.ghost:hover{color:var(--ink);background:var(--card)}
+.btn.wide{width:100%}
+.lnk{display:inline-flex;align-items:center;min-height:48px;font:inherit;color:var(--ink);text-decoration:underline;
+background:none;border:0;padding:0;cursor:pointer;text-align:left}.lnk:hover{color:var(--green)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:24px 0 0}
+.card.search{border:2px solid var(--green)}
+.sec{margin:36px 0 0}
+.sumrow{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:8px 16px;
+border:1px solid var(--ink3);border-radius:10px}
+.sumrow a{font-weight:700;display:inline-flex;align-items:center;min-height:48px}
+.sumrow:focus,#notes:focus,#fbThanks:focus{outline:0}
+.queue{display:block;width:100%;max-width:300px;height:auto;margin:0 0 12px}
+.fld{margin:0 0 18px}.fld>label{display:block;font-weight:700;margin:0 0 8px}
+select,input[type=text]{width:100%;min-height:48px;padding:0 12px;font-family:inherit;font-size:17px;color:var(--ink);
+background:var(--paper);border:1px solid var(--ink3);border-radius:10px}
+#pc{max-width:200px;text-transform:uppercase}
+input.bad{border:2px solid var(--ink)}
+.err{font-weight:700;margin:0 0 8px}
+.msg{border:1px solid var(--ink3);border-radius:10px;padding:14px;margin:0 0 18px}
+.panel{border-top:1px solid var(--line);margin:4px 0 14px;padding:14px 0 0}
+.panel ul{margin:0;padding-left:22px}.panel li{margin:0 0 10px}
+.draft{display:inline-block;border:1px dashed var(--ink3);border-radius:6px;padding:2px 10px;font-size:16px;font-weight:700;margin:0 0 10px}
+.hits{list-style:none;margin:8px 0 0;padding:0}.hits li{margin:0 0 8px}
+.hits button{width:100%;min-height:48px;padding:8px 14px;text-align:left;font:inherit;color:var(--ink);background:var(--paper);
+border:1px solid var(--ink3);border-radius:10px;cursor:pointer}
+.rule{border-top:1px solid var(--line);padding-top:12px;margin:0}
+details.fold{border-top:1px solid var(--line);margin-top:14px}
+details.fold+details.fold{margin-top:0}
+details.fold summary{min-height:48px;display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;list-style:none}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::after{content:"Show";margin-left:auto;font-weight:400;text-decoration:underline}
+details.fold[open] summary::after{content:"Hide"}
+details.fold .in{padding:0 0 14px}
+.ans{font-size:22px;line-height:1.3;font-weight:700}
+.fig{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:44px;line-height:1.1;color:var(--green);margin:0 0 8px}
+.crow{margin:0 0 14px}.crow .t{display:flex;justify-content:space-between;gap:12px;margin:0 0 6px}
+.crow .t b{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.crow .t b small{display:block;font-weight:400;font-size:16px;color:var(--ink2)}
+.blocks{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.blocks i{display:block;height:22px;border:1px solid var(--ink3);border-radius:5px}
+.blocks i.on{background:var(--ink3)}.blocks.best i.on{background:var(--green);border-color:var(--green)}
+.plist{list-style:none;margin:12px 0 0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.plist li{padding:16px;border-top:1px solid var(--line)}.plist li:first-child{border-top:0}
+.plist .lab{font-size:16px;font-weight:700;margin:0 0 4px}.plist .lab.best{color:var(--green)}
+.plist .top{display:flex;justify-content:space-between;gap:6px 12px;align-items:baseline;flex-wrap:wrap}
+.plist .nm{font-weight:700;line-height:1.3}
+.plist .n10{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plist .n10 small{font-size:16px;font-weight:400;color:var(--ink2);margin-left:6px}
+.plist .wh{font-size:16px;color:var(--ink2);margin:4px 0 8px}
+.plist .na{font-size:16px;margin:0}
+.bar{position:relative;height:12px;background:var(--line);border-radius:6px;margin:10px 0 4px}
+.bar span{display:block;height:12px;background:var(--grey);border-radius:6px;min-width:2px}.bar.best span{background:var(--green)}
+.bar em{position:absolute;top:-4px;width:2px;height:20px;background:var(--ink)}
+.more{margin:16px 0}
+ol.qs{margin:0 0 14px;padding-left:22px}ol.qs li{margin:0 0 10px}
+ul.dont{margin:0 0 12px;padding-left:22px}ul.dont li{margin:0 0 10px}
+#notes ul{padding-left:22px;margin:0 0 12px}#notes li{margin:0 0 10px}#notes h3{font-size:17px;margin:16px 0 8px}
+fieldset{margin:0 0 20px;padding:0;border:0;min-width:0}
+legend{padding:0;margin:0 0 8px;font-weight:700}
+.opt{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 14px;margin:0 0 8px;border:1px solid var(--ink3);
+border-radius:10px;cursor:pointer}
+.opt input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--ink)}
+.priv{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+.priv .pcard{border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px;background:var(--paper)}
+.foot{margin:36px 0 0;border-top:1px solid var(--line);padding-top:20px;font-size:16px;color:var(--ink2)}
+.foot p{margin:0 0 10px}.foot a{color:var(--ink2)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);
+color:var(--paper);padding:10px 16px;border-radius:999px;font-size:16px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
 """
 
 JS = r"""(function(){"use strict";
-var $=function(i){return document.getElementById(i)},D=JSON.parse($("scanData").textContent),M=D.meta;
+var $=function(i){return document.getElementById(i)},D=JSON.parse($("scanData").textContent),place=null,shown=null,copyText="";
 function emit(t,x){if(window.TWT)window.TWT.emit(t,x||{})}
-function n0(v){return Math.round(v).toLocaleString("en-GB")}function f1(v){return(Math.round(v*10)/10).toFixed(1)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},2000)}
-var FULL=/^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/,place=null;
+function n0(v){return Math.round(v).toLocaleString("en-GB")}
+function f1(v){return v.toFixed(1)}
 function scan(){return $("scan").value}
-function stage(){var r=document.querySelector('input[name="stage"]:checked');return r?r.value:"none"}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},2000)}
+// The "in 10" rule, on the percentage as shown (one decimal place). The same rule as in10() in web/scan_pages.py
+function in10(p){var t=Math.round(p*10);return t<50?0:t>=950?10:Math.floor((t+50)/100)}
+function lab(p,cap){var n=in10(p);return n===0?(cap?"Fewer":"fewer")+" than 1 in 10":n===10?(cap?"Almost all":"almost all"):n+" in 10"}
+function about(p){var n=in10(p);return n===0||n===10?lab(p):"about "+lab(p)}
 function miles(a,b,c,d){var R=3958.8,t=Math.PI/180,x=(c-a)*t,y=(d-b)*t,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*t)*Math.cos(c*t)*Math.sin(y/2)*Math.sin(y/2);
 return 2*R*Math.asin(Math.sqrt(h))}
-function far(m){return m==null?"":m<1?"under a mile away in a straight line":"about "+n0(m)+(n0(m)==="1"?" mile":" miles")+" away in a straight line"}
-// The list: the nearest providers with a figure, plus the ones holding most of this area's waits
-function pick(p){var local=((D.areas[p.sub]||{}).p||[]),top=local[0],all=[];
-Object.keys(D.providers).forEach(function(c){var v=D.providers[c];all.push({c:c,v:v,d:v.lat==null?null:miles(p.lat,p.lon,v.lat,v.lon)})});
-var near=all.filter(function(r){return r.v.pct!=null&&r.d!=null}).sort(function(a,b){return a.d-b.d}).slice(0,D.nearest);
-var have={};near.forEach(function(r){have[r.c]=1});
-all.forEach(function(r){if(local.indexOf(r.c)>=0&&!have[r.c]){near.push(r);have[r.c]=1}});
-near.forEach(function(r){r.local=r.c===top});
-// Order: providers with enough waits to compare, lowest share first; then those with small numbers, nearest
-// first (not ranked on their figure: kitchen rule, under 150 don't rank); then those with no figure
-near.forEach(function(r){r.g=r.v.pct==null?2:r.v.waiting<D.rank_min?1:0});
-return near.sort(function(a,b){if(a.g!==b.g)return a.g-b.g;if(a.g)return(a.d==null?1e9:a.d)-(b.d==null?1e9:b.d);
-return a.v.pct-b.v.pct||(a.v.med==null?99:a.v.med)-(b.v.med==null?99:b.v.med)||a.v.name.localeCompare(b.v.name)})}
-function row(r){var v=r.v,h="<li>";
-if(r.local)h+='<span class="tag local">More waits from your area are here than anywhere else</span>';
-if(r.g===1)h+='<span class="tag">Small numbers</span>';
-if(v.many)h+='<span class="tag">Sites in several places, so no distance</span>';
-if(v.kind==="independent")h+='<span class="tag">Independent provider seeing NHS patients</span>';
-h+='<p class="nm">'+esc(v.name)+'</p><p class="wh">'+esc([v.town,far(r.d)].filter(Boolean).join(", "))+"</p>";
-if(v.pct==null)h+='<p class="say">'+n0(v.waiting)+" "+(v.waiting===1?"wait":"waits")+" for an "+esc(M.test_name)+" here at the end of "+esc(M.month_label)+'.</p><p class="big na">Not available</p><p class="med">Too few waits to give a figure.</p>';
-else{h+='<p class="say">Of '+n0(v.waiting)+" waits for an "+esc(M.test_name)+" here at the end of "+esc(M.month_label)+', the share that had lasted six weeks or more:</p><p class="big">'+f1(v.pct)+"%</p>";
-h+='<p class="med">'+(v.med13?"Half of these waits had lasted 13 weeks or more so far.":"Half of these waits had lasted less than "+f1(v.med)+" weeks so far.")+" Our calculation, from the same figures.</p>"}
-return h+'<p class="src">Source: '+esc(M.source)+".</p></li>"}
-var NOTE={referral:"You're not on a waiting list for a scan yet. These figures cover waits that were on one at the end of "+M.month_label+".",
-results:"These figures stop at the scan. NHS England doesn't publish how long results take, so we can't show that, here or anywhere near you.",
-treatment:"These figures are about the wait for a scan, so we haven't shown them. For waits for hospital treatment where you live, see <a href=\"/postcode-lottery/\">your area's waits</a>."};
-function card(inner){$("out").innerHTML='<section class="card res" aria-labelledby="resH">'+inner+"</section>"}
-function show(scroll){var st=stage();
-if(st==="results"||st==="treatment"){card('<h2 id="resH">We don\'t have figures for that</h2><p class="msg">'+NOTE[st]+"</p>");emit("results",{count:0,scan:scan(),stage:st})}
-else{if(!place)return;var rows=pick(place),E=D.england;
-var h='<h2 id="resH">'+esc(M.test_name)+" waits near you</h2>";
-if(st==="referral")h+='<p class="msg" style="margin-bottom:10px">'+NOTE.referral+"</p>";
-h+='<p class="ctx">How long waits had lasted so far, not how soon you would be seen. Lowest share at six weeks or more first. Providers with fewer than '+D.rank_min+' waits come after those, nearest first, because their figures swing on small numbers. Specialist hospitals and independent providers often see different patients from a general hospital, so the figures are not like for like. Across England the share was '+f1(E.pct)+"%. "+esc(D.standard)+"</p>";
-var an=(D.areas[place.sub]||{}).name;if(an)h+='<p class="ctx">"Your area" is the part of '+esc(an)+" that your postcode falls in.</p>";
-h+='<ul class="plist">'+rows.map(row).join("")+"</ul>";
-card(h);emit("results",{count:rows.length,scan:scan(),stage:st})}
-if(scroll){var o=$("out");if(o.scrollIntoView)o.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})}}
-function msg(t){$("out").innerHTML='<section class="card"><p class="msg">'+t+"</p></section>"}
-async function lookup(){var st=stage();if(st==="results"||st==="treatment")return show(true);
-var raw=$("pc").value.trim().toUpperCase().replace(/\s+/g,""),result;
-if(!raw)return msg("Type a postcode.");
+function far(m){return m==null?"":m<1?"under 1 mile":n0(m)+(n0(m)==="1"?" mile":" miles")}
+// Which scan: the 6-week card, the small print and the notes each have one copy per scan, made by the build
+function setScan(){[].forEach.call(document.querySelectorAll("[data-scan]"),function(e){e.hidden=e.dataset.scan!==scan()})}
+// The list: the nearest providers with a figure (within D.near_miles, but always the nearest D.near_min), plus the ones holding most of this area's waits, plus (for a search
+// by name) the one searched for. Order: 150 or more waits, lowest exact share first; then small numbers, nearest
+// first; then those with too few waits for a figure.
+function pick(p){var sc=D.scans[scan()],local=p.sub?(sc.areas[p.sub]||[]):[],all=[];
+Object.keys(sc.w).forEach(function(c){var b=D.providers[c],w=sc.w[c];
+all.push({c:c,b:b,n:w[0],x:w[0]?w[1]/w[0]:0,pct:w[2],d:b.la==null?null:miles(p.lat,p.lon,b.la,b.lo)})});
+var byD=all.filter(function(r){return r.pct!=null&&r.d!=null}).sort(function(a,b){return a.d-b.d}),have={};
+var rows=byD.filter(function(r,i){return i<D.near_min||r.d<=D.near_miles}).slice(0,D.nearest);
+rows.forEach(function(r){have[r.c]=1});
+all.forEach(function(r){if((local.indexOf(r.c)>=0||r.c===p.code)&&!have[r.c]){rows.push(r);have[r.c]=1}});
+// A provider with sites in several places has no one address, so it can't be called near anyone: shown, not put in order
+rows.forEach(function(r){r.g=r.pct==null?2:(r.n<D.rank_min||r.d==null)?1:0});
+rows.sort(function(a,b){if(a.g!==b.g)return a.g-b.g;if(a.g)return(a.d==null?1e9:a.d)-(b.d==null?1e9:b.d);
+return a.x-b.x||(a.d==null?1e9:a.d)-(b.d==null?1e9:b.d)||a.b.n.localeCompare(b.b.n)});
+// "Fewest long waits": the lowest exact share among those in order, within the near limit if any are (an area's own
+// provider, or one of the nearest three, can be further). Others on exactly the same share are tied with it.
+var ranked=rows.filter(function(r){return r.g===0}),close=ranked.filter(function(r){return r.d<=D.near_miles}),best=(close.length?close:ranked)[0]||null,mine=null;
+var ties=best?(close.length?close:ranked).filter(function(r){return r.x===best.x}):[];
+// "Your nearest": the nearest listed place with a figure, small numbers or not. For a search by name, the one searched for
+if(p.code)mine=rows.filter(function(r){return r.c===p.code&&r.pct!=null})[0]||null;
+else rows.forEach(function(r){if(r.pct!=null&&r.d!=null&&(!mine||r.d<mine.d))mine=r});
+if(mine)ties.forEach(function(r){if(r.c===mine.c)best=r});
+return{rows:rows,best:best,mine:mine,ties:ties,fair:!!best}}
+function blocks(p,cls){var n=in10(p),h='<div class="blocks'+(cls?" "+cls:"")+'">';for(var i=0;i<10;i++)h+='<i'+(i<n?' class="on"':"")+"></i>";return h+"</div>"}
+function crow(label,p,cls){return'<div class="crow"><div class="t"><span>'+label+"</span><b>"+lab(p,true)+"<small>"+f1(p)+"%</small></b></div>"+blocks(p,cls)+"</div>"}
+function row(r,R,E,i){var b=r.b,best=R.fair&&R.ties.some(function(t){return t.c===r.c}),mine=R.mine&&r.c===R.mine.c,h="<li"+(i>=D.first_rows?' class="x" hidden':"")+">";
+if(best)h+='<p class="lab best">Fewest long waits near '+(place.code?"there":"you")+"</p>";
+if(mine)h+='<p class="lab">'+(place.code?"The one you searched for":"Your nearest")+"</p>";
+else if(place.code&&r.c===place.code)h+='<p class="lab">The one you searched for</p>';
+h+='<div class="top"><span class="nm">'+esc(b.n)+"</span>";
+if(r.pct!=null)h+='<span class="n10">'+lab(r.pct,true)+"<small>"+f1(r.pct)+"%</small></span>";
+h+="</div>";
+var wh=[b.t,far(r.d)].filter(Boolean).join(" - ");
+if(r.d==null)wh=(b.m?"Sites in several places":"We hold no address for it")+", so no distance and not put in order";
+if(b.k)wh+=(wh?". ":"")+"Not an NHS trust: another provider seeing NHS patients";
+if(r.g===1&&r.n<D.rank_min)wh+=(wh?". ":"")+"Small numbers: fewer than "+D.rank_min+" waits, so not put in order";
+if(wh)h+='<p class="wh">'+esc(wh)+"</p>";
+if(r.pct==null)h+='<p class="na">Not available. Too few waits to give a fair figure.</p>';
+else h+='<div class="bar'+(best?" best":"")+'"><span style="width:'+f1(r.pct)+'%"></span><em style="left:'+f1(E.pct)+'%"></em></div>';
+return h+"</li>"}
+function render(){var s=scan(),sc=D.scans[s],E=sc.eng,M=D.meta,R=pick(place),there=place.code?"there":"you",h="";
+var how='<details class="fold"><summary>How to read this</summary><div class="in"><p><b>We can\'t tell you how long you will wait.</b> That isn\'t in the figures the NHS publishes.</p>'+$("howBody").innerHTML
++"<p>Each figure covers a whole NHS trust, so hospitals in the same trust show the same number. Someone waiting for two scans is counted twice.</p></div></details>";
+if(R.fair){var B=R.best,same=!R.mine||R.mine.c===B.c,k=R.ties.length,small=R.mine&&R.mine.g===1?" (small numbers)":"";
+h+='<section class="card" aria-label="The answer"><p class="ans">';
+if(k>1)h+="Near "+there+", "+esc(B.b.n)+" was one of "+k+" places level on the fewest long waits for "+esc(sc.a)+".";
+else if(same&&R.mine)h+=(place.code?"The one you searched for, ":"Your nearest, ")+esc(B.b.n)+", had the fewest long waits near "+there+".";
+else h+="Near "+there+", "+esc(B.b.n)+" had the fewest long waits for "+esc(sc.a)+".";
+h+='</p><p class="fig">'+lab(B.pct,true)+"</p><p>people waiting for "+esc(sc.a)+" there had already waited 6 weeks or more.</p>";
+h+='<p class="sm">The exact figure: '+f1(B.pct)+"% of "+esc(sc.name)+" waits at "+esc(B.b.n)+", end of "+esc(M.month)+". Source: NHS England.</p>";
+if(B.b.k)h+='<p class="sm">This is not an NHS trust. Providers like it often see different patients from a general hospital, so the figures are not like for like.</p>';
+h+='<details class="fold"><summary>How that compares</summary><div class="in">'+crow(esc(B.b.n),B.pct,"best");
+if(!same)h+=crow((place.code?"The one you searched for, ":"Your nearest, ")+esc(R.mine.b.n)+small,R.mine.pct);
+h+=crow("Across England",E.pct);
+h+='<p class="sm">Filled blocks are people who had already waited 6 weeks or more. Fewer filled blocks is better. England: '+f1(E.pct)+"%.</p></div></details>"+how+"</section>";
+copyText=sc.name+" waits near "+(place.code?place.label:"you")+", from The Waiting Times\n\nHow many people waiting for "+sc.a+" had already waited 6 weeks or more, at the end of "+M.month+":\n"
++"- "+B.b.n+(k>1?" (one of "+k+" level on the fewest long waits nearby): ":" (fewest long waits nearby): ")+about(B.pct)+" ("+f1(B.pct)+"%)\n"
++(same?"":"- "+R.mine.b.n+(place.code?" (the one searched for): ":" (nearest"+small+"): ")+about(R.mine.pct)+" ("+f1(R.mine.pct)+"%)\n")
++"- Across England: "+about(E.pct)+" ("+f1(E.pct)+"%)\n\n"
++"We can't tell you how long you will wait. That isn't in the figures the NHS publishes. Each figure covers a whole NHS trust or provider, and someone waiting for two scans is counted twice.\n\n"
++"Source: "+M.source+", "+M.month+"."}
+else{copyText="";h+='<section class="card" aria-label="The answer"><p><b>We don\'t have a fair figure for the hospitals closest to '+there+".</b> They had too few waits for this scan to compare. Here are the nearest hospitals that do have a figure.</p>"+how+"</section>"}
+h+='<section class="sec" aria-labelledby="listH"><h2 id="listH">NHS trusts and other providers near '+there+'</h2><p class="sm">How many in every 10 people waiting for '+esc(sc.a)
++" had already waited 6 weeks or more. Fewest first. "+esc(M.month)+". The dark mark on each bar is England overall.</p>";
+h+='<ul class="plist">'+R.rows.map(function(r,i){return row(r,R,E,i)}).join("")+"</ul>";
+if(R.rows.length>D.first_rows)h+='<p class="more"><button type="button" class="btn ghost wide" id="more">Show more</button></p>';
+h+='<p class="sm" style="margin-top:16px">Each figure covers a whole NHS trust, the organisation that runs one or more hospitals, or one independent provider. Hospitals in the same trust show the same figure, and we can\'t tell which hospital does the scan.</p>'
++'<p class="sm">Places with fewer than '+D.rank_min+" waits come after the rest, nearest first, because their figures swing on small numbers. So do providers with no single address. Distances are a straight line to each trust's main address, not a travel distance.</p></section>";
+$("out").innerHTML=h;$("cpS").hidden=!copyText;shown={count:R.rows.length,fair:R.fair};
+var m=$("more");if(m)m.addEventListener("click",function(){[].forEach.call(document.querySelectorAll(".plist .x"),function(e){e.hidden=false});m.parentNode.hidden=true;emit("show-more",{scan:scan()})});
+return R}
+function view(after){["jump","six","search"].forEach(function(i){$(i).hidden=after});
+["sum","out","do","dont","fb"].forEach(function(i){$(i).hidden=!after});if(!after){$("notes").hidden=true}}
+function results(label,how){clearState();var R=render();$("sumT").textContent=D.scans[scan()].name+" near "+label;view(true);
+emit("lookup",{result:R.fair?"found":"no-fair-figure",scan:scan(),how:how});emit("results",{count:R.rows.length,scan:scan()});
+var t=$("top");if(t.scrollIntoView)t.scrollIntoView({block:"start"});$("sum").focus()}
+function clearState(){$("state").innerHTML="";$("pcErr").hidden=true;$("pc").classList.remove("bad");$("pc").removeAttribute("aria-invalid")}
+function state(t){$("state").innerHTML='<div class="msg">'+t+"</div>"}
+var FULL=/^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/,PLACES={"Scotland":"Scotland","Wales":"Wales","Northern Ireland":"Northern Ireland","Channel Islands":"the Channel Islands","Isle of Man":"the Isle of Man"};
+async function lookup(){clearState();var raw=$("pc").value.trim().toUpperCase().replace(/\s+/g,""),result,a={};
 if(!FULL.test(raw))result="not-recognised";else{$("go").disabled=true;
 try{var r=await fetch("/.netlify/functions/postcode",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({postcode:raw,near:true}),signal:AbortSignal.timeout(5000)});
-var a=r.ok?await r.json():{result:"service-down"};result=a.result;
-if(result==="found"&&(typeof a.lat!=="number"||typeof a.lon!=="number"))result="service-down";
-if(result==="found"){place={sub:a.sub,lat:a.lat,lon:a.lon};emit("lookup",{result:result,scan:scan(),stage:st});show(true);return}}
+a=r.ok?await r.json():{result:"service-down"};result=a.result;
+if(result==="found"&&(typeof a.lat!=="number"||typeof a.lon!=="number"))result="service-down"}
 catch(e){result="service-down"}finally{$("go").disabled=false}}
-place=null;emit("lookup",{result:result,scan:scan(),stage:st});
-if(result==="outside-england")return msg("This covers England only. Health data for Scotland, Wales and Northern Ireland is published separately.");
-if(result==="not-recognised")return msg("We couldn't find that postcode. Check it and try again.");
-msg("We can't look up postcodes just now. Please try again in a few minutes.")}
+if(result==="found"){place={sub:a.sub,lat:a.lat,lon:a.lon};return results(raw.slice(0,-3),"postcode")}
+place=null;emit("lookup",{result:result,scan:scan(),how:"postcode"});
+if(result==="not-recognised"){$("pcErr").hidden=false;$("pc").classList.add("bad");$("pc").setAttribute("aria-invalid","true");$("pc").focus();return}
+if(result==="outside-england")state("<p><b>That postcode is "+(PLACES[a.country]?"in "+PLACES[a.country]:"outside England")+".</b> Our figures cover NHS England only, so we can't show waits near you. Sorry about that.</p><p><a href=\"#six\">See the figures for England</a></p>");
+else state("<p><b>Our postcode lookup isn't working right now.</b> Please try again in a few minutes. The figures for England are still shown below.</p>");
+var s=$("state");if(s.scrollIntoView)s.scrollIntoView({block:"center"})}
 $("go").addEventListener("click",lookup);$("pc").addEventListener("keydown",function(e){if(e.key==="Enter")lookup()});
-$("scan").addEventListener("change",function(){emit("choice",{control:"scan",value:scan()});if(place)show(false)});
-[].forEach.call(document.querySelectorAll('input[name="stage"]'),function(r){r.addEventListener("change",function(){
-emit("choice",{control:"stage",value:r.value});if(place||r.value==="results"||r.value==="treatment")show(false);else $("out").innerHTML=""})});
-$("cpL").addEventListener("click",function(){var u=location.origin+location.pathname+"?via=share";function ok(){toast("Copied");emit("link-copied")}
-if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt("Copy this",u)});else prompt("Copy this",u)});
-[].forEach.call(document.querySelectorAll("[data-fb]"),function(b){b.addEventListener("click",function(){
-emit("feedback",{action:b.dataset.fb});if(b.dataset.fb!=="tell-us-more"){$("fbBtns").hidden=true;$("fbThanks").hidden=false}})});
-if("IntersectionObserver" in window){var seen=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){emit("gp-seen");seen.disconnect()}})},{threshold:.5});seen.observe($("gp"))}
+$("scan").addEventListener("change",function(){setScan();hits();emit("choice",{control:"scan",value:scan()})});
+$("jump").addEventListener("click",function(){emit("jump")});
+$("chg").addEventListener("click",function(e){e.preventDefault();view(false);$("search").scrollIntoView({block:"start"});$("scan").focus()});
+// "Not sure which scan?" and the search by trust name: two panels inside the search card
+$("whichL").addEventListener("click",function(){var p=$("which"),open=p.hidden;p.hidden=!open;this.setAttribute("aria-expanded",open?"true":"false");if(open)emit("scan-help")});
+$("nameL").addEventListener("click",function(){var p=$("byName"),open=p.hidden;p.hidden=!open;this.setAttribute("aria-expanded",open?"true":"false");if(open)$("nm").focus()});
+function hits(){var q=$("nm").value.trim().toLowerCase(),sc=D.scans[scan()],out=[];
+if(q.length>=3)Object.keys(sc.w).forEach(function(c){var b=D.providers[c];if(b.la!=null&&b.n.toLowerCase().indexOf(q)>=0)out.push([c,b.n])});
+out.sort(function(a,b){return a[1].localeCompare(b[1])});
+$("hits").innerHTML=out.slice(0,8).map(function(o){return'<li><button type="button" data-code="'+esc(o[0])+'">'+esc(o[1])+"</button></li>"}).join("");
+$("noHit").hidden=!(q.length>=3&&!out.length)}
+$("nm").addEventListener("input",hits);
+$("hits").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var v=D.providers[b.dataset.code];
+place={code:b.dataset.code,label:v.n,lat:v.la,lon:v.lo};results(v.n,"trust")});
+$("cpS").addEventListener("click",function(){function ok(){toast("Copied");emit("summary-copied",{scan:scan()})}
+if(navigator.clipboard)navigator.clipboard.writeText(copyText).then(ok,function(){prompt("Copy this",copyText)});else prompt("Copy this",copyText)});
+$("notesL").addEventListener("click",function(){var n=$("notes"),open=n.hidden;n.hidden=!open;this.setAttribute("aria-expanded",open?"true":"false");if(open){emit("notes-open");n.focus()}});
+// Feedback: three answers, sent as counts. Nothing typed, nothing about the visitor
+function val(n){var r=document.querySelector('input[name="'+n+'"]:checked');return r?r.value:"none"}
+$("send").addEventListener("click",function(){var u=val("useful"),st=val("stage"),pv=val("private");
+if(u==="none"&&st==="none"&&pv==="none"){$("fbErr").hidden=false;return}
+emit("feedback",{useful:u,stage:st,private:pv});$("fbForm").hidden=true;$("fbThanks").hidden=false;
+var p=$("priv");if(p&&(pv==="yes"||pv==="maybe")){p.hidden=false;emit("private-shown")}$("fbThanks").focus()});
+var tm=$("tellMore");if(tm)tm.addEventListener("click",function(){emit("tell-us-more")});
+var pl=$("privLink");if(pl)pl.addEventListener("click",function(){emit("private-link")});
+// The search card coming into view, counted once per visit (a flag for this tab only; it holds nothing about the visitor)
+if("IntersectionObserver" in window){var seen=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;seen.disconnect();
+var done=false;try{done=sessionStorage.getItem("twt.scanSeen")==="1";sessionStorage.setItem("twt.scanSeen","1")}catch(x){}
+if(!done)emit("search-seen")})},{threshold:1});seen.observe($("seH"))}
+setScan();
 })();"""
 
 
+def in10(pct):
+    """The "in 10" rule on a percentage shown to one decimal place: 0 means "fewer than 1 in 10", 10 means "almost
+    all". Whole-number arithmetic on tenths of a percent, so 15.0 rounds up and 14.9 down with no floating point in it."""
+    tenths = round(pct * 10)
+    return 0 if tenths < 50 else 10 if tenths >= 950 else (tenths + 50) // 100
+
+
+def in10_words(pct, capital=False):
+    n = in10(pct)
+    return (("Fewer" if capital else "fewer") + " than 1 in 10" if n == 0
+            else ("Almost all" if capital else "almost all") if n == 10 else f"{n} in 10")
+
+
 def load():
-    """The kitchen's file, refused unless every one of its checks passed."""
-    d = json.loads(DATA.read_text())
-    failed = [c["check"] for c in d["checks"] if c["status"] != "PASS"]
-    if failed or len(d["checks"]) < 6:
-        raise SystemExit(f"scan-waits: {DATA.name} hasn't passed its checks ({failed or 'checks missing'}). Run kitchen/scan_waits.py.")
-    return d
+    """The kitchen's files, refused unless every one of their checks passed and they are for the same month."""
+    out = {}
+    for slug in SCANS:
+        path = DATA_DIR / f"{slug}.json"
+        if not path.exists():
+            raise SystemExit(f"scan-waits: {path.name} is missing. Run kitchen/scan_waits.py.")
+        d = json.loads(path.read_text())
+        failed = [c["check"] for c in d["checks"] if c["status"] != "PASS"]
+        if failed or len(d["checks"]) < 8:
+            raise SystemExit(f"scan-waits: {path.name} hasn't passed its checks ({failed or 'checks missing'}). Run kitchen/scan_waits.py.")
+        out[slug] = d
+    if len({d["meta"]["month"] for d in out.values()}) != 1:
+        raise SystemExit("scan-waits: the scans' files are for different months. Run kitchen/scan_waits.py.")
+    return out
 
 
-def page_data(d):
-    """What the page needs in the browser: providers with a figure, plus any area's own providers without one."""
-    areas = {sub: {"name": a["name"], "p": [code for code, _ in a["providers"]]} for sub, a in d["areas"].items()}
-    keep = {c for a in areas.values() for c in a["p"]} | {c for c, p in d["providers"].items() if p["pct_6_plus"] is not None}
-    providers = {c: {"name": p["name"], "kind": p["kind"], "town": p["town"], "lat": p["lat"], "lon": p["lon"],
-                     "waiting": p["waiting"], "many": p["many_sites"], "pct": p["pct_6_plus"], "med": p["median_weeks"], "med13": p["median_13_plus"]}
-                 for c, p in d["providers"].items() if c in keep}
-    m = d["meta"]
-    return {"meta": {"test_name": m["test_name"], "month_label": m["month_label"], "source": m["source"]},
-            "england": {"pct": d["england"]["pct_6_plus"], "med": d["england"]["median_weeks"]},
-            "standard": STANDARD, "nearest": NEAREST, "rank_min": RANK_MIN, "providers": providers, "areas": areas}
+def page_data(ds):
+    """What the page needs in the browser. A provider's name, town and place once; then, for each scan, its waits,
+    how many had lasted six weeks or more (for sorting on the exact share) and the kitchen's share to one decimal
+    place (what the page shows; None under the kitchen's 50-wait minimum)."""
+    providers, scans = {}, {}
+    for slug, d in ds.items():
+        areas = {sub: [code for code, _ in a["providers"]] for sub, a in d["areas"].items()}
+        keep = {c for codes in areas.values() for c in codes} | {c for c, p in d["providers"].items() if p["pct_6_plus"] is not None}
+        w = {}
+        for c, p in d["providers"].items():
+            if c not in keep:
+                continue
+            w[c] = [p["waiting"], p["six_plus"], p["pct_6_plus"]]
+            providers[c] = {"n": p["name"], "k": int(p["kind"] == "independent"), "t": p["town"], "la": p["lat"],
+                            "lo": p["lon"], "m": int(p["many_sites"])}
+        m = d["meta"]
+        scans[slug] = {"name": m["test_name"], "a": m["a_test"], "eng": {"pct": d["england"]["pct_6_plus"]}, "w": w, "areas": areas}
+    m = next(iter(ds.values()))["meta"]
+    return {"meta": {"month": m["month_label"], "source": SOURCE_SHORT}, "nearest": NEAREST, "near_miles": NEAR_MILES, "near_min": NEAR_MIN, "rank_min": RANK_MIN,
+            "first_rows": FIRST_ROWS, "providers": providers, "scans": scans}
 
 
-def gp_block():
-    if GP_BLOCK_HTML:
-        return GP_BLOCK_HTML
-    return ('<p class="notyet"><b>Placeholder, not for publication.</b> Macarena is writing this section. '
-            "Nothing here yet is advice.</p>")
+def queue_svg(n, a_test):
+    """Ten people in a queue, n of them highlighted in clay (the chart for the 6-week card)."""
+    figs = "".join(f'<circle cx="{14 + i * 28}" cy="8" r="7" fill="{"#D85A30" if i < n else "#B4B2A9"}"/>'
+                   f'<path d="M{4 + i * 28} 46V30a10 10 0 0 1 20 0v16z" fill="{"#D85A30" if i < n else "#B4B2A9"}"/>' for i in range(10))
+    if n == 0:
+        alt = f"Ten people in a queue for {a_test}. None is highlighted: fewer than 1 in 10 had already been waiting 6 weeks or more."
+    elif n == 10:
+        alt = f"Ten people in a queue for {a_test}. All are highlighted: almost all had already been waiting 6 weeks or more."
+    else:
+        alt = (f"Ten people in a queue for {a_test}. {n} {'is' if n == 1 else 'are'} highlighted, for the {n} in 10 who had "
+               "already been waiting 6 weeks or more.")
+    return f'<svg class="queue" role="img" aria-label="{esc(alt)}" viewBox="0 0 280 46" width="280" height="46">{figs}</svg>'
 
 
-def feedback_link():
-    if FEEDBACK_FORM_URL:
-        return (f'<a class="go" href="{esc(FEEDBACK_FORM_URL)}" data-fb="tell-us-more" target="_blank" rel="noopener">'
-                "Tell us more</a>")
-    return '<p class="notyet">Tell us more: form link to come (placeholder, not for publication).</p>'
+def six_week_body(d):
+    """The 6-week card's body for one scan: the sentence, the ten people, the caption and the footnote."""
+    m, e = d["meta"], d["england"]
+    n, month = in10(e["pct_6_plus"]), m["month_label"].split()[0]
+    if n == 0:
+        say, cap = "Fewer than <b>1 in 10</b>", "<b>Fewer than 1 in 10</b> had been waiting 6 weeks or more. The others had been waiting less than that so far."
+    elif n == 10:
+        say, cap = "<b>Almost all</b>", "<b>Almost all</b> had been waiting 6 weeks or more."
+    else:
+        say = f"About <b>{n} in 10</b>"
+        cap = f"<b>{n} in 10</b> had been waiting 6 weeks or more. The other {10 - n} had been waiting less than that so far."
+    return (f'<div data-scan="{m["slug"]}"><p>Across England, imagine everyone in the queue for {esc(m["a_test"])} at the end of '
+            f'{esc(month)}*. {say} of them had already been waiting 6 weeks or more.</p>{queue_svg(n, m["a_test"])}<p>{cap}</p>'
+            f'<p class="sm">* {esc(m["month_label"])} is the latest month the NHS has published.'
+            f'{" These figures do not include pregnancy scans." if m["slug"] == "ultrasound" else ""}</p></div>')
 
 
-def page(d, base_url, forms=""):
+def numbers_line(d):
+    m, e = d["meta"], d["england"]
+    return (f'<p class="sm rule" data-scan="{m["slug"]}">The numbers: {e["pct_6_plus"]:.1f}% of {e["waiting"]:,} waits, England, end of '
+            f'{esc(m["month_label"])}. Someone waiting for two scans is counted twice. Source: {esc(SOURCE_SHORT)}.</p>')
+
+
+def notes(d):
+    """V1's full "What this doesn't tell you" and "What the figures mean", for one scan. Kept as V1 had them, except
+    that the two lines about the median are gone (V2 doesn't show one) and the list's rules are worded as V2 shows them."""
     m, e, c = d["meta"], d["england"], d["counts"]
-    url = f"{base_url.rstrip('/')}/scan-waits/"
-    title = "Waiting for a scan? See how waits differ near you."
-    desc = (f"How long waits for an {m['test_name']} had lasted so far at providers near you, from NHS England's figures "
-            f"for {m['month_label']}.")
-    data = json.dumps(page_data(d), separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
-    css = re.sub(r"\s*\n\s*", "", REL_CSS + CSS)
-    stages = "".join(f'<label class="opt"><input type="radio" name="stage" value="{v}"> {esc(t)}</label>' for v, t in STAGES)
+    a, name, month = esc(m["a_test"]), esc(m["test_name"]), esc(m["month_label"])
     no_address = c["with_a_figure_but_no_address"]
     missing = (f" {len(no_address)} providers with a figure can't be placed near anyone, because they have sites in several "
                f"places or we hold no address for them. Each is listed only for areas that have 5% or more of their waits "
                f"there." if no_address else "")
+    differs = c["figure_differs_from_nhs_england_provider_table"]
+    nonc = (f" Each provider's figure counts every wait there. NHS England's own provider table leaves out waits that the NHS "
+            f"in England doesn't pay for, such as those of patients from Wales. So for {len(differs)} of the {c['providers_with_a_figure']} "
+            "providers with a figure, ours differs from theirs." if differs else "")
+    not_pregnancy = (" NHS England's name for this test is non-obstetric ultrasound: it does not include pregnancy scans."
+                     if m["slug"] == "ultrasound" else "")
+    return f"""<div data-scan="{m['slug']}">
+<h3>What this doesn't tell you</h3>
+<ul>
+<li><b>How soon you'd be seen.</b> The figures show how long waits that were still open at the end of {month} had lasted so far. They are not a forecast of anyone's own wait.</li>
+<li><b>How many people.</b> These are waits, not people. Someone waiting for two scans counts twice.</li>
+<li><b>How long results take.</b> The figure is the wait for the scan only.</li>
+<li><b>The rest of the wait.</b> A scan is one part of a longer wait. Getting referred comes before it. Results and any treatment come after.</li>
+<li><b>What's happened since.</b> The figures are for {month} and will have moved. NHS England can also revise them.</li>
+<li><b>Which hospital.</b> Each figure covers a whole provider, usually an NHS trust (the organisation that runs one or more hospitals). We can't tell which of its hospitals does the scans. Distances are to its main address.</li>
+<li><b>Urgent or routine.</b> Every {name} wait is counted together.</li>
+<li><b>Why.</b> Waits differ from place to place. These figures don't show why.</li>
+</ul>
+<h3>What the figures mean</h3>
+<ul>
+<li><b>Share that had lasted six weeks or more.</b> {esc(m['definitions']['pct_6_plus'])} This is NHS England's own measure for each provider.{nonc}{not_pregnancy} NHS England's standard is that less than 1% of waits should last six weeks or more.</li>
+<li><b>In 10.</b> The share divided by ten and rounded to the nearest whole number, so 19.6% is "about 2 in 10". Under 5% we say "fewer than 1 in 10", and 95% or more "almost all". The exact percentage is shown beside it, and the list is in order of the exact share.</li>
+<li><b>England.</b> There were {e['waiting']:,} waits for {a} at the end of {month}, and {e['pct_6_plus']:.1f}% had lasted six weeks or more. The counts and the share match NHS England's published England figures.</li>
+<li><b>Who is listed.</b> Up to {NEAREST} of the providers nearest to you that had {m['min_waiting']} or more waits: those within {NEAR_MILES} miles, and always the nearest {NEAR_MIN}, however far. Plus any others that hold many of your area's waits. With fewer than {m['min_waiting']}, a share can swing on a handful of waits, so we show "not available". With fewer than {RANK_MIN}, we show the figure, say "small numbers" and don't put it in order. {c['providers_with_a_figure']} of {c['providers_with_anyone_waiting']} providers have a figure. They hold {c['share_of_waits_at_providers_with_a_figure']:.1f}% of the waits.{missing}</li>
+<li><b>Providers that are not NHS trusts.</b> Some NHS scans are done by other providers: independent companies and, in a few places, GP practices and community services. Their figures count NHS-funded waits only. They and specialist hospitals often see different patients from a general hospital, so their figures are not like for like.</li>
+<li><b>Near you.</b> A straight line from the rough location of your postcode to each provider's main address. It is not a travel distance.</li>
+</ul>
+</div>"""
+
+
+def clinical_label():
+    """The draft label while the clinical wording is unapproved; the byline once it is. Never both, never a byline on a draft."""
+    if not CLINICAL_COPY_APPROVED:
+        return DRAFT_LABEL, ""
+    if not CLINICAL_AUTHOR.strip():
+        raise SystemExit("scan-waits: CLINICAL_COPY_APPROVED is True but CLINICAL_AUTHOR is empty. The byline needs the doctor's name.")
+    return "", (f'<p class="sm">Written by {esc(CLINICAL_AUTHOR)}, a practising doctor. General information, not personal '
+                "medical advice.</p>")
+
+
+def private_block(draft):
+    """The private follow-up, shown after Send to people who answered Yes or Maybe. Not in the page unless switched on."""
+    if not SHOW_PRIVATE_PROVIDER:
+        return ""
+    checks = "".join(f"<li>{esc(t)}</li>" for t in CLINICAL_PRIVATE_CHECKS)
+    return f"""<div class="priv" id="priv" hidden>
+<p class="eyebrow">You said you'd consider a private scan</p>
+<h2>For your information: one place to look at prices</h2>
+<div class="pcard"><p><b>Scan.com</b></p>
+<p>Scan.com is a private company where you can book scans such as MRI, CT and ultrasound at centres around the UK. You pay for these yourself.</p>
+<p><a class="btn ghost" id="privLink" href="https://uk.scan.com/" target="_blank" rel="noopener nofollow">See private scan prices on Scan.com</a></p>
+<p class="sm">Opens another website. We are not paid for this link, and we have not checked their service or prices.</p>
+<p class="sm">The people who run this site work for Simplyhealth, which offers Scan.com to its members.</p></div>
+<h3>What to check before paying for a scan</h3>{draft}
+<ol class="qs">{checks}</ol>
+<p>This is for information. It is not a recommendation to go private, and it is not medical advice.</p>
+<p><a href="#top">Back to hospitals near you</a></p>
+</div>"""
+
+
+def next_due(month, today=None):
+    """"Next figures due 10 December 2026." from NHS England's calendar, or nothing if we don't hold the date or it has passed."""
+    due = NEXT_FIGURES_DUE.get(month)
+    if not due or date.fromisoformat(due) < (today or date.today()):
+        return ""
+    return f" Next figures due {datetime.strptime(due, '%Y-%m-%d').strftime('%-d %B %Y')}."
+
+
+def launch_blockers(month=None):
+    """What still stops this page going live. The build prints these; the page stays unlinked and noindex regardless."""
+    out = []
+    if not CLINICAL_COPY_APPROVED:
+        out.append("CLINICAL_COPY_APPROVED is False: the clinical wording is a draft awaiting Macarena's review.")
+    if not FEEDBACK_FORM_URL:
+        out.append('FEEDBACK_FORM_URL is empty: the "Tell us more in your own words" link is left out.')
+    if month and not next_due(month):
+        out.append(f'No confirmed "Next figures due" date for the month after {month}: the sentence is left out.')
+    return out
+
+
+def page(ds, base_url, forms="", today=None):
+    first = ds[SCANS[0]]
+    m = first["meta"]
+    url = f"{base_url.rstrip('/')}/scan-waits/"
+    title = "Where are scan waits shorter near you?"
+    desc = ("How many waits for an MRI, CT or ultrasound scan had already lasted 6 weeks or more at NHS trusts near you, "
+            f"from NHS England's figures for {m['month_label']}. Not a prediction of your own wait.")
+    data = json.dumps(page_data(ds), separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+    css = re.sub(r"\s*\n\s*", "", CSS)
+    options = "".join(f'<option value="{s}">{esc(SELECT_LABEL[s])}</option>' for s in SCANS)
+    draft, byline = clinical_label()
+    scan_lines = "".join(f"<li><b>{esc(n)}</b> - {esc(t)}</li>" for n, t in (CLINICAL_SCAN_LINES[s] for s in SCANS))
+    questions = "".join(f"<li>{esc(q)}</li>" for q in CLINICAL_QUESTIONS)
+    tell_more = (f'<p><a class="lnk" id="tellMore" href="{esc(FEEDBACK_FORM_URL)}" target="_blank" rel="noopener">Tell us more in '
+                 "your own words (optional)</a></p>" if FEEDBACK_FORM_URL else "")
+
+    def radios(name, opts):
+        return "".join(f'<label class="opt"><input type="radio" name="{name}" value="{v}"><span>{esc(t)}</span></label>' for v, t in opts)
+
     return f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -209,54 +543,95 @@ def page(d, base_url, forms=""):
 </head>
 <body data-page="scan-waits" data-area="none" data-post-tags="{esc(POST_TAGS)}">
 <a class="skip" href="#main">Skip to content</a>
-<div class="rel">
-  <p class="eyebrow">The Waiting Times · Scan waits</p>
+<header class="mast"><a href="/">The Waiting Times</a></header>
+<div class="wrap" id="top">
+  <p class="eyebrow">Scan waits</p>
   <h1>{esc(title)}</h1>
-  <p class="pub">NHS England's figures for {esc(m['month_label'])}, published {esc(m['published'])}. The Waiting Times is independent and not affiliated with the NHS.</p>
+  <a class="btn ghost" id="jump" href="#search">Go straight to the postcode search</a>
+  <div class="sumrow" id="sum" tabindex="-1" hidden><span id="sumT"></span><a href="#search" id="chg">Change</a></div>
   <main id="main">
-    <section class="card" aria-label="Your scan">
+    <section class="card" id="six" aria-labelledby="sixH">
+      <h2 class="big" id="sixH">The NHS aims for almost everyone to have their scan within 6 weeks of being referred.</h2>
+      {"".join(six_week_body(ds[s]) for s in SCANS)}
+      <p style="margin-top:12px"><b>We can't tell you how long you will wait.</b> That isn't in the figures the NHS publishes.</p>
+      <details class="fold" id="how"><summary>How to read this</summary><div class="in">
+      <div id="howBody"><p><b>What we can show:</b> at the end of each month, the NHS counts every scan someone is still waiting for, and how long they have waited so far. We show how many had passed 6 weeks.</p>
+      <p><b>Use it to</b> compare places and to ask your GP or hospital better questions.</p>
+      <p><b>Don't use it as</b> a prediction of your own wait.</p></div>
+      {"".join(numbers_line(ds[s]) for s in SCANS)}
+      </div></details>
+    </section>
+    <section class="card search" id="search" aria-labelledby="seH">
+      <h2 class="big" id="seH">Now check the hospitals near you</h2>
+      <div id="state" aria-live="polite"></div>
       <div class="fld"><label for="scan">Which scan</label>
-        <select id="scan"><option value="mri">{esc(m['test_name'])} (magnetic resonance imaging)</option></select></div>
-      <fieldset class="fld"><legend>Where you are up to</legend>{stages}</fieldset>
-      <div class="fld" style="margin-bottom:0"><label for="pc">Your postcode</label>
-        <div class="lrow"><input id="pc" autocomplete="postal-code" placeholder="e.g. LN1 3AA" maxlength="9" spellcheck="false"><button type="button" class="btn" id="go">Show</button></div>
-        <p class="muted small" style="margin:10px 0 0">We don't store your postcode.</p></div>
+        <select id="scan">{options}</select>
+        <button type="button" class="lnk" id="whichL" aria-expanded="false" aria-controls="which">Not sure which scan? See what each one is</button>
+        <div class="panel" id="which" hidden>
+          <p><b>Not sure which scan it is?</b> The name is on the referral letter or text. If you don't have it yet, your GP surgery can tell you.</p>
+          {draft}
+          <ul>{scan_lines}</ul>
+        </div>
+      </div>
+      <div class="fld"><label for="pc">Your postcode</label>
+        <p class="err" id="pcErr" role="alert" hidden>We couldn't find that postcode. Check it and try again.</p>
+        <input type="text" id="pc" autocomplete="postal-code" maxlength="9" spellcheck="false" aria-describedby="pcHelp">
+        <p class="sm" id="pcHelp" style="margin:8px 0 0">We don't store your postcode.</p>
+      </div>
+      <button type="button" class="btn wide" id="go">Show waits near me</button>
+      <p style="margin:10px 0 0"><button type="button" class="lnk" id="nameL" aria-expanded="false" aria-controls="byName">Already referred? Search by NHS trust name</button></p>
+      <div class="panel" id="byName" hidden>
+        <label for="nm" style="display:block;font-weight:700;margin:0 0 8px">Name of the NHS trust or provider</label>
+        <input type="text" id="nm" autocomplete="off" spellcheck="false" aria-describedby="nmHelp">
+        <p class="sm" id="nmHelp" style="margin:8px 0 0">The figures don't say which hospital does a scan, so this searches by NHS trust, the organisation that runs the hospital. Its name is usually on your referral letter.</p>
+        <ul class="hits" id="hits" aria-live="polite"></ul>
+        <p id="noHit" hidden>We don't have a trust or provider with that name for this scan. Try part of the name, or use your postcode.</p>
+      </div>
     </section>
-    <div id="out" aria-live="polite"></div>
-    <section class="card" id="gp" aria-labelledby="gpH"><h2 id="gpH">What to ask your GP</h2>
-      {gp_block()}
+    <div id="out" aria-live="polite" hidden></div>
+    <section class="sec" id="do" aria-labelledby="doH" hidden>
+      <h2 id="doH">What you can do with this</h2>
+      {draft}
+      <p>{esc(CLINICAL_QUESTIONS_INTRO)}</p>
+      <ol class="qs">{questions}</ol>
+      {byline}
+      <button type="button" class="btn ghost" id="cpS">Copy a summary for your appointment</button>
     </section>
-    <section class="card dont" aria-labelledby="dtH"><h2 id="dtH">What this doesn't tell you</h2>
-      <ul>
-        <li><b>How soon you'd be seen.</b> The figures show how long waits that were still open at the end of {esc(m['month_label'])} had lasted so far. They are not a forecast of anyone's own wait.</li>
-        <li><b>How many people.</b> These are waits, not people. Someone waiting for two scans counts twice.</li>
-        <li><b>How long results take.</b> The figure is the wait for the scan only.</li>
-        <li><b>The rest of the wait.</b> A scan is one part of a longer wait. Getting referred comes before it. Results and any treatment come after.</li>
-        <li><b>What's happened since.</b> The figures are for {esc(m['month_label'])} and will have moved. NHS England can also revise them.</li>
-        <li><b>Which hospital.</b> Each figure covers a whole provider, usually an NHS trust (the organisation that runs one or more hospitals). We can't tell which of its hospitals does the scans. Distances are to its main address.</li>
-        <li><b>Urgent or routine.</b> Every {esc(m['test_name'])} wait is counted together.</li>
-        <li><b>Why.</b> Waits differ from place to place. These figures don't show why.</li>
+    <section class="sec" id="dont" aria-labelledby="dtH" hidden>
+      <h2 id="dtH">What this doesn't tell you</h2>
+      <ul class="dont">
+        <li><b>How soon you'd be seen.</b> The figures show waits that were still open, not a forecast.</li>
+        <li><b>How long results take.</b> The figure is for the scan only.</li>
+        <li><b>Which hospital does the scan.</b> Each figure covers a whole trust.</li>
+        <li><b>What's happened since.</b> The figures are for {esc(m['month_label'])}.</li>
       </ul>
+      <button type="button" class="lnk" id="notesL" aria-expanded="false" aria-controls="notes">Read all the notes and definitions</button>
+      <div id="notes" tabindex="-1" hidden>{"".join(notes(ds[s]) for s in SCANS)}</div>
     </section>
-    <section class="card mean" aria-labelledby="mnH"><h2 id="mnH">What the figures mean</h2>
-      <ul>
-        <li><b>Share that had lasted six weeks or more.</b> {esc(m['definitions']['pct_6_plus'])} This is NHS England's own measure for each provider. {esc(STANDARD)}</li>
-        <li><b>Half had lasted less than.</b> The median. NHS England publishes it for England only ({e['median_weeks']:.1f} weeks for an {esc(m['test_name'])} in {esc(m['month_label'])}). For each provider it is our calculation from NHS England's weekly counts, done the same way. Our England figure matches theirs to six decimal places.</li>
-        <li><b>England.</b> There were {e['waiting']:,} waits for an {esc(m['test_name'])} at the end of {esc(m['month_label'])}, and {e['pct_6_plus']:.1f}% had lasted six weeks or more. The counts, the share and the median all match NHS England's published England figures.</li>
-        <li><b>Who is listed.</b> The {NEAREST} providers nearest to you that had {m['min_waiting']} or more waits, plus any others that hold many of your area's waits. With fewer than {m['min_waiting']}, a share can swing on a handful of waits, so we show "not available". With fewer than {RANK_MIN}, we show the figure, mark it "small numbers" and don't put it in order. {c['providers_with_a_figure']} of {c['providers_with_anyone_waiting']} providers have a figure. They hold {c['share_of_waits_at_providers_with_a_figure']:.1f}% of the waits.{missing}</li>
-        <li><b>Independent providers.</b> Some NHS scans are done by independent providers. Their figures count NHS-funded waits only. Independent providers and specialist hospitals often see different patients from a general hospital, so their figures are not like for like.</li>
-        <li><b>Near you.</b> A straight line from the rough location of your postcode to each provider's main address. It is not a travel distance.</li>
-      </ul>
-      <p class="src" style="margin-top:12px">Sources: <a href="{esc(m['source_page'])}">{esc(m['source'])}</a>, full extract and Monthly Diagnostics Timeseries; NHS England, Organisation Data Service (provider addresses); Office for National Statistics postcode data, through postcodes.io. {esc(OGL)}</p>
+    <section class="card" id="fb" aria-labelledby="fbH" hidden>
+      <h2 id="fbH">Was this useful?</h2>
+      <div id="fbForm">
+        <fieldset><legend>Did this help you?</legend>{radios("useful", [("yes", "Yes"), ("no", "No")])}</fieldset>
+        <fieldset><legend>Where are you up to?</legend>{radios("stage", [("not-referred", "Not referred yet"), ("waiting", "Waiting for the scan"), ("results", "Had the scan, waiting for results"), ("someone-else", "Looking for someone else")])}</fieldset>
+        <fieldset><legend>Would you consider paying for a private scan to be seen sooner? (optional)</legend>
+          <p class="sm">We don't sell scans and no provider pays us. We're asking so we know what people want help with.</p>
+          {radios("private", [("yes", "Yes, I'd look at prices"), ("maybe", "Maybe, if the wait was long"), ("no", "No, I'd stay with the NHS"), ("cannot-afford", "I couldn't afford to")])}</fieldset>
+        <p class="err" id="fbErr" role="alert" hidden>Choose an answer first.</p>
+        <button type="button" class="btn wide" id="send">Send</button>
+        <p class="sm" style="margin:12px 0 0">We count the answers and keep nothing that identifies you.</p>
+        {tell_more}
+      </div>
+      <div id="fbThanks" tabindex="-1" hidden><p><b>Thank you. That helps us.</b> Your answers have been counted. We kept nothing that identifies you.</p></div>
+      {private_block(draft)}
     </section>
-    <section class="card" aria-labelledby="fbH"><h2 id="fbH">Was this useful?</h2>
-      <div class="fb" id="fbBtns"><button type="button" class="btn ghost" data-fb="yes">Yes</button><button type="button" class="btn ghost" data-fb="no">No</button></div>
-      <p id="fbThanks" hidden>Thanks. That's recorded as a count, with nothing about you.</p>
-      {feedback_link()}
-    </section>
-    <button type="button" class="btn ghost wide" id="cpL">Copy link to this page</button>
   </main>
-  <footer class="foot" style="margin-top:20px"><p>NHS England's figures, analysis by The Waiting Times. {esc(OGL)}</p><p>Independent. Not affiliated with or endorsed by the NHS.</p></footer>
+  <footer class="foot">
+    <p>Source: <a href="{esc(m['source_page'])}">{esc(SOURCE_SHORT)}</a>, {esc(m['month_label'])}. The figure is the share of waits at the end of the month that had lasted 6 weeks or more.</p>
+    <p>Latest figures: {esc(m['month_label'])}, published {esc(m['published'])}.{esc(next_due(m['month'], today))}</p>
+    <p>Trust addresses: NHS England, Organisation Data Service. Postcode locations: Office for National Statistics postcode data, through postcodes.io.</p>
+    <p>{esc(OGL)}</p>
+    <p>Independent. Not affiliated with or endorsed by the NHS.</p>
+  </footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
 {forms}
@@ -273,8 +648,11 @@ POST_TAGS = ",".join([pl["via"] for p in json.loads((WEB / "data/posts.json").re
 
 
 def build_scan(dist, base_url, forms=""):
-    d = load()
+    ds = load()
     out = dist / "scan-waits"
     out.mkdir(parents=True, exist_ok=True)
-    (out / "index.html").write_text(page(d, base_url, forms))
-    return d["meta"]["month"]
+    (out / "index.html").write_text(page(ds, base_url, forms))
+    month = ds[SCANS[0]]["meta"]["month"]
+    for b in launch_blockers(month):
+        print(f"  scan-waits, not for launch yet: {b}")
+    return month

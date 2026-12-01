@@ -37,7 +37,7 @@ SERVER_FIELDS = ("ip", "user_agent", "referrer")    # Netlify's, about the funct
 TEST_VIA = {"deploy-check"}                         # tags used only for checking a deploy: left out, and counted
 KEEP = ("type", "page", "view", "area", "via", "arrival", "ts", "first", "result", "how", "to", "channel", "control",
         "value", "on", "picker", "action", "expected", "purpose", "post", "chart", "from", "release", "section",
-        "scan", "stage", "count")
+        "scan", "stage", "count", "useful", "private")
 
 
 def api(method, data):
@@ -170,24 +170,34 @@ def summarise(events, since=None):
             "compare": {"add": len(by["compare-add"]), "remove": len(by["compare-remove"]), "open": len(by["compare-open"])},
             "link_copied": len([e for e in by["link-copied"] if e.get("page") != "scan-waits"]),
         },
-        # /scan-waits/ (deployed, unlinked): counts only. Never a postcode, a place or which providers were listed.
+        # /scan-waits/, version 2 (deployed, unlinked): counts only. Never a postcode, a place or which providers were
+        # listed. The two that matter most for the first test: search_card_seen and feedback_sent.
         "scan_waits": {
             "page_views": sw_views,
             "first_page_of_visit": sum(1 for e in sw if e.get("type") == "page-view" and truthy(e.get("first"))),
             "arrivals": dict(Counter((e.get("via") if e.get("arrival") == "post" else e.get("arrival")) or "unknown"
                                      for e in sw if e.get("type") == "page-view" and truthy(e.get("first"))).most_common()),
-            "scan_chosen": dict(Counter(e.get("scan") for e in sw if e.get("type") == "lookup").most_common()),
-            "stage_chosen": dict(Counter(e.get("value") for e in sw if e.get("type") == "choice" and e.get("control") == "stage").most_common()),
+            "jump_tapped": sw_count("jump"),
+            "search_card_seen": sw_count("search-seen"),
+            "scan_chosen": dict(Counter(e.get("value") for e in sw if e.get("type") == "choice" and e.get("control") == "scan").most_common()),
+            "scan_looked_up": sw_count("lookup", "scan"),
             "lookup_results": sw_count("lookup", "result"),
-            "lookup_stage": sw_count("lookup", "stage"),
+            "lookup_how": sw_count("lookup", "how"),
             "results_shown": sum(1 for e in sw if e.get("type") == "results" and int(e.get("count") or 0) > 0),
-            "no_figures_shown": sum(1 for e in sw if e.get("type") == "results" and int(e.get("count") or 0) == 0),
-            "providers_listed": sw_count("results", "count"),
-            "gp_block_seen": sw_count("gp-seen"),
-            "feedback": sw_count("feedback", "action"),
-            "link_copied": sw_count("link-copied"),
-            "per_100_views": {"lookups": per100(sw_count("lookup"), sw_views), "gp_block_seen": per100(sw_count("gp-seen"), sw_views),
-                              "feedback": per100(sw_count("feedback"), sw_views)},
+            "rows_listed": sw_count("results", "count"),
+            "show_more": sw_count("show-more"),
+            "scan_help_opened": sw_count("scan-help"),
+            "summary_copied": sw_count("summary-copied"),
+            "notes_opened": sw_count("notes-open"),
+            "feedback_sent": sum(1 for e in sw if e.get("type") == "feedback" and e.get("useful")),
+            "feedback_useful": dict(Counter(e.get("useful") for e in sw if e.get("type") == "feedback" and e.get("useful")).most_common()),
+            "feedback_stage": dict(Counter(e.get("stage") for e in sw if e.get("type") == "feedback" and e.get("useful")).most_common()),
+            "feedback_private": dict(Counter(e.get("private") for e in sw if e.get("type") == "feedback" and e.get("useful")).most_common()),
+            "tell_us_more": sw_count("tell-us-more"),
+            "private_shown": sw_count("private-shown"),
+            "private_link": sw_count("private-link"),
+            "per_100_views": {"search_card_seen": per100(sw_count("search-seen"), sw_views), "lookups": per100(sw_count("lookup"), sw_views),
+                              "feedback_sent": per100(sum(1 for e in sw if e.get("type") == "feedback" and e.get("useful")), sw_views)},
         },
         "release": {
             "page_views": len([e for e in rel if e.get("type") == "page-view"]),

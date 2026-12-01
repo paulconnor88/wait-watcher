@@ -170,48 +170,67 @@ SCAN_BASE = {"page": "scan-waits", "area": "none", "via": None, "arrival": "dire
 def test_scan_waits_events():
     sv = lambda **kw: {**SCAN_BASE, **kw}
     good = [sv(type="page-view", first=True), sv(type="page-view", arrival="shared-link", via="share"),
-            sv(type="choice", control="stage", value="results"), sv(type="choice", control="scan", value="mri"),
-            sv(type="lookup", result="found", scan="mri", stage="scan"), sv(type="lookup", result="service-down", scan="mri", stage="none"),
-            sv(type="results", count=9, scan="mri", stage="referral"), sv(type="results", count=0, scan="mri", stage="treatment"),
-            sv(type="gp-seen"), sv(type="feedback", action="yes"), sv(type="feedback", action="tell-us-more"), sv(type="link-copied")]
-    assert validate(good) == [None] * len(good)
-    bad = [sv(type="lookup", result="found", scan="mri", stage="scan", postcode="LN1 3AA"),   # never the postcode
-           sv(type="lookup", result="found", scan="mri", stage="scan", sub="71E"),             # nor the place
-           sv(type="results", count=9, scan="mri", stage="scan", provider="RWD"),             # nor who was listed
-           sv(type="results", count=2.5, scan="mri", stage="scan"), sv(type="results", count=99, scan="mri", stage="scan"),
-           sv(type="lookup", result="found", scan="ct", stage="scan"),                         # one scan at launch
-           sv(type="choice", control="stage", value="ln13aa"), sv(type="feedback", action="LN1 3AA"),
-           sv(type="feedback", action="yes", comment="it was great"),                          # no free text
+            sv(type="jump"), sv(type="search-seen"), sv(type="choice", control="scan", value="ct"),
+            sv(type="lookup", result="found", scan="mri", how="postcode"), sv(type="lookup", result="found", scan="ultrasound", how="trust"),
+            sv(type="lookup", result="no-fair-figure", scan="ct", how="postcode"), sv(type="lookup", result="outside-england", scan="mri", how="postcode"),
+            sv(type="lookup", result="not-recognised", scan="mri", how="postcode"), sv(type="lookup", result="service-down", scan="mri", how="postcode"),
+            sv(type="results", count=9, scan="mri"), sv(type="show-more", scan="ct"), sv(type="scan-help"),
+            sv(type="summary-copied", scan="mri"), sv(type="notes-open"),
+            sv(type="feedback", useful="yes", stage="waiting", private="maybe"), sv(type="feedback", useful="none", stage="none", private="cannot-afford"),
+            sv(type="tell-us-more"), sv(type="private-shown"), sv(type="private-link")]
+    assert validate(good) == [None] * len(good), validate(good)
+    bad = [sv(type="lookup", result="found", scan="mri", how="postcode", postcode="LN1 3AA"),   # never the postcode
+           sv(type="lookup", result="found", scan="mri", how="postcode", sub="71E"),             # nor the place
+           sv(type="lookup", result="outside-england", scan="mri", how="postcode", country="Wales"),   # nor the country
+           sv(type="lookup", result="found", scan="mri", how="trust", code="RR8"),               # nor the trust searched for
+           sv(type="results", count=9, scan="mri", provider="RWD"),                              # nor who was listed
+           sv(type="results", count=2.5, scan="mri"), sv(type="results", count=99, scan="mri"),
+           sv(type="lookup", result="found", scan="dexa", how="postcode"),                       # only the three scans offered
+           sv(type="choice", control="scan", value="ln13aa"), sv(type="feedback", useful="LN1 3AA", stage="none", private="none"),
+           sv(type="feedback", useful="yes", stage="waiting", private="no", comment="it was great"),   # no free text
+           sv(type="feedback", useful="yes"),                                                    # all three answers, as counts
+           sv(type="gp-seen"), sv(type="link-copied"),                                           # version 1's, gone
            sv(type="area-view", how="postcode")]
     assert all(validate(bad)), validate(bad)
     import tool_pages
-    assert {"scan", "stage", "count"} <= set(tool_pages.EVENT_FIELDS)
+    assert {"scan", "stage", "count", "useful", "private"} <= set(tool_pages.EVENT_FIELDS)
 
 
 def test_scan_waits_page_sends_no_place():
-    """The page's script never puts the postcode, the lookup's answer or a provider in an event."""
+    """The page's script never puts the postcode, the lookup's answer, a trust or a provider in an event, every event
+    it sends is one the function accepts, and the only thing it keeps in the browser is the seen-once flag."""
     import scan_pages
-    for call in re.findall(r'emit\("([a-z-]+)"(?:,(\{[^}]*\}))?\)', scan_pages.JS):
-        assert not re.search(r"raw|place|\.sub|\.lat|\.lon|\.c\b|name", call[1]), call
-    assert "near:true" in scan_pages.JS and "localStorage" not in scan_pages.JS and "sessionStorage" not in scan_pages.JS
+    calls = re.findall(r'emit\("([a-z-]+)"(?:,(\{[^}]*\}))?\)', scan_pages.JS)
+    assert len(calls) >= 14, calls
+    for call in calls:
+        assert not re.search(r"raw|place|\.sub|\.lat|\.lon|\.c\b|\.code|country|name|label", call[1]), call
+    fn = FN.read_text()
+    scan_family = fn[fn.index("const SCAN = {"):fn.index("const FAMILY")]
+    for t, _ in calls:
+        assert f'"{t}"' in scan_family, t
+    assert "near:true" in scan_pages.JS and "localStorage" not in scan_pages.JS
+    assert set(re.findall(r'sessionStorage\.\w+\("([^"]+)"', scan_pages.JS)) == {"twt.scanSeen"}
 
 
 def test_scan_waits_report():
     import report, page
-    subs = [{"created_at": "2026-11-13T08:00:00Z", "data": {"type": "page-view", "page": "scan-waits", "arrival": "direct", "first": "true"}},
-            {"created_at": "2026-11-13T08:00:10Z", "data": {"type": "choice", "page": "scan-waits", "control": "stage", "value": "scan"}},
-            {"created_at": "2026-11-13T08:00:20Z", "data": {"type": "lookup", "page": "scan-waits", "result": "found", "scan": "mri", "stage": "scan"}},
-            {"created_at": "2026-11-13T08:00:21Z", "data": {"type": "results", "page": "scan-waits", "count": "9", "scan": "mri", "stage": "scan"}},
-            {"created_at": "2026-11-13T08:00:40Z", "data": {"type": "gp-seen", "page": "scan-waits"}},
-            {"created_at": "2026-11-13T08:01:00Z", "data": {"type": "feedback", "page": "scan-waits", "action": "yes"}},
-            {"created_at": "2026-11-13T08:01:10Z", "data": {"type": "link-copied", "page": "scan-waits"}}]
+    d = lambda t, **kw: {"created_at": "2026-11-18T08:00:00Z", "data": {"type": t, "page": "scan-waits", **kw}}
+    subs = [d("page-view", arrival="direct", first="true"), d("jump"), d("search-seen"), d("choice", control="scan", value="ct"),
+            d("lookup", result="found", scan="ct", how="postcode"), d("results", count="9", scan="ct"), d("show-more", scan="ct"),
+            d("scan-help"), d("summary-copied", scan="ct"), d("notes-open"),
+            d("feedback", useful="yes", stage="waiting", private="maybe"), d("tell-us-more"),
+            d("feedback", action="yes")]                      # a version 1 answer still in the log: not counted as sent
     s = report.summarise([report.clean(x) for x in subs])
     S = s["scan_waits"]
-    assert S["page_views"] == 1 and S["first_page_of_visit"] == 1 and S["stage_chosen"] == {"scan": 1} and S["scan_chosen"] == {"mri": 1}
-    assert S["lookup_results"] == {"found": 1} and S["results_shown"] == 1 and S["providers_listed"] == {"9": 1}
-    assert S["gp_block_seen"] == 1 and S["feedback"] == {"yes": 1} and S["link_copied"] == 1
-    assert s["lottery"]["lookups"] == 0 and s["lottery"]["link_copied"] == 0     # the scan page's aren't the lottery's
-    assert "Scan waits" in page.render(s)
+    assert S["page_views"] == 1 and S["first_page_of_visit"] == 1 and S["jump_tapped"] == 1 and S["search_card_seen"] == 1
+    assert S["scan_chosen"] == {"ct": 1} and S["lookup_results"] == {"found": 1} and S["lookup_how"] == {"postcode": 1}
+    assert S["results_shown"] == 1 and S["rows_listed"] == {"9": 1} and S["show_more"] == 1 and S["scan_help_opened"] == 1
+    assert S["summary_copied"] == 1 and S["notes_opened"] == 1 and S["tell_us_more"] == 1
+    assert S["feedback_sent"] == 1 and S["feedback_useful"] == {"yes": 1} and S["feedback_stage"] == {"waiting": 1}
+    assert S["feedback_private"] == {"maybe": 1} and S["private_shown"] == 0 and S["private_link"] == 0
+    assert s["lottery"]["lookups"] == 0     # the scan page's lookups aren't the lottery's
+    html = page.render(s)
+    assert "Scan waits" in html and "search card came into view" in html and "feedback sent" in html
 
 
 if __name__ == "__main__":

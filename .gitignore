@@ -9,8 +9,9 @@ __pycache__/
 *.pem
 *.key
 
-# Raw downloads (about 3.6 GB): rebuilt by the kitchen, kept between GitHub Action runs in the cache.
-/data/raw/
+# Raw downloads (several GB): rebuilt by the kitchen, kept between GitHub Action runs in the cache.
+# No trailing slash, so a symlink to another worktree's data/raw is ignored too.
+/data/raw
 
 # Processed data: the big CSVs are rebuilt from data/raw on every run, so only what the sites and
 # reports read is committed (everything in site/data and lab/data is committed too).
@@ -30,7 +31,7 @@ __pycache__/
 
 # Build outputs, rebuilt by web/build.py and web/tool/cuts.py
 /web/dist/
-/web/tool/out/
+/web/tool/out
 
 # Big rebuildable analysis data (over 5 MB each), rebuilt by each analysis's compute.py
 /out/flow-view/data/flow_long.csv

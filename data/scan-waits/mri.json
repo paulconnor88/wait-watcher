@@ -1,7 +1,10 @@
 {
  "meta": {
   "test": "MRI",
+  "slug": "mri",
   "test_name": "MRI scan",
+  "a_test": "an MRI scan",
+  "official_name": "Magnetic Resonance Imaging",
   "month": "2026-09",
   "month_label": "September 2026",
   "source": "NHS England, Monthly Diagnostics Waiting Times and Activity, September 2026",
@@ -9,7 +12,7 @@
   "source_file": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/DM01-SEPTEMBER-2026-full-extract_BT5O0T.zip",
   "published": "12 November 2026",
   "min_waiting": 50,
-  "generated": "2026-11-13T19:03Z",
+  "generated": "2026-11-18T22:12Z",
   "definitions": {
    "waiting": "Waits for the test at the end of the month. Waits, not people: someone waiting for two tests counts twice.",
    "pct_6_plus": "The share of waits at the end of the month that had lasted six weeks or more.",
@@ -29,6 +32,26 @@
   "providers_with_a_figure": 183,
   "too_few_waiting": 94,
   "share_of_waits_at_providers_with_a_figure": 99.6,
+  "figure_differs_from_nhs_england_provider_table": [
+   "Bristol NHS Foundation Trust",
+   "Countess of Chester Hospital NHS Foundation Trust",
+   "Doncaster and Bassetlaw Teaching Hospitals NHS Foundation Trust",
+   "Gloucestershire Hospitals NHS Foundation Trust",
+   "Great Ormond Street Hospital for Children NHS Foundation Trust",
+   "Imperial College Healthcare NHS Trust",
+   "Liverpool Heart and Chest Hospital NHS Foundation Trust",
+   "Manchester University NHS Foundation Trust",
+   "Mid Yorkshire Teaching NHS Trust",
+   "The Newcastle upon Tyne Hospitals NHS Foundation Trust",
+   "The Robert Jones and Agnes Hunt Orthopaedic Hospital NHS Foundation Trust",
+   "The Shrewsbury and Telford Hospital NHS Trust",
+   "University College London Hospitals NHS Foundation Trust",
+   "University Hospitals Birmingham NHS Foundation Trust",
+   "University Hospitals of North Midlands NHS Trust",
+   "Worcestershire Acute Hospitals NHS Trust",
+   "Wrightington, Wigan and Leigh Teaching Hospitals NHS Foundation Trust",
+   "Wye Valley NHS Trust"
+  ],
   "with_a_figure_but_no_address": [
    "Alliance Medical MRI Service - Essex",
    "Beacon Medical Services Group Limited",
@@ -66,6 +89,12 @@
    "check": "providers match data/processed/dm01/dm01.csv (count that match)",
    "ours": 277,
    "against": 277,
+   "status": "PASS"
+  },
+  {
+   "check": "the timeseries' name for Diagnostic ID 1",
+   "ours": "Magnetic Resonance Imaging",
+   "against": "Magnetic Resonance Imaging",
    "status": "PASS"
   },
   {

@@ -4,7 +4,8 @@ kitchen/scan_waits.py - the figures behind /scan-waits/ ("Waiting for a scan?").
 What this script does, in plain English:
   READ   The newest month of NHS England's diagnostics full extract (DM01), already downloaded by
          kitchen/sources/dm01.py, and the provider addresses from kitchen/sources/ods.py.
-  WORK   For one test (MRI), for every provider with someone waiting at the end of the month:
+  WORK   For each scan the page offers (MRI, CT and non-obstetric ultrasound: TESTS below), for every
+         provider with someone waiting at the end of the month:
            - waits (DM01 counts waits, not people: kitchen/DEFINITIONS.md)
            - the share that had lasted six weeks or more (NHS England's own provider-level measure)
            - the median: the number of weeks half of them had lasted less than. NHS England publishes
@@ -19,7 +20,7 @@ What this script does, in plain English:
            - our England median matches the timeseries' published median to 6 decimal places,
              and our England share matches its "6+ Week Waits %" sheet.
              This is the test of the median method; the provider medians use the same code.
-  WRITE  data/scan-waits/mri.json  (read by web/scan_pages.py)
+  WRITE  data/scan-waits/mri.json, ct.json and ultrasound.json  (read by web/scan_pages.py)
 
 What the figures are not: they are how long waits still open had lasted so far at the end of the
 month. They are not how long a new patient will wait.
@@ -40,12 +41,18 @@ import xlrd   # NHS England's DM01 timeseries is a legacy .xls file (approved 22
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import PROCESSED_DIR, PROJECT_DIR, RAW_DIR  # noqa: E402
 
-TEST = "MRI"
-TEST_ID = 1                      # the timeseries' "Diagnostic ID" for MRI
-TEST_NAME = "MRI scan"
+# The scans the page offers. "test" is the full extract's name, "id" the timeseries' "Diagnostic ID" (its official
+# name is read from the timeseries and checked against "official"), "name" and "a" are the page's plain words.
+# Ultrasound is NHS England's "Non-obstetric Ultrasound": it does not include pregnancy scans, and the page says so.
+TESTS = [
+    {"slug": "mri", "test": "MRI", "id": 1, "official": "Magnetic Resonance Imaging", "name": "MRI scan", "a": "an MRI scan"},
+    {"slug": "ct", "test": "CT", "id": 2, "official": "Computed Tomography", "name": "CT scan", "a": "a CT scan"},
+    {"slug": "ultrasound", "test": "NON_OBSTETRIC_ULTRASOUND", "id": 3, "official": "Non-obstetric Ultrasound",
+     "name": "Ultrasound scan", "a": "an ultrasound scan"},
+]
 MIN_WAITING = 50                 # below this, a share or a median swings on a handful of waits: no figure shown
 LOCAL_MIN_SHARE = 0.05           # an area's providers: those with at least this share of its waits
-OUT = PROJECT_DIR / "data" / "scan-waits" / "mri.json"
+OUT_DIR = PROJECT_DIR / "data" / "scan-waits"
 SOURCE_TITLE = "Monthly Diagnostics Waiting Times and Activity"
 SOURCE_PAGE = ("https://www.england.nhs.uk/statistics/statistical-work-areas/diagnostics-waiting-times-and-activity/"
                "monthly-diagnostics-waiting-times-and-activity/")
@@ -93,9 +100,10 @@ def newest_extract(month):
     return RAW_DIR / "dm01" / name, url
 
 
-def published_series(month):
+def published_series(month, test_id):
     """NHS England's England figures for the test and month, from the newest Monthly Diagnostics Timeseries in
-    data/raw/published that covers the month: (waiting, six_plus, median, share six-plus, file name, publication date)."""
+    data/raw/published that covers the month: (waiting, six_plus, median, share six-plus, file name, publication
+    date, the test's official name)."""
     best = None
     for path in sorted((RAW_DIR / "published").glob("Monthly-Diagnostics-Timeseries-*.xls")):
         book = xlrd.open_workbook(str(path))
@@ -105,17 +113,17 @@ def published_series(month):
             header = next(i for i in range(sheet.nrows) if sheet.row_values(i)[1] == "Diagnostic ID")
             months = {(pd.Timestamp("1899-12-30") + pd.Timedelta(days=int(v))).strftime("%Y-%m"): j
                       for j, v in enumerate(sheet.row_values(header)) if isinstance(v, float)}
-            row = next(sheet.row_values(i) for i in range(header + 1, sheet.nrows) if sheet.row_values(i)[1] == TEST_ID)
+            row = next(sheet.row_values(i) for i in range(header + 1, sheet.nrows) if sheet.row_values(i)[1] == test_id)
             published = next((str(sheet.row_values(i)[2]) for i in range(header)
                               if str(sheet.row_values(i)[1]).startswith("Published")), "")
-            return (row[months[month]] if month in months else None), max(months), published
+            return (row[months[month]] if month in months else None), max(months), published, str(row[2]).strip()
 
-        waiting, last, published = value("Total Waiting List")
+        waiting, last, published, official = value("Total Waiting List")
         if waiting is None:
             continue
         six, median, pct = value("6+ Week Waits")[0], value("Median")[0], value("6+ Week Waits %")[0]
         if best is None or last > best[0]:
-            best = (last, waiting, six, median, pct, path.name, published)
+            best = (last, waiting, six, median, pct, path.name, published, official)
     if best is None:
         raise SystemExit(f"scan_waits: no Monthly Diagnostics Timeseries in data/raw/published covers {month}. "
                          "Run kitchen/reconcile.py first.")
@@ -129,8 +137,15 @@ def main():
     print(f"READ   {path.name}")
     with zipfile.ZipFile(path) as archive:
         name = next(n for n in archive.namelist() if n.lower().endswith(".csv"))
-        raw = pd.read_csv(archive.open(name), low_memory=False)
-    raw = raw[raw["Diagnostic Tests"] == TEST].copy()
+        everything = pd.read_csv(archive.open(name), low_memory=False)
+    for t in TESTS:
+        one_test(t, everything, ours, month, url)
+
+
+def one_test(t, everything, ours, month, url):
+    TEST, TEST_ID, TEST_NAME, OUT = t["test"], t["id"], t["name"], OUT_DIR / f"{t['slug']}.json"
+    print(f"WORK   {TEST}")
+    raw = everything[everything["Diagnostic Tests"] == TEST].copy()
     bands = [c for c in raw.columns if BAND.match(c)]
     if len(bands) != 14 or not bands[SIX_PLUS_FROM].startswith("06") or not bands[-1].startswith("13+"):
         raise SystemExit(f"scan_waits: the weekly bands aren't the 14 expected: {bands}")
@@ -209,23 +224,34 @@ def main():
     basis = raw[raw["Commissioner Org Code"].ne("NONC")]
     eng_waiting, eng_six = int(basis[bands].sum().sum()), int(basis[six].sum().sum())
     eng_median = median_weeks(basis[bands].sum().tolist())
-    pub_waiting, pub_six, pub_median, pub_pct, pub_file, pub_date = published_series(month)
+    pub_waiting, pub_six, pub_median, pub_pct, pub_file, pub_date, pub_name = published_series(month, TEST_ID)
+    ok = pub_name == t["official"]
+    checks.append({"check": f"the timeseries' name for Diagnostic ID {TEST_ID}", "ours": t["official"], "against": pub_name,
+                   "status": "PASS" if ok else "FAIL"})
+    print(f"  {'PASS' if ok else 'FAIL'}  official name: {t['official']} against {pub_name}")
     check(f"England, waits, against {pub_file}", eng_waiting, int(round(pub_waiting)))
     check(f"England, six weeks or more, against {pub_file}", eng_six, int(round(pub_six)))
     check(f"England, median weeks, against {pub_file} (6 decimal places)", round(eng_median, 6), round(pub_median, 6), 6)
     pub_pct = pub_pct * 100 if pub_pct <= 1 else pub_pct
     check(f"England, share six weeks or more (%), against {pub_file} (4 decimal places)", round(eng_six / eng_waiting * 100, 4), round(pub_pct, 4), 4)
     if any(c["status"] != "PASS" for c in checks):
-        raise SystemExit("scan_waits: a check failed. Nothing written.")
+        raise SystemExit(f"scan_waits: a check failed for {TEST}. Nothing written for it.")
 
     shown = [p for p in providers.values() if p["pct_6_plus"] is not None]
+    # NHS England's own provider table leaves out waits not commissioned by an English ICB (NONC, mostly patients from
+    # Wales); ours count every wait at the provider (kitchen/DEFINITIONS.md). How many shown figures that changes:
+    eng_only = basis.groupby("Provider Org Code")[bands].sum()
+    differs = sorted(p["name"] for c, p in providers.items() if p["pct_6_plus"] is not None and (
+        c not in eng_only.index or not eng_only.loc[c].sum()
+        or round(eng_only.loc[c][six].sum() / eng_only.loc[c].sum() * 100, 1) != p["pct_6_plus"]))
     no_place = sorted(p["name"] for p in shown if p["lat"] is None)
     listed = {c for a in areas.values() for c, _ in a["providers"]}
     nowhere = sorted(p["name"] for c, p in providers.items() if p["pct_6_plus"] is not None and p["lat"] is None and c not in listed)
     label = datetime.strptime(month, "%Y-%m").strftime("%B %Y")
     out = {
         "meta": {
-            "test": TEST, "test_name": TEST_NAME, "month": month, "month_label": label,
+            "test": TEST, "slug": t["slug"], "test_name": TEST_NAME, "a_test": t["a"], "official_name": pub_name,
+            "month": month, "month_label": label,
             "source": f"NHS England, {SOURCE_TITLE}, {label}",
             "source_page": SOURCE_PAGE, "source_file": url,
             "published": re.sub(r"(\d)(st|nd|rd|th)\b", r"\1", pub_date).strip(),
@@ -245,6 +271,7 @@ def main():
         "counts": {"providers_with_anyone_waiting": len(providers), "providers_with_a_figure": len(shown),
                    "too_few_waiting": len(providers) - len(shown),
                    "share_of_waits_at_providers_with_a_figure": round(sum(p["waiting"] for p in shown) / all_waiting * 100, 1),
+                   "figure_differs_from_nhs_england_provider_table": differs,
                    "with_a_figure_but_no_address": no_place, "with_a_figure_but_never_listed": nowhere, "areas": len(areas)},
         "checks": checks,
         "providers": dict(sorted(providers.items())),
