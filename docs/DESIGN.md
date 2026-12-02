@@ -120,6 +120,8 @@ England-wide figures show before a postcode is entered, so the page is never emp
 
 **The scan page (`/scan-waits/`, version 3)** follows this order: eyebrow, title, the search card, then England's 6-week card below it. After a search the answer leads with the visitor's own place compared with England, always visible, and no place is named as a winner. From Paul's design review, 1 December 2026 (`out/scan-waits-v3/CHANGES.md`). It replaces version 2's departure (the 6-week explainer and a jump button before the input), approved 18 November 2026.
 
+**Version 4 (branch `scan-waits-ratings`, from `docs/SCAN-WAITS-V2-BRIEF.md`, 2 December 2026, not yet approved for launch)** changes that: a start screen of three questions and one button, with England's card under it; then a results screen that leads with words ("Your local trust, X, is about average."), names a better place nearby when one is clearly better, asks the visitor to confirm the trust, and shows a three-bar chart. Places are listed best first with a rating word and a five-step strip. Method, caveats and sources sit in folds at the foot; none were removed. Mock-ups: `design-kit/scan-waits-v2/`.
+
 ## 9. Chart grammar
 
 - **The title is the finding**, under 15 words, understandable without the chart.

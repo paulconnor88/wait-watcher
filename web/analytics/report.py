@@ -170,7 +170,7 @@ def summarise(events, since=None):
             "compare": {"add": len(by["compare-add"]), "remove": len(by["compare-remove"]), "open": len(by["compare-open"])},
             "link_copied": len([e for e in by["link-copied"] if e.get("page") != "scan-waits"]),
         },
-        # /scan-waits/, version 3 (deployed, unlinked): counts only. Never a postcode, a place or which providers were
+        # /scan-waits/, version 4 (unlinked): counts only. Never a postcode, a place or which providers were
         # listed. The two that matter most for the first test: search_card_seen and feedback_sent.
         "scan_waits": {
             "page_views": sw_views,
@@ -188,15 +188,18 @@ def summarise(events, since=None):
             "scan_help_opened": sw_count("scan-help"),
             "summary_copied": sw_count("summary-copied"),
             "notes_opened": sw_count("notes-open"),
-            "feedback_sent": sum(1 for e in sw if e.get("type") == "feedback" and e.get("useful")),
-            "feedback_useful": dict(Counter(e.get("useful") for e in sw if e.get("type") == "feedback" and e.get("useful")).most_common()),
-            "feedback_stage": dict(Counter(e.get("stage") for e in sw if e.get("type") == "feedback" and e.get("useful")).most_common()),
-            "feedback_private": dict(Counter(e.get("private") for e in sw if e.get("type") == "feedback" and e.get("useful")).most_common()),
+            # Version 4 sends the two answers apart: "did this help" (private "none"), then the private question (useful "none").
+            # Version 2 and 3 sent them together, with "where are you up to" (stage), which version 4 asks before the lookup instead
+            "feedback_sent": sum(1 for e in sw if e.get("type") == "feedback" and e.get("useful") in ("yes", "no")),
+            "feedback_useful": dict(Counter(e.get("useful") for e in sw if e.get("type") == "feedback" and e.get("useful") in ("yes", "no")).most_common()),
+            "feedback_stage": dict(Counter(e.get("stage") for e in sw if e.get("type") in ("feedback", "lookup") and e.get("stage") not in (None, "", "none")).most_common()),
+            "feedback_private": dict(Counter(e.get("private") for e in sw if e.get("type") == "feedback" and e.get("private") not in (None, "", "none")).most_common()),
+            "trust_confirmed": sw_count("trust-confirmed"),
             "tell_us_more": sw_count("tell-us-more"),
             "private_shown": sw_count("private-shown"),
             "private_link": sw_count("private-link"),
             "per_100_views": {"search_card_seen": per100(sw_count("search-seen"), sw_views), "lookups": per100(sw_count("lookup"), sw_views),
-                              "feedback_sent": per100(sum(1 for e in sw if e.get("type") == "feedback" and e.get("useful")), sw_views)},
+                              "feedback_sent": per100(sum(1 for e in sw if e.get("type") == "feedback" and e.get("useful") in ("yes", "no")), sw_views)},
         },
         "release": {
             "page_views": len([e for e in rel if e.get("type") == "page-view"]),

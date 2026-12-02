@@ -145,18 +145,18 @@ SCAN_NAMES = {"mri": "MRI scan", "ct": "CT scan", "ultrasound": "Ultrasound", "f
               "outside-england": "Outside England", "no-fair-figure": "No fair figure nearby", "service-down": "Lookup down",
               "postcode": "By postcode", "trust": "By trust name", "yes": "Yes", "no": "No", "none": "No answer",
               "not-referred": "Not referred yet", "waiting": "Waiting for the scan", "results": "Had the scan, waiting for results",
-              "someone-else": "Looking for someone else"}
+              "someone-else": "Looking for someone else", "interested": "Just interested"}
 PRIVATE_NAMES = {"yes": "Yes, I'd look at prices", "maybe": "Maybe, if the wait was long", "no": "No, I'd stay with the NHS",
                  "cannot-afford": "I couldn't afford to", "none": "No answer"}
 
 
 def scan_section(S):
-    """/scan-waits/, version 3: the test page. Counts only. The search card seen and feedback sent lead."""
+    """/scan-waits/, version 4: the test page. Counts only. The search card seen and feedback sent lead."""
     if not S or not S["page_views"]:
         return ('<h2>Scan waits</h2>' + card("Nothing yet", '<p class="empty">/scan-waits/ is a test page, deployed but unlinked. '
                 "It records page views, the search card coming into view, the scan chosen, lookup results, "
-                "how many rows were listed, show more, the scan help and notes opened, the summary copied and the three "
-                "feedback answers. Never the postcode.</p>"))
+                "how many rows were listed, show more, the scan help and notes opened, the summary copied, what best "
+                "describes the visitor and the two feedback answers. Never the postcode.</p>"))
     p = S["per_100_views"]
     sn, pn = (lambda k: SCAN_NAMES.get(k, str(k))), (lambda k: PRIVATE_NAMES.get(k, str(k)))
     return (f'<h2>Scan waits</h2><p class="sub">/scan-waits/, a test page, deployed but unlinked: {S["page_views"]} page views, '
@@ -173,7 +173,7 @@ def scan_section(S):
                                                                  '"Tell us more" tapped': S["tell_us_more"]}, label=str))
             + card("Rows listed per result", bars(S["rows_listed"], label=lambda k: f"{k} listed")) + "</div>"
             + '<div class="grid">' + card("Feedback: did this help you?", bars(S["feedback_useful"], label=sn))
-            + card("Feedback: where are you up to?", bars(S["feedback_stage"], label=sn)) + "</div>"
+            + card("What best describes you? (asked before the lookup since version 4)", bars(S["feedback_stage"], label=sn)) + "</div>"
             + '<div class="grid">' + card("Feedback: would you consider paying for a private scan?", bars(S["feedback_private"], label=pn))
             + card("Private follow-up (only when switched on)", bars({"Shown": S["private_shown"], "Link tapped": S["private_link"]}, label=str)) + "</div>"
             + card("How visits to it arrived", bars(S["arrivals"])))

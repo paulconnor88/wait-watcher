@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scan waits - start</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Fraunces:wght@600&display=swap">
+<style>
+body{margin:0}
+a{color:#1F2A26}a:hover{color:#2F6B4F}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1160px; box-sizing: border-box; background: #F7F1E6; color: #1F2A26; font-family: Figtree, system-ui, sans-serif; font-size: 17px; line-height: 1.6; display: flex; flex-direction: column">
+
+<header style="padding: 16px 20px; border-bottom: 1px solid #D3D1C7">
+<a href="#top" style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px; text-decoration: none">The Waiting Times</a>
+</header>
+
+<main id="top" style="padding: 24px 20px 32px; display: flex; flex-direction: column; gap: 20px">
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #5F5E5A">SCAN WAITS</p>
+<h1 style="margin: 0; font-size: 32px; line-height: 1.15; font-weight: 700">How do scan waits near you compare?</h1>
+<p style="margin: 0">Three short questions, then we show you the NHS trusts near you, best first.</p>
+</div>
+
+<form style="background: #FBF8F2; border: 1px solid #D3D1C7; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 22px">
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="pc" style="font-weight: 700">1. Where are you?</label>
+<input id="pc" type="text" value="SE1 7EH" autocomplete="postal-code" style="box-sizing: border-box; width: 180px; min-height: 48px; padding: 0 14px; background: #F7F1E6; border: 1px solid #6A6963; border-radius: 10px; font: 400 17px Figtree, system-ui, sans-serif; color: #1F2A26">
+<p style="margin: 0; font-size: 14px; color: #5F5E5A">Your postcode. We look it up and don't keep it.</p>
+<a href="#top" style="font-size: 15px">Already referred? Choose your NHS trust by name</a>
+</div>
+
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="padding: 0; font-weight: 700; margin-bottom: 8px">2. Which scan?</legend>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border: 2px solid #2F6B4F; border-radius: 10px; font-weight: 700"><input type="radio" name="scan" checked style="width: 20px; height: 20px; accent-color: #2F6B4F">MRI scan</label>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border: 1px solid #6A6963; border-radius: 10px"><input type="radio" name="scan" style="width: 20px; height: 20px; accent-color: #2F6B4F">CT scan</label>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border: 1px solid #6A6963; border-radius: 10px"><input type="radio" name="scan" style="width: 20px; height: 20px; accent-color: #2F6B4F">Ultrasound (not pregnancy scans)</label>
+<a href="#top" style="font-size: 15px">Not sure which scan? See what each one is</a>
+</fieldset>
+
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="padding: 0; font-weight: 700; margin-bottom: 8px">3. What best describes you? <span style="font-weight: 400; color: #5F5E5A">(optional)</span></legend>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border: 2px solid #2F6B4F; border-radius: 10px; font-weight: 700"><input type="radio" name="who" checked style="width: 20px; height: 20px; accent-color: #2F6B4F">I'm waiting for a scan</label>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border: 1px solid #6A6963; border-radius: 10px"><input type="radio" name="who" style="width: 20px; height: 20px; accent-color: #2F6B4F">I'm about to be referred</label>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border: 1px solid #6A6963; border-radius: 10px"><input type="radio" name="who" style="width: 20px; height: 20px; accent-color: #2F6B4F">I'm looking for someone else</label>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border: 1px solid #6A6963; border-radius: 10px"><input type="radio" name="who" style="width: 20px; height: 20px; accent-color: #2F6B4F">Just interested</label>
+<p style="margin: 0; font-size: 14px; color: #5F5E5A">This changes the next steps we suggest. We count the answers and keep nothing that identifies you.</p>
+</fieldset>
+
+<a href="Main.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 999px; background: #2F6B4F; color: #F7F1E6; font-weight: 700; font-size: 16px; text-decoration: none">Show waits near me</a>
+</form>
+
+<p style="margin: 0; font-size: 14px; color: #5F5E5A">Built on NHS England figures for September 2026. The Waiting Times is independent and not part of the NHS.</p>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1160}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -83,27 +83,31 @@ const MONTHLY = {
     "download": { action: ONE_OF("pdf"), from: ONE_OF("bar", "end") },
   },
 };
-// The scan waits page, /scan-waits/ (web/scan_pages.py, version 3; deployed, unlinked). Counts only: page views, the
+// The scan waits page, /scan-waits/ (web/scan_pages.py, version 4; unlinked). Counts only: page views, the
 // search card coming into view (once per visit), the scan chosen, the lookup's result (never the
 // postcode, the place, the trust searched for or the providers shown), how many rows were listed, "show more", the
-// "not sure which scan" panel, the summary copied, the notes opened, the three feedback answers, "tell us more", and
+// "not sure which scan" panel, the summary copied, the notes opened, the optional "what best describes you" answer (sent
+// with the lookup, or when it is changed), the two feedback answers, "tell us more", a tap on "Yes, that's it" when
+// the page's COUNT_TRUST_CONFIRM switch is on (never which trust), and
 // the private follow-up (shown, link tapped) when it is switched on.
 const SCANS = ONE_OF("mri", "ct", "ultrasound");
+const STAGES = ONE_OF("waiting", "not-referred", "someone-else", "interested", "none");
 const SCAN = {
   common: { page: ONE_OF("scan-waits"), area: (v) => v === "none", via: VIA, arrival: ONE_OF("direct", "post", "shared-link"), ts: TS },
   types: {
     "page-view": { "first?": (v) => v === true },
     "search-seen": {},
-    "choice": { control: ONE_OF("scan"), value: SCANS },
+    "choice": { control: ONE_OF("scan", "stage"), value: ONE_OF("mri", "ct", "ultrasound", "waiting", "not-referred", "someone-else", "interested") },
     "lookup": { result: ONE_OF("found", "not-recognised", "outside-england", "no-fair-figure", "service-down"), scan: SCANS,
-                how: ONE_OF("postcode", "trust") },
+                how: ONE_OF("postcode", "trust"), stage: STAGES },
     "results": { count: (v) => Number.isInteger(v) && v >= 0 && v <= 30, scan: SCANS },
     "show-more": { scan: SCANS },
     "scan-help": {},
     "summary-copied": { scan: SCANS },
     "notes-open": {},
-    "feedback": { useful: ONE_OF("yes", "no", "none"), stage: ONE_OF("not-referred", "waiting", "results", "someone-else", "none"),
+    "feedback": { useful: ONE_OF("yes", "no", "none"),
                   private: ONE_OF("yes", "maybe", "no", "cannot-afford", "none") },
+    "trust-confirmed": { scan: SCANS },
     "tell-us-more": {},
     "private-shown": {},
     "private-link": {},
